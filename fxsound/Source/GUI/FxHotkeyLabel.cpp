@@ -63,7 +63,7 @@ FxHotkeyEditor::FxHotkeyEditor(const String& command)
 	setMouseClickGrabsKeyboardFocus(true);
 
 	auto& theme = dynamic_cast<FxTheme&>(getLookAndFeel());
-	setFont(theme.getSmallFont().withHeight(12.5f));
+	setFont(theme.getSmallFont());
 	setJustificationType(Justification::centred);
 	setKeyText();
 
@@ -172,12 +172,12 @@ bool FxHotkeyEditor::keyPressed(const KeyPress& key)
 	}
 }
 
-void FxHotkeyEditor::focusGained(FocusChangeType)
+void FxHotkeyEditor::focusGained(FocusChangeType cause)
 {
 	repaint();
 }
 
-void FxHotkeyEditor::focusLost(FocusChangeType)
+void FxHotkeyEditor::focusLost(FocusChangeType cause)
 {
 	repaint();
 }
@@ -188,7 +188,7 @@ void FxHotkeyEditor::paint(juce::Graphics& g)
 
 	juce::Rectangle<int> bounds = getLocalBounds();
 
-	int borderThickness;
+	float borderThickness;
 	Colour textColour;
 	if (hasKeyboardFocus(false))
 	{
@@ -218,7 +218,7 @@ void FxHotkeyEditor::paint(juce::Graphics& g)
 	}
 
 	g.setColour(getLookAndFeel().findColour(TextEditor::textColourId));
-	g.drawRoundedRectangle(bounds.reduced(borderThickness, borderThickness).toFloat(), 5.0f, static_cast<float>(borderThickness));
+	g.drawRoundedRectangle(bounds.reduced(borderThickness, borderThickness).toFloat(), 5.0f, borderThickness);
 }
 
 void FxHotkeyEditor::setKeyText()
