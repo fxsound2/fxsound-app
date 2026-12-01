@@ -373,20 +373,14 @@ private:
         }
     }
 
+    // Uses juce::File rather than std::wstring::find_last_of: with MSVC 14.52 + /GL the
+    // latter pulled the SDK's AVX2 wmemchr into initialise() and crashed non-AVX CPUs.
     void setWorkingDirectory()
     {
-        wchar_t module_file[MAX_PATH];
-        DWORD length = GetModuleFileName(NULL, module_file, MAX_PATH);
-        if (length > 0)
-        {
-            std::wstring path(module_file);
-            size_t pos = path.find_last_of(L"\\/");
-            if (pos != std::string::npos)
-            {
-                SetCurrentDirectory(path.substr(0, pos).c_str());
-            }
-        }
-    };
+        File::getSpecialLocation(File::currentExecutableFile)
+            .getParentDirectory()
+            .setAsCurrentWorkingDirectory();
+    }
 
     std::unique_ptr<FxMainWindow> main_window_;
     
