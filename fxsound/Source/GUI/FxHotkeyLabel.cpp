@@ -221,6 +221,19 @@ void FxHotkeyEditor::paint(juce::Graphics& g)
 	g.drawRoundedRectangle(bounds.reduced(borderThickness, borderThickness).toFloat(), 5.0f, static_cast<float>(borderThickness));
 }
 
+void FxHotkeyEditor::lookAndFeelChanged()
+{
+	Label::lookAndFeelChanged();
+
+	if (auto* theme = dynamic_cast<FxTheme*>(&getLookAndFeel()))
+	{
+		setFont(theme->getSmallFont().withHeight(12.5f));   // font may change per language
+	}
+
+	setTooltip(TRANS("Press Ctrl + Alt/Shift + 0-9/A-Z to change the hotkey"));
+	setKeyText();   // re-translates "Not configured" / Ctrl / Alt / Shift
+}
+
 void FxHotkeyEditor::setKeyText()
 {
 	key_text_ = "";

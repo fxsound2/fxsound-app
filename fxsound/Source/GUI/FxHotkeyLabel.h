@@ -32,6 +32,7 @@ private:
 	void focusGained(FocusChangeType) override;
 	void focusLost(FocusChangeType) override;
 	void paint(juce::Graphics& g) override;
+	void lookAndFeelChanged() override;
 
 	void setKeyText();
 
