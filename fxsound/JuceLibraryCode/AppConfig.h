@@ -20,7 +20,7 @@
 
 // [END_USER_CODE_SECTION]
 
-#define JUCE_PROJUCER_VERSION 0x90005
+#define JUCE_PROJUCER_VERSION 0x90006
 
 //==============================================================================
 #define JUCE_MODULE_AVAILABLE_juce_core                 1
@@ -108,7 +108,7 @@
 #endif
 
 #ifndef    JUCE_USE_WEBP
- //#define JUCE_USE_WEBP 1
+ #define   JUCE_USE_WEBP 0
 #endif
 
 #ifndef    JUCE_INCLUDE_WEBPLIB_CODE
