@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<JUCERPROJECT id="F3FTdD" name="FxSound" projectType="guiapp" version="1.2.18.0"
+<JUCERPROJECT id="F3FTdD" name="FxSound" projectType="guiapp" version="1.2.19.0"
               displaySplashScreen="1" jucerFormatVersion="1" companyName="FxSound LLC"
               companyWebsite="https://www.fxsound.com" companyCopyright="Copyright (C) 2026 FxSound LLC"
               defines="UNICODE" postExportShellCommandWin="type %%1%%\Project\status_icons.rc &gt;&gt; %%1%%\Project\resources.rc"
-              cppLanguageStandard="latest">
+              cppLanguageStandard="20" compilerFlagSchemes="NoWholeProgramOpt">
   <MAINGROUP id="fy4sG5" name="FxSound">
     <GROUP id="{9737D476-EEC4-7E5E-0B04-48E2783CC448}" name="Fonts">
       <FILE id="Z6Zv1m" name="Gilroy-Bold.ttf" compile="0" resource="1" file="Fonts/Gilroy-Bold.ttf"/>
@@ -235,7 +235,8 @@
           <FILE id="je5afJ" name="Settings.h" compile="0" resource="0" file="Source/Utils/Settings/Settings.h"/>
         </GROUP>
       </GROUP>
-      <FILE id="giU5B1" name="Main.cpp" compile="1" resource="0" file="Source/Main.cpp"/>
+      <FILE id="giU5B1" name="Main.cpp" compile="1" resource="0" file="Source/Main.cpp"
+            compilerFlagScheme="NoWholeProgramOpt"/>
     </GROUP>
     <GROUP id="{AAFAFD7C-41A7-0774-9216-95AEBD0117C0}" name="Strings">
       <FILE id="XbT61V" name="FxSound.ar.txt" compile="0" resource="1" file="../Resources/Strings/FxSound.ar.txt"/>
@@ -276,12 +277,12 @@
   </MAINGROUP>
   <EXPORTFORMATS>
     <VS2026 targetFolder="Project" extraCompilerFlags="/bigobj /Qpar" externalLibraries="crypt32.lib;Wtsapi32.lib"
-            smallIcon="EFMcqw" bigIcon="EFMcqw">
+            smallIcon="EFMcqw" bigIcon="EFMcqw" NoWholeProgramOpt="/GL-">
       <CONFIGURATIONS>
         <CONFIGURATION isDebug="1" name="Debug" targetName="FxSound" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\Source\GUI"
                        winArchitecture="ARM64,Win32,x64" useRuntimeLibDLL="0"/>
         <CONFIGURATION isDebug="0" name="Release" targetName="FxSound" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\Source\GUI"
-                       winArchitecture="ARM64,Win32,x64" optimisation="4" useRuntimeLibDLL="0"
+                       winArchitecture="ARM64,x64" optimisation="4" useRuntimeLibDLL="0"
                        postbuildCommand="copy $(TargetPath) ..\..\bin\$(PlatformTarget)\ /y&#10;copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y"/>
       </CONFIGURATIONS>
       <MODULEPATHS>
@@ -309,5 +310,5 @@
   <LIVE_SETTINGS>
     <WINDOWS/>
   </LIVE_SETTINGS>
-  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1"/>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_USE_WEBP="0"/>
 </JUCERPROJECT>

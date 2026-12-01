@@ -45,7 +45,7 @@ namespace ProjectInfo
 {
     const char* const  projectName    = "FxSound";
     const char* const  companyName    = "FxSound LLC";
-    const char* const  versionString  = "1.2.18.0";
-    const int          versionNumber  = 0x1021200;
+    const char* const  versionString  = "1.2.19.0";
+    const int          versionNumber  = 0x1021300;
 }
 #endif
