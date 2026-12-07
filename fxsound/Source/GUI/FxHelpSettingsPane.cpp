@@ -54,13 +54,17 @@ FxHelpSettingsPane::FxHelpSettingsPane() : FxSettingsPane("Help"), auto_updates_
 
 	addAndMakeVisible(version_title_);
 	addAndMakeVisible(version_text_);
-	addAndMakeVisible(support_title_);
-	addAndMakeVisible(maintenance_title_);
 	addAndMakeVisible(changelog_link_);
 	addChildComponent(quicktour_link_);
 	addChildComponent(submitlogs_link_);
-	addAndMakeVisible(helpcenter_link_);
-	addAndMakeVisible(auto_updates_toggle_);
+
+	support_section_.addAndMakeVisible(support_title_);
+	support_section_.addAndMakeVisible(helpcenter_link_);
+	addAndMakeVisible(support_section_);
+
+	maintenance_section_.addAndMakeVisible(maintenance_title_);
+	maintenance_section_.addAndMakeVisible(auto_updates_toggle_);
+	addAndMakeVisible(maintenance_section_);
 }
 
 void FxHelpSettingsPane::resized()
@@ -71,10 +75,16 @@ void FxHelpSettingsPane::resized()
 	version_title_.setBounds(X_MARGIN, TEXT_Y, getWidth()-X_MARGIN, TITLE_HEIGHT);
 	version_text_.setBounds(X_MARGIN, version_title_.getBottom()+10, getWidth()-X_MARGIN, TEXT_HEIGHT);
 	changelog_link_.setBounds(X_MARGIN+5, version_text_.getBottom()+10, getWidth()-X_MARGIN, HYPERLINK_HEIGHT);
-	support_title_.setBounds(X_MARGIN, changelog_link_.getBottom()+20, getWidth()-X_MARGIN, TITLE_HEIGHT);
-	helpcenter_link_.setBounds(X_MARGIN+5, support_title_.getBottom()+10, getWidth()-X_MARGIN, HYPERLINK_HEIGHT);
-	maintenance_title_.setBounds(X_MARGIN, helpcenter_link_.getBottom()+20, getWidth()-X_MARGIN, TITLE_HEIGHT);
-	auto_updates_toggle_.setBounds(X_MARGIN + 5, maintenance_title_.getBottom() + 10, BUTTON_WIDTH, TOGGLE_BUTTON_HEIGHT);
+	// Section children are positioned relative to their section
+	auto section_width = getWidth() - X_MARGIN;
+
+	support_section_.setBounds(X_MARGIN, changelog_link_.getBottom()+20, section_width, TITLE_HEIGHT+10+HYPERLINK_HEIGHT);
+	support_title_.setBounds(0, 0, section_width, TITLE_HEIGHT);
+	helpcenter_link_.setBounds(5, support_title_.getBottom()+10, section_width-5, HYPERLINK_HEIGHT);
+
+	maintenance_section_.setBounds(X_MARGIN, support_section_.getBottom()+20, section_width, TITLE_HEIGHT+10+TOGGLE_BUTTON_HEIGHT);
+	maintenance_title_.setBounds(0, 0, section_width, TITLE_HEIGHT);
+	auto_updates_toggle_.setBounds(5, maintenance_title_.getBottom() + 10, BUTTON_WIDTH, TOGGLE_BUTTON_HEIGHT);
 }
 
 void FxHelpSettingsPane::paint(Graphics& g)
@@ -103,4 +113,10 @@ void FxHelpSettingsPane::setText()
     helpcenter_link_.setButtonText(TRANS("Help center"));
     feedback_link_.setButtonText(TRANS("Feedback"));
 	auto_updates_toggle_.setButtonText(TRANS("Automatic updates"));
+
+	// The section headings are not focusable. Narrator does not read descriptions, so the version
+	// text carries its heading in its name, and the other sections are groups named after theirs.
+	version_text_.setTitle(version_title_.getText() + " " + version_text_.getText());
+	support_section_.setTitle(support_title_.getText());
+	maintenance_section_.setTitle(maintenance_title_.getText());
 }

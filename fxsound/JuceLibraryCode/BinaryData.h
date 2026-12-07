@@ -225,97 +225,97 @@ namespace BinaryData
     const int            Slider_Thumb_bw_svgSize = 4109;
 
     extern const char*   FxSound_ar_txt;
-    const int            FxSound_ar_txtSize = 15656;
+    const int            FxSound_ar_txtSize = 16470;
 
     extern const char*   FxSound_ba_txt;
-    const int            FxSound_ba_txtSize = 11970;
+    const int            FxSound_ba_txtSize = 12651;
 
     extern const char*   FxSound_bg_txt;
-    const int            FxSound_bg_txtSize = 17125;
+    const int            FxSound_bg_txtSize = 18016;
 
     extern const char*   FxSound_cs_txt;
-    const int            FxSound_cs_txtSize = 12417;
+    const int            FxSound_cs_txtSize = 13106;
 
     extern const char*   FxSound_de_txt;
-    const int            FxSound_de_txtSize = 13183;
+    const int            FxSound_de_txtSize = 13853;
 
     extern const char*   FxSound_es_txt;
-    const int            FxSound_es_txtSize = 12671;
+    const int            FxSound_es_txtSize = 13314;
 
     extern const char*   FxSound_fa_txt;
-    const int            FxSound_fa_txtSize = 16370;
+    const int            FxSound_fa_txtSize = 17127;
 
     extern const char*   FxSound_fi_txt;
-    const int            FxSound_fi_txtSize = 12463;
+    const int            FxSound_fi_txtSize = 13102;
 
     extern const char*   FxSound_fr_txt;
-    const int            FxSound_fr_txtSize = 13094;
+    const int            FxSound_fr_txtSize = 13742;
 
     extern const char*   FxSound_hr_txt;
-    const int            FxSound_hr_txtSize = 11824;
+    const int            FxSound_hr_txtSize = 12507;
 
     extern const char*   fxsound_hu_txt;
-    const int            fxsound_hu_txtSize = 13405;
+    const int            fxsound_hu_txtSize = 14072;
 
     extern const char*   FxSound_id_txt;
-    const int            FxSound_id_txtSize = 12286;
+    const int            FxSound_id_txtSize = 12921;
 
     extern const char*   FxSound_it_txt;
-    const int            FxSound_it_txtSize = 12562;
+    const int            FxSound_it_txtSize = 13229;
 
     extern const char*   FxSound_ja_txt;
-    const int            FxSound_ja_txtSize = 14105;
+    const int            FxSound_ja_txtSize = 14808;
 
     extern const char*   FxSound_ko_txt;
-    const int            FxSound_ko_txtSize = 12984;
+    const int            FxSound_ko_txtSize = 13617;
 
     extern const char*   FxSound_nl_txt;
-    const int            FxSound_nl_txtSize = 12225;
+    const int            FxSound_nl_txtSize = 12877;
 
     extern const char*   FxSound_no_txt;
-    const int            FxSound_no_txtSize = 12293;
+    const int            FxSound_no_txtSize = 12928;
 
     extern const char*   FxSound_pl_txt;
-    const int            FxSound_pl_txtSize = 13003;
+    const int            FxSound_pl_txtSize = 13677;
 
     extern const char*   FxSound_ptbr_txt;
-    const int            FxSound_ptbr_txtSize = 12724;
+    const int            FxSound_ptbr_txtSize = 13408;
 
     extern const char*   FxSound_pt_txt;
-    const int            FxSound_pt_txtSize = 12619;
+    const int            FxSound_pt_txtSize = 13284;
 
     extern const char*   FxSound_ro_txt;
-    const int            FxSound_ro_txtSize = 12751;
+    const int            FxSound_ro_txtSize = 13423;
 
     extern const char*   FxSound_ru_txt;
-    const int            FxSound_ru_txtSize = 17041;
+    const int            FxSound_ru_txtSize = 17913;
 
     extern const char*   FxSound_sl_txt;
-    const int            FxSound_sl_txtSize = 12052;
+    const int            FxSound_sl_txtSize = 12755;
 
     extern const char*   FxSound_sv_txt;
-    const int            FxSound_sv_txtSize = 12342;
+    const int            FxSound_sv_txtSize = 12979;
 
     extern const char*   FxSound_th_txt;
-    const int            FxSound_th_txtSize = 20513;
+    const int            FxSound_th_txtSize = 21527;
 
     extern const char*   FxSound_tr_txt;
-    const int            FxSound_tr_txtSize = 12516;
+    const int            FxSound_tr_txtSize = 13137;
 
     extern const char*   FxSound_txt;
-    const int            FxSound_txtSize = 11528;
+    const int            FxSound_txtSize = 12115;
 
     extern const char*   FxSound_ua_txt;
-    const int            FxSound_ua_txtSize = 16631;
+    const int            FxSound_ua_txtSize = 17509;
 
     extern const char*   FxSound_vi_txt;
-    const int            FxSound_vi_txtSize = 13674;
+    const int            FxSound_vi_txtSize = 14366;
 
     extern const char*   FxSound_zhCN_txt;
-    const int            FxSound_zhCN_txtSize = 10928;
+    const int            FxSound_zhCN_txtSize = 11532;
 
     extern const char*   FxSound_zhTW_txt;
-    const int            FxSound_zhTW_txtSize = 11089;
+    const int            FxSound_zhTW_txtSize = 11693;
 
     // Number of elements in the namedResourceList and originalFileNames arrays.
     const int namedResourceListSize = 103;

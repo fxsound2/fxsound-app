@@ -19,8 +19,43 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxController.h"
 #include "FxTheme.h"
 
+namespace
+{
+	// Exposes the hotkey editor as an edit field named after its hotkey, whose read-only value is the
+	// current key combination. Label's own handler would use the key text as the name.
+	class FxHotkeyEditorAccessibilityHandler : public AccessibilityHandler
+	{
+	public:
+		explicit FxHotkeyEditorAccessibilityHandler(Label& editor)
+			: AccessibilityHandler(editor, AccessibilityRole::editableText, AccessibilityActions(),
+								   AccessibilityHandler::Interfaces(std::make_unique<ValueInterface>(editor))),
+			  editor_(editor)
+		{
+		}
+
+		String getHelp() const override { return editor_.getTooltip(); }
+
+	private:
+		class ValueInterface : public AccessibilityTextValueInterface
+		{
+		public:
+			explicit ValueInterface(Label& editor) : editor_(editor) {}
+
+			bool isReadOnly() const override { return true; }
+			String getCurrentValueAsString() const override { return editor_.getText().trim(); }
+			void setValueAsString(const String&) override {}
+
+		private:
+			Label& editor_;
+		};
+
+		Label& editor_;
+	};
+}
+
 FxHotkeyLabel::FxHotkeyLabel(const String& name, const String& command) : name_(name), hotkey_editor_(command)
 {
+	hotkey_editor_.setHotkeyName(name);
 	auto& theme = dynamic_cast<FxTheme&>(getLookAndFeel());
 
 	label_.setJustificationType(Justification::topLeft);
@@ -73,6 +108,22 @@ FxHotkeyEditor::FxHotkeyEditor(const String& command)
 	setBounds(0, 0, HOTKEY_EDITOR_WIDTH, HOTKEY_EDITOR_HEIGHT);
 }
 
+void FxHotkeyEditor::setHotkeyName(const String& name)
+{
+	hotkey_name_ = name;
+	updateAccessibleText();
+}
+
+std::unique_ptr<AccessibilityHandler> FxHotkeyEditor::createAccessibilityHandler()
+{
+	return std::make_unique<FxHotkeyEditorAccessibilityHandler>(*this);
+}
+
+void FxHotkeyEditor::updateAccessibleText()
+{
+	setTitle(TRANS(hotkey_name_));
+}
+
 bool FxHotkeyEditor::keyPressed(const KeyPress& key)
 {
 	if (key.getKeyCode() == KeyPress::deleteKey)
@@ -81,6 +132,7 @@ bool FxHotkeyEditor::keyPressed(const KeyPress& key)
 		vk_ = 0;
 		FxController::getInstance().setHotkey(command_, 0, 0);
 		setKeyText();
+		announceKeyText();
 		return true;
 	}
 
@@ -163,6 +215,7 @@ bool FxHotkeyEditor::keyPressed(const KeyPress& key)
 		}
 
 		setKeyText();
+		announceKeyText();
 
 		return true;
 	}
@@ -231,7 +284,20 @@ void FxHotkeyEditor::lookAndFeelChanged()
 	}
 
 	setTooltip(TRANS("Press Ctrl + Alt/Shift + 0-9/A-Z to change the hotkey"));
+	updateAccessibleText();
 	setKeyText();   // re-translates "Not configured" / Ctrl / Alt / Shift
+}
+
+void FxHotkeyEditor::announceKeyText()
+{
+	// Screen readers only echo the last key typed (e.g. "1"), so read out the whole new shortcut.
+	// Announcements need Windows 10 1709 or later; on Windows 7 this does nothing.
+	auto text = key_text_.trim();
+	while (text.contains("  "))
+	{
+		text = text.replace("  ", " ");
+	}
+	AccessibilityHandler::postAnnouncement(text, AccessibilityHandler::AnnouncementPriority::high);
 }
 
 void FxHotkeyEditor::setKeyText()
@@ -267,4 +333,9 @@ void FxHotkeyEditor::setKeyText()
 	}
 
 	setText(key_text_, NotificationType::dontSendNotification);
+
+	if (auto* handler = getAccessibilityHandler())
+	{
+		handler->notifyAccessibilityEvent(AccessibilityEvent::valueChanged);
+	}
 }

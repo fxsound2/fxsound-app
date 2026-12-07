@@ -565,6 +565,9 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_core\memory\juce_AllocationHooks.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_core\memory\juce_HeapBlock_test.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_core\memory\juce_MemoryBlock.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -980,6 +983,9 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_LunaSvgFontReplacement.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_LunaSvgLimits.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_Ranges.cpp">
@@ -2785,6 +2791,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
     <ClCompile Include="..\JuceLibraryCode\include_juce_opengl.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\Source\GUI\FxAccessibility.h" />
     <ClInclude Include="..\Source\GUI\FxDrawable.h" />
     <ClInclude Include="..\Source\GUI\FxAudioControls.h" />
     <ClInclude Include="..\Source\GUI\FxOutputPreference.h" />
@@ -3046,6 +3053,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\contexts\juce_LowLevelGraphicsSoftwareRenderer.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\contexts\juce_ScopedBlendContext.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_JustifiedText.h" />
+    <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_LunaSvgLimits.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_Ranges.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_ShapedText.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_SimpleShapedText.h" />
@@ -3936,11 +3944,11 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
     <ResourceCompile Include=".\resources.rc" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\..\fxsound-app\dsp\DfxDsp.vcxproj">
+      <Project>{f72f101c-13c0-4638-9ffa-bf15861d6f67}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\..\audiopassthru\audiopassthru.vcxproj">
       <Project>{7685e345-0410-4f72-a8f7-a08d85c2e7ce}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\..\dsp\DfxDsp.vcxproj">
-      <Project>{f72f101c-13c0-4638-9ffa-bf15861d6f67}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

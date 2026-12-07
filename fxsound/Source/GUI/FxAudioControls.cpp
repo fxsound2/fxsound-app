@@ -112,6 +112,7 @@ FxEffects::FxEffects()
 		effects_[i]->setSliderStyle(Slider::LinearHorizontal);
 		effects_[i]->setRange(0, 10, 1.0);
 		effects_[i]->setTextBoxStyle(Slider::NoTextBox, false, 0, 0);
+		effects_[i]->setTitle(texts[i]);
 		addAndMakeVisible(effects_[i].get());
 	}
 }
@@ -166,6 +167,7 @@ void FxEffects::paint([[maybe_unused]] Graphics& g)
     {
         labels_[i]->setFont(theme.getNormalFont().withHeight(12.0f));
         labels_[i]->setText(texts[i], NotificationType::dontSendNotification);
+        effects_[i]->setTitle(texts[i]);
         if (!FxController::getInstance().isHelpTooltipsHidden())
         {
             effects_[i]->setTooltip(tool_tips[i]);
@@ -327,6 +329,7 @@ FxEqualizerControl::FxEqualizerControl() :
 	master_gain_slider_.setRange(-20, 20, 2);
 	master_gain_slider_.setValue(controller.getMasterGain());
 	master_gain_slider_.setTextBoxStyle(Slider::NoTextBox, false, 0, 0);
+	master_gain_slider_.setTextValueSuffix(" dB");
 	master_gain_slider_.onValueChange = [this]() {
 		auto value = master_gain_slider_.getValue();
 		auto& controller = FxController::getInstance();
@@ -487,15 +490,19 @@ void FxEqualizerControl::setText()
 
 	master_gain_title_.setFont(font);
 	master_gain_title_.setText(TRANS("Master Gain"), NotificationType::dontSendNotification);
+	master_gain_slider_.setTitle(master_gain_title_.getText());
 
 	volume_leveling_title_.setFont(font);
 	volume_leveling_title_.setText(TRANS("Volume Leveling"), NotificationType::dontSendNotification);
+	volume_leveling_slider_.setTitle(volume_leveling_title_.getText());
 
 	filter_q_title_.setFont(font);
 	filter_q_title_.setText(TRANS("Filter Q"), NotificationType::dontSendNotification);
+	filter_q_slider_.setTitle(filter_q_title_.getText());
 
 	balance_title_.setFont(font);
 	balance_title_.setText(TRANS("Balance"), NotificationType::dontSendNotification);
+	balance_slider_.setTitle(balance_title_.getText());
 
 	left_label_.setFont(theme.getSmallFont().withHeight(11.0f));
 	left_label_.setText(TRANS("Left"), NotificationType::dontSendNotification);
@@ -504,6 +511,7 @@ void FxEqualizerControl::setText()
 	right_label_.setText(TRANS("Right"), NotificationType::dontSendNotification);
 
 	restore_defaults_button_.setTooltip(TRANS("Restore Defaults"));
+	restore_defaults_button_.setTitle(TRANS("Restore Defaults"));
 }
 
 void FxEqualizerControl::updateEqualizerBandsText()

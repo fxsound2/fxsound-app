@@ -61,7 +61,8 @@ private:
 
         int getNumRows() override;
         void paintListBoxItem(int rowNumber, Graphics &g, int width, int height, bool rowIsSelected) override;
-        void selectedRowsChanged(int) override;
+        void selectedRowsChanged(int last_row_selected) override;
+        String getNameForRow(int row_number) override;
 
     private:
         static constexpr int WIDTH = 400;

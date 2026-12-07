@@ -642,6 +642,34 @@ private:
 	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FxTheme_DocumentWindowButton)
 };
 
+void FxTheme::layoutFileBrowserComponent(FileBrowserComponent& browser_component, DirectoryContentsDisplayComponent* file_list_component,
+										 FilePreviewComponent* preview_component, ComboBox* current_path_box,
+										 TextEditor* filename_box, Button* go_up_button)
+{
+	LookAndFeel_V4::layoutFileBrowserComponent(browser_component, file_list_component, preview_component, current_path_box, filename_box, go_up_button);
+
+	// JUCE leaves these controls without accessible names (the go up button reads as "up"),
+	// so name them for screen readers. This is called on every layout, which also picks up language changes.
+	if (auto* list = dynamic_cast<Component*>(file_list_component))
+	{
+		// Use the browser's title (the dialog's instruction, e.g. "Select the folder...") when it has one
+		list->setTitle(browser_component.getTitle().isNotEmpty() ? browser_component.getTitle() : TRANS("Folders"));
+	}
+	if (current_path_box != nullptr)
+	{
+		current_path_box->setTitle(TRANS("Current folder"));
+	}
+	// Only name the folder box when the owner has not: the Import dialog adds the folder name to it
+	if (filename_box != nullptr && filename_box->getTitle().isEmpty())
+	{
+		filename_box->setTitle(TRANS("Folder"));
+	}
+	if (go_up_button != nullptr)
+	{
+		go_up_button->setTitle(TRANS("Go to parent folder"));
+	}
+}
+
 Button* FxTheme::createDocumentWindowButton(int buttonType)
 {
 	Path shape;

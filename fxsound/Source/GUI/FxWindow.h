@@ -51,6 +51,10 @@ public:
 	void addToolbarButton(Button* toolbarButton, bool right_aligned = true);
 
     void enableShadow(bool enable);
+
+	// Dialogs: put the content first in the Tab order (and so receive the initial keyboard focus
+	// when the window takes focus), with the title bar buttons after it, as in native Windows dialogs.
+	void setContentFocusFirst(bool content_first);
     bool isShadowEnabled();
 
 protected:
@@ -72,6 +76,7 @@ protected:
 
 	private:
 		void paintButton(Graphics& g, bool, bool) override;
+		bool keyPressed(const KeyPress& key) override;
 	};
 
 	class TitleBar : public Component, private Button::Listener
@@ -99,6 +104,7 @@ protected:
 		void mouseUp(const MouseEvent&);
 
 		void updateLogo();
+		void updateFocusOrder();
 
 		String name_;
 		FxDrawable icon_;
@@ -112,6 +118,7 @@ protected:
 
 	Component* content_;
 	TitleBar title_bar_;
+	bool content_focus_first_;
     
     bool draw_shadow_;
     int shadow_width_;

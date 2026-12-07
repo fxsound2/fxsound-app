@@ -17,10 +17,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 #include "FxPresetExportDialog.h"
+#include "FxAccessibility.h"
 
 FxPresetExportDialog::FxPresetExportDialog() : FxWindow("Export Presets")
 {
     setContent(&preset_export_content_);
+    setContentFocusFirst(true);
 
     centreWithSize(getWidth(), getHeight());
     addToDesktop(0);
@@ -87,6 +89,7 @@ FxPresetExportDialog::PresetExportComponent::PresetExportComponent() : export_bu
     preset_list_.setModel(this);
     preset_list_.setMultipleSelectionEnabled(true);
     preset_list_.setClickingTogglesRowSelection(true);
+    preset_list_.setTitle(select_presets_label_.getText());
 
     export_button_.setMouseCursor(MouseCursor::PointingHandCursor);
     export_button_.setEnabled(false);
@@ -155,8 +158,18 @@ void FxPresetExportDialog::PresetExportComponent::paintListBoxItem(int rowNumber
     g.drawText(preset.name, area, Justification::centredLeft, true);
 }
 
-void FxPresetExportDialog::PresetExportComponent::selectedRowsChanged(int)
+String FxPresetExportDialog::PresetExportComponent::getNameForRow(int row_number)
 {
+    if (row_number < 0 || row_number >= FxModel::getModel().getPresetCount())
+        return {};
+
+    return FxModel::getModel().getPreset(row_number).name;
+}
+
+void FxPresetExportDialog::PresetExportComponent::selectedRowsChanged(int last_row_selected)
+{
+    FxAccessibility::focusListRowAsync(preset_list_, last_row_selected);
+
     if (preset_list_.getNumSelectedRows() > 0)
     {
         export_button_.setEnabled(true);

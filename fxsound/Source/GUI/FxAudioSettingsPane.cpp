@@ -28,13 +28,10 @@ FxAudioSettingsPane::FxAudioSettingsPane() :
 	prioritize_new_output_toggle_(TRANS("Prioritize new output devices")),
 	reset_presets_button_(TRANS("Reset presets to factory defaults"))
 {
-	setFocusContainerType(FocusContainerType::keyboardFocusContainer);
-
 	output_preference_title_.setColour(Label::ColourIds::textColourId, getLookAndFeel().findColour(TextButton::textColourOnId));
 	output_preference_title_.setJustificationType(Justification::centredLeft);
 
 	output_preference_.setMouseCursor(MouseCursor::PointingHandCursor);
-	output_preference_.setWantsKeyboardFocus(true);
 	output_preference_.setEnabled(true);
 
 	prioritize_new_output_toggle_.setMouseCursor(MouseCursor::PointingHandCursor);
@@ -117,6 +114,7 @@ void FxAudioSettingsPane::setText()
 		output_preference_title_.setFont(theme->getNormalFont().withHeight(15.0f));
 	}
 	output_preference_title_.setText(TRANS("Output Device Preference"), NotificationType::dontSendNotification);
+	output_preference_.setListTitle(TRANS("Output Device Preference"));
 
 	prioritize_new_output_toggle_.setButtonText(TRANS("Prioritize new output devices"));
 

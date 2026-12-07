@@ -177,6 +177,7 @@ private:
 FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"menuButton", DrawableButton::ButtonStyle::ImageFitted), resize_button_(L"resizeButton", DrawableButton::ButtonStyle::ImageFitted), donate_button_(L"donateButton", DrawableButton::ButtonStyle::ImageFitted), minimize_button_(L"minimizeButton", DrawableButton::ButtonStyle::ImageFitted)
 {
 	setName("FxSound");
+	setTitle("FxSound");
 	setOpaque(false);
     enableShadow(false);
 
@@ -189,24 +190,20 @@ FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"men
 	power_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	power_button_.setSize(BUTTON_WIDTH, BUTTON_WIDTH);
 	power_button_.setImageWidth(BUTTON_WIDTH);
-	power_button_.setHelpText(TRANS("Power Button"));
 	power_button_.setWantsKeyboardFocus(true);
 	power_button_.addListener(this);
 
 	menu_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	menu_button_.setSize(BUTTON_WIDTH, BUTTON_WIDTH);
-	menu_button_.setHelpText(TRANS("Menu Button"));;
 	menu_button_.setWantsKeyboardFocus(true);
 	menu_button_.addListener(this);
 
 	resize_button_.setMouseCursor(MouseCursor::PointingHandCursor);	
-	resize_button_.setHelpText(TRANS("Resize Button"));
 	resize_button_.setWantsKeyboardFocus(true);
 	resize_button_.addListener(this);	
 
 	donate_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	donate_button_.setSize(BUTTON_WIDTH + 2, BUTTON_WIDTH + 6);
-	donate_button_.setHelpText(TRANS("Donate"));
 	donate_button_.setTooltip(TRANS("Donate"));
 	donate_button_.setWantsKeyboardFocus(true);
 	donate_button_.onClick = [this]() {
@@ -216,7 +213,6 @@ FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"men
 
 	minimize_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	minimize_button_.setSize(BUTTON_WIDTH + 2, BUTTON_WIDTH + 6);
-	minimize_button_.setHelpText(TRANS("Minimize Button"));
 	minimize_button_.setWantsKeyboardFocus(true);
 	minimize_button_.addListener(this);
 
@@ -342,6 +338,13 @@ void FxMainWindow::setLookAndFeel()
 
 	pro_view_.setLookAndFeel();
 
+	// Accessible names read by screen readers. Buttons expose their title (or button text) as the
+	// UIA Name, and their tooltip as help text, so setHelpText() is not read for buttons.
+	power_button_.setTitle(TRANS("Power"));
+	menu_button_.setTitle(TRANS("Menu"));
+	donate_button_.setTitle(TRANS("Donate"));
+	minimize_button_.setTitle(TRANS("Minimize"));
+
 	setResizeImage();
 }
 
@@ -352,12 +355,14 @@ void FxMainWindow::setResizeImage()
 		resize_image_ = Drawable::createFromImageData(FXIMAGE(MinimizeButton), FXIMAGESIZE(MinimizeButton));
 		resize_hover_image_ = Drawable::createFromImageData(FXIMAGE(MinimizeButtonHover), FXIMAGESIZE(MinimizeButtonHover));
 		resize_button_.setSize(BUTTON_WIDTH+2, BUTTON_WIDTH+2);
+		resize_button_.setTitle(TRANS("Switch to compact view"));
 	}
 	else
 	{
 		resize_image_ = Drawable::createFromImageData(FXIMAGE(MaximizeButton), FXIMAGESIZE(MaximizeButton));
 		resize_hover_image_ = Drawable::createFromImageData(FXIMAGE(MaximizeButtonHover), FXIMAGESIZE(MaximizeButtonHover));
 		resize_button_.setSize(BUTTON_WIDTH, BUTTON_WIDTH); 	
+		resize_button_.setTitle(TRANS("Switch to full view"));
 	}
 
 	resize_button_.setImages(resize_image_.get(), resize_hover_image_.get());

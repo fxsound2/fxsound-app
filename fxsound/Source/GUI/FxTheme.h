@@ -82,6 +82,10 @@ public:
 									   const Image* icon, bool drawTitleTextOnLeft) override;
 	Button* createDocumentWindowButton(int buttonType) override;
 
+	void layoutFileBrowserComponent(FileBrowserComponent& browser_component, DirectoryContentsDisplayComponent* file_list_component,
+									FilePreviewComponent* preview_component, ComboBox* current_path_box,
+									TextEditor* filename_box, Button* go_up_button) override;
+
     void loadFont(String language);
 	Font getNormalFont();
 	Font getSmallFont();

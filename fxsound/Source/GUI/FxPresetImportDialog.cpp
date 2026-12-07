@@ -17,6 +17,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 #include "FxPresetImportDialog.h"
+#include "FxAccessibility.h"
 
 class FxImportCompleteMessage : public FxWindow
 {
@@ -25,6 +26,7 @@ public:
         : message_content_(imported_presets, skipped_presets)
     {
         setContent(&message_content_);
+        setContentFocusFirst(true);
         centreWithSize(getWidth(), getHeight());
         addToDesktop(0);
         toFront(true);
@@ -57,6 +59,7 @@ private:
             imported_presets_text_.setCaretVisible(false);
             imported_presets_text_.setScrollbarsShown(true);
             imported_presets_text_.setScrollBarThickness(10);
+            imported_presets_text_.setTitle(imported_presets_label_.getText());
             addAndMakeVisible(imported_presets_text_);
             for (auto i = 0; i < imported_presets.size(); i++)
             {
@@ -79,6 +82,7 @@ private:
             skipped_presets_text_.setCaretVisible(false);
             skipped_presets_text_.setScrollbarsShown(true);
             skipped_presets_text_.setScrollBarThickness(10);
+            skipped_presets_text_.setTitle(skipped_presets_label_.getText());
             addAndMakeVisible(skipped_presets_text_);
             for (auto i = 0; i < skipped_presets.size(); i++)
             {
@@ -171,11 +175,22 @@ private:
 FxPresetImportDialog::FxPresetImportDialog() : FxWindow("Import Presets")
 {
     setContent(&preset_import_content_);
+    setContentFocusFirst(true);
 
     centreWithSize(getWidth(), getHeight());
     addToDesktop(0);
     toFront(true);
     setAlwaysOnTop(true);
+
+    // Put keyboard focus on the folder list once the dialog is modal, so screen reader users land
+    // on the list of folders (as in the native folder picker) rather than on the path box.
+    Component::SafePointer<FxPresetImportDialog> dialog(this);
+    MessageManager::callAsync([dialog]() {
+        if (dialog != nullptr)
+        {
+            dialog->preset_import_content_.focusFileList();
+        }
+    });
 }
 
 bool FxPresetImportDialog::keyPressed(const KeyPress& key)
@@ -212,6 +227,7 @@ FxPresetImportDialog::PresetImportComponent::PresetImportComponent() :
     import_dir_select_.setColour(FileBrowserComponent::ColourIds::filenameBoxBackgroundColourId, Colour(FXCOLOR(DefaultFill)).withAlpha(1.0f));
     import_dir_select_.setColour(FileBrowserComponent::ColourIds::filenameBoxTextColourId, Colour(FXCOLOR(DefaultText)).withAlpha(1.0f));
     import_dir_select_.setFilenameBoxLabel(TRANS("Folder:"));
+    import_dir_select_.setTitle(select_dir_label_.getText());
 
     select_dir_label_.setJustificationType(Justification::centredLeft);
 
@@ -219,11 +235,31 @@ FxPresetImportDialog::PresetImportComponent::PresetImportComponent() :
     import_button_.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
     import_button_.addListener(this);
 
+    import_dir_select_.addListener(this);
+
+    if (auto* folder_box = findFolderBox())
+    {
+        // The folder box takes Escape for itself, which left the dialog open: close it from there too
+        folder_box->onEscapeKey = [this]() {
+            if (auto* dialog = Component::getParentComponent())
+            {
+                dialog->exitModalState(0);
+                dialog->removeFromDesktop();
+            }
+        };
+    }
+    updateFolderBoxAccessibleName();
+
     addAndMakeVisible(select_dir_label_);
     addAndMakeVisible(import_button_);
     addAndMakeVisible(import_dir_select_);
 
     setSize(WIDTH, HEIGHT);
+}
+
+FxPresetImportDialog::PresetImportComponent::~PresetImportComponent()
+{
+    import_dir_select_.removeListener(this);
 }
 
 void FxPresetImportDialog::PresetImportComponent::resized()
@@ -250,6 +286,61 @@ void FxPresetImportDialog::PresetImportComponent::resized()
                                   | RectanglePlacement::yTop
                                   | RectanglePlacement::doNotResize);
     import_button_.setBounds(placement.appliedTo(component_area, bounds));
+}
+
+void FxPresetImportDialog::PresetImportComponent::focusFileList()
+{
+    if (auto* list = dynamic_cast<Component*>(import_dir_select_.getDisplayComponent()))
+    {
+        list->grabKeyboardFocus();
+    }
+}
+
+void FxPresetImportDialog::PresetImportComponent::selectionChanged()
+{
+    // Have screen readers announce the folder selected with the arrow keys
+    if (auto* list = dynamic_cast<ListBox*>(import_dir_select_.getDisplayComponent()))
+    {
+        FxAccessibility::focusListRowAsync(*list, list->getLastRowSelected());
+    }
+
+    // Called for selection changes and for typing in the folder box
+    updateFolderBoxAccessibleName();
+}
+
+TextEditor* FxPresetImportDialog::PresetImportComponent::findFolderBox() const
+{
+    for (auto* child : import_dir_select_.getChildren())
+    {
+        if (auto* editor = dynamic_cast<TextEditor*>(child))
+        {
+            return editor;
+        }
+    }
+    return nullptr;
+}
+
+void FxPresetImportDialog::PresetImportComponent::updateFolderBoxAccessibleName()
+{
+    // JUCE's TextEditor exposes its text only through the UIA Text pattern, which Narrator does not
+    // read for an edit box (it reads the Value pattern, which JUCE does not provide). Put the folder
+    // name in the accessible name so screen readers read it, e.g. "Folder, Presets".
+    auto* folder_box = findFolderBox();
+    if (folder_box == nullptr)
+    {
+        return;
+    }
+
+    auto text = folder_box->getText().trim();
+    auto title = text.isEmpty() ? TRANS("Folder") : TRANS("Folder") + ", " + text;
+    if (folder_box->getTitle() != title)
+    {
+        folder_box->setTitle(title);
+        if (auto* handler = folder_box->getAccessibilityHandler())
+        {
+            handler->notifyAccessibilityEvent(AccessibilityEvent::titleChanged);
+        }
+    }
 }
 
 void FxPresetImportDialog::PresetImportComponent::buttonClicked(Button* button)

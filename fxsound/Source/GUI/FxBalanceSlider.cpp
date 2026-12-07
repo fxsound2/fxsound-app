@@ -38,6 +38,15 @@ FxBalanceSlider::FxBalanceSlider(float default_value) : default_value_(default_v
 	setTextBoxStyle(Slider::NoTextBox, false, 0, 0);
 	setWantsKeyboardFocus(true);
 
+	// Read by screen readers as the slider value: negative values move the balance left
+	textFromValueFunction = [](double value) {
+		if (value < 0.0)
+			return TRANS("Left") + String::formatted(" %0.0f dB", std::fabs(value));
+		if (value > 0.0)
+			return TRANS("Right") + String::formatted(" %0.0f dB", value);
+		return TRANS("Center");
+	};
+
 	value_label_.setFont(theme.getSmallFont().withHeight(11.0f));
 	value_label_.setJustificationType(Justification::centredLeft);
 

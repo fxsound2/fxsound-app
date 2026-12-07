@@ -27,6 +27,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 FxSettingsDialog::FxSettingsDialog() : FxWindow("Settings"), tooltip_window_(this)
 {
 	setContent(&settings_content_);
+	setContentFocusFirst(true);
 	centreWithSize(getWidth(), getHeight());
 	addToDesktop(0);
 	toFront(true);
@@ -78,6 +79,34 @@ void FxSettingsDialog::SettingsButton::paint(Graphics& g)
 	g.drawText(TRANS(getName()), juce::Rectangle<int>(bounds.getHeight()+5, 0, w, bounds.getHeight()), Justification::centredLeft);
 }
 
+bool FxSettingsDialog::SettingsButton::keyPressed(const KeyPress& key)
+{
+	if (!isEnabled())
+	{
+		return false;
+	}
+
+	if (key.isKeyCode(KeyPress::spaceKey) || key.isKeyCode(KeyPress::returnKey))
+	{
+		triggerClick();
+		return true;
+	}
+
+	if (onNavigate && (key.isKeyCode(KeyPress::upKey) || key.isKeyCode(KeyPress::downKey)))
+	{
+		onNavigate(key.isKeyCode(KeyPress::upKey) ? -1 : 1);
+		return true;
+	}
+
+	return Button::keyPressed(key);
+}
+
+void FxSettingsDialog::SettingsButton::lookAndFeelChanged()
+{
+	setTitle(TRANS(getName()));
+	repaint();
+}
+
 bool FxSettingsDialog::keyPressed(const KeyPress& key)
 {
 	if (key == KeyPress::escapeKey)
@@ -96,6 +125,18 @@ FxSettingsDialog::SettingsComponent::SettingsComponent()
 	addPane("General", BinaryData::settings_svg, BinaryData::settings_svgSize, std::make_unique<FxGeneralSettingsPane>());
 	addPane("Help", BinaryData::question_svg, BinaryData::question_svgSize, std::make_unique<FxHelpSettingsPane>());
 
+	// The panes start above the category buttons, and JUCE orders Tab traversal top to bottom, so
+	// set the order explicitly: the categories first, then the controls of the visible pane.
+	int order = 1;
+	for (auto& entry : panes_)
+	{
+		entry.button->setExplicitFocusOrder(order++);
+	}
+	for (auto& entry : panes_)
+	{
+		entry.pane->setExplicitFocusOrder(order);
+	}
+
     setSize(WIDTH, HEIGHT);
 }
 
@@ -105,6 +146,8 @@ void FxSettingsDialog::SettingsComponent::addPane(const String& name, const void
 	button->setToggleState(panes_.empty(), NotificationType::dontSendNotification);
 	button->setImage(Drawable::createFromImageData(icon_data, icon_data_size).get());
 	button->addListener(this);
+	auto* button_ptr = button.get();
+	button->onNavigate = [this, button_ptr](int direction) { selectAdjacentPane(button_ptr, direction); };
 	addAndMakeVisible(button.get(), (int) panes_.size());
 
 	if (panes_.empty())
@@ -132,6 +175,21 @@ void FxSettingsDialog::SettingsComponent::resized()
 	for (auto& entry : panes_)
 	{
 		entry.pane->setBounds(pane_rect);
+	}
+}
+
+void FxSettingsDialog::SettingsComponent::selectAdjacentPane(Button* button, int direction)
+{
+	auto count = static_cast<int>(panes_.size());
+	for (int i = 0; i < count; i++)
+	{
+		if (panes_[i].button.get() == button)
+		{
+			auto& next = panes_[(i + direction + count) % count];
+			buttonClicked(next.button.get());
+			next.button->grabKeyboardFocus();
+			return;
+		}
 	}
 }
 

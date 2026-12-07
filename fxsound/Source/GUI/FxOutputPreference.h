@@ -38,6 +38,8 @@ private:
     static constexpr int PRESET_LIST_WIDTH = 150;
 
     void paint(Graphics& g) override;
+    void focusOfChildComponentChanged(FocusChangeType cause) override;
+    void updateAccessibleText();
     
     FxOutputPreferenceListModel& output_preference_list_model_;
     
@@ -69,6 +71,10 @@ public:
 
     void paintListBoxItem(int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override;
 
+    String getNameForRow(int rowNumber) override;
+
+    void selectedRowsChanged(int lastRowSelected) override;
+
     Component* refreshComponentForRow(int rowNumber, bool isRowSelected, Component* existingComponent) override;
 
     void moveRowUp(int index);
@@ -83,6 +89,7 @@ public:
 
     std::function<void()> onModelChanged;
     std::function<void(int row_index)> onRowMoved;
+    std::function<void(int row_index)> onSelectionChanged;
 
 private:
     void persist();
@@ -99,6 +106,7 @@ public:
     FxOutputPreference();
 
     void update();
+    void setListTitle(const String& title);
 
 private:
     static constexpr int ROW_HEIGHT = 40;

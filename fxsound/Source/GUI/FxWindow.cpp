@@ -21,8 +21,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxController.h"
 
 //==============================================================================
-FxWindow::FxWindow(String name) : title_bar_(name), content_(nullptr)
+FxWindow::FxWindow(String name) : title_bar_(name), content_(nullptr), content_focus_first_(false)
 {
+	if (name.isNotEmpty())
+	{
+		// The component name becomes the native window title and the title is the UI Automation name,
+		// so screen readers announce the window when it opens.
+		setName(TRANS(name));
+		setTitle(TRANS(name));
+	}
+
     setLookAndFeel(&LookAndFeel::getDefaultLookAndFeel());
 
 	setSize(64, 64);
@@ -85,9 +93,14 @@ void FxWindow::setContent(Component* content)
 
 	if (content != content_)
 	{
+		if (content_ != nullptr)
+		{
+			content_->setExplicitFocusOrder(0);
+		}
 		removeChildComponent(content_);
 		content_ = content;
 		addAndMakeVisible(content);
+		setContentFocusFirst(content_focus_first_);
 	}
 
 	content_->setBounds(shadow_width_, title_bar_.getBottom() + 1, content_->getWidth(), content_->getHeight());
@@ -132,6 +145,18 @@ void FxWindow::enableShadow(bool enable)
 bool FxWindow::isShadowEnabled()
 {
     return draw_shadow_;
+}
+
+void FxWindow::setContentFocusFirst(bool content_first)
+{
+	content_focus_first_ = content_first;
+
+	// Explicit focus orders sort before components with no explicit order (0)
+	if (content_ != nullptr)
+	{
+		content_->setExplicitFocusOrder(content_first ? 1 : 0);
+	}
+	title_bar_.setExplicitFocusOrder(content_first ? 2 : 0);
 }
 
 void FxWindow::paint(Graphics& g)
@@ -187,6 +212,18 @@ void FxWindow::CloseButton::paintButton(Graphics& g, bool, bool)
 	g.fillPath(shape, shape.getTransformToScaleToFit(rect, true));
 }
 
+bool FxWindow::CloseButton::keyPressed(const KeyPress& key)
+{
+	// Windows buttons activate with both Space and Enter
+	if (isEnabled() && (key.isKeyCode(KeyPress::spaceKey) || key.isKeyCode(KeyPress::returnKey)))
+	{
+		triggerClick();
+		return true;
+	}
+
+	return Button::keyPressed(key);
+}
+
 FxWindow::TitleBar::TitleBar(String name)
 {
 	name_ = name;
@@ -200,10 +237,13 @@ FxWindow::TitleBar::TitleBar(String name)
 		animation_icon_->setAlpha(0.0f);
 	}
 
-	setFocusContainerType(FocusContainerType::keyboardFocusContainer);
+	// The title bar must not be a keyboard focus container: JUCE's focus traverser does not descend
+	// into focus containers, which made the toolbar and close buttons unreachable with the Tab key.
 
 	close_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	close_button_.setSize(CLOSE_BUTTON_WIDTH, CLOSE_BUTTON_WIDTH);
+	close_button_.setWantsKeyboardFocus(true);
+	close_button_.setTitle(TRANS("Close"));
 	addAndMakeVisible(close_button_);
 	close_button_.addListener(this);
 }
@@ -238,11 +278,6 @@ void FxWindow::TitleBar::addToolbarButton(Button* toolbarButton, bool right_alig
 			{
 				text_button->setButtonText(TRANS(text));
 			}
-		}
-
-		if (!getWantsKeyboardFocus())
-		{
-			setWantsKeyboardFocus(true);
 		}
 
 		toolbar_buttons_.push_back({ toolbarButton, right_aligned });
@@ -327,10 +362,33 @@ void FxWindow::TitleBar::resized()
 			}
 		}
 	}
+
+	updateFocusOrder();
+}
+
+void FxWindow::TitleBar::updateFocusOrder()
+{
+	// JUCE orders Tab traversal by Y then X, and the toolbar buttons have different heights, so the
+	// order would not follow the visual left-to-right order. Set it explicitly, close button last.
+	std::vector<Button*> buttons;
+	for (auto& item : toolbar_buttons_)
+	{
+		buttons.push_back(item.first);
+	}
+	std::stable_sort(buttons.begin(), buttons.end(), [](const Button* a, const Button* b) { return a->getX() < b->getX(); });
+
+	int order = 1;
+	for (auto* button : buttons)
+	{
+		button->setExplicitFocusOrder(order++);
+	}
+	close_button_.setExplicitFocusOrder(order);
 }
 
 void FxWindow::TitleBar::lookAndFeelChanged()
 {
+	close_button_.setTitle(TRANS("Close"));
+
 	auto icon_alpha = icon_->getAlpha();
 	float animation_icon_alpha = 0.0f;
 	if (animation_icon_.get() != nullptr)
@@ -411,9 +469,12 @@ void FxWindow::TitleBar::updateLogo()
 		title_.setVisible(true);
 	}
 
+	// The logo is decorative, so hide it from screen readers
+	icon_->setAccessible(false);
 	addAndMakeVisible(icon_.get());
 	if (animation_icon_.get() != nullptr)
 	{
+		animation_icon_->setAccessible(false);
 		addAndMakeVisible(animation_icon_.get());
 	}
 }

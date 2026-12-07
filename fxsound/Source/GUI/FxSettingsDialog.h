@@ -48,6 +48,13 @@ private:
 		SettingsButton(String button_name) : Button(button_name)
 		{
 			setMouseCursor(MouseCursor::PointingHandCursor);
+
+			// The settings categories behave like a tab list: expose them as a radio group so screen
+			// readers announce the selected category.
+			setWantsKeyboardFocus(true);
+			setToggleable(true);
+			setRadioGroupId(1);
+			setTitle(TRANS(button_name));
 		}
 		~SettingsButton() = default;
 
@@ -58,6 +65,11 @@ private:
 
 		void paintButton(Graphics &, bool, bool) override {}
 		void paint(Graphics& g) override;
+		bool keyPressed(const KeyPress& key) override;
+		void lookAndFeelChanged() override;
+
+		// Called with -1/+1 when the user presses the Up/Down arrow key
+		std::function<void(int)> onNavigate;
 
 	private:
 		std::unique_ptr<Drawable> image_;
@@ -77,6 +89,8 @@ private:
 		void buttonClicked(Button* button) override;
 
 	private:
+		void selectAdjacentPane(Button* button, int direction);
+
 		static constexpr int BUTTON_X = 20;
 		static constexpr int BUTTON_Y = 50;
 		static constexpr int BUTTON_WIDTH = 150;

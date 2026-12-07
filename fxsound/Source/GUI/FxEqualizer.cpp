@@ -39,6 +39,8 @@ FxEqualizer::FxEqualizer()
         labels_[i].reset(new Label());
         band_boosts_[i].reset(new FxEqSlider(i, MAX_GAIN));
         center_frequencies_[i].reset(new FxBandCenterFreqSlider(i, *labels_[i]));
+        band_boosts_[i]->setTitle(TRANS("Band <n> gain").replace("<n>", String(i + 1)));
+        center_frequencies_[i]->setTitle(TRANS("Band <n> frequency").replace("<n>", String(i + 1)));
        
         labels_[i]->setJustificationType(Justification::centredTop);
         addAndMakeVisible(labels_[i].get());
@@ -93,6 +95,8 @@ void FxEqualizer::reinit(int num_bands)
         labels_[i].reset(new Label());
         band_boosts_[i].reset(new FxEqSlider(i, MAX_GAIN));
         center_frequencies_[i].reset(new FxBandCenterFreqSlider(i, *labels_[i]));
+        band_boosts_[i]->setTitle(TRANS("Band <n> gain").replace("<n>", String(i + 1)));
+        center_frequencies_[i]->setTitle(TRANS("Band <n> frequency").replace("<n>", String(i + 1)));
         
         labels_[i]->setJustificationType(Justification::centredTop);
         addAndMakeVisible(labels_[i].get());
@@ -301,6 +305,13 @@ void FxEqualizer::updateTooltips(int num_bands)
     tooltips_num_bands_ = num_bands;
     tooltips_language_ = language;
 
+    // Accessible names, so screen readers announce which band a slider controls
+    for (int i = 0; i < num_bands; i++)
+    {
+        band_boosts_[i]->setTitle(TRANS("Band <n> gain").replace("<n>", String(i + 1)));
+        center_frequencies_[i]->setTitle(TRANS("Band <n> frequency").replace("<n>", String(i + 1)));
+    }
+
     if (hidden)
     {
         for (int i = 0; i < num_bands; i++)
@@ -436,6 +447,7 @@ FxEqualizer::FxEqSlider::FxEqSlider(int band, float)
     gain_label_.setInterceptsMouseClicks(false, false);
     addChildComponent(gain_label_);
 
+    setTextValueSuffix(" dB");
     setWantsKeyboardFocus(true);
 }
 
@@ -529,6 +541,12 @@ FxEqualizer::FxBandCenterFreqSlider::FxBandCenterFreqSlider(int band, Label& fre
     band_ = band;
 
     setMouseCursor(MouseCursor::PointingHandCursor);
+
+    // Read by screen readers as the slider value
+    textFromValueFunction = [](double value) {
+        return value >= 1000.0 ? String::formatted("%.2f kHz", value / 1000.0)
+                               : String::formatted("%.0f Hz", value);
+    };
 
     setWantsKeyboardFocus(true);
 }

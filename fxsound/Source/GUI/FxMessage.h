@@ -79,6 +79,7 @@ public:
         : FxWindow(), message_content_(message, style, yes, no, ok)
     {
         setContent(&message_content_);
+        setContentFocusFirst(true);
         setTopLeftPosition(x, y); // Set the desired position
         addToDesktop(0);
         setAlwaysOnTop(true);

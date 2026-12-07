@@ -22,6 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 FxMessage::FxMessage(String message, const std::pair<String, String>& link) : message_content_(message, link)
 {
 	setContent(&message_content_);
+	setContentFocusFirst(true);
 	centreWithSize(getWidth(), getHeight());
 	addToDesktop(ComponentPeer::windowAppearsOnTaskbar);
 	toFront(true);

@@ -18,6 +18,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "FxController.h"
 #include "FxOutputPreference.h"
+#include "FxAccessibility.h"
 
 FxOutputDeviceRow::FxOutputDeviceRow(FxOutputPreferenceListModel& model) : up_button_("up", DrawableButton::ImageFitted), down_button_("down", DrawableButton::ImageFitted), remove_button_("remove", DrawableButton::ImageFitted), output_preference_list_model_(model)
 {
@@ -85,8 +86,35 @@ FxOutputDeviceRow::FxOutputDeviceRow(FxOutputPreferenceListModel& model) : up_bu
     addAndMakeVisible(preset_list_);
     addChildComponent(remove_button_);
 
+    // Tab through a row in visual order (left to right). Without this the focus order is sorted by
+    // Y first, and the taller preset list comes before the buttons.
+    up_button_.setExplicitFocusOrder(1);
+    down_button_.setExplicitFocusOrder(2);
+    preset_list_.setExplicitFocusOrder(3);
+    remove_button_.setExplicitFocusOrder(4);
+
     row_index_ = -1;
     is_row_selected_ = false;
+}
+
+void FxOutputDeviceRow::updateAccessibleText()
+{
+    up_button_.setTitle(TRANS("Move up"));
+    down_button_.setTitle(TRANS("Move down"));
+    remove_button_.setTitle(TRANS("Remove"));
+    preset_list_.setTitle(TRANS("Preset for <device>").replace("<device>", device_config_.device_name));
+}
+
+void FxOutputDeviceRow::focusOfChildComponentChanged(FocusChangeType)
+{
+    // Scroll a partly hidden row into view when Tab moves to one of its controls
+    if (row_index_ >= 0 && hasKeyboardFocus(true))
+    {
+        if (auto* list = findParentComponentOfClass<ListBox>())
+        {
+            list->scrollToEnsureRowIsOnscreen(row_index_);
+        }
+    }
 }
 
 void FxOutputDeviceRow::update(int index, bool is_row_selected, const DeviceConfig& device_config)
@@ -97,6 +125,7 @@ void FxOutputDeviceRow::update(int index, bool is_row_selected, const DeviceConf
     row_index_ = index;
 
     device_config_ = device_config;
+    updateAccessibleText();
 
     up_button_.setVisible(row_index_ > 0);
     down_button_.setVisible(row_index_ < output_preference_list_model_.getNumRows() - 1);
@@ -225,8 +254,34 @@ void FxOutputPreferenceListModel::paintListBoxItem(int, juce::Graphics&, int, in
 {
 }
 
+String FxOutputPreferenceListModel::getNameForRow(int rowNumber)
+{
+    if (rowNumber < 0 || rowNumber >= device_configs_.size())
+        return {};
+
+    const auto& device_config = device_configs_.getReference(rowNumber);
+    if (device_config.preset.isEmpty())
+        return device_config.device_name;
+
+    return device_config.device_name + ", " + device_config.preset;
+}
+
+void FxOutputPreferenceListModel::selectedRowsChanged(int lastRowSelected)
+{
+    if (onSelectionChanged)
+        onSelectionChanged(lastRowSelected);
+}
+
 Component* FxOutputPreferenceListModel::refreshComponentForRow(int rowNumber, bool isRowSelected, Component* existingComponent)
 {
+    // ListBox keeps spare row components past the last row. Leave those empty: a device row with an
+    // empty config would add Tab stops that screen readers cannot name.
+    if (rowNumber < 0 || rowNumber >= device_configs_.size())
+    {
+        delete existingComponent;
+        return nullptr;
+    }
+
     auto* row = dynamic_cast<FxOutputDeviceRow*>(existingComponent);
 
     if (row == nullptr)
@@ -313,6 +368,11 @@ FxOutputPreference::FxOutputPreference()
         output_preference_list_.selectRow(row_index);
     };
 
+    output_preference_model_.onSelectionChanged = [this](int row_index) {
+        // Have screen readers announce the device selected with the arrow keys
+        FxAccessibility::focusListRowAsync(output_preference_list_, row_index);
+    };
+
     output_preference_list_.setModel(&output_preference_model_);
     output_preference_list_.addKeyListener(this);
     output_preference_list_.setTooltip(TRANS("Use Shift+Up or Shift+Down to change the device priority"));
@@ -323,6 +383,11 @@ FxOutputPreference::FxOutputPreference()
     output_preference_list_.setMultipleSelectionEnabled(false);
 
     output_preference_list_.repaint();
+}
+
+void FxOutputPreference::setListTitle(const String& title)
+{
+    output_preference_list_.setTitle(title);
 }
 
 void FxOutputPreference::update()
