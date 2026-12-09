@@ -75,12 +75,17 @@ jobs:
       - name: Install WiX Toolset
         shell: pwsh
         run: |
-          choco install wixtoolset --version=3.14.1 --yes --no-progress
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $wix = 'C:\Program Files (x86)\WiX Toolset v3.14\bin'
-          if (!(Test-Path "$wix\candle.exe")) { throw "WiX Toolset was not found at $wix" }
-          "WIX=$wix" | Out-File -FilePath $env:GITHUB_ENV -Append
-          "$wix" | Out-File -FilePath $env:GITHUB_PATH -Append
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $PWD 'build\wix314-binaries.zip'
+          Invoke-WebRequest -Uri 'https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip' -OutFile $zip
+          Expand-Archive -LiteralPath $zip -DestinationPath build/wix -Force
+          $candle = Get-ChildItem build/wix -Recurse -Filter candle.exe | Select-Object -First 1
+          if (!$candle) { throw 'WiX candle.exe was missing from the official WiX 3.14.1 binaries archive' }
+          if (!(Test-Path (Join-Path $candle.DirectoryName 'light.exe'))) { throw 'WiX light.exe was missing beside candle.exe' }
+          if (!(Get-ChildItem build/wix -Recurse -Filter WixUIExtension.dll | Select-Object -First 1)) { throw 'WiX UI extension was missing from the binaries archive' }
+          $wixBin = $candle.DirectoryName
+          "WIX=$wixBin" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "$wixBin" | Out-File -FilePath $env:GITHUB_PATH -Append
 
       - name: Harvest payload and build RGSound MSI
         shell: pwsh
