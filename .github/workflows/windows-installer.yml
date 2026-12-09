@@ -41,12 +41,19 @@ jobs:
       - name: Build RGSound, diagnostics, and driver custom-action DLL
         shell: pwsh
         run: |
-          msbuild rgsound/Project/RGSound.sln /m /v:minimal /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          msbuild fxdiag/fxdiag.vcxproj /m /v:minimal /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:OutDir="$PWD\build\fxdiag\"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          msbuild Installer/DfxInstall/DfxInstall/DfxInstall.vcxproj /m /v:minimal /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:OutDir="$PWD\build\driverca\" /p:IntDir="$PWD\build\driverca-int\"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force build | Out-Null
+          function Invoke-MSBuild([string]$log, [string[]]$msbuildArgs) {
+            & msbuild @msbuildArgs 2>&1 | Tee-Object -FilePath $log
+            $code = $LASTEXITCODE
+            if ($code -ne 0) {
+              Get-Content $log | Select-String -Pattern 'error C[0-9]+|fatal error|error MSB[0-9]+|LINK : fatal|error:' | Select-Object -First 100 | ForEach-Object { Write-Output "::error::$($_.Line.Trim())" }
+              exit $code
+            }
+          }
+          Invoke-MSBuild 'build/app-build.log' @('rgsound/Project/RGSound.sln','/m','/v:minimal','/t:Build','/p:Configuration=Release','/p:Platform=x64','/p:PlatformToolset=v143')
+          Invoke-MSBuild 'build/fxdiag-build.log' @('fxdiag/fxdiag.vcxproj','/m','/v:minimal','/t:Build','/p:Configuration=Release','/p:Platform=x64','/p:PlatformToolset=v143',"/p:OutDir=$PWD\build\fxdiag\")
+          Invoke-MSBuild 'build/driverca-build.log' @('Installer/DfxInstall/DfxInstall/DfxInstall.vcxproj','/m','/v:minimal','/t:Build','/p:Configuration=Release','/p:Platform=x64','/p:PlatformToolset=v143',"/p:OutDir=$PWD\build\driverca\","/p:IntDir=$PWD\build\driverca-int\")
 
       - name: Stage the app and signed x64 audio driver
         shell: pwsh
