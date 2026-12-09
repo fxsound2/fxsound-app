@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "DfxDsp.h"
 #include <wtsapi32.h>
 
-using namespace FxSound;
+using namespace RGSound;
 
 class FxMainWindow;
 class FxWindow;
@@ -106,6 +106,8 @@ public:
 
 	float getEffectValue(FxEffects::EffectType effect);
 	void setEffectValue(FxEffects::EffectType effect, float value);
+	bool isEffectEnabled(FxEffects::EffectType effect);
+	void setEffectEnabled(FxEffects::EffectType effect, bool enabled);
 
 	int getNumEqBands();
 	void setNumEqBands(int num_bands);
@@ -189,7 +191,7 @@ public:
 		file_logger_->logMessage(message);
 	}
 
-	FxSound::Settings& getSettings() { return settings_; }
+	RGSound::Settings& getSettings() { return settings_; }
 
 private:
 	class MessageWindow
@@ -278,7 +280,7 @@ private:
 	FxSystemTrayView* system_tray_view_;
 	AudioPassthru* audio_passthru_;
 	DfxDsp dfx_dsp_;
-	FxSound::Settings settings_;
+	RGSound::Settings settings_;
 	uint32_t device_count_;
 	std::unique_ptr<FileLogger> file_logger_;
 	ViewType view_;

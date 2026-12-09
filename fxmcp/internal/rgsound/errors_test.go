@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import (
 	"errors"
@@ -10,7 +10,7 @@ func TestErrorKindIsDiscoverable(t *testing.T) {
 
 	var fxErr *Error
 	if !errors.As(err, &fxErr) {
-		t.Fatalf("expected errors.As to find *fxsound.Error, got %T: %v", err, err)
+		t.Fatalf("expected errors.As to find *rgsound.Error, got %T: %v", err, err)
 	}
 	if fxErr.Kind != ErrKindValueRejected {
 		t.Errorf("Kind = %v, want %v", fxErr.Kind, ErrKindValueRejected)

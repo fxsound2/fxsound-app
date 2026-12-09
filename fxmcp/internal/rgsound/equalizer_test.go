@@ -1,9 +1,9 @@
-package fxsound
+package rgsound
 
 import "testing"
 
 // TestValidateBandIndexAcrossBandCounts confirms out-of-range band indices
-// are rejected for every band count FxSound supports (5/10/15/20/31),
+// are rejected for every band count RGSound supports (5/10/15/20/31),
 // without ever spawning a process -- this is what actually guarantees
 // "rejected before spawning" for Iteration 6, since ValidateBandIndex is a
 // pure function called before Apply/Run is ever reached.

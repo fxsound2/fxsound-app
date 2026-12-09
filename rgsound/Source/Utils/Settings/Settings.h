@@ -19,15 +19,15 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#ifndef FXSOUND_SETTINGS_H
-#define FXSOUND_SETTINGS_H
+#ifndef RGSOUND_SETTINGS_H
+#define RGSOUND_SETTINGS_H
 
 #include <JuceHeader.h>
 
-namespace FxSound
+namespace RGSound
 {
-	constexpr wchar_t APPLICATION_NAME[] = L"FxSound";
-	constexpr wchar_t SETTINGS_FOLDER[] = L"FxSound";
+	constexpr wchar_t APPLICATION_NAME[] = L"RGSound";
+	constexpr wchar_t SETTINGS_FOLDER[] = L"RGSound";
 	constexpr wchar_t SETTINGS_EXTN[] = L"settings";
 	constexpr wchar_t SECURE_EXTN[] = L"secure";
 

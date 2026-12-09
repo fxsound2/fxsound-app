@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import "strings"
 
@@ -84,7 +84,7 @@ func SelectedPresetInfo(status *Status) (info PresetInfo, isBuiltIn bool, found 
 // sanitizing/collision is checked separately via ValidatePresetName).
 func ValidateSavePreset(status *Status) error {
 	if !status.Power {
-		return newError(ErrKindValueRejected, nil, "cannot save a preset while FxSound's power is off")
+		return newError(ErrKindValueRejected, nil, "cannot save a preset while RGSound's power is off")
 	}
 	info, _, found := SelectedPresetInfo(status)
 	if !found {
@@ -99,7 +99,7 @@ func ValidateSavePreset(status *Status) error {
 // ValidateOverwritePreset checks the preconditions for --overwrite_preset.
 func ValidateOverwritePreset(status *Status) error {
 	if !status.Power {
-		return newError(ErrKindValueRejected, nil, "cannot overwrite a preset while FxSound's power is off")
+		return newError(ErrKindValueRejected, nil, "cannot overwrite a preset while RGSound's power is off")
 	}
 	info, isBuiltIn, found := SelectedPresetInfo(status)
 	if !found {
@@ -117,7 +117,7 @@ func ValidateOverwritePreset(status *Status) error {
 // ValidateUndoPreset checks the preconditions for --undo_preset.
 func ValidateUndoPreset(status *Status) error {
 	if !status.Power {
-		return newError(ErrKindValueRejected, nil, "cannot undo preset changes while FxSound's power is off")
+		return newError(ErrKindValueRejected, nil, "cannot undo preset changes while RGSound's power is off")
 	}
 	info, _, found := SelectedPresetInfo(status)
 	if !found {
@@ -133,7 +133,7 @@ func ValidateUndoPreset(status *Status) error {
 // sanitizing/collision is checked separately via ValidatePresetName).
 func ValidateRenamePreset(status *Status) error {
 	if !status.Power {
-		return newError(ErrKindValueRejected, nil, "cannot rename a preset while FxSound's power is off")
+		return newError(ErrKindValueRejected, nil, "cannot rename a preset while RGSound's power is off")
 	}
 	info, isBuiltIn, found := SelectedPresetInfo(status)
 	if !found {
@@ -151,7 +151,7 @@ func ValidateRenamePreset(status *Status) error {
 // ValidateDeletePreset checks the preconditions for --delete_preset.
 func ValidateDeletePreset(status *Status) error {
 	if !status.Power {
-		return newError(ErrKindValueRejected, nil, "cannot delete a preset while FxSound's power is off")
+		return newError(ErrKindValueRejected, nil, "cannot delete a preset while RGSound's power is off")
 	}
 	_, isBuiltIn, found := SelectedPresetInfo(status)
 	if !found {

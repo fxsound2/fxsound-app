@@ -124,7 +124,7 @@ private:
 	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FxDeviceErrorMessage)
 };
 
-FxController::FxController() : message_window_(L"FxSoundHotkeys", (WNDPROC)eventCallback)
+FxController::FxController() : message_window_(L"RGSoundHotkeys", (WNDPROC)eventCallback)
 {
 	dfx_enabled_ = true;
 	authenticated_ = true;
@@ -616,7 +616,7 @@ void FxController::applyConfig(const String& commandline)
 
 File FxController::getStatusFile()
 {
-	return File::getSpecialLocation(File::userApplicationDataDirectory).getChildFile("FxSound").getChildFile("status.json");
+	return File::getSpecialLocation(File::userApplicationDataDirectory).getChildFile("RGSound").getChildFile("status.json");
 }
 
 void FxController::printStatus()
@@ -692,7 +692,7 @@ void FxController::printStatus()
 
 	// Best-effort console output for interactive use. Attaches to this
 	// (already-running) instance's own parent console - i.e. whichever
-	// console FxSound.exe was originally launched from - not the console of
+	// console RGSound.exe was originally launched from - not the console of
 	// the process that just forwarded this command.
 	if (AttachConsole(ATTACH_PARENT_PROCESS))
 	{
@@ -755,7 +755,7 @@ void FxController::init(FxMainWindow* main_window, FxSystemTrayView* system_tray
 
 		audio_passthru_->registerCallback(this);
 
-		auto path = File(File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"FxSound\\Presets");
+		auto path = File(File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"RGSound\\Presets");
 		if (!path.exists())
 		{
 			path.createDirectory();
@@ -821,7 +821,7 @@ void FxController::init(FxMainWindow* main_window, FxSystemTrayView* system_tray
 String FxController::getAutoSavePath() const
 {
 	auto data_dir = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName());
-	return data_dir + L"FxSound\\AutoSave";
+	return data_dir + L"RGSound\\AutoSave";
 }
 
 String FxController::getAutoSavePresetPath(const String& preset_name) const
@@ -872,7 +872,7 @@ void FxController::initPresets()
 	}
 
 	auto data_dir = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName());
-	FileSearchPath user_preset_search_path(data_dir + L"FxSound\\Presets");
+	FileSearchPath user_preset_search_path(data_dir + L"RGSound\\Presets");
 	auto user_preset_paths = user_preset_search_path.findChildFiles(File::findFiles, false, "*.fac");
 	for (auto path : user_preset_paths)
 	{
@@ -969,10 +969,10 @@ void FxController::showMainWindow()
 				{
 					survey_tip_ = false;
 					settings_.setBool("survey_displayed", true);
-					String message = TRANS("Thanks for using FxSound! Would you be\r\ninterested in helping us by taking a quick 4 minute\r\nsurvey so we can make FxSound better?");
+					String message = TRANS("Help improve RGSound by sharing a bug report or feature idea.");
 					if (authenticated_)
 					{
-						FxModel::getModel().pushMessage(message, { TRANS("Take the survey."), "https://forms.gle/ATx1ayXDWRaMdiR59" });
+						FxModel::getModel().pushMessage(message, { TRANS("Give feedback."), "https://github.com/rg-1094/RGSound/issues" });
 					}
 				}
 			}
@@ -1236,7 +1236,7 @@ void FxController::savePreset(const String& preset_name)
 
 	if (preset_name.isEmpty())
 	{
-		auto path = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"FxSound\\Presets";
+		auto path = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"RGSound\\Presets";
 		dfx_dsp_.savePreset(preset.name.toWideCharPointer(), path.toWideCharPointer());
 
 		deleteAutoSavedPreset(preset.name);
@@ -1246,7 +1246,7 @@ void FxController::savePreset(const String& preset_name)
 	}
 	else
 	{
-		auto path = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"FxSound\\Presets";
+		auto path = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"RGSound\\Presets";
 		dfx_dsp_.savePreset(preset_name.toWideCharPointer(), path.toWideCharPointer());
 
 		deleteAutoSavedPreset(preset.name);
@@ -1277,7 +1277,7 @@ void FxController::renamePreset(const String& new_name)
 	if (preset.name == new_name) return;
 	if (preset.type == FxModel::PresetType::UserPreset)
 	{
-		auto path = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"FxSound\\Presets";
+		auto path = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"RGSound\\Presets";
 		dfx_dsp_.savePreset(new_name.toWideCharPointer(), path.toWideCharPointer());
 
 		wchar_t old_path[MAX_PATH] = {};
@@ -1407,7 +1407,7 @@ void FxController::resetPresets()
 
 void FxController::exportPresets(const Array< FxModel::Preset>& presets, std::function<void (bool)> onComplete)
 {
-	auto path_name = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userDocumentsDirectory).getFullPathName()) + L"FxSound\\Presets\\Export\\";
+	auto path_name = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userDocumentsDirectory).getFullPathName()) + L"RGSound\\Presets\\Export\\";
 
 	File path(path_name);
 	if (!path.exists())
@@ -1471,7 +1471,7 @@ void FxController::exportPresets(const Array< FxModel::Preset>& presets, std::fu
 
 bool FxController::importPresets(const Array<File>& preset_files, StringArray& imported_presets, StringArray& skipped_presets)
 {
-	auto path_name = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"FxSound\\Presets";
+	auto path_name = File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userApplicationDataDirectory).getFullPathName()) + L"RGSound\\Presets";
 	File path(path_name);
 	if (!path.exists())
 	{
@@ -1737,7 +1737,7 @@ void FxController::updateOutputs(std::vector<SoundDevice>& sound_devices)
 	setOutput(preferred_device.pwszID.c_str());
 }
 
-// Handled when FxSound processing is on
+// Handled when RGSound processing is on
 void FxController::selectProcessingOutput(std::vector<SoundDevice>& sound_devices)
 {
 	// New device is added or removed, so update the output device list and select a preferred output device based on the updated device list.
@@ -1807,7 +1807,7 @@ void FxController::syncPlaybackAvailability()
 	}
 }
 
-// Handled when FxSound processing is off
+// Handled when RGSound processing is off
 void FxController::syncOutputWithSystemDefault(std::vector<SoundDevice>& sound_devices)
 {
 	active_output_devices_.clear();
@@ -1922,6 +1922,21 @@ void FxController::setEffectValue(FxEffects::EffectType effect, float value)
 	{
 		model.setPresetModified(model.getSelectedPreset(), true);
 	}
+	preset_dirty_ = true;
+}
+
+bool FxController::isEffectEnabled(FxEffects::EffectType effect)
+{
+	return dfx_dsp_.isEffectEnabled(static_cast<DfxDsp::Effect>(effect));
+}
+
+void FxController::setEffectEnabled(FxEffects::EffectType effect, bool enabled)
+{
+	dfx_dsp_.setEffectEnabled(static_cast<DfxDsp::Effect>(effect), enabled);
+
+	auto& model = FxModel::getModel();
+	if (!model.isPresetModified())
+		model.setPresetModified(model.getSelectedPreset(), true);
 	preset_dirty_ = true;
 }
 

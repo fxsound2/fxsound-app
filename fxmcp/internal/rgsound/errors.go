@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import "fmt"
 
@@ -11,12 +11,12 @@ const (
 	// ErrKindUnknown is an unexpected failure that doesn't fit one of the
 	// categories below (e.g. an OS-level error enumerating processes).
 	ErrKindUnknown ErrorKind = iota
-	// ErrKindAppNotFound means FxSound.exe or fxdiag.exe could not be
+	// ErrKindAppNotFound means RGSound.exe or fxdiag.exe could not be
 	// located (see Locate), or a resolved path turned out to be empty.
 	ErrKindAppNotFound
 	// ErrKindRequiresRunningInstance means the command only applyConfig
 	// (not the narrower initConfig cold-start parse) understands, and
-	// EnsureRunning could not bring FxSound up or confirm it responsive
+	// EnsureRunning could not bring RGSound up or confirm it responsive
 	// in time.
 	ErrKindRequiresRunningInstance
 	// ErrKindValueRejected means FxController.cpp's applyConfig would have

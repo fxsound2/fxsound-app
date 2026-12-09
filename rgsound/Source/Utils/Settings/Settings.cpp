@@ -23,8 +23,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <Windows.h>
 #include <wincrypt.h>
 
-FxSound::Settings::Settings()
+RGSound::Settings::Settings()
 {
+	// Preserve user settings and presets while moving from the upstream folder name.
+	auto user_data = File::getSpecialLocation(File::userApplicationDataDirectory);
+	auto old_data_dir = user_data.getChildFile("FxSound");
+	auto new_data_dir = user_data.getChildFile("RGSound");
+	if (!new_data_dir.exists() && old_data_dir.isDirectory())
+		old_data_dir.copyDirectoryTo(new_data_dir);
+
 	PropertiesFile::Options options;
 	const String properties_xml = R"(
 		<PROPERTIES>
@@ -39,13 +46,13 @@ FxSound::Settings::Settings()
 		</PROPERTIES>
     )";
 
-	options.applicationName = FxSound::APPLICATION_NAME;
-	options.folderName = FxSound::SETTINGS_FOLDER;
-	options.filenameSuffix = FxSound::SECURE_EXTN;
+	options.applicationName = RGSound::APPLICATION_NAME;
+	options.folderName = RGSound::SETTINGS_FOLDER;
+	options.filenameSuffix = RGSound::SECURE_EXTN;
 	options.doNotSave = false;
 	app_secure_properties_.setStorageParameters(options);
 
-	options.filenameSuffix = FxSound::SETTINGS_EXTN;
+	options.filenameSuffix = RGSound::SETTINGS_EXTN;
 	app_user_properties_.setStorageParameters(options);
 	user_settings_ = app_user_properties_.getUserSettings();
 
@@ -65,31 +72,31 @@ FxSound::Settings::Settings()
 	}
 }
 
-FxSound::Settings::~Settings()
+RGSound::Settings::~Settings()
 {
 }
 
-String FxSound::Settings::getString(StringRef key) noexcept
+String RGSound::Settings::getString(StringRef key) noexcept
 {
 	return user_settings_->getValue(key);
 }
 
-int FxSound::Settings::getInt(StringRef key, int default_value) noexcept
+int RGSound::Settings::getInt(StringRef key, int default_value) noexcept
 {
 	return user_settings_->getIntValue(key, default_value);
 }
 
-double FxSound::Settings::getDouble(StringRef key) noexcept
+double RGSound::Settings::getDouble(StringRef key) noexcept
 {
 	return user_settings_->getDoubleValue(key);
 }
 
-bool FxSound::Settings::getBool(StringRef key, bool default_value) noexcept
+bool RGSound::Settings::getBool(StringRef key, bool default_value) noexcept
 {
 	return user_settings_->getBoolValue(key, default_value);
 }
 
-juce::var FxSound::Settings::getJson(juce::StringRef key) noexcept
+juce::var RGSound::Settings::getJson(juce::StringRef key) noexcept
 {
 	if (user_settings_ == nullptr)
 		return {};
@@ -99,7 +106,7 @@ juce::var FxSound::Settings::getJson(juce::StringRef key) noexcept
 	return json.isNotEmpty() ? juce::JSON::parse(json) : juce::var{};
 }
 
-void FxSound::Settings::setString(StringRef key, String value, bool default_value) noexcept
+void RGSound::Settings::setString(StringRef key, String value, bool default_value) noexcept
 {
     if (default_value)
     {
@@ -111,7 +118,7 @@ void FxSound::Settings::setString(StringRef key, String value, bool default_valu
     }	
 }
 
-void FxSound::Settings::setInt(StringRef key, int value, bool default_value) noexcept
+void RGSound::Settings::setInt(StringRef key, int value, bool default_value) noexcept
 {
     if (default_value)
     {
@@ -123,7 +130,7 @@ void FxSound::Settings::setInt(StringRef key, int value, bool default_value) noe
     }
 }
 
-void FxSound::Settings::setDouble(StringRef key, double value, bool default_value) noexcept
+void RGSound::Settings::setDouble(StringRef key, double value, bool default_value) noexcept
 {
     if (default_value)
     {
@@ -135,7 +142,7 @@ void FxSound::Settings::setDouble(StringRef key, double value, bool default_valu
     }
 }
 
-void FxSound::Settings::setBool(StringRef key, bool value, bool default_value) noexcept
+void RGSound::Settings::setBool(StringRef key, bool value, bool default_value) noexcept
 {
     if (default_value)
     {
@@ -147,7 +154,7 @@ void FxSound::Settings::setBool(StringRef key, bool value, bool default_value) n
     }
 }
 
-void FxSound::Settings::setJson(juce::StringRef key, const juce::var& json) noexcept
+void RGSound::Settings::setJson(juce::StringRef key, const juce::var& json) noexcept
 {
 	user_settings_->setValue(key, juce::JSON::toString(json));
 }

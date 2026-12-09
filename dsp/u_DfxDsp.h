@@ -109,6 +109,8 @@ public:
 	bool isPowerOn();
 	float getEffectValue(DfxDsp::Effect effect);
 	void setEffectValue(DfxDsp::Effect effect, float value);
+	bool isEffectEnabled(DfxDsp::Effect effect);
+	void setEffectEnabled(DfxDsp::Effect effect, bool enabled);
 	DfxPreset getPresetInfo(std::wstring preset_file_full_path);
 	unsigned long getTotalAudioProcessedTime();
 	void resetTotalAudioProcessedTime();

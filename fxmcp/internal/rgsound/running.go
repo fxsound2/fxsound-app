@@ -1,6 +1,6 @@
 //go:build windows
 
-package fxsound
+package rgsound
 
 import (
 	"fmt"
@@ -11,7 +11,7 @@ import (
 )
 
 // IsProcessRunning reports whether a process named exeName (e.g.
-// "FxSound.exe", matched case-insensitively) currently has a running
+// "RGSound.exe", matched case-insensitively) currently has a running
 // instance, by walking a toolhelp32 snapshot of the system process list.
 func IsProcessRunning(exeName string) (bool, error) {
 	snapshot, err := windows.CreateToolhelp32Snapshot(windows.TH32CS_SNAPPROCESS, 0)
@@ -39,13 +39,13 @@ func IsProcessRunning(exeName string) (bool, error) {
 	}
 }
 
-// IsFxSoundRunning reports whether FxSound.exe is currently running.
+// IsRGSoundRunning reports whether RGSound.exe is currently running.
 //
 // This gates any command that FxController.cpp's applyConfig only honors
 // against an already-running instance (--status, --set_band_freq,
 // --set_band_gain, --set_effect, and the preset-management commands): a
 // cold-start invocation is parsed by the narrower initConfig instead, which
 // silently ignores those flags.
-func IsFxSoundRunning() (bool, error) {
-	return IsProcessRunning("FxSound.exe")
+func IsRGSoundRunning() (bool, error) {
+	return IsProcessRunning("RGSound.exe")
 }

@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import (
 	"bytes"
@@ -29,7 +29,7 @@ func TestSpawnsAreSerialized(t *testing.T) {
 	}
 	t.Cleanup(func() { runProcess = orig })
 
-	paths := &Paths{FxSoundExe: `C:\fake\FxSound.exe`}
+	paths := &Paths{RGSoundExe: `C:\fake\RGSound.exe`}
 
 	const n = 5
 	var wg sync.WaitGroup
@@ -37,7 +37,7 @@ func TestSpawnsAreSerialized(t *testing.T) {
 	for i := 0; i < n; i++ {
 		go func() {
 			defer wg.Done()
-			_, _ = Run(context.Background(), time.Second, paths.FxSoundExe, "--status")
+			_, _ = Run(context.Background(), time.Second, paths.RGSoundExe, "--status")
 		}()
 	}
 	wg.Wait()

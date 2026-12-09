@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import (
 	"context"
@@ -36,7 +36,7 @@ const (
 // quote-region toggle with no backslash-escape awareness, so a value like
 // `Foo" --power=0 --preset="Foo` would break out of its quoted segment and
 // splice extra --flag=value tokens into the literal command line sent to
-// FxSound.exe -- an argument-injection path, since these values can
+// RGSound.exe -- an argument-injection path, since these values can
 // originate from an untrusted upstream MCP client/LLM. None of the flags
 // this builds have a legitimate reason to contain a literal quote
 // character (preset/device names and language codes never do), so
@@ -70,7 +70,7 @@ func BuildCommandLine(flags map[string]string) ([]string, error) {
 	return args, nil
 }
 
-// Apply builds a command line from flags and sends it to FxSound.exe.
+// Apply builds a command line from flags and sends it to RGSound.exe.
 //
 // If requireRunning is true, this first ensures an instance is already
 // running (launching one if not) before sending flags, since several
@@ -81,7 +81,7 @@ func BuildCommandLine(flags map[string]string) ([]string, error) {
 // Flags that both initConfig and applyConfig understand (power, preset,
 // output, view, language, num_bands, balance, filter_q, master_gain,
 // volume_leveling, run_minimized) don't need this: a single
-// invocation works whether or not FxSound is already running.
+// invocation works whether or not RGSound is already running.
 func Apply(ctx context.Context, paths *Paths, flags map[string]string, requireRunning bool) error {
 	if requireRunning {
 		if err := EnsureRunning(ctx, paths); err != nil {
@@ -92,15 +92,15 @@ func Apply(ctx context.Context, paths *Paths, flags map[string]string, requireRu
 	if err != nil {
 		return err
 	}
-	if _, err := Run(ctx, applyConfigTimeout, paths.FxSoundExe, args...); err != nil {
+	if _, err := Run(ctx, applyConfigTimeout, paths.RGSoundExe, args...); err != nil {
 		return err
 	}
 	return nil
 }
 
-// EnsureRunning makes sure a live FxSound instance is up and responding
+// EnsureRunning makes sure a live RGSound instance is up and responding
 // before a caller sends a command that only applyConfig (not initConfig)
-// understands. If FxSound isn't running, it launches one with no
+// understands. If RGSound isn't running, it launches one with no
 // arguments and waits (bounded) for it to appear as a running process,
 // then for it to become responsive -- confirmed via a successful --status
 // read, not just process existence, since FxController's model needs to
@@ -110,7 +110,7 @@ func Apply(ctx context.Context, paths *Paths, flags map[string]string, requireRu
 // cmd.Run/Wait): it becomes the persistent instance and runs until the
 // user quits it, not until this call returns.
 func EnsureRunning(ctx context.Context, paths *Paths) error {
-	running, err := IsFxSoundRunning()
+	running, err := IsRGSoundRunning()
 	if err != nil {
 		return fmt.Errorf("check running state: %w", err)
 	}
@@ -118,14 +118,14 @@ func EnsureRunning(ctx context.Context, paths *Paths) error {
 		return nil
 	}
 
-	if err := launch(paths.FxSoundExe); err != nil {
-		return newError(ErrKindRequiresRunningInstance, err, "launch FxSound.exe")
+	if err := launch(paths.RGSoundExe); err != nil {
+		return newError(ErrKindRequiresRunningInstance, err, "launch RGSound.exe")
 	}
 
 	if err := pollUntil(ctx, launchPollTotal, launchPollTick, func() (bool, error) {
-		return IsFxSoundRunning()
+		return IsRGSoundRunning()
 	}); err != nil {
-		return newError(ErrKindRequiresRunningInstance, err, "FxSound.exe did not start within %s", launchPollTotal)
+		return newError(ErrKindRequiresRunningInstance, err, "RGSound.exe did not start within %s", launchPollTotal)
 	}
 
 	var lastErr error
@@ -136,7 +136,7 @@ func EnsureRunning(ctx context.Context, paths *Paths) error {
 		}
 		return true, nil
 	}); err != nil {
-		return newError(ErrKindRequiresRunningInstance, lastErr, "FxSound.exe did not become ready within %s", readyPollTotal)
+		return newError(ErrKindRequiresRunningInstance, lastErr, "RGSound.exe did not become ready within %s", readyPollTotal)
 	}
 	return nil
 }

@@ -75,10 +75,10 @@ namespace BinaryData
     const int            arrow_up_blue_svgSize = 259;
 
     extern const char*   logored_svg;
-    const int            logored_svgSize = 7257;
+    const int            logored_svgSize = 537;
 
     extern const char*   logowhite_svg;
-    const int            logowhite_svgSize = 7254;
+    const int            logowhite_svgSize = 537;
 
     extern const char*   maximize_black_svg;
     const int            maximize_black_svgSize = 826;
@@ -99,7 +99,7 @@ namespace BinaryData
     const int            min_window_hover_blue_svgSize = 599;
 
     extern const char*   logoblue_svg;
-    const int            logoblue_svgSize = 7257;
+    const int            logoblue_svgSize = 537;
 
     extern const char*   donate_blue_svg;
     const int            donate_blue_svgSize = 431;
@@ -135,7 +135,7 @@ namespace BinaryData
     const int            Slider_Thumb_blue_svgSize = 4894;
 
     extern const char*   logoblack_svg;
-    const int            logoblack_svgSize = 7254;
+    const int            logoblack_svgSize = 537;
 
     extern const char*   donate_svg;
     const int            donate_svgSize = 431;

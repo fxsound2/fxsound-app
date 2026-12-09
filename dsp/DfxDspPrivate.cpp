@@ -304,6 +304,44 @@ void DfxDspPrivate::setEffectValue(DfxDsp::Effect effect, float value)
 	dfxpSetKnobValue(dfxp_handle_, knob, (realtype)value / (realtype)10.0, false);
 }
 
+bool DfxDspPrivate::isEffectEnabled(DfxDsp::Effect effect)
+{
+	int button = 0;
+	switch (effect)
+	{
+	case DfxDsp::Effect::Fidelity: button = DFX_UI_BUTTON_FIDELITY; break;
+	case DfxDsp::Effect::Ambience: button = DFX_UI_BUTTON_AMBIENCE; break;
+	case DfxDsp::Effect::Surround: button = DFX_UI_BUTTON_SURROUND; break;
+	case DfxDsp::Effect::DynamicBoost: button = DFX_UI_BUTTON_DYNAMIC_BOOST; break;
+	case DfxDsp::Effect::Bass: button = DFX_UI_BUTTON_BASS_BOOST; break;
+	default: return false;
+	}
+
+	if (dfxp_handle_ == NULL)
+		return false;
+
+	int enabled = 0;
+	return dfxpGetButtonValue(dfxp_handle_, button, &enabled) == OKAY && enabled != 0;
+}
+
+void DfxDspPrivate::setEffectEnabled(DfxDsp::Effect effect, bool enabled)
+{
+	int button = 0;
+	struct dfxg_section_type* section = nullptr;
+	switch (effect)
+	{
+	case DfxDsp::Effect::Fidelity: button = DFX_UI_BUTTON_FIDELITY; section = &fidelity_; break;
+	case DfxDsp::Effect::Ambience: button = DFX_UI_BUTTON_AMBIENCE; section = &ambience_; break;
+	case DfxDsp::Effect::Surround: button = DFX_UI_BUTTON_SURROUND; section = &surround_; break;
+	case DfxDsp::Effect::DynamicBoost: button = DFX_UI_BUTTON_DYNAMIC_BOOST; section = &dynamic_boost_; break;
+	case DfxDsp::Effect::Bass: button = DFX_UI_BUTTON_BASS_BOOST; section = &bass_boost_; break;
+	default: return;
+	}
+
+	if (dfxp_handle_ != NULL && dfxpSetButtonValue(dfxp_handle_, button, enabled ? 1 : 0) == OKAY)
+		section->bypass = enabled ? IS_FALSE : IS_TRUE;
+}
+
 unsigned long DfxDspPrivate::getTotalAudioProcessedTime()
 {
 	unsigned long value;

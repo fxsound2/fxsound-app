@@ -1,6 +1,6 @@
 //go:build windows
 
-package fxsound
+package rgsound
 
 import (
 	"bytes"
@@ -12,10 +12,10 @@ import (
 	"time"
 )
 
-// spawnMu serializes every invocation of FxSound.exe/fxdiag.exe this
-// package makes. Several code paths -- a resource read of fxsound://status,
+// spawnMu serializes every invocation of RGSound.exe/fxdiag.exe this
+// package makes. Several code paths -- a resource read of rgsound://status,
 // a write tool's own EnsureRunning/ReadStatus precondition check, and
-// EnsureRunning's readiness poll -- can all want to spawn "FxSound.exe
+// EnsureRunning's readiness poll -- can all want to spawn "RGSound.exe
 // --status" (or send a settings change) around the same time if two MCP
 // tool calls happen concurrently. Without serialization, two overlapping
 // invocations could race on status.json: one call's mtime-poll could pick
@@ -53,7 +53,7 @@ var runProcess = func(ctx context.Context, exePath string, args []string, stdout
 // argv-splitting semantics, where `\"` is an escaped literal quote -- so
 // letting Go auto-escape an argument already containing our own quote
 // characters (from BuildCommandLine) corrupts it: e.g. a value like
-// `"Speakers (2- Realtek(R) Audio)"` arrives at FxSound with a stray
+// `"Speakers (2- Realtek(R) Audio)"` arrives at RGSound with a stray
 // literal backslash and gets truncated at the first space, because JUCE's
 // tokenizer sees `\` as an ordinary character and `"` as a real
 // quote-region toggle it didn't expect there.
@@ -63,7 +63,7 @@ var runProcess = func(ctx context.Context, exePath string, args []string, stdout
 // unescaped pair of quotes around any token containing whitespace
 // (matching what BuildCommandLine already produces for flag values, and
 // applied here to the executable path too, since an install path like
-// "C:\Program Files\FxSound LLC\FxSound\FxSound.exe" contains a space and
+// "C:\Program Files\RGSound LLC\RGSound\RGSound.exe" contains a space and
 // JUCE's tokenizer must also see it quoted to skip over it correctly as
 // argument 0).
 func buildRawCmdLine(exePath string, args []string) string {
@@ -79,14 +79,14 @@ func buildRawCmdLine(exePath string, args []string) string {
 // returns its captured stdout.
 //
 // Executables in this package are expected to exit quickly: fxdiag.exe
-// always returns promptly, and FxSound.exe invocations either become the
+// always returns promptly, and RGSound.exe invocations either become the
 // running instance's startup (for a cold launch with no status/query
 // flags) or forward their command line to an already-running instance over
 // a Windows message broadcast and exit almost immediately. The timeout
 // guards against a hang, not a normal slow response.
 func Run(ctx context.Context, timeout time.Duration, exePath string, args ...string) (stdout string, err error) {
 	if exePath == "" {
-		return "", newError(ErrKindAppNotFound, nil, "executable path not resolved (see fxsound.Locate)")
+		return "", newError(ErrKindAppNotFound, nil, "executable path not resolved (see rgsound.Locate)")
 	}
 
 	spawnMu.Lock()
@@ -106,18 +106,18 @@ func Run(ctx context.Context, timeout time.Duration, exePath string, args ...str
 	return out.String(), nil
 }
 
-// launch starts exePath (FxSound.exe with no arguments) without waiting
+// launch starts exePath (RGSound.exe with no arguments) without waiting
 // for it to exit.
 //
 // Deliberately takes no context: a cold launch becomes the persistent,
-// long-running FxSound instance, and must not be killed just because the
+// long-running RGSound instance, and must not be killed just because the
 // caller's request context is later canceled (e.g. once an MCP tool call
 // that triggered the launch returns). No arguments means no quoting
 // concerns -- see buildRawCmdLine's doc comment for why that matters for
 // Run.
 func launch(exePath string) error {
 	if exePath == "" {
-		return newError(ErrKindAppNotFound, nil, "executable path not resolved (see fxsound.Locate)")
+		return newError(ErrKindAppNotFound, nil, "executable path not resolved (see rgsound.Locate)")
 	}
 
 	spawnMu.Lock()

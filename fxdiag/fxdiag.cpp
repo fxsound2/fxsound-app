@@ -129,7 +129,7 @@ std::wstring SaveJsonReport(const std::wstring& json)
 		return L"";
 	}
 
-	std::wstring folderPath = std::wstring(appDataPath) + L"\\FxSound";
+	std::wstring folderPath = std::wstring(appDataPath) + L"\\RGSound";
 	if (!CreateDirectoryW(folderPath.c_str(), NULL) && GetLastError() != ERROR_ALREADY_EXISTS)
 	{
 		return L"";

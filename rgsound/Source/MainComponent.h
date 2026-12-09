@@ -55,7 +55,7 @@ private:
 	ComponentDragger dragger_;
 	ComponentAnimator animator_;
 
-	FxSound::Settings settings_;
+	RGSound::Settings settings_;
 	
 	bool show_caption_;
 	String caption_;

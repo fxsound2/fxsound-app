@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import (
 	"bytes"
@@ -56,7 +56,7 @@ func TestBuildCommandLine(t *testing.T) {
 // argument-injection path found in review: FxController's tokenizer has
 // no backslash-escape awareness, so a value containing a literal `"`
 // could break out of its quoted segment and splice extra --flag=value
-// tokens into the command line actually sent to FxSound.exe. This must be
+// tokens into the command line actually sent to RGSound.exe. This must be
 // rejected before BuildCommandLine ever quotes/joins it.
 func TestBuildCommandLineRejectsEmbeddedQuote(t *testing.T) {
 	tests := []map[string]string{
@@ -73,7 +73,7 @@ func TestBuildCommandLineRejectsEmbeddedQuote(t *testing.T) {
 
 // TestApplySpawnsExactlyOnce verifies that Apply, given any number of
 // flags in a single map, results in exactly one underlying process spawn
-// -- the property fxsound_apply_settings (Iteration 7) relies on to send
+// -- the property rgsound_apply_settings (Iteration 7) relies on to send
 // several settings as one atomic command line.
 func TestApplySpawnsExactlyOnce(t *testing.T) {
 	var calls []struct {
@@ -90,7 +90,7 @@ func TestApplySpawnsExactlyOnce(t *testing.T) {
 	}
 	t.Cleanup(func() { runProcess = orig })
 
-	paths := &Paths{FxSoundExe: `C:\fake\FxSound.exe`}
+	paths := &Paths{RGSoundExe: `C:\fake\RGSound.exe`}
 	flags := map[string]string{
 		"preset": "Bass Booster",
 		"output": "Speakers",
@@ -122,7 +122,7 @@ func TestApplyRejectsInjectionWithoutSpawning(t *testing.T) {
 	}
 	t.Cleanup(func() { runProcess = orig })
 
-	paths := &Paths{FxSoundExe: `C:\fake\FxSound.exe`}
+	paths := &Paths{RGSoundExe: `C:\fake\RGSound.exe`}
 	flags := map[string]string{"preset": `Foo" --power=0 --preset="Foo`}
 	if err := Apply(context.Background(), paths, flags, false); err == nil {
 		t.Error("Apply: expected error for embedded-quote injection payload, got nil")

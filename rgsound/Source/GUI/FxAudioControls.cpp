@@ -98,6 +98,25 @@ FxEffects::FxEffects()
 	labels_.resize(EffectType::NumEffects);
 	effects_.resize(EffectType::NumEffects);
 
+	voice_clarity_button_.setButtonText(TRANS("Voice+"));
+	voice_clarity_button_.setTooltip(TRANS("Enhanced Voice Clarity"));
+	voice_clarity_button_.setClickingTogglesState(true);
+	voice_clarity_button_.setColour(ToggleButton::textColourId, Colour(FXCOLOR(HighlightedText)).withAlpha(1.0f));
+	voice_clarity_button_.setColour(ToggleButton::tickColourId, Colour(FXCOLOR(SliderHighlight)).withAlpha(1.0f));
+	voice_clarity_button_.setColour(ToggleButton::tickDisabledColourId, Colour(FXCOLOR(SliderTrack)).withAlpha(0.6f));
+	voice_clarity_button_.onClick = [this]() {
+		auto& controller = FxController::getInstance();
+		const bool enabled = voice_clarity_button_.getToggleState();
+		if (enabled && controller.getEffectValue(EffectType::Fidelity) <= 0.0f)
+		{
+			// Make the new enhancement immediately audible without overwriting an existing clarity level.
+			controller.setEffectValue(EffectType::Fidelity, 5.0f);
+		}
+		controller.setEffectEnabled(EffectType::Fidelity, enabled);
+		effects_[EffectType::Fidelity]->setEnabled(enabled);
+	};
+	addAndMakeVisible(voice_clarity_button_);
+
 	for (int i = EffectType::Fidelity; i < EffectType::NumEffects; i++)
 	{
 		labels_[i].reset(new Label(texts[i], texts[i]));
@@ -128,6 +147,10 @@ void FxEffects::update()
 			effects_[i]->setEffectValue(value*10.0f);
 		}
 	}
+
+	const bool voice_clarity_enabled = controller.isEffectEnabled(EffectType::Fidelity);
+	voice_clarity_button_.setToggleState(voice_clarity_enabled, NotificationType::dontSendNotification);
+	effects_[EffectType::Fidelity]->setEnabled(voice_clarity_enabled);
 }
 
 void FxEffects::showValues(bool show)
@@ -140,7 +163,7 @@ void FxEffects::showValues(bool show)
 
 void FxEffects::resized()
 {
-	auto bounds = getLocalBounds();
+	voice_clarity_button_.setBounds(X_MARGIN + SLIDER_WIDTH - 62, 1, 60, LABEL_HEIGHT + 2);
 
 	int y = Y_MARGIN;
 	for (int i = EffectType::Fidelity; i < EffectType::NumEffects; i++)

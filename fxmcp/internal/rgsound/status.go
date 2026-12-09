@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import (
 	"context"
@@ -56,7 +56,7 @@ type Effects struct {
 	Bass         float64 `json:"bass"`
 }
 
-// Status is the shape of %APPDATA%\FxSound\status.json, written by
+// Status is the shape of %APPDATA%\RGSound\status.json, written by
 // FxController::printStatus (the --status command-line option).
 type Status struct {
 	Version        string    `json:"version"`
@@ -74,13 +74,13 @@ func statusFilePath() (string, error) {
 	if appData == "" {
 		return "", newError(ErrKindUnknown, nil, "%%APPDATA%% not set")
 	}
-	return filepath.Join(appData, "FxSound", "status.json"), nil
+	return filepath.Join(appData, "RGSound", "status.json"), nil
 }
 
-// ReadStatus spawns "FxSound.exe --status" and reads back the resulting
-// %APPDATA%\FxSound\status.json.
+// ReadStatus spawns "RGSound.exe --status" and reads back the resulting
+// %APPDATA%\RGSound\status.json.
 //
-// --status requires an already-running instance (see IsFxSoundRunning); a
+// --status requires an already-running instance (see IsRGSoundRunning); a
 // cold-start invocation silently no-ops, in which case this may read a
 // stale or absent file. There is no synchronous completion signal for the
 // write, so this polls for the file's mtime to advance past the moment of
@@ -96,7 +96,7 @@ func ReadStatus(ctx context.Context, paths *Paths) (*Status, error) {
 		before = info.ModTime()
 	}
 
-	if _, err := Run(ctx, statusTimeout, paths.FxSoundExe, "--status"); err != nil {
+	if _, err := Run(ctx, statusTimeout, paths.RGSoundExe, "--status"); err != nil {
 		return nil, err
 	}
 
@@ -127,5 +127,5 @@ func ReadStatus(ctx context.Context, paths *Paths) (*Status, error) {
 	if lastErr != nil {
 		return nil, newError(ErrKindRequiresRunningInstance, lastErr, "status.json not updated after --status within %s", statusPollTotal)
 	}
-	return nil, newError(ErrKindRequiresRunningInstance, nil, "status.json not updated after --status within %s (is FxSound running?)", statusPollTotal)
+	return nil, newError(ErrKindRequiresRunningInstance, nil, "status.json not updated after --status within %s (is RGSound running?)", statusPollTotal)
 }

@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import "testing"
 

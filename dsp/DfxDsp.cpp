@@ -52,6 +52,16 @@ void DfxDsp::setEffectValue(Effect effect, float value)
 	data_->setEffectValue(effect, value);
 }
 
+bool DfxDsp::isEffectEnabled(Effect effect)
+{
+	return data_->isEffectEnabled(effect);
+}
+
+void DfxDsp::setEffectEnabled(Effect effect, bool enabled)
+{
+	data_->setEffectEnabled(effect, enabled);
+}
+
 int DfxDsp::loadPreset(std::wstring preset_file_full_path)
 {
 	return data_->loadPreset(preset_file_full_path);

@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import "golang.org/x/text/language"
 

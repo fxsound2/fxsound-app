@@ -1,5 +1,5 @@
 // Package docsdata embeds a mirrored copy of docs authored elsewhere in the
-// fxsound-app repo, so the fxmcp binary ships self-contained.
+// rgsound-app repo, so the fxmcp binary ships self-contained.
 //
 // go:embed cannot reach outside this module tree, so command_line_options.md
 // here is a copy of ../../../../docs/COMMAND_LINE_OPTIONS.md (the canonical

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Name="RGSound"
+           Language="1033"
+           Version="1.2.19"
+           Manufacturer="RGSound"
+           UpgradeCode="{9B7784C3-08A5-4720-A77B-0BC89D477C34}">
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perMachine"
+             Platform="x64"
+             Description="RGSound audio enhancement for Windows" />
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of RGSound is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="RGSound.ico" SourceFile="$(var.StageDir)\RGSound.ico" />
+    <Property Id="ARPPRODUCTICON" Value="RGSound.ico" />
+    <Property Id="RGSKIPDRIVER" Value="0" Secure="yes" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="RGSound" />
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="RGSoundProgramMenuFolder" Name="RGSound" />
+      </Directory>
+    </Directory>
+
+    <Feature Id="RGSoundFeature" Title="RGSound" Level="1" Absent="disallow">
+      <ComponentGroupRef Id="AppPayload" />
+      <ComponentRef Id="RGSoundStartMenuShortcut" />
+    </Feature>
+
+    <DirectoryRef Id="RGSoundProgramMenuFolder">
+      <Component Id="RGSoundStartMenuShortcut" Guid="{A7ECA9D8-30F6-4DEE-AC8B-90C0E09FDDC4}">
+        <Shortcut Id="RGSoundStartMenuShortcutEntry"
+                  Name="RGSound"
+                  Description="Open RGSound audio controls"
+                  Target="[INSTALLFOLDER]RGSound.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="RemoveRGSoundProgramMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKLM" Key="Software\RGSound\RGSound" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Binary Id="RGSoundDriverCustomActions" SourceFile="$(var.DriverCa)" />
+    <CustomAction Id="SetInstallDriverData"
+                  Property="InstallRGSoundDriver"
+                  Value="[INSTALLFOLDER];12.0.0.0"
+                  Execute="immediate" />
+    <CustomAction Id="InstallRGSoundDriver"
+                  BinaryKey="RGSoundDriverCustomActions"
+                  DllEntry="InstallDFXDriver"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="check" />
+    <CustomAction Id="SetRemoveDriverData"
+                  Property="RemoveRGSoundDriver"
+                  Value="[INSTALLFOLDER]"
+                  Execute="immediate" />
+    <CustomAction Id="RemoveRGSoundDriver"
+                  BinaryKey="RGSoundDriverCustomActions"
+                  DllEntry="UninstallDFXDriver"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="SetInstallDriverData" After="InstallFiles">NOT Installed AND RGSKIPDRIVER &lt;&gt; "1"</Custom>
+      <Custom Action="InstallRGSoundDriver" After="SetInstallDriverData">NOT Installed AND RGSKIPDRIVER &lt;&gt; "1"</Custom>
+      <Custom Action="SetRemoveDriverData" Before="RemoveFiles">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE AND RGSKIPDRIVER &lt;&gt; "1"</Custom>
+      <Custom Action="RemoveRGSoundDriver" After="SetRemoveDriverData">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE AND RGSKIPDRIVER &lt;&gt; "1"</Custom>
+    </InstallExecuteSequence>
+
+    <UIRef Id="WixUI_Minimal" />
+  </Product>
+</Wix>

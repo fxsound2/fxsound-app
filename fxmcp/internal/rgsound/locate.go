@@ -1,6 +1,6 @@
 //go:build windows
 
-package fxsound
+package rgsound
 
 import (
 	"os"
@@ -10,14 +10,14 @@ import (
 	"golang.org/x/sys/windows/registry"
 )
 
-// Paths holds the resolved locations of the FxSound executables this
+// Paths holds the resolved locations of the RGSound executables this
 // server drives.
 type Paths struct {
-	FxSoundExe string
+	RGSoundExe string
 	FxDiagExe  string
 }
 
-// Locate resolves the install locations of FxSound.exe and fxdiag.exe.
+// Locate resolves the install locations of RGSound.exe and fxdiag.exe.
 //
 // Resolution order: the installer's default Program Files location, the
 // Windows uninstall registry (in case of a custom install directory), then
@@ -26,9 +26,9 @@ func Locate() (*Paths, error) {
 	p := &Paths{}
 
 	for _, dir := range candidateDirs() {
-		if p.FxSoundExe == "" {
-			if exe := filepath.Join(dir, "FxSound.exe"); fileExists(exe) {
-				p.FxSoundExe = exe
+		if p.RGSoundExe == "" {
+			if exe := filepath.Join(dir, "RGSound.exe"); fileExists(exe) {
+				p.RGSoundExe = exe
 			}
 		}
 		if p.FxDiagExe == "" {
@@ -36,14 +36,14 @@ func Locate() (*Paths, error) {
 				p.FxDiagExe = exe
 			}
 		}
-		if p.FxSoundExe != "" && p.FxDiagExe != "" {
+		if p.RGSoundExe != "" && p.FxDiagExe != "" {
 			break
 		}
 	}
 
-	if p.FxSoundExe == "" {
-		if exe, err := exec.LookPath("FxSound.exe"); err == nil {
-			p.FxSoundExe = exe
+	if p.RGSoundExe == "" {
+		if exe, err := exec.LookPath("RGSound.exe"); err == nil {
+			p.RGSoundExe = exe
 		}
 	}
 	if p.FxDiagExe == "" {
@@ -57,8 +57,8 @@ func Locate() (*Paths, error) {
 
 func validate(p *Paths) error {
 	var missing []string
-	if p.FxSoundExe == "" {
-		missing = append(missing, "FxSound.exe")
+	if p.RGSoundExe == "" {
+		missing = append(missing, "RGSound.exe")
 	}
 	if p.FxDiagExe == "" {
 		missing = append(missing, "fxdiag.exe")
@@ -76,14 +76,14 @@ func fileExists(path string) bool {
 
 // candidateDirs returns install directories to probe, in priority order:
 // the installer's default Program Files location(s) (see
-// Installer/fxsound.aip: Manufacturer="FxSound LLC", ProductName="FxSound"),
+// Installer/rgsound.aip: Manufacturer="RGSound LLC", ProductName="RGSound"),
 // then any directory reported by the Windows uninstall registry for
-// FxSound, which covers a custom install directory chosen during setup.
+// RGSound, which covers a custom install directory chosen during setup.
 func candidateDirs() []string {
 	var dirs []string
 	for _, envVar := range []string{"ProgramFiles", "ProgramFiles(x86)"} {
 		if base := os.Getenv(envVar); base != "" {
-			dirs = append(dirs, filepath.Join(base, "FxSound LLC", "FxSound"))
+			dirs = append(dirs, filepath.Join(base, "RGSound LLC", "RGSound"))
 		}
 	}
 	dirs = append(dirs, registryInstallDirs()...)
@@ -91,7 +91,7 @@ func candidateDirs() []string {
 }
 
 // registryInstallDirs scans the standard Windows uninstall registry keys
-// for an entry whose DisplayName is FxSound, returning its InstallLocation
+// for an entry whose DisplayName is RGSound, returning its InstallLocation
 // if found.
 func registryInstallDirs() []string {
 	var dirs []string
@@ -119,7 +119,7 @@ func registryInstallDirs() []string {
 				continue
 			}
 			displayName, _, err := sk.GetStringValue("DisplayName")
-			if err == nil && displayName == "FxSound" {
+			if err == nil && displayName == "RGSound" {
 				if loc, _, err := sk.GetStringValue("InstallLocation"); err == nil && loc != "" {
 					dirs = append(dirs, loc)
 				}

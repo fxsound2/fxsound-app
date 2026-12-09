@@ -1,0 +1,118 @@
+name: Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/65fa87ef-rgsound"]
+    paths:
+      - "rgsound/**"
+      - "dsp/**"
+      - "audiopassthru/**"
+      - "fxdiag/**"
+      - "Installer/**"
+      - ".github/workflows/windows-installer.yml"
+
+permissions:
+  contents: read
+
+env:
+  JUCE_VERSION: "8.0.12"
+
+jobs:
+  windows-x64:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - name: Checkout RGSound and resources
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Install JUCE modules used by the generated Visual Studio project
+        shell: pwsh
+        run: |
+          git clone --depth 1 --branch $env:JUCE_VERSION https://github.com/juce-framework/JUCE.git C:\JUCE
+          if (!(Test-Path C:\JUCE\modules\juce_core\juce_core.h)) { throw 'JUCE modules were not found at C:\JUCE\modules' }
+
+      - name: Build RGSound, diagnostics, and driver custom-action DLL
+        shell: pwsh
+        run: |
+          msbuild rgsound/Project/RGSound.sln /m /v:minimal /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          msbuild fxdiag/fxdiag.vcxproj /m /v:minimal /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:OutDir="$PWD\build\fxdiag\"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          msbuild Installer/DfxInstall/DfxInstall/DfxInstall.vcxproj /m /v:minimal /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:OutDir="$PWD\build\driverca\" /p:IntDir="$PWD\build\driverca-int\"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Stage the app and signed x64 audio driver
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $PWD 'build\stage'
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          $app = Get-ChildItem rgsound/Project -Recurse -Filter RGSound.exe | Where-Object FullName -Match 'x64[\\/]Release[\\/]App' | Select-Object -First 1
+          if (!$app) { throw 'Release x64 RGSound.exe was not produced' }
+          Copy-Item $app.FullName (Join-Path $stage 'RGSound.exe')
+          Copy-Item build/fxdiag/fxdiag.exe (Join-Path $stage 'RGSoundDiagnostics.exe')
+          Copy-Item LICENSE (Join-Path $stage 'LICENSE.txt')
+          Copy-Item rgsound/Project/icon.ico (Join-Path $stage 'RGSound.ico')
+          Copy-Item bin/x64/Factsoft (Join-Path $stage 'Factsoft') -Recurse
+          Copy-Item rgsound/Fonts (Join-Path $stage 'Fonts') -Recurse
+          New-Item -ItemType Directory -Force (Join-Path $stage 'Apps') | Out-Null
+          Copy-Item Installer/Apps/Version14/DfxSetupDrv.exe (Join-Path $stage 'Apps/DfxSetupDrv.exe')
+          Copy-Item Installer/Drivers/Version14/win10/x64 (Join-Path $stage 'Drivers/win10/x64') -Recurse
+          if (!(Test-Path build/driverca/DfxInstall.dll)) { throw 'DfxInstall.dll was not produced' }
+          Get-ChildItem $stage -Recurse -File | Get-FileHash -Algorithm SHA256 | Format-Table -AutoSize | Out-File build/stage-sha256.txt
+
+      - name: Install WiX Toolset
+        shell: pwsh
+        run: |
+          choco install wixtoolset --version=3.14.1 --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $wix = 'C:\Program Files (x86)\WiX Toolset v3.14\bin'
+          if (!(Test-Path "$wix\candle.exe")) { throw "WiX Toolset was not found at $wix" }
+          "WIX=$wix" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "$wix" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Harvest payload and build RGSound MSI
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          heat dir build/stage -cg AppPayload -dr INSTALLFOLDER -var var.StageDir -ag -srd -sreg -scom -sfrag -out build/Payload.wxs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $stageDir = (Resolve-Path build/stage).Path
+          $driverCa = (Resolve-Path build/driverca/DfxInstall.dll).Path
+          candle -nologo -arch x64 "-dStageDir=$stageDir" "-dDriverCa=$driverCa" -out build/RGSound.wixobj Installer/RGSound.wxs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          candle -nologo -arch x64 "-dStageDir=$stageDir" -out build/Payload.wixobj build/Payload.wxs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          light -nologo -ext WixUIExtension -out build/RGSound-Setup-x64.msi build/RGSound.wixobj build/Payload.wixobj
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Install and uninstall smoke test without changing the runner audio driver
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $msi = (Resolve-Path build/RGSound-Setup-x64.msi).Path
+          $log = Join-Path $PWD 'build\install-test.log'
+          $p = Start-Process msiexec.exe -ArgumentList @('/i', "`"$msi`"", '/qn', '/norestart', 'RGSKIPDRIVER=1', '/l*v', "`"$log`"") -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content $log -Tail 100; throw "Installer smoke test failed: $($p.ExitCode)" }
+          $installed = Join-Path $env:ProgramFiles 'RGSound\RGSound.exe'
+          if (!(Test-Path $installed)) { Get-Content $log -Tail 100; throw 'RGSound.exe was not installed' }
+          $u = Start-Process msiexec.exe -ArgumentList @('/x', "`"$msi`"", '/qn', '/norestart', 'RGSKIPDRIVER=1') -Wait -PassThru
+          if ($u.ExitCode -ne 0) { throw "Installer uninstall smoke test failed: $($u.ExitCode)" }
+          if (Test-Path $installed) { throw 'RGSound.exe remained after uninstall' }
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: RGSound-Windows-x64-installer
+          path: |
+            build/RGSound-Setup-x64.msi
+            build/stage-sha256.txt
+          if-no-files-found: error
+          retention-days: 30

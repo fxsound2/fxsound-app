@@ -19,7 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "DeviceConfig.h"
 #include "Settings.h"
 
-namespace FxSound
+namespace RGSound
 {
     std::function<void()> DeviceConfig::onDeviceConfigsUpdate;
 

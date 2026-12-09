@@ -187,7 +187,7 @@ void FxPresetExportDialog::PresetExportComponent::buttonClicked(Button* button)
             if (show_explorer)
             {
                 FxConfirmationMessage::showMessage(TRANS("Presets are exported successfully!"), FxConfirmationMessage::Style::OK, closeDialog);
-                File(File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userDocumentsDirectory).getFullPathName()) + L"FxSound\\Presets\\Export\\").revealToUser();
+                File(File::addTrailingSeparator(File::getSpecialLocation(File::SpecialLocationType::userDocumentsDirectory).getFullPathName()) + L"RGSound\\Presets\\Export\\").revealToUser();
             }
             else
             {

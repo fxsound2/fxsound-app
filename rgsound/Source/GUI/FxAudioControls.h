@@ -73,6 +73,7 @@ private:
 
 	std::vector<std::unique_ptr<Label>> labels_;
 	std::vector<std::unique_ptr<FxEffectSlider>> effects_;
+	ToggleButton voice_clarity_button_;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FxEffects)
 };

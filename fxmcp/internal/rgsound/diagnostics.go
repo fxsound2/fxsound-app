@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 import (
 	"context"
@@ -39,7 +39,7 @@ type Diagnostics struct {
 }
 
 // RunDiagnostics spawns fxdiag.exe --json and parses its stdout. Unlike
-// FxSound.exe's --status, fxdiag prints its JSON report synchronously to
+// RGSound.exe's --status, fxdiag prints its JSON report synchronously to
 // its own stdout, so no file-polling is needed here.
 func RunDiagnostics(ctx context.Context, paths *Paths) (*Diagnostics, error) {
 	out, err := Run(ctx, diagnosticsTimeout, paths.FxDiagExe, "--json")

@@ -1,4 +1,4 @@
-package fxsound
+package rgsound
 
 // MinBandGainDb and MaxBandGainDb mirror FxController.h's MIN_GAIN/MAX_GAIN
 // constants, the fixed per-band boost/cut range enforced by
@@ -15,7 +15,7 @@ const (
 // rather than applying the ones that would have been valid.
 func ValidateBandBatch(numPairs, numBands int) error {
 	if numPairs > numBands {
-		return newError(ErrKindValueRejected, nil, "%d band setting(s) exceeds the current %d-band equalizer; FxSound silently ignores the entire batch in this case, not just the excess entries", numPairs, numBands)
+		return newError(ErrKindValueRejected, nil, "%d band setting(s) exceeds the current %d-band equalizer; RGSound silently ignores the entire batch in this case, not just the excess entries", numPairs, numBands)
 	}
 	return nil
 }

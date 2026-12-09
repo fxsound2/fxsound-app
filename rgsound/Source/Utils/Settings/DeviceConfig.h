@@ -22,7 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "AudioPassthru.h"
 #include "Settings.h"
 
-namespace FxSound
+namespace RGSound
 {
     struct DeviceConfig
     {
