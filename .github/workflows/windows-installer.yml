@@ -12,7 +12,7 @@ on:
       - ".github/workflows/windows-installer.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   JUCE_VERSION: "9.0.6"
@@ -129,3 +129,12 @@ jobs:
             build/stage-sha256.txt
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish Windows installer prerelease
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "windows-installer-${{ github.run_number }}"
+          gh release create $tag build/RGSound-Setup-x64.msi build/stage-sha256.txt --repo $env:GITHUB_REPOSITORY --title "RGSound Windows installer build ${{ github.run_number }}" --notes "Automated Windows x64 build from commit ${{ github.sha }}. Installer install/uninstall smoke test passed." --prerelease
