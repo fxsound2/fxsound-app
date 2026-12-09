@@ -8,7 +8,6 @@ on:
       - "rgsound/**"
       - "dsp/**"
       - "audiopassthru/**"
-      - "fxdiag/**"
       - "Installer/**"
       - ".github/workflows/windows-installer.yml"
 
@@ -38,7 +37,7 @@ jobs:
           git clone --depth 1 --branch $env:JUCE_VERSION https://github.com/juce-framework/JUCE.git C:\JUCE
           if (!(Test-Path C:\JUCE\modules\juce_core\juce_core.h)) { throw 'JUCE modules were not found at C:\JUCE\modules' }
 
-      - name: Build RGSound, diagnostics, and driver custom-action DLL
+      - name: Build RGSound and driver custom-action DLL
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -52,7 +51,6 @@ jobs:
             }
           }
           Invoke-MSBuild 'build/app-build.log' @('rgsound/Project/RGSound.sln','/m','/v:minimal','/t:Build','/p:Configuration=Release','/p:Platform=x64','/p:PlatformToolset=v143')
-          Invoke-MSBuild 'build/fxdiag-build.log' @('fxdiag/fxdiag.vcxproj','/m','/v:minimal','/t:Build','/p:Configuration=Release','/p:Platform=x64','/p:PlatformToolset=v143',"/p:OutDir=$PWD\build\fxdiag\")
           Invoke-MSBuild 'build/driverca-build.log' @('Installer/DfxInstall/DfxInstall/DfxInstall.vcxproj','/m','/v:minimal','/t:Build','/p:Configuration=Release','/p:Platform=x64','/p:PlatformToolset=v143',"/p:OutDir=$PWD\build\driverca\","/p:IntDir=$PWD\build\driverca-int\")
 
       - name: Stage the app and signed x64 audio driver
@@ -64,7 +62,6 @@ jobs:
           $app = Get-ChildItem rgsound/Project -Recurse -Filter RGSound.exe | Where-Object FullName -Match 'x64[\\/]Release[\\/]App' | Select-Object -First 1
           if (!$app) { throw 'Release x64 RGSound.exe was not produced' }
           Copy-Item $app.FullName (Join-Path $stage 'RGSound.exe')
-          Copy-Item build/fxdiag/fxdiag.exe (Join-Path $stage 'RGSoundDiagnostics.exe')
           Copy-Item LICENSE (Join-Path $stage 'LICENSE.txt')
           Copy-Item rgsound/Project/icon.ico (Join-Path $stage 'RGSound.ico')
           Copy-Item bin/x64/Factsoft (Join-Path $stage 'Factsoft') -Recurse
