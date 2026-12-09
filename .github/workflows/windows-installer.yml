@@ -91,16 +91,20 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          heat dir build/stage -cg AppPayload -dr INSTALLFOLDER -var var.StageDir -ag -srd -sreg -scom -sfrag -out build/Payload.wxs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          function Invoke-WiX([string]$tool, [string]$log, [string[]]$toolArgs) {
+            & (Join-Path $env:WIX $tool) @toolArgs 2>&1 | Tee-Object -FilePath $log
+            $code = $LASTEXITCODE
+            if ($code -ne 0) {
+              Get-Content $log | Select-Object -Last 100 | ForEach-Object { Write-Output "::error::$($_.ToString().Trim())" }
+              exit $code
+            }
+          }
+          Invoke-WiX 'heat.exe' 'build/heat.log' @('dir','build/stage','-cg','AppPayload','-dr','INSTALLFOLDER','-var','var.StageDir','-ag','-srd','-sreg','-scom','-sfrag','-out','build/Payload.wxs')
           $stageDir = (Resolve-Path build/stage).Path
           $driverCa = (Resolve-Path build/driverca/DfxInstall.dll).Path
-          candle -nologo -arch x64 "-dStageDir=$stageDir" "-dDriverCa=$driverCa" -out build/RGSound.wixobj Installer/RGSound.wxs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          candle -nologo -arch x64 "-dStageDir=$stageDir" -out build/Payload.wixobj build/Payload.wxs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          light -nologo -ext WixUIExtension -out build/RGSound-Setup-x64.msi build/RGSound.wixobj build/Payload.wixobj
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Invoke-WiX 'candle.exe' 'build/candle-main.log' @('-nologo','-arch','x64',"-dStageDir=$stageDir","-dDriverCa=$driverCa",'-out','build/RGSound.wixobj','Installer/RGSound.wxs')
+          Invoke-WiX 'candle.exe' 'build/candle-payload.log' @('-nologo','-arch','x64',"-dStageDir=$stageDir",'-out','build/Payload.wixobj','build/Payload.wxs')
+          Invoke-WiX 'light.exe' 'build/light.log' @('-nologo','-ext','WixUIExtension','-out','build/RGSound-Setup-x64.msi','build/RGSound.wixobj','build/Payload.wixobj')
 
       - name: Install and uninstall smoke test without changing the runner audio driver
         shell: pwsh
