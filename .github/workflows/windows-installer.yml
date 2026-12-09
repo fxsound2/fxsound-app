@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 env:
-  JUCE_VERSION: "8.0.12"
+  JUCE_VERSION: "9.0.6"
 
 jobs:
   windows-x64:

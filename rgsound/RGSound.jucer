@@ -286,14 +286,14 @@
                        postbuildCommand="copy $(TargetPath) ..\..\bin\$(PlatformTarget)\ /y&#10;copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y"/>
       </CONFIGURATIONS>
       <MODULEPATHS>
-        <MODULEPATH id="juce_core" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_cryptography" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_data_structures" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_events" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_graphics" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_gui_basics" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_gui_extra" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_opengl" path="C:\JUCE8\modules"/>
+        <MODULEPATH id="juce_core" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_cryptography" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_data_structures" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_events" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_graphics" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_gui_basics" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_gui_extra" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_opengl" path="C:\JUCE\modules"/>
       </MODULEPATHS>
     </VS2026>
   </EXPORTFORMATS>

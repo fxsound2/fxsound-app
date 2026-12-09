@@ -17,7 +17,7 @@ This repository is an independent community fork. It retains the upstream DSP an
 ### Prerequisites
 
 - Windows and Visual Studio with the C++ desktop workload and Windows SDK
-- JUCE matching the project version (see `rgsound/RGSound.jucer`)
+- JUCE 9.0.6 modules for the main app (the Windows installer workflow pins this version; see `rgsound/RGSound.jucer`)
 - The FxSound Audio Enhancer driver installed for runtime audio processing
 
 ### Visual Studio

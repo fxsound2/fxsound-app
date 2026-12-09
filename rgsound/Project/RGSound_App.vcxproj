@@ -2773,6 +2773,10 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
     <ClCompile Include="..\JuceLibraryCode\include_juce_gui_basics.cpp">
       <AdditionalOptions> /bigobj %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
+    <ClCompile Include="..\JuceLibraryCode\include_juce_gui_basics_2.cpp" />
+    <ClCompile Include="..\JuceLibraryCode\include_juce_gui_basics_3.cpp" />
+    <ClCompile Include="..\JuceLibraryCode\include_juce_gui_basics_4.cpp" />
+    <ClCompile Include="..\JuceLibraryCode\include_juce_gui_basics_5.cpp" />
     <ClCompile Include="..\JuceLibraryCode\include_juce_gui_extra.cpp" />
     <ClCompile Include="..\JuceLibraryCode\include_juce_opengl.cpp" />
   </ItemGroup>
