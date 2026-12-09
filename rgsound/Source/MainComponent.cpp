@@ -191,31 +191,3 @@ void MainComponent::resizeView()
 	animator_.animateComponent(this, final_bounds, 1.0, 2000, false, 0, 0);
 	resize_view_ = true;
 }
-
-void MainComponent::showAnnouncement()
-{
-	WebInputStream stream(URL(CHECK_ANNOUNCEMENT_URL), false);
-	var attribs = JSON::parse(stream);
-	String url = attribs[ATTRIB_URL];
-	int width = attribs[ATTRIB_WIDTH];
-	int height = attribs[ATTRIB_HEIGHT];
-
-	if (url.isNotEmpty())
-	{
-		settings_.setString("URL", url);
-		settings_.setInt("width", width);
-		settings_.setInt("height", height);
-
-		juce::Rectangle<int> area(0, 0, width, height);
-		RectanglePlacement placement(RectanglePlacement::xRight
-			| RectanglePlacement::yBottom
-			| RectanglePlacement::doNotResize);
-		auto bounds = placement.appliedTo(area, Desktop::getInstance().getDisplays().getMainDisplay().userArea);
-
-		announcement_->addToDesktop(ComponentPeer::windowIsTemporary);
-		FxController::getInstance().setRenderingEngine(*announcement_);
-		announcement_->setVisible(true);
-		announcement_->setBounds(bounds);
-		announcement_->goToURL(url);
-	}
-}

@@ -165,7 +165,6 @@ public:
 
 	bool getAutoUpdates();
 	void setAutoUpdates(bool enable);
-	void checkUpdates();
 
 	void saveWindowPosition(int x, int y);
 	void getWindowPosition(int& x, int& y);

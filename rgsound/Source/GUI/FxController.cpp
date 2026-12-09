@@ -62,7 +62,7 @@ private:
 			addAndMakeVisible(error_message_);
 
 			error_link_.setButtonText(TRANS("troubleshooting steps here."));
-			error_link_.setURL(URL(L"https://www.fxsound.com/learning-center/installation-troubleshooting"));
+			error_link_.setURL(URL(L"https://github.com/rg-1094/RGSound/issues"));
 			error_link_.setJustificationType(Justification::topLeft);
 			addAndMakeVisible(error_link_);
 
@@ -71,7 +71,7 @@ private:
 			addAndMakeVisible(contact_message_);
 
 			contact_link_.setButtonText(TRANS("Contact us"));
-			contact_link_.setURL(URL(L"https://www.fxsound.com/support"));
+			contact_link_.setURL(URL(L"https://github.com/rg-1094/RGSound/issues"));
 			contact_link_.setJustificationType(Justification::topLeft);
 			addAndMakeVisible(contact_link_);
 
@@ -154,7 +154,7 @@ FxController::FxController() : message_window_(L"FxSoundHotkeys", (WNDPROC)event
 	main_window_ = nullptr;
 	audio_passthru_ = nullptr;
 
-	file_logger_.reset(FileLogger::createDefaultAppLogger(L"FxSound", L"fxsound.log", L"FxSound logs"));
+	file_logger_.reset(FileLogger::createDefaultAppLogger(L"RGSound", L"rgsound.log", L"RGSound logs"));
 	logMessage("v" + JUCEApplication::getInstance()->getApplicationVersion());
 	logMessage(SystemStats::getOperatingSystemName());
 
@@ -195,7 +195,9 @@ FxController::FxController() : message_window_(L"FxSoundHotkeys", (WNDPROC)event
 	always_on_top_ = settings_.getBool("always_on_top");
 	hide_help_tooltips_ = settings_.getBool("hide_help_tooltips");
 	hide_notifications_ = settings_.getBool("hide_notifications");
-	auto_updates_ = settings_.getBool("automatic_updates", true);
+	// The inherited updater points at upstream FxSound releases; never invoke it from RGSound.
+	auto_updates_ = false;
+	settings_.setBool("automatic_updates", false);
 	max_user_presets_ = settings_.getInt("max_user_presets");
 	if (max_user_presets_ < 10 || max_user_presets_ > 120)
 	{
@@ -714,7 +716,7 @@ void FxController::init(FxMainWindow* main_window, FxSystemTrayView* system_tray
 
 		if (audio_passthru_->init() != 0)
 		{
-			String message(TRANS("Error in system audio configuration. Unable to run FxSound"));
+			String message(TRANS("Error in system audio configuration. Unable to run RGSound"));
 			AlertWindow::showMessageBoxAsync(AlertWindow::AlertIconType::WarningIcon, JUCEApplication::getInstance()->getApplicationName(), message, TRANS("OK"), nullptr,
 				ModalCallbackFunction::create([] (int)
 				{
@@ -730,7 +732,7 @@ void FxController::init(FxMainWindow* main_window, FxSystemTrayView* system_tray
 		{
 			RegDeleteTree(HKEY_CURRENT_USER, L"Software\\DFX");
 
-			FxModel::getModel().pushMessage(" ", { TRANS("Click here to see what's new on this version!"), "https://www.fxsound.com/changelog" });
+			FxModel::getModel().pushMessage(" ", { TRANS("Click here to see what's new on this version!"), "https://github.com/rg-1094/RGSound/releases" });
 
 			settings_.setString("version", app_version);
 			settings_.setBool("run_minimized", false);
@@ -937,7 +939,7 @@ void FxController::hideMainWindow()
 	{
 		minimize_tip_ = false;
 		Timer::callAfterDelay(2000, []() {
-			FxModel::getModel().pushMessage(TRANS("FxSound in system tray\r\nClick FxSound icon to reopen"));
+			FxModel::getModel().pushMessage(TRANS("RGSound in system tray\r\nClick RGSound icon to reopen"));
 			});
 	}
 }
@@ -2093,7 +2095,7 @@ LRESULT CALLBACK FxController::eventCallback(HWND hwnd, const UINT message, cons
 				controller->setPowerState(power_state);
 
 				String param = FxModel::getModel().getPowerState() ? TRANS(L"on") : TRANS(L"off");
-				FxModel::getModel().pushMessage(controller->FormatString(TRANS("FxSound is %s."), param));
+				FxModel::getModel().pushMessage(controller->FormatString(TRANS("RGSound is %s."), param));
 			}
 		}
 		if (w_param == CMD_OPEN_CLOSE)
@@ -2301,10 +2303,6 @@ void FxController::timerCallback()
 	}
 
 	auto current_time = Time::getCurrentTime();
-	if (auto_updates_ && current_time.getHours() == 10 && current_time.getMinutes() == 00 && current_time.getSeconds() == 0)
-	{
-		checkUpdates();
-	}
 }
 
 void FxController::onSoundDeviceChange(bool processing)
@@ -2590,25 +2588,10 @@ bool FxController::getAutoUpdates()
 
 void FxController::setAutoUpdates(bool enable)
 {
-	auto_updates_ = enable;
-	settings_.setBool("automatic_updates", enable);
-}
-
-void FxController::checkUpdates()
-{
-	if (!isAudioProcessing())
-	{
-		auto current_time = std::time(nullptr);
-		uint32_t last_update_time = settings_.getInt("last_update_time", 0);
-
-		if ((current_time - last_update_time) > (24 * 60 * 60))
-		{
-			settings_.setInt("last_update_time", static_cast<uint32_t>(current_time));
-
-			ChildProcess child_process;
-			child_process.start("updater.exe /silent");
-		}
-	}
+	(void)enable;
+	// Automatic updates stay disabled until RGSound has its own signed feed.
+	auto_updates_ = false;
+	settings_.setBool("automatic_updates", false);
 }
 
 void FxController::saveWindowPosition(int x, int y)
@@ -2867,7 +2850,12 @@ bool FxController::isLaunchOnStartup()
 	RegOpenKeyEx(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_QUERY_VALUE, &hkey);
 	DWORD type;
 	DWORD size = 0;
-	RegQueryValueEx(hkey, L"FxSound", NULL, &type, NULL, &size);
+	RegQueryValueEx(hkey, L"RGSound", NULL, &type, NULL, &size);
+	if (size == 0)
+	{
+		// Read the previous brand's startup value during migration.
+		RegQueryValueEx(hkey, L"FxSound", NULL, &type, NULL, &size);
+	}
 	RegCloseKey(hkey);
 
 	return size > 0;
@@ -2882,12 +2870,15 @@ void FxController::setLaunchOnStartup(bool launch_on_startup)
 
 	if (launch_on_startup)
 	{
-		RegSetValueEx(hkey, L"FxSound", 0, REG_SZ, (BYTE*)szPath, sizeof(szPath));
+		RegSetValueEx(hkey, L"RGSound", 0, REG_SZ, (BYTE*)szPath, sizeof(szPath));
 	}
 	else
 	{
-		RegDeleteValue(hkey, L"FxSound");
+		RegDeleteValue(hkey, L"RGSound");
 	}
+
+	// Avoid leaving a stale upstream startup entry alongside RGSound.
+	RegDeleteValue(hkey, L"FxSound");
 
 	RegCloseKey(hkey);
 }

@@ -1,66 +1,52 @@
-# FxSound
+# RGSound
 
-FxSound is a digital audio program built for Windows PC's. The background processing, built on a high-fidelity audio engine, acts as a sort of digital soundcard for your system. This means that your signals will have the clean passthrough when FxSound is active. There are active effects for shaping and boosting your sound's volume, timbre, and equalization included on top of this clean processing, allowing you to customize and enhance your sound.
+RGSound is a Windows system-wide audio enhancement application based on the open-source FxSound project. It provides virtual-device audio passthrough with DSP effects for volume, tone, and equalization.
 
-## General Information
-* Website: https://www.fxsound.com
-* Installer: https://download.fxsound.com/fxsoundlatest
-* Source code: https://github.com/fxsound2/fxsound-app
-* Issue tracker: https://github.com/fxsound2/fxsound-app/issues
-* Forum: https://forum.fxsound.com
-* [Donate to FxSound](https://www.paypal.com/donate/?hosted_button_id=JVNQGYXCQ2GPG)
+This repository is an independent community fork. It retains the upstream DSP and driver integration; the existing FxSound Audio Enhancer virtual driver is still required to run the application built from source. RGSound is not affiliated with or endorsed by FxSound LLC.
 
-## Documentation
+## Project links
 
-- [Command Line Options](docs/COMMAND_LINE_OPTIONS.md)
-  
-## Build Instructions
+- Source code: <https://github.com/rg-1094/RGSound>
+- Issue tracker: <https://github.com/rg-1094/RGSound/issues>
+- Upstream project and attribution: <https://github.com/fxsound2/fxsound-app>
+- [Command-line options](docs/COMMAND_LINE_OPTIONS.md)
+- [DSP tutorial](web/dsp-tutorial/)
+
+## Build instructions
+
 ### Prerequisites
-* Download and install the [latest version of FxSound](https://download.fxsound.com/fxsoundlatest)
-* Install [Visual Studio 2026 (toolset v145)](https://visualstudio.microsoft.com/vs)
-* Install [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk)
-* Install [Latest JUCE framework](https://api.juce.com/api/v1/download/juce/latest/windows)
 
-FxSound application requires FxSound Audio Enhancer virtual audio driver. So, to run FxSound application built from source, we need to install FxSound which installs the audio driver.
+- Windows and Visual Studio with the C++ desktop workload and Windows SDK
+- JUCE matching the project version (see `rgsound/RGSound.jucer`)
+- The FxSound Audio Enhancer driver installed for runtime audio processing
 
-### Build FxSound from Visual Studio
-* Open [fxsound/Project/FxSound.sln](https://github.com/fxsound2/fxsound-app/blob/main/fxsound/Project/FxSound.sln) in Visual Studio
-* Build the required configuration and platform and run
+### Visual Studio
 
-### Build after exporting the project from Projucer
-FxSound application has three components. 
-1. FxSound GUI application which uses JUCE framework
-2. Audiopassthru module which is used by the application to interact with the audio devices
-3. DfxDsp module which is the DSP for processing audio
+Open `rgsound/Project/RGSound.sln`, select the desired configuration/platform, and build. The source tree includes the GUI, audio passthrough, and DSP components. When re-exporting a solution from Projucer, ensure the `audiopassthru` and `DfxDsp` projects/references are present, and set the GUI project's working directory to `$(SolutionDir)..\..\bin\$(PlatformTarget)` when running from Visual Studio so it can find the presets.
 
-Due to the some limitations with Projucer, after exporting the Visual Studio solution from Projucer, few changes have to be made in the solution to build FxSound.
-1. Since the audiopassthru and DfxDsp dependency projects cannot be added to the solution when FxSound.sln is exported, open fxsound/Project/FxSound.sln in Visual Studio and add the existing projects audiopassthru/audiopassthru.vcxproj, dsp/DfxDsp.vcxproj.
-2. From FxSound_App project, add reference to audiopassthru and DfxDsp.
-3. If you run FxSound from Visual Studio, to let the application to use the presets, set the Working Directory to ```$(SolutionDir)..\..\bin\$(PlatformTarget)``` in FxSound_App Project->Properties->Debugging setting.
+The Windows 7 compatibility project uses JUCE 6.1.6. See `rgsound/RGSoundWin7.jucer` and `rgsound/ProjectWin7/` before regenerating it; Projucer exports shared generated JUCE files.
 
-**Note:** To build x64/x86 FxSound v1.2.16.0 or older, and to build for Windows 7 from v1.2.18.0, use [JUCE 6.1.6](https://github.com/juce-framework/JUCE/releases/tag/6.1.6).
+The Advanced Installer projects, release binaries, MCP extension, and some inherited artwork/driver identifiers still contain upstream FxSound packaging metadata. They have not been converted to a distributable RGSound installer; do not publish an installer or updater from this checkout until product codes, signing, update feeds, and bundled assets are independently configured.
 
-### Build for Windows 7
-From v1.2.18.0, the Windows 7 build is built from the same source code with JUCE 6.1.6, using a separate Projucer project.
+## Development status
 
-1. Open ```fxsound/FxSoundWin7.jucer``` in **Projucer 6.1.6**, and set the global JUCE modules path (File->Global Paths) to the JUCE 6.1.6 ```modules``` folder.
-2. Save the project (File->Save Project) to export ```fxsound/ProjectWin7/FxSound.sln```.
-3. Open ```fxsound/ProjectWin7/FxSound.sln``` in Visual Studio and change the Platform Toolset of FxSound_App to v145.
-4. Follow steps 1-3 in the previous section to add audiopassthru.vcxproj and DfxDsp.vcxproj to the solution, add the references from FxSound_App and set the Working Directory.
+This fork is being rebranded and stabilized incrementally. The upstream issue tracker currently contains a large number of reports across hardware, driver, and Windows-version combinations; those are not all reproducible or safely fixable from this checkout. Please report reproducible RGSound-specific issues in this repository, including Windows build, audio endpoint, sample rate, and steps to reproduce.
 
-**Important:** Projucer always exports the shared ```fxsound/JuceLibraryCode``` folder, so exporting FxSoundWin7.jucer overwrites the JUCE 9 versions of ```AppConfig.h```, ```BinaryData.*``` and ```JuceHeader.h```. Before building ```fxsound/Project/FxSound.sln``` again, re-export ```fxsound/FxSound.jucer``` with the latest Projucer, and do not commit the JUCE 6 versions of the ```JuceLibraryCode``` files.
+One confirmed upstream defect fixed here is [issue #724](https://github.com/fxsound2/fxsound-app/issues/724): changing the graphic EQ filter Q now recalculates the filter coefficients immediately rather than applying the prior Q value for one update.
 
-## How to contribute
-We welcome anyone who wants to contribute to this project. For more details on how to contribute, follow [this contributing guideline](./CONTRIBUTING.md).
+### Candidate improvements
 
-## Acknowledgements
-Our special thanks to Advanced Installer for supporting us with Advanced Installer Professional license to build our installer.
+- Add an expert parametric-EQ editor with editable frequency, gain, and Q values alongside the existing graphic EQ.
+- Improve diagnostics for WASAPI initialization and endpoint changes, with an exportable support bundle.
+- Add an optional minimize-to-tray setting and clearer startup/default-output routing controls.
+- Add DSP regression tests for EQ filter coefficients and automated checks for endpoint reconnect behavior.
 
-[![image](https://github.com/user-attachments/assets/c133fe06-619c-4c17-bce9-f1cf051c5265)](https://www.advancedinstaller.com)
+These are planned ideas, not currently implemented features. Prioritize each against reproducible reports and preserve real-time audio-thread safety.
 
-This project uses the [JUCE](https://juce.com) framework, which is licensed under [AGPL v3.0](https://github.com/juce-framework/JUCE/blob/master/LICENSE.md).
+## Windows Subsystem for Linux (WSL) test helper
 
-Thanks to [Theremino](https://www.theremino.com) for the valuable contributions they do through major feature enhancements in FxSound.
+The separate [`linux-subsystem-windows`](https://github.com/acceleration3/linux-subsystem-windows) project is cloned under `test-support/` for optional WSL interoperability experiments. It is not a dependency or a build/test requirement for RGSound; the project targets Windows audio APIs and should be built and tested on Windows.
 
-## License
-[AGPL v3.0](https://github.com/fxsound2/fxsound-app/blob/main/LICENSE)
+## Attribution and license
+
+RGSound is based on [FxSound](https://github.com/fxsound2/fxsound-app). Upstream copyright and third-party notices are retained in their respective source files. The project is licensed under the [GNU Affero General Public License v3.0](LICENSE); JUCE is also licensed under AGPL v3.0. Review the licenses and notices before redistributing builds.

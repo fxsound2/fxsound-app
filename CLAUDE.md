@@ -4,7 +4,7 @@ Guidance for Claude when working in this repository.
 
 ## Project overview
 
-FxSound is a digital audio enhancement application for Windows. It acts as a
+RGSound is a digital audio enhancement application for Windows. It acts as a
 system-wide virtual soundcard, providing clean audio passthrough plus DSP-based
 effects for volume, timbre, and equalization.
 
@@ -12,7 +12,7 @@ effects for volume, timbre, and equalization.
 
 The application has three components, each with a different risk profile:
 
-1. **FxSound GUI** (`fxsound/`) — the JUCE-based application UI. Most
+1. **RGSound GUI** (`rgsound/`) — the JUCE-based application UI. Most
    contributions land here. Bugs are usually cosmetic, UX-related, or
    preset/settings handling.
 2. **Audiopassthru** (`audiopassthru/`) — interfaces with the FxSound Audio
@@ -28,7 +28,7 @@ The application has three components, each with a different risk profile:
 
 - Visual Studio 2022, Windows SDK
 - JUCE 6.1.6 for x64/x86; latest JUCE framework build for ARM64
-- Solution: `fxsound/Project/FxSound.sln`
+- Solution: `rgsound/Project/RGSound.sln`
 - Running the app locally requires FxSound's virtual audio driver to already
   be installed (via the normal FxSound installer), since the driver isn't
   built from this source tree.

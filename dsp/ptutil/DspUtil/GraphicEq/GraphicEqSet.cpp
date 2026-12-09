@@ -524,6 +524,11 @@ int PT_DECLSPEC GraphicEqReSetAllBandFreqs(PT_HANDLE *hp_GraphicEq, realtype r_m
 		/* Limit Q to a minimum of 1.0 */
 		if (cast_handle->Q < (realtype)1.0) cast_handle->Q = (realtype)1.0;
 
+		// Band frequencies were set before Q was recalculated, so those calls
+		// generated coefficients with the previous Q. Recalculate them now using
+		// the selected multiplier (otherwise each Q change takes effect one call late).
+		if (GraphicEqReCalcAllBandCoeffs(hp_GraphicEq) != OKAY)
+			return(NOT_OKAY);
 	}
 	return(OKAY);
 }

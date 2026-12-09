@@ -153,12 +153,12 @@ private:
     {
         auto& controller = FxController::getInstance();
      
-        auto logPath = File::getSpecialLocation(File::userApplicationDataDirectory).getChildFile("FxSound");
+        auto logPath = File::getSpecialLocation(File::userApplicationDataDirectory).getChildFile("RGSound");
         if (!logPath.exists()) {
             logPath.createDirectory();
         }
 
-        juce::File dumpFile = logPath.getChildFile("fxsound.dmp");
+        juce::File dumpFile = logPath.getChildFile("rgsound.dmp");
         HANDLE hFile = CreateFileW(dumpFile.getFullPathName().toWideCharPointer(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL, nullptr);
 
         if (hFile != INVALID_HANDLE_VALUE)

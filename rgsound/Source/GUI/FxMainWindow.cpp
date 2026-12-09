@@ -176,7 +176,7 @@ private:
 //==============================================================================
 FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"menuButton", DrawableButton::ButtonStyle::ImageFitted), resize_button_(L"resizeButton", DrawableButton::ButtonStyle::ImageFitted), donate_button_(L"donateButton", DrawableButton::ButtonStyle::ImageFitted), minimize_button_(L"minimizeButton", DrawableButton::ButtonStyle::ImageFitted)
 {
-	setName("FxSound");
+	setName("RGSound");
 	setOpaque(false);
     enableShadow(false);
 
@@ -206,12 +206,11 @@ FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"men
 
 	donate_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	donate_button_.setSize(BUTTON_WIDTH + 2, BUTTON_WIDTH + 6);
-	donate_button_.setHelpText(TRANS("Donate"));
-	donate_button_.setTooltip(TRANS("Donate"));
+	donate_button_.setHelpText(TRANS("RGSound project"));
+	donate_button_.setTooltip(TRANS("RGSound project"));
 	donate_button_.setWantsKeyboardFocus(true);
 	donate_button_.onClick = [this]() {
-		URL url("https://www.paypal.com/donate/?hosted_button_id=JVNQGYXCQ2GPG");
-		url.launchInDefaultBrowser();
+		URL("https://github.com/rg-1094/RGSound").launchInDefaultBrowser();
 	};
 
 	minimize_button_.setMouseCursor(MouseCursor::PointingHandCursor);
@@ -478,18 +477,16 @@ void FxMainWindow::showMenu()
 	};
 
 	auto downloadClicked = []() {
-		URL url("https://www.fxsound.com/presets");
+		URL url("https://github.com/rg-1094/RGSound/tree/main/bin/BonusPresets");
 		url.launchInDefaultBrowser();
 	};
 
 	auto checkForUpdatesClicked = []() {
-		ChildProcess child_process;
-		child_process.start("updater.exe /checknow");
+		URL("https://github.com/rg-1094/RGSound/releases").launchInDefaultBrowser();
 	};
 
 	auto donateClicked = []() {
-		URL url("https://www.paypal.com/donate/?hosted_button_id=JVNQGYXCQ2GPG");
-		url.launchInDefaultBrowser();
+		URL("https://github.com/rg-1094/RGSound").launchInDefaultBrowser();
 	};
 
 	auto darkModeClicked = [this]() {
@@ -550,7 +547,7 @@ void FxMainWindow::showMenu()
 	popup_menu.addSubMenu(TRANS("Theme"), theme_menu);
 	popup_menu.addItem(TRANS("Always On Top"), true, isAlwaysOnTop(), alwaysOnTopClicked);
 	popup_menu.addSeparator();
-	popup_menu.addItem(TRANS("Donate"), donateClicked);
+	popup_menu.addItem(TRANS("RGSound project"), donateClicked);
 
 	popup_menu.showMenuAsync (PopupMenu::Options().withTargetComponent (&menu_button_));
 }

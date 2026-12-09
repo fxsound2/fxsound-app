@@ -177,6 +177,9 @@ DocProject/Help/html
 # Click-Once directory
 publish/
 
+# Optional external repository used for WSL interoperability experiments
+/test-support/linux-subsystem-windows/
+
 # Publish Web Output
 *.[Pp]ublish.xml
 *.azurePubxml

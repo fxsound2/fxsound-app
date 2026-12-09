@@ -9,18 +9,19 @@
 #include <windows.h>
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION  1,2,18,0
+FILEVERSION  1,2,19,0
+PRODUCTVERSION  1,2,19,0
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
     BLOCK "040904E4"
     BEGIN
-      VALUE "CompanyName",  "FxSound LLC\0"
+      VALUE "CompanyName",  "RGSound\0"
       VALUE "LegalCopyright",  "Copyright (C) 2026 FxSound LLC\0"
-      VALUE "FileDescription",  "FxSound\0"
-      VALUE "FileVersion",  "1.2.18.0\0"
-      VALUE "ProductName",  "FxSound\0"
-      VALUE "ProductVersion",  "1.2.18.0\0"
+      VALUE "FileDescription",  "RGSound\0"
+      VALUE "FileVersion",  "1.2.19.0\0"
+      VALUE "ProductName",  "RGSound\0"
+      VALUE "ProductVersion",  "1.2.19.0\0"
     END
   END
 

@@ -342,7 +342,7 @@ FxSettingsDialog::GeneralSettingsPane::GeneralSettingsPane() :
 	hotkeys_toggle_(TRANS("Disable keyboard shortcuts"))
 {
 	StringArray hotKeySettingsKeys = { FxController::HK_CMD_ON_OFF, FxController::HK_CMD_OPEN_CLOSE, FxController::HK_CMD_NEXT_PRESET, FxController::HK_CMD_PREVIOUS_PRESET, FxController::HK_CMD_NEXT_OUTPUT };
-	StringArray hotkey_names = { "Turn FxSound On/Off", "Open/Close FxSound",
+	StringArray hotkey_names = { "Turn RGSound On/Off", "Open/Close RGSound",
 								   "Use Next Preset", "Use Previous Preset", "Change Playback Device"};
 
 	setFocusContainerType(FocusContainerType::keyboardFocusContainer);
@@ -501,7 +501,7 @@ void FxSettingsDialog::GeneralSettingsPane::onGpuRenderToggled()
 		return;
 	}
 
-	FxConfirmationMessage::showMessage(TRANS("FxSound needs to restart to apply this change. Restart now?"), FxConfirmationMessage::Style::YesNo,
+	FxConfirmationMessage::showMessage(TRANS("RGSound needs to restart to apply this change. Restart now?"), FxConfirmationMessage::Style::YesNo,
 		[](bool restart)
 		{
             if (restart)
@@ -512,7 +512,7 @@ void FxSettingsDialog::GeneralSettingsPane::onGpuRenderToggled()
 		TRANS("Restart now"), TRANS("Later"));
 }
 
-FxSettingsDialog::HelpSettingsPane::HelpSettingsPane() : SettingsPane("Help"), auto_updates_toggle_(TRANS("Automatic updates"))
+FxSettingsDialog::HelpSettingsPane::HelpSettingsPane() : SettingsPane("Help"), auto_updates_toggle_(TRANS("Automatic updates unavailable"))
 {	
 	version_title_.setColour(Label::ColourIds::textColourId, getLookAndFeel().findColour(TextButton::textColourOnId));
 	version_title_.setJustificationType(Justification::centredLeft);
@@ -522,17 +522,19 @@ FxSettingsDialog::HelpSettingsPane::HelpSettingsPane() : SettingsPane("Help"), a
 	maintenance_title_.setColour(Label::ColourIds::textColourId, getLookAndFeel().findColour(TextButton::textColourOnId));
 	maintenance_title_.setJustificationType(Justification::centredLeft);
 
-	changelog_link_.setURL(URL(L"https://www.fxsound.com/changelog"));
+	changelog_link_.setURL(URL(L"https://github.com/rg-1094/RGSound/releases"));
 	changelog_link_.setJustificationType(Justification::topLeft);
 	quicktour_link_.setJustificationType(Justification::topLeft);
 	submitlogs_link_.setJustificationType(Justification::topLeft);
-	helpcenter_link_.setURL(URL(L"https://www.fxsound.com/learning-center"));
+	helpcenter_link_.setURL(URL(L"https://github.com/rg-1094/RGSound/issues"));
 	helpcenter_link_.setJustificationType(Justification::topLeft);
-    feedback_link_.setURL(URL("https://james722808.typeform.com/to/QfEP5QrP"));
+    feedback_link_.setURL(URL("https://github.com/rg-1094/RGSound/issues"));
 	feedback_link_.setJustificationType(Justification::topLeft);
 
-	auto_updates_toggle_.setMouseCursor(MouseCursor::PointingHandCursor);
-	auto_updates_toggle_.setToggleState(FxController::getInstance().getAutoUpdates(), NotificationType::dontSendNotification);
+	auto_updates_toggle_.setMouseCursor(MouseCursor::NormalCursor);
+	auto_updates_toggle_.setEnabled(false);
+	auto_updates_toggle_.setTooltip("Automatic updates will be available after RGSound has its own signed release feed.");
+	auto_updates_toggle_.setToggleState(false, NotificationType::dontSendNotification);
 	auto_updates_toggle_.setColour(ToggleButton::ColourIds::tickColourId, getLookAndFeel().findColour(TextButton::textColourOnId));
 	auto_updates_toggle_.setColour(ToggleButton::ColourIds::textColourId, getLookAndFeel().findColour(TextButton::textColourOnId));
 
@@ -597,5 +599,5 @@ void FxSettingsDialog::HelpSettingsPane::setText()
     submitlogs_link_.setButtonText(TRANS("Submit debug logs"));    
     helpcenter_link_.setButtonText(TRANS("Help center"));        
     feedback_link_.setButtonText(TRANS("Feedback"));
-	auto_updates_toggle_.setButtonText(TRANS("Automatic updates"));;
+	auto_updates_toggle_.setButtonText(TRANS("Automatic updates unavailable"));
 }

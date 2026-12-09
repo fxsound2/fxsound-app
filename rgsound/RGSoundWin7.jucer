@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<JUCERPROJECT id="F3FTdD" name="FxSound" projectType="guiapp" version="1.2.19.0"
-              displaySplashScreen="1" jucerFormatVersion="1" companyName="FxSound LLC"
-              companyWebsite="https://www.fxsound.com" companyCopyright="Copyright (C) 2026 FxSound LLC"
-              defines="UNICODE" postExportShellCommandWin="type %%1%%\Project\status_icons.rc &gt;&gt; %%1%%\Project\resources.rc"
-              cppLanguageStandard="20" compilerFlagSchemes="NoWholeProgramOpt">
-  <MAINGROUP id="fy4sG5" name="FxSound">
+<JUCERPROJECT id="F3FTdD" name="RGSound" projectType="guiapp" version="1.2.18.0"
+              displaySplashScreen="1" jucerFormatVersion="1" companyName="RGSound"
+              companyWebsite="https://github.com/rg-1094/RGSound" companyCopyright="Copyright (C) 2026 FxSound LLC"
+              defines="UNICODE" postExportShellCommandWin="type %%1%%\ProjectWin7\status_icons.rc &gt;&gt; %%1%%\ProjectWin7\resources.rc"
+              cppLanguageStandard="17">
+  <MAINGROUP id="fy4sG5" name="RGSound">
     <GROUP id="{9737D476-EEC4-7E5E-0B04-48E2783CC448}" name="Fonts">
       <FILE id="Z6Zv1m" name="Gilroy-Bold.ttf" compile="0" resource="1" file="Fonts/Gilroy-Bold.ttf"/>
       <FILE id="pxR00h" name="Gilroy-Regular.ttf" compile="0" resource="1"
@@ -14,9 +14,9 @@
             file="Fonts/Gilroy-Semibold.ttf"/>
     </GROUP>
     <GROUP id="{1003D6EA-45C1-E8E4-DFD9-451D205D2F09}" name="Images">
-      <FILE id="yA5PXt" name="dropdown_arrow_black.svg" compile="0" resource="1"
+      <FILE id="oXbb2f" name="dropdown_arrow_black.svg" compile="0" resource="1"
             file="Images/dropdown_arrow_black.svg"/>
-      <FILE id="vEEphR" name="dropdown_arrow_white.svg" compile="0" resource="1"
+      <FILE id="qNawI2" name="dropdown_arrow_white.svg" compile="0" resource="1"
             file="Images/dropdown_arrow_white.svg"/>
       <FILE id="TsoVWk" name="remove.svg" compile="0" resource="1" file="Images/remove.svg"/>
       <FILE id="CqCQSL" name="restore_defaults.svg" compile="0" resource="1"
@@ -127,8 +127,8 @@
     <GROUP id="{D719274A-0BE1-FA67-529B-B012A702512B}" name="Source">
       <GROUP id="{7D838BF2-5642-7BE7-DF78-745226F70630}" name="GUI">
         <GROUP id="{59F271E4-F186-3EBD-DA7B-97C454130F71}" name="Components">
-          <FILE id="dXYFRf" name="FxDrawable.cpp" compile="1" resource="0" file="Source/GUI/FxDrawable.cpp"/>
-          <FILE id="UYDmE7" name="FxDrawable.h" compile="0" resource="0" file="Source/GUI/FxDrawable.h"/>
+          <FILE id="pJne9q" name="FxDrawable.cpp" compile="1" resource="0" file="Source/GUI/FxDrawable.cpp"/>
+          <FILE id="jwxS77" name="FxDrawable.h" compile="0" resource="0" file="Source/GUI/FxDrawable.h"/>
           <FILE id="N6P93n" name="FxAudioControls.cpp" compile="1" resource="0"
                 file="Source/GUI/FxAudioControls.cpp"/>
           <FILE id="vJI7Vh" name="FxAudioControls.h" compile="0" resource="0"
@@ -235,13 +235,12 @@
           <FILE id="je5afJ" name="Settings.h" compile="0" resource="0" file="Source/Utils/Settings/Settings.h"/>
         </GROUP>
       </GROUP>
-      <FILE id="giU5B1" name="Main.cpp" compile="1" resource="0" file="Source/Main.cpp"
-            compilerFlagScheme="NoWholeProgramOpt"/>
+      <FILE id="giU5B1" name="Main.cpp" compile="1" resource="0" file="Source/Main.cpp"/>
     </GROUP>
     <GROUP id="{AAFAFD7C-41A7-0774-9216-95AEBD0117C0}" name="Strings">
       <FILE id="XbT61V" name="FxSound.ar.txt" compile="0" resource="1" file="../Resources/Strings/FxSound.ar.txt"/>
       <FILE id="cAIn3x" name="FxSound.ba.txt" compile="0" resource="1" file="../Resources/Strings/FxSound.ba.txt"/>
-      <FILE id="hK3bGx" name="FxSound.bg.txt" compile="0" resource="1" file="../Resources/Strings/FxSound.bg.txt"/>
+      <FILE id="XVp6Mj" name="FxSound.bg.txt" compile="0" resource="1" file="../Resources/Strings/FxSound.bg.txt"/>
       <FILE id="zZMz5d" name="FxSound.cs.txt" compile="0" resource="1" file="../Resources/Strings/FxSound.cs.txt"/>
       <FILE id="gVyPZi" name="FxSound.de.txt" compile="0" resource="1" file="../Resources/Strings/FxSound.de.txt"/>
       <FILE id="CQH7Jy" name="FxSound.es.txt" compile="0" resource="1" file="../Resources/Strings/FxSound.es.txt"/>
@@ -276,26 +275,28 @@
     </GROUP>
   </MAINGROUP>
   <EXPORTFORMATS>
-    <VS2026 targetFolder="Project" extraCompilerFlags="/bigobj /Qpar" externalLibraries="crypt32.lib;Wtsapi32.lib"
-            smallIcon="EFMcqw" bigIcon="EFMcqw" NoWholeProgramOpt="/GL-">
+    <VS2022 targetFolder="ProjectWin7" extraCompilerFlags="/bigobj /Qpar"
+            externalLibraries="crypt32.lib;Wtsapi32.lib" bigIcon="EFMcqw"
+            windowsTargetPlatformVersion="Latest" smallIcon="KpuESS">
       <CONFIGURATIONS>
-        <CONFIGURATION isDebug="1" name="Debug" targetName="FxSound" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\Source\GUI"
-                       winArchitecture="ARM64,Win32,x64" useRuntimeLibDLL="0"/>
-        <CONFIGURATION isDebug="0" name="Release" targetName="FxSound" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\Source\GUI"
-                       winArchitecture="ARM64,x64" optimisation="4" useRuntimeLibDLL="0"
-                       postbuildCommand="copy $(TargetPath) ..\..\bin\$(PlatformTarget)\ /y&#10;copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y"/>
+        <CONFIGURATION isDebug="1" name="Debug" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\Source\GUI"
+                       useRuntimeLibDLL="0" winArchitecture="x64" targetName="RGSound"/>
+        <CONFIGURATION isDebug="0" name="Release" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\Source\GUI"
+                       useRuntimeLibDLL="0" alwaysGenerateDebugSymbols="1" postbuildCommand="copy $(TargetPath) ..\..\bin\$(PlatformTarget)\Win7\ /y&#10;copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\Win7\ /y"
+                       optimisation="4" debugInformationFormat="ProgramDatabase" winArchitecture="x64"
+                       targetName="RGSound"/>
       </CONFIGURATIONS>
       <MODULEPATHS>
-        <MODULEPATH id="juce_core" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_cryptography" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_data_structures" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_events" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_graphics" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_gui_basics" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_gui_extra" path="C:\JUCE8\modules"/>
-        <MODULEPATH id="juce_opengl" path="C:\JUCE8\modules"/>
+        <MODULEPATH id="juce_core" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_cryptography" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_data_structures" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_events" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_graphics" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_gui_basics" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_gui_extra" path="C:\JUCE\modules"/>
+        <MODULEPATH id="juce_opengl" path="C:\JUCE\modules"/>
       </MODULEPATHS>
-    </VS2026>
+    </VS2022>
   </EXPORTFORMATS>
   <MODULES>
     <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
@@ -310,5 +311,5 @@
   <LIVE_SETTINGS>
     <WINDOWS/>
   </LIVE_SETTINGS>
-  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_USE_WEBP="0"/>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1"/>
 </JUCERPROJECT>

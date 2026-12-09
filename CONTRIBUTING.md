@@ -4,13 +4,13 @@ We welcome anyone who wants to contribute to this project, and we thank you for 
 To keep reviews manageable, pull requests (PRs) are accepted for review only if they follow the process below. **PRs that do not follow these guidelines may be closed without review.**
 
 ### Contribute as a Community
-- You can answer questions in [the issue tracker](https://github.com/fxsound2/fxsound-app/issues), or in [the fxsound forum](https://forum.fxsound.com/).
-- You can report bugs and request features by [filing an issue](https://github.com/fxsound2/fxsound-app/issues/new). Issues are the starting point for every code contribution.
+- You can answer questions in [the issue tracker](https://github.com/rg-1094/RGSound/issues), or in [the fxsound forum](https://github.com/rg-1094/RGSound/issues).
+- You can report bugs and request features by [filing an issue](https://github.com/rg-1094/RGSound/issues/new). Issues are the starting point for every code contribution.
 
 ### Contribute as a Developer
 
 #### 1. Every contribution must start from a GitHub issue
-- Contributions are accepted **only for issues filed in [GitHub issues](https://github.com/fxsound2/fxsound-app/issues)**.
+- Contributions are accepted **only for issues filed in [GitHub issues](https://github.com/rg-1094/RGSound/issues)**.
 - If you want to fix a bug or add a feature that has no issue yet, file an issue first and wait for it to be triaged before you start working on it.
 - PRs that are not linked to an issue will not be reviewed.
 
@@ -20,10 +20,10 @@ To keep reviews manageable, pull requests (PRs) are accepted for review only if 
 - Do not open PRs for issues that are already assigned to someone else.
 
 Some good places to start (choose unassigned issues only):
-- [Issues labelled 'Good First Issue'](https://github.com/fxsound2/fxsound-app/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+label%3A%22good+first+issue%22): small, well-scoped issues for first-time contributors.
-- [Issues labelled 'Help Wanted'](https://github.com/fxsound2/fxsound-app/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+label%3A%22help+wanted%22): issues where the maintainers would welcome outside help.
-- [Issues labelled 'Bug'](https://github.com/fxsound2/fxsound-app/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+label%3Abug): fixes that have an immediate impact.
-- [Issues labelled 'Enhancement'](https://github.com/fxsound2/fxsound-app/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+label%3Aenhancement): these need discussion on the issue before any code is written.
+- [Issues labelled 'Good First Issue'](https://github.com/rg-1094/RGSound/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+label%3A%22good+first+issue%22): small, well-scoped issues for first-time contributors.
+- [Issues labelled 'Help Wanted'](https://github.com/rg-1094/RGSound/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+label%3A%22help+wanted%22): issues where the maintainers would welcome outside help.
+- [Issues labelled 'Bug'](https://github.com/rg-1094/RGSound/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+label%3Abug): fixes that have an immediate impact.
+- [Issues labelled 'Enhancement'](https://github.com/rg-1094/RGSound/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+label%3Aenhancement): these need discussion on the issue before any code is written.
 
 #### 3. Reviews follow issue priority and milestone
 - PRs are reviewed and merged **based on the priority and milestone of the linked issue**, not in the order they are submitted.
@@ -79,6 +79,6 @@ Examples:
 - ❌ `Fix: [#123] Preset is not saved after renaming` (not lowercase)
 
 ## Coding Style
-Please follow the coding style of the module you are contributing to (FxSound_App, audiopassthru, DfxDsp). FxSound_App, which is developed in C++, follows the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).
+Please follow the coding style of the module you are contributing to (RGSound_App, audiopassthru, DfxDsp). RGSound_App, which is developed in C++, follows the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).
 
 Changes to `audiopassthru` and `DfxDsp` affect system audio and real-time audio processing, so they get closer review. Explain the reason for such changes clearly in the issue and the PR.

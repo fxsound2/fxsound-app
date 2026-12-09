@@ -20,7 +20,6 @@
     This component lives inside our window, and this is where you should put all
     your controls and content.
 */
-constexpr wchar_t CHECK_ANNOUNCEMENT_URL[] = L"https://www.fxsound.com/tmp/check_announcement.json";
 constexpr char ATTRIB_URL[] = "url";
 constexpr char ATTRIB_WIDTH[] = "width";
 constexpr char ATTRIB_HEIGHT[] = "height";
@@ -47,7 +46,6 @@ public:
 	void resizeView() override;
 
 private:
-	void showAnnouncement();
     //==============================================================================
     // Your private member variables go here...
 	std::unique_ptr<UITheme> look_and_feel_;

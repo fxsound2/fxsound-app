@@ -40,7 +40,7 @@ Copyright (C) 2025  FxSound LLC. Licensed under the GNU Affero General Public Li
         "0.75 ms and keeps peaks at or below -0.3 dBFS, so the output is about 0.3 dB quieter than the input.",
         "The engine itself also has an equalizer on/off switch, but the FxSound app has no control for it: the " +
         "equalizer stage is always on."],
-      source: "fxsound/Source/GUI/FxController.cpp — FxController::powerOn; dsp/ptutil/dfxp/dfxpProcessReal.cpp"
+      source: "rgsound/Source/GUI/FxController.cpp — FxController::powerOn; dsp/ptutil/dfxp/dfxpProcessReal.cpp"
     },
     notes: {
       text: ["Each piano key has a fixed pitch (frequency). In equal temperament every semitone multiplies the " +
