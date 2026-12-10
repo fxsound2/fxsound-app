@@ -3,7 +3,7 @@
   <Product Id="*"
            Name="RGSound"
            Language="1033"
-           Version="1.2.19"
+           Version="1.2.20"
            Manufacturer="RGSound"
            UpgradeCode="{9B7784C3-08A5-4720-A77B-0BC89D477C34}">
     <Package InstallerVersion="500"
