@@ -30,6 +30,8 @@ FxProView::FxProView() : tool_tip_(this)
 	addAndMakeVisible(audio_controls_);
 	addAndMakeVisible(equalizer_);
     addChildComponent(visualizer_);
+    // Decorative animation: nothing for screen readers to read
+    visualizer_.setAccessible(false);
 
 	equalizer_.addMouseListener(this, true);
 	audio_controls_.addMouseListener(this, true);

@@ -19,6 +19,77 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxPresetImportDialog.h"
 #include "FxAccessibility.h"
 
+// A read-only list of preset names, shown as a list. Screen readers see it as one text, a Tab stop,
+// that reads the heading and the presets, e.g. "Presets successfully imported: Bass, Music". As a
+// list they describe the table ("1 column, 1 of 2 selected") instead, and a TextEditor's text is not
+// read at all.
+class FxPresetNameList : public ListBox
+{
+public:
+    FxPresetNameList(const String& heading, const StringArray& presets)
+        : model_(*this, presets, dynamic_cast<FxTheme&>(LookAndFeel::getDefaultLookAndFeel()).getNormalFont())
+    {
+        setModel(&model_);
+        setTitle(presets.isEmpty() ? heading : heading + ": " + presets.joinIntoString(", "));
+        setRowHeight(22);
+        setColour(ListBox::backgroundColourId, findColour(TextEditor::backgroundColourId));
+        setColour(ListBox::outlineColourId, findColour(TextEditor::outlineColourId));
+        setOutlineThickness(1);
+
+        // The rows are read as part of the title
+        if (auto* list_viewport = getViewport())
+            list_viewport->setAccessible(false);
+
+        // Nothing to read in an empty list: skip it with Tab
+        setWantsKeyboardFocus(!presets.isEmpty());
+    }
+
+    std::unique_ptr<AccessibilityHandler> createAccessibilityHandler() override
+    {
+        return std::make_unique<AccessibilityHandler>(*this, AccessibilityRole::staticText);
+    }
+
+private:
+    void focusGained(FocusChangeType) override
+    {
+        repaint();
+    }
+
+    void focusLost(FocusChangeType) override
+    {
+        repaint();
+    }
+
+    struct Model : public ListBoxModel
+    {
+        Model(ListBox& list, const StringArray& presets, const Font& font) : list_(list), presets_(presets), font_(font) {}
+
+        int getNumRows() override { return presets_.size(); }
+
+        void paintListBoxItem(int row, Graphics& g, int width, int height, bool is_selected) override
+        {
+            if (!isPositiveAndBelow(row, presets_.size()))
+                return;
+
+            // The arrow keys select and scroll; show the selection only while the list has the focus
+            if (is_selected && list_.hasKeyboardFocus(true))
+            {
+                g.fillAll(list_.findColour(TextEditor::highlightColourId));
+            }
+
+            g.setColour(list_.findColour(TextEditor::textColourId));
+            g.setFont(font_);
+            g.drawText(presets_[row], 6, 0, width - 12, height, Justification::centredLeft, true);
+        }
+
+        ListBox& list_;
+        StringArray presets_;
+        Font font_;
+    };
+
+    Model model_;
+};
+
 class FxImportCompleteMessage : public FxWindow
 {
 public:
@@ -27,6 +98,7 @@ public:
     {
         setContent(&message_content_);
         setContentFocusFirst(true);
+        setTitle(TRANS("Import Presets"));
         centreWithSize(getWidth(), getHeight());
         addToDesktop(0);
         toFront(true);
@@ -44,7 +116,10 @@ private:
     class MessageComponent : public Component, public Button::Listener
     {
     public:
-        MessageComponent(const StringArray& imported_presets, const StringArray& skipped_presets) : ok_button_(TRANS("OK"))
+        MessageComponent(const StringArray& imported_presets, const StringArray& skipped_presets)
+            : imported_presets_list_(TRANS("Presets successfully imported"), imported_presets),
+              skipped_presets_list_(TRANS("Duplicate presets not imported"), skipped_presets),
+              ok_button_(TRANS("OK"))
         {
             auto& theme = dynamic_cast<FxTheme&>(LookAndFeel::getDefaultLookAndFeel());
 
@@ -52,47 +127,18 @@ private:
             imported_presets_label_.setFont(theme.getNormalFont());
             imported_presets_label_.setColour(Label::ColourIds::textColourId, getLookAndFeel().findColour(TextButton::textColourOnId));
             imported_presets_label_.setJustificationType(Justification::topLeft);
+            // The list below is named after this heading
+            imported_presets_label_.setAccessible(false);
             addAndMakeVisible(imported_presets_label_);
-
-            imported_presets_text_.setMultiLine(true);
-            imported_presets_text_.setReadOnly(true);
-            imported_presets_text_.setCaretVisible(false);
-            imported_presets_text_.setScrollbarsShown(true);
-            imported_presets_text_.setScrollBarThickness(10);
-            imported_presets_text_.setTitle(imported_presets_label_.getText());
-            addAndMakeVisible(imported_presets_text_);
-            for (auto i = 0; i < imported_presets.size(); i++)
-            {
-                auto text = imported_presets[i];
-                if (i != imported_presets.size())
-                {
-                    text += "\n";
-                }
-                imported_presets_text_.setText(imported_presets_text_.getText() + text);
-            }
+            addAndMakeVisible(imported_presets_list_);
 
             skipped_presets_label_.setText(TRANS("Duplicate presets not imported"), NotificationType::dontSendNotification);
             skipped_presets_label_.setFont(theme.getNormalFont());
             skipped_presets_label_.setColour(Label::ColourIds::textColourId, getLookAndFeel().findColour(TextButton::textColourOnId));
             skipped_presets_label_.setJustificationType(Justification::topLeft);
+            skipped_presets_label_.setAccessible(false);
             addAndMakeVisible(skipped_presets_label_);
-
-            skipped_presets_text_.setMultiLine(true);
-            skipped_presets_text_.setReadOnly(true);
-            skipped_presets_text_.setCaretVisible(false);
-            skipped_presets_text_.setScrollbarsShown(true);
-            skipped_presets_text_.setScrollBarThickness(10);
-            skipped_presets_text_.setTitle(skipped_presets_label_.getText());
-            addAndMakeVisible(skipped_presets_text_);
-            for (auto i = 0; i < skipped_presets.size(); i++)
-            {
-                auto text = skipped_presets[i];
-                if (i != skipped_presets.size())
-                {
-                    text += "\n";
-                }
-                skipped_presets_text_.setText(skipped_presets_text_.getText() + text);
-            }
+            addAndMakeVisible(skipped_presets_list_);
 
             ok_button_.setMouseCursor(MouseCursor::PointingHandCursor);            
             ok_button_.setSize(BUTTON_WIDTH, BUTTON_HEIGHT);
@@ -128,9 +174,9 @@ private:
             bounds.setTop(imported_presets_label_.getBottom() + 10);
 
             component_area = juce::Rectangle<int>(0, 0, bounds.getWidth(), LIST_HEIGHT);
-            imported_presets_text_.setBounds(placement.appliedTo(component_area, bounds));
+            imported_presets_list_.setBounds(placement.appliedTo(component_area, bounds));
 
-            bounds.setTop(imported_presets_text_.getBottom() + 10);
+            bounds.setTop(imported_presets_list_.getBottom() + 10);
 
             component_area = juce::Rectangle<int>(0, 0, bounds.getWidth(), TEXT_HEIGHT);
             skipped_presets_label_.setBounds(placement.appliedTo(component_area, bounds));
@@ -138,9 +184,9 @@ private:
             bounds.setTop(skipped_presets_label_.getBottom() + 10);
 
             component_area = juce::Rectangle<int>(0, 0, bounds.getWidth(), LIST_HEIGHT);
-            skipped_presets_text_.setBounds(placement.appliedTo(component_area, bounds));
+            skipped_presets_list_.setBounds(placement.appliedTo(component_area, bounds));
 
-            bounds.setTop(skipped_presets_text_.getBottom() + 20);
+            bounds.setTop(skipped_presets_list_.getBottom() + 20);
 
             component_area = juce::Rectangle<int>(0, 0, ok_button_.getWidth(), ok_button_.getHeight());
             placement = RectanglePlacement(RectanglePlacement::xMid
@@ -160,8 +206,8 @@ private:
 
         Label imported_presets_label_;
         Label skipped_presets_label_;
-        TextEditor imported_presets_text_;
-        TextEditor skipped_presets_text_;
+        FxPresetNameList imported_presets_list_;
+        FxPresetNameList skipped_presets_list_;
         TextButton ok_button_;
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MessageComponent)

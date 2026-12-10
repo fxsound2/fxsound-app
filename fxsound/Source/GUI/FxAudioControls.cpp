@@ -43,7 +43,15 @@ FxAudioControls::FxAudioControls() : flip_button_("flipButton", DrawableButton::
 
 		effects_.setVisible(effects_shown_);
 		equalizer_control_.setVisible(!effects_shown_);
+
+		// The button's name says what it shows next: tell screen readers it changed
+		updateFlipButtonTitle();
+		if (auto* handler = flip_button_.getAccessibilityHandler())
+		{
+			handler->notifyAccessibilityEvent(AccessibilityEvent::titleChanged);
+		}
 		};
+	updateFlipButtonTitle();
 
 	addAndMakeVisible(flip_button_);
 
@@ -83,8 +91,16 @@ void FxAudioControls::resized()
 	flip_button_.setBounds(getWidth() - BUTTON_WIDTH - 5, 5, BUTTON_WIDTH, BUTTON_HEIGHT);
 }
 
+void FxAudioControls::updateFlipButtonTitle()
+{
+	flip_button_.setTitle(effects_shown_ ? TRANS("Show equalizer") : TRANS("Show effects"));
+}
+
 void FxAudioControls::paint(Graphics& g)
 {
+	// Picks up language changes
+	updateFlipButtonTitle();
+
 	g.setFillType(FillType(Colour(FXCOLOR(ControlBackground)).withAlpha(1.0f)));
 	g.fillRoundedRectangle(getLocalBounds().toFloat(), 8.0f);
 }
@@ -512,6 +528,7 @@ void FxEqualizerControl::setText()
 
 	restore_defaults_button_.setTooltip(TRANS("Restore Defaults"));
 	restore_defaults_button_.setTitle(TRANS("Restore Defaults"));
+	equalizer_.setTitle(TRANS("Equalizer"));
 }
 
 void FxEqualizerControl::updateEqualizerBandsText()

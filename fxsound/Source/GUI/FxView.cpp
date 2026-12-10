@@ -27,6 +27,7 @@ FxView::FxView() : undo_button_("presetUndoButton", DrawableButton::ButtonStyle:
 	undo_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	undo_button_.setWantsKeyboardFocus(true);
 	undo_button_.setTooltip(TRANS("Undo Preset Changes"));
+	undo_button_.setTitle(TRANS("Undo Preset Changes"));
 	undo_button_.onClick = []() { FxController::getInstance().undoPreset(); };
 
 	preset_list_.setJustificationType(Justification::centredLeft);
@@ -101,6 +102,7 @@ void FxView::lookAndFeelChanged()
 	// Re-apply the accessible names after a language change
 	preset_list_.setTitle(TRANS("Preset"));
 	endpoint_list_.setTitle(TRANS("Playback device"));
+	undo_button_.setTitle(TRANS("Undo Preset Changes"));
 }
 
 void FxView::comboBoxChanged(ComboBox* combobox)

@@ -80,6 +80,10 @@ public:
     {
         setContent(&message_content_);
         setContentFocusFirst(true);
+        // The dialog has no title bar text: name it after the message, which screen readers read
+        // when the dialog opens, before the focused button
+        setTitle(message);
+        style_ = style;
         setTopLeftPosition(x, y); // Set the desired position
         addToDesktop(0);
         setAlwaysOnTop(true);
@@ -92,6 +96,19 @@ public:
     {
         exitModalState(0);
         removeFromDesktop();
+    }
+
+    bool keyPressed(const KeyPress& key) override
+    {
+        // Escape answers No, or acknowledges an OK message (the same result as its button)
+        if (key == KeyPress::escapeKey)
+        {
+            exitModalState(style_ == Style::OK ? 1 : 0);
+            removeFromDesktop();
+            return true;
+        }
+
+        return Component::keyPressed(key);
     }
 
     // SINGLE, COMPLETE VERSION OF showMessage
@@ -251,6 +268,7 @@ private:
     };
 
     MessageComponent message_content_;
+    Style style_ = Style::YesNo;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FxConfirmationMessage)
 };

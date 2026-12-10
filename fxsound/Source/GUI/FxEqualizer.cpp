@@ -305,13 +305,6 @@ void FxEqualizer::updateTooltips(int num_bands)
     tooltips_num_bands_ = num_bands;
     tooltips_language_ = language;
 
-    // Accessible names, so screen readers announce which band a slider controls
-    for (int i = 0; i < num_bands; i++)
-    {
-        band_boosts_[i]->setTitle(TRANS("Band <n> gain").replace("<n>", String(i + 1)));
-        center_frequencies_[i]->setTitle(TRANS("Band <n> frequency").replace("<n>", String(i + 1)));
-    }
-
     if (hidden)
     {
         for (int i = 0; i < num_bands; i++)
@@ -345,6 +338,28 @@ void FxEqualizer::updateTooltips(int num_bands)
     }
 }
 
+void FxEqualizer::updateAccessibleNames()
+{
+    // Band sliders read their centre frequency (the text under the slider), e.g. "Band 3 gain, 250 Hz".
+    // With more than 10 bands the frequency knobs are hidden, so this is the only place it is read.
+    for (size_t i = 0; i < band_boosts_.size() && i < labels_.size(); i++)
+    {
+        auto band = String(static_cast<int>(i) + 1);
+        auto frequency = labels_[i]->getText().replace("\n", " ").trim();
+        auto title = TRANS("Band <n> gain").replace("<n>", band);
+        if (frequency.isNotEmpty())
+        {
+            title += ", " + frequency;
+        }
+        if (band_boosts_[i]->getTitle() != title)
+        {
+            band_boosts_[i]->setTitle(title);
+        }
+
+        center_frequencies_[i]->setTitle(TRANS("Band <n> frequency").replace("<n>", band));
+    }
+}
+
 void FxEqualizer::paint(Graphics& g)
 {
     auto& controller = FxController::getInstance();
@@ -355,6 +370,8 @@ void FxEqualizer::paint(Graphics& g)
     {
 		reinit(num_bands);
     }
+
+    updateAccessibleNames();
 
     g.setFillType(FillType(Colour(FXCOLOR(ControlBackground)).withAlpha(1.0f)));
     g.fillRoundedRectangle(getLocalBounds().toFloat(), 8.0f);

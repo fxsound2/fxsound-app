@@ -23,6 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxPresetExportDialog.h"
 #include "FxPresetImportDialog.h"
 #include "FxPresetNameEditor.h"
+#include "FxAccessibility.h"
 
 class FxPresetMenuItem : public PopupMenu::CustomComponent, private TextEditor::Listener
 {
@@ -40,6 +41,8 @@ public:
 		hint_text_.setFont(theme.getNormalFont());
 		hint_text_.setColour(Label::ColourIds::textColourId, Colour(FXCOLOR(HintText)).withAlpha(1.0f));
 		hint_text_.setJustificationType(Justification::centredLeft);
+		// The hint is the editor's accessible name: don't read it twice
+		hint_text_.setAccessible(false);
 		addAndMakeVisible(hint_text_);
 
 		if (action == Action::Save)
@@ -52,6 +55,7 @@ public:
 			hint_text_.setText(TRANS("Enter new preset name"), NotificationType::dontSendNotification);
 			preset_editor_.setDescription(TRANS("Enter new preset name"));
 		}
+		preset_editor_.setTitle(hint_text_.getText());
 		preset_editor_.setName(L"presetName");
 		preset_editor_.setFont(theme.getNormalFont());
 		preset_editor_.setColour(TextEditor::ColourIds::backgroundColourId, Colour(FXCOLOR(DefaultFill)).withAlpha(0.0f));
@@ -125,6 +129,35 @@ private:
 
 		g.setColour(outline_colour);
 		g.drawRect(bounds.toFloat().reduced(0.5f, 0.5f), 2.0f);
+
+		// The menu repaints the item when it is highlighted. Keyboard users reach it with the arrow keys,
+		// which only highlight it, so give the editor the focus for them to type the name. Not when the
+		// mouse highlights it: hovering would take the arrow keys away from the menu.
+		if (isItemHighlighted() && !isMouseOver(true) && !preset_editor_.hasKeyboardFocus(false))
+		{
+			focusEditorAsync();
+		}
+	}
+
+	void focusEditorAsync()
+	{
+		if (focus_pending_)
+		{
+			return;
+		}
+
+		focus_pending_ = true;
+		Component::SafePointer<FxPresetMenuItem> safe_this(this);
+		MessageManager::callAsync([safe_this]() {
+			if (safe_this != nullptr)
+			{
+				safe_this->focus_pending_ = false;
+				if (safe_this->isItemHighlighted() && !safe_this->isMouseOver(true) && safe_this->isShowing())
+				{
+					safe_this->preset_editor_.grabKeyboardFocus();
+				}
+			}
+		});
 	}
 
 	void textEditorTextChanged(TextEditor& textEditor) override
@@ -156,6 +189,12 @@ private:
 		if (prevStatus != preset_status_)
 		{
 			sendLookAndFeelChange();
+
+			// The red outline alone does not tell screen reader users why Enter does nothing
+			if (preset_status_ == Status::Invalid)
+			{
+				FxAccessibility::announce(TRANS("A preset with this name already exists"));
+			}
 		}
 	}
 
@@ -169,6 +208,7 @@ private:
 	Label hint_text_;
 	Status preset_status_;
 	String preset_name_;
+	bool focus_pending_ = false;
 
 	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FxPresetMenuItem)
 };

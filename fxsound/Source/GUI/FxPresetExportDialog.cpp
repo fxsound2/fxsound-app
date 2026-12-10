@@ -90,6 +90,7 @@ FxPresetExportDialog::PresetExportComponent::PresetExportComponent() : export_bu
     preset_list_.setMultipleSelectionEnabled(true);
     preset_list_.setClickingTogglesRowSelection(true);
     preset_list_.setTitle(select_presets_label_.getText());
+    preset_list_.addKeyListener(this);
 
     export_button_.setMouseCursor(MouseCursor::PointingHandCursor);
     export_button_.setEnabled(false);
@@ -97,6 +98,8 @@ FxPresetExportDialog::PresetExportComponent::PresetExportComponent() : export_bu
     export_button_.addListener(this);
 
     preset_export_progress_.setSize(WIDTH, 2);
+    // Decorative animation: nothing for screen readers to read
+    preset_export_progress_.setAccessible(false);
 
     addAndMakeVisible(select_presets_label_);
     addAndMakeVisible(export_button_);
@@ -156,6 +159,83 @@ void FxPresetExportDialog::PresetExportComponent::paintListBoxItem(int rowNumber
     g.setColour(Colour(FXCOLOR(HighlightedText)).withAlpha(1.0f));
     g.setFont(theme.getNormalFont());
     g.drawText(preset.name, area, Justification::centredLeft, true);
+
+    if (rowNumber == cursor_row_)
+    {
+        // Keyboard cursor
+        g.setColour(Colour(FXCOLOR(SelectedRowOutline)).withAlpha(1.0f));
+        g.drawRect(0, 0, width, height, 1);
+    }
+}
+
+void FxPresetExportDialog::PresetExportComponent::listBoxItemClicked(int row, const MouseEvent&)
+{
+    // Clicking the preset under the cursor ticks or unticks it without moving the screen reader's focus,
+    // so nothing would be read. Clicking another preset moves the focus there, and its state is read.
+    auto focus_stays = cursor_row_ == row;
+
+    setCursorRow(row);
+
+    if (focus_stays)
+    {
+        FxAccessibility::announce(preset_list_.isRowSelected(row) ? TRANS("Selected") : TRANS("Not selected"));
+    }
+}
+
+void FxPresetExportDialog::PresetExportComponent::setCursorRow(int row)
+{
+    cursor_row_ = row;
+    preset_list_.scrollToEnsureRowIsOnscreen(row);
+    preset_list_.repaint();
+
+    // Have screen readers read the preset under the cursor and whether it is selected
+    FxAccessibility::focusListRowAsync(preset_list_, row);
+}
+
+bool FxPresetExportDialog::PresetExportComponent::keyPressed(const KeyPress& key, Component*)
+{
+    auto num_rows = getNumRows();
+    if (num_rows == 0 || key.getModifiers().isAnyModifierKeyDown())
+    {
+        // Shift+arrows (range) and Ctrl+A (all) keep the ListBox behaviour, which runs after this
+        // listener returns: mark its selection change as coming from the keyboard until then
+        keyboard_selection_ = true;
+        Component::SafePointer<PresetExportComponent> safe_this(this);
+        MessageManager::callAsync([safe_this]() {
+            if (safe_this != nullptr)
+                safe_this->keyboard_selection_ = false;
+        });
+        return false;
+    }
+
+    if (key.isKeyCode(KeyPress::spaceKey))
+    {
+        if (cursor_row_ < 0)
+        {
+            setCursorRow(0);
+            return true;
+        }
+
+        preset_list_.flipRowSelection(cursor_row_);
+
+        // The focus stays on the preset, so the screen reader does not read the new state by itself
+        FxAccessibility::announce(preset_list_.isRowSelected(cursor_row_) ? TRANS("Selected") : TRANS("Not selected"));
+        return true;
+    }
+
+    auto page = jmax(1, preset_list_.getHeight() / jmax(1, preset_list_.getRowHeight()) - 1);
+    auto row = cursor_row_;
+
+    if (key.isKeyCode(KeyPress::upKey))            row = row < 0 ? 0 : row - 1;
+    else if (key.isKeyCode(KeyPress::downKey))     row = row + 1;
+    else if (key.isKeyCode(KeyPress::pageUpKey))   row = row - page;
+    else if (key.isKeyCode(KeyPress::pageDownKey)) row = row + page;
+    else if (key.isKeyCode(KeyPress::homeKey))     row = 0;
+    else if (key.isKeyCode(KeyPress::endKey))      row = num_rows - 1;
+    else return false;
+
+    setCursorRow(jlimit(0, num_rows - 1, row));
+    return true;
 }
 
 String FxPresetExportDialog::PresetExportComponent::getNameForRow(int row_number)
@@ -168,7 +248,12 @@ String FxPresetExportDialog::PresetExportComponent::getNameForRow(int row_number
 
 void FxPresetExportDialog::PresetExportComponent::selectedRowsChanged(int last_row_selected)
 {
-    FxAccessibility::focusListRowAsync(preset_list_, last_row_selected);
+    // Shift+arrows and Ctrl+A move the cursor too. A click moves it in listBoxItemClicked(): unticking
+    // passes the first preset still ticked here, not the one clicked. Space toggles in place.
+    if (keyboard_selection_ && last_row_selected >= 0)
+    {
+        setCursorRow(last_row_selected);
+    }
 
     if (preset_list_.getNumSelectedRows() > 0)
     {
@@ -211,7 +296,9 @@ void FxPresetExportDialog::PresetExportComponent::buttonClicked(Button* button)
         if (selected_presets.size() > 0)
         {
             preset_export_progress_.setVisible(true);
-            Component::getParentComponent()->toFront(true);
+            // Not toFront(true): the dialog is already in front, and activating it again later takes the
+            // focus back from an overwrite question, which the screen reader then does not read
+            Component::getParentComponent()->toFront(false);
 
             Array<FxModel::Preset> presets;
 

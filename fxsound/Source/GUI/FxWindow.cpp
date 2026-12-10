@@ -40,10 +40,14 @@ FxWindow::FxWindow(String name) : title_bar_(name), content_(nullptr), content_f
 
     draw_shadow_ = true;
     shadow_width_ = SHADOW_WIDTH;
+
+	// Key presses not used by the focused control reach this window's key listeners
+	addKeyListener(&space_clicks_button_);
 }
 
 FxWindow::~FxWindow()
 {
+	removeKeyListener(&space_clicks_button_);
 	setLookAndFeel(nullptr);
 }
 
@@ -210,6 +214,42 @@ void FxWindow::CloseButton::paintButton(Graphics& g, bool, bool)
 
 	g.setColour(Colour(FXCOLOR(ImageButton)).withAlpha(1.0f));
 	g.fillPath(shape, shape.getTransformToScaleToFit(rect, true));
+}
+
+bool FxWindow::SpaceClicksButton::keyPressed(const KeyPress& key, Component* window)
+{
+	if (!key.isKeyCode(KeyPress::spaceKey) || key.getModifiers().isAnyModifierKeyDown())
+	{
+		return false;
+	}
+
+	auto* button = dynamic_cast<Button*>(Component::getCurrentlyFocusedComponent());
+	if (button == nullptr || !button->isEnabled() || !window->isParentOf(button))
+	{
+		return false;
+	}
+
+	// Key repeats while Space is held arrive here too: remember the button and click it on release
+	pressed_button_ = button;
+	return true;
+}
+
+bool FxWindow::SpaceClicksButton::keyStateChanged(bool is_key_down, Component*)
+{
+	if (is_key_down || pressed_button_ == nullptr || KeyPress::isKeyCurrentlyDown(KeyPress::spaceKey))
+	{
+		return false;
+	}
+
+	auto* button = pressed_button_.getComponent();
+	pressed_button_ = nullptr;
+
+	// Not if the focus moved elsewhere while Space was down
+	if (button->isEnabled() && button->hasKeyboardFocus(false))
+	{
+		button->triggerClick();
+	}
+	return false;
 }
 
 bool FxWindow::CloseButton::keyPressed(const KeyPress& key)
