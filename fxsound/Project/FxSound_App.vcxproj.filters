@@ -426,6 +426,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Source\GUI\FxAccessibility.cpp">
+      <Filter>FxSound\Source\GUI\Components</Filter>
+    </ClCompile>
     <ClCompile Include="..\Source\GUI\FxDrawable.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
@@ -512,9 +515,6 @@
     </ClCompile>
     <ClCompile Include="..\Source\GUI\FxWindow.cpp">
       <Filter>FxSound\Source\GUI\Windows</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxAccessibility.cpp">
-      <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
     <ClCompile Include="..\Source\GUI\FxController.cpp">
       <Filter>FxSound\Source\GUI\Controller</Filter>
