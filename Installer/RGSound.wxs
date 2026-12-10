@@ -24,8 +24,16 @@
       <Directory Id="ProgramFiles64Folder">
         <Directory Id="INSTALLFOLDER" Name="RGSound" />
       </Directory>
-      <Directory Id="CommonProgramsFolder">
-        <Directory Id="RGSoundProgramMenuFolder" Name="RGSound" />
+      <Directory Id="CommonAppDataFolder">
+        <Directory Id="RGSoundStartMenuMicrosoftFolder" Name="Microsoft">
+          <Directory Id="RGSoundStartMenuWindowsFolder" Name="Windows">
+            <Directory Id="RGSoundStartMenuFolder" Name="Start Menu">
+              <Directory Id="RGSoundProgramsFolder" Name="Programs">
+                <Directory Id="RGSoundProgramMenuFolder" Name="RGSound" />
+              </Directory>
+            </Directory>
+          </Directory>
+        </Directory>
       </Directory>
     </Directory>
 

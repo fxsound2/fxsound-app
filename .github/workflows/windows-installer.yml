@@ -118,9 +118,12 @@ jobs:
           if ($p.ExitCode -ne 0) { Get-Content $log -Tail 100; throw "Installer smoke test failed: $($p.ExitCode)" }
           $installed = Join-Path $env:ProgramFiles 'RGSound\RGSound.exe'
           if (!(Test-Path $installed)) { Get-Content $log -Tail 100; throw 'RGSound.exe was not installed' }
+          $shortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\RGSound\RGSound.lnk'
+          if (!(Test-Path $shortcut)) { Get-Content $log -Tail 100; throw "RGSound Start Menu shortcut was not installed at $shortcut" }
           $u = Start-Process msiexec.exe -ArgumentList @('/x', "`"$msi`"", '/qn', '/norestart', 'RGSKIPDRIVER=1') -Wait -PassThru
           if ($u.ExitCode -ne 0) { throw "Installer uninstall smoke test failed: $($u.ExitCode)" }
           if (Test-Path $installed) { throw 'RGSound.exe remained after uninstall' }
+          if (Test-Path $shortcut) { throw 'RGSound Start Menu shortcut remained after uninstall' }
 
       - name: Upload installer
         uses: actions/upload-artifact@v4
