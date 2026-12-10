@@ -68,6 +68,8 @@ jobs:
           Copy-Item rgsound/Fonts (Join-Path $stage 'Fonts') -Recurse
           New-Item -ItemType Directory -Force (Join-Path $stage 'Apps') | Out-Null
           Copy-Item Installer/Apps/Version14/DfxSetupDrv.exe (Join-Path $stage 'Apps/DfxSetupDrv.exe')
+          Copy-Item Installer/Apps/Version14/DfxInstall.dll (Join-Path $stage 'Apps/DfxInstall.dll')
+          if (!(Test-Path (Join-Path $stage 'Apps/DfxInstall.dll'))) { throw 'DfxSetupDrv.exe requires Apps/DfxInstall.dll, but it was not staged' }
           Copy-Item Installer/Drivers/Version14/win10/x64 (Join-Path $stage 'Drivers/win10/x64') -Recurse
           if (!(Test-Path build/driverca/DfxInstall.dll)) { throw 'DfxInstall.dll was not produced' }
           Get-ChildItem $stage -Recurse -File | Get-FileHash -Algorithm SHA256 | Format-Table -AutoSize | Out-File build/stage-sha256.txt
