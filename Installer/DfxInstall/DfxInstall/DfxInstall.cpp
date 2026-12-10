@@ -440,83 +440,54 @@ bool DfxInstall::InstallIntelDriver(std::string& log)
         Sleep(1000);
     }
 
-    if (!EnableDFXDriver())
+    std::wstring device_guid;
+    if (!EnableDFXDriver(device_guid))
     {
-        log = log + "FxSound driver is not enabled\r\n";
+        log = log + "FxSound driver is not enabled or its endpoint ID could not be read\r\n";
         return false;
     }
 
-    std::string reg_path = std::string("Software\\DFX\\") + VENDOR_CODE + std::string("\\devices");
-
-    cmd = dfxsetup + L" getguid";
-    if (CmdExec(cmd, apps_path, output))
+    if (device_guid.length() < 2 || device_guid.front() != L'{' || device_guid.back() != L'}')
     {
-        log = log + "DfxSetup getguid " + output + "\r\n";
-        if (output.length() > 0 && output[0] == '{' && output[output.length() - 1] == '}')
-        {
-            HKEY h_key;
-            REGSAM access_mask = KEY_ALL_ACCESS;
-            if (cpu_arch_ == CpuArch::x64)
-            {
-                access_mask |= KEY_WOW64_64KEY;
-            }
-            if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, reg_path.c_str(), 0, NULL, 0, access_mask, NULL, &h_key, NULL) == ERROR_SUCCESS)
-            {
-                RegSetKeyValueA(h_key, NULL, "dfx_guid", REG_SZ, (LPCVOID)output.c_str(), (DWORD) output.length());
-                RegCloseKey(h_key);
-            }
-        }
-        else
-        {
-            return false;
-        }
-    }
-    else
-    {
+        log = log + "FxSound audio endpoint returned an invalid device ID\r\n";
         return false;
     }
 
-    cmd = dfxsetup + L" setname";
-    if (CmdExec(cmd, apps_path, output))
+    const std::wstring reg_path = std::wstring(L"Software\\DFX\\") + WVENDOR_CODE + L"\\devices";
+    HKEY h_key;
+    REGSAM access_mask = KEY_ALL_ACCESS;
+    if (cpu_arch_ == CpuArch::x64)
     {
-        log = log + "DfxSetup setname " + output + "\r\n";
-        if (output.find("Success", 0) == std::string::npos)
-        {
-            return false;
-        }
+        access_mask |= KEY_WOW64_64KEY;
+    }
+    if (RegCreateKeyExW(HKEY_LOCAL_MACHINE, reg_path.c_str(), 0, NULL, 0, access_mask, NULL, &h_key, NULL) != ERROR_SUCCESS)
+    {
+        log = log + "Could not open the RGSound driver registry key\r\n";
+        return false;
     }
 
-    /*cmd = dfxsetup + L" seticon";
-    if (CmdExec(cmd, apps_path, output))
+    const DWORD device_guid_size = static_cast<DWORD>((device_guid.length() + 1) * sizeof(wchar_t));
+    LONG registry_result = RegSetValueExW(h_key, L"dfx_guid", 0, REG_SZ,
+        reinterpret_cast<const BYTE*>(device_guid.c_str()), device_guid_size);
+    if (registry_result != ERROR_SUCCESS)
     {
-        log = log + "DfxSetup seticon " + output + "\r\n";
-        if (output.find("Success", 0) == std::string::npos)
-        {
-            return false;
-        }
-    }*/
-
-    cmd = dfxsetup + L" defaultbuffersize";
-    if (CmdExec(cmd, apps_path, output))
-    {
-        log = log + "DfxSetup defaultbuffersize " + output + "\r\n";
-        if (output.find("Failed", 0) != std::string::npos)
-        {
-            return false;
-        }
-
-        HKEY h_key;
-        REGSAM access_mask = KEY_ALL_ACCESS;
-        if (cpu_arch_ == CpuArch::x64)
-        {
-            access_mask |= KEY_WOW64_64KEY;
-        }
-        if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, reg_path.c_str(), 0, NULL, 0, access_mask, NULL, &h_key, NULL) == ERROR_SUCCESS)
-        {
-            RegSetKeyValueA(h_key, NULL, "default_buffer_size", REG_SZ, (LPCVOID)output.c_str(), (DWORD) output.length());
-            RegCloseKey(h_key);
-        }
+        RegCloseKey(h_key);
+        log = log + "Could not save the RGSound audio endpoint ID\r\n";
+        return false;
     }
+
+    // Match the default used by the ARM64 installer. The INF already sets the
+    // endpoint's friendly name, so no DfxSetupDrv post-install command is needed.
+    const wchar_t default_buffer_size[] = L"40";
+    registry_result = RegSetValueExW(h_key, L"default_buffer_size", 0, REG_SZ,
+        reinterpret_cast<const BYTE*>(default_buffer_size), sizeof(default_buffer_size));
+    RegCloseKey(h_key);
+    if (registry_result != ERROR_SUCCESS)
+    {
+        log = log + "Could not save the RGSound default audio buffer size\r\n";
+        return false;
+    }
+    log = log + "Saved RGSound audio endpoint ID and default buffer size\r\n";
 
     cmd = L"powercfg -REQUESTSOVERRIDE DRIVER \"FxSound Audio Enhancer\" SYSTEM";
     CmdExec(cmd, apps_path, output);
@@ -567,27 +538,14 @@ bool DfxInstall::InstallARMDriver(std::string& log)
         Sleep(1000);
     }
 
-    if (!EnableDFXDriver())
+    std::wstring device_id;
+    if (!EnableDFXDriver(device_id))
     {
-        log = log + "FxSound driver is not enabled\r\n";
+        log = log + "FxSound driver is not enabled or its endpoint ID could not be read\r\n";
         return false;
     }
 
     std::wstring reg_path = std::wstring(L"Software\\DFX\\") + WVENDOR_CODE + std::wstring(L"\\devices");
-
-    audio_devices.clear();
-    std::wstring device_id;
-    if (EnumAudioOutputs(audio_devices))
-    {
-        for (auto audio_device : audio_devices)
-        {
-            if (audio_device.device_name.find(L"FxSound Audio Enhancer", 0) == 0)
-            {
-                device_id = audio_device.device_guid;
-                break;
-            }
-        }
-    }
 
     if (device_id.length() > 0 && device_id[0] == L'{' && device_id[device_id.length() - 1] == L'}')
     {
@@ -964,7 +922,7 @@ bool DfxInstall::IsWindows10()
     return false;
 }
 
-bool DfxInstall::EnableDFXDriver()
+bool DfxInstall::EnableDFXDriver(std::wstring& device_guid)
 {
     std::vector<AudioDevice> audio_devices;
     if (!EnumAudioOutputs(audio_devices))
@@ -976,6 +934,12 @@ bool DfxInstall::EnableDFXDriver()
     {
         if (audio_device.device_name.find(L"FxSound Audio Enhancer", 0) == 0)
         {
+            if (audio_device.device_guid.length() < 2 || audio_device.device_guid.front() != L'{' || audio_device.device_guid.back() != L'}')
+            {
+                return false;
+            }
+            device_guid = audio_device.device_guid;
+
             if (audio_device.state & DEVICE_STATE_DISABLED)
             {
                 HKEY h_reg_key;

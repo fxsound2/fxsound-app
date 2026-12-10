@@ -127,7 +127,7 @@ private:
 	bool FindDFXDriver(const std::wstring& version);
     bool IsWindows10();
 
-	bool EnableDFXDriver();
+	bool EnableDFXDriver(std::wstring& device_guid);
 	bool EnumAudioOutputs(std::vector<DfxInstall::AudioDevice>& audio_devices);
 	std::wstring GetAudioOutputName(IMMDevice* p_device);
 
