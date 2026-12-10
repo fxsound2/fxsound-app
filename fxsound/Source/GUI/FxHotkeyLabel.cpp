@@ -18,6 +18,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxHotkeyLabel.h"
 #include "FxController.h"
 #include "FxTheme.h"
+#include "FxAccessibility.h"
 
 namespace
 {
@@ -290,14 +291,14 @@ void FxHotkeyEditor::lookAndFeelChanged()
 
 void FxHotkeyEditor::announceKeyText()
 {
-	// Screen readers only echo the last key typed (e.g. "1"), so read out the whole new shortcut.
-	// Announcements need Windows 10 1709 or later; on Windows 7 this does nothing.
+	// Read out the whole new shortcut. setKeyText() sends no value change event while the field has the
+	// focus: screen readers would echo only the changed part of the text first (e.g. "capital O").
 	auto text = key_text_.trim();
 	while (text.contains("  "))
 	{
 		text = text.replace("  ", " ");
 	}
-	AccessibilityHandler::postAnnouncement(text, AccessibilityHandler::AnnouncementPriority::high);
+	FxAccessibility::announce(text);
 }
 
 void FxHotkeyEditor::setKeyText()
@@ -334,8 +335,12 @@ void FxHotkeyEditor::setKeyText()
 
 	setText(key_text_, NotificationType::dontSendNotification);
 
-	if (auto* handler = getAccessibilityHandler())
+	// While the field has the focus, a change comes from a key press here, and announceKeyText() reads it
+	if (!hasKeyboardFocus(false))
 	{
-		handler->notifyAccessibilityEvent(AccessibilityEvent::valueChanged);
+		if (auto* handler = getAccessibilityHandler())
+		{
+			handler->notifyAccessibilityEvent(AccessibilityEvent::valueChanged);
+		}
 	}
 }

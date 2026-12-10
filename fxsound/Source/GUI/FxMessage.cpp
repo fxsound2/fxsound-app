@@ -23,6 +23,8 @@ FxMessage::FxMessage(String message, const std::pair<String, String>& link) : me
 {
 	setContent(&message_content_);
 	setContentFocusFirst(true);
+	// Named after the message, which screen readers read when the window opens
+	setTitle(message);
 	centreWithSize(getWidth(), getHeight());
 	addToDesktop(ComponentPeer::windowAppearsOnTaskbar);
 	toFront(true);

@@ -35,7 +35,7 @@ FxOutputDeviceRow::FxOutputDeviceRow(FxOutputPreferenceListModel& model) : up_bu
     up_button_.setImages(up_image_.get(), up_selected_image_.get(), up_image_.get());
     up_button_.setWantsKeyboardFocus(true);
     up_button_.onClick = [this]() {
-        output_preference_list_model_.moveRowUp(row_index_);
+        moveRow(true);
         };
 
     down_button_.setMouseCursor(MouseCursor::PointingHandCursor);
@@ -43,7 +43,7 @@ FxOutputDeviceRow::FxOutputDeviceRow(FxOutputPreferenceListModel& model) : up_bu
     down_button_.setImages(down_image_.get(), down_selected_image_.get(), down_image_.get());
     down_button_.setWantsKeyboardFocus(true);
     down_button_.onClick = [this]() {
-        output_preference_list_model_.moveRowDown(row_index_);
+        moveRow(false);
         };
 
     remove_button_.setMouseCursor(MouseCursor::PointingHandCursor);
@@ -95,6 +95,39 @@ FxOutputDeviceRow::FxOutputDeviceRow(FxOutputPreferenceListModel& model) : up_bu
 
     row_index_ = -1;
     is_row_selected_ = false;
+}
+
+void FxOutputDeviceRow::moveRow(bool up)
+{
+    // This component stays at the same row index while the device moves to the next or previous row,
+    // so keyboard focus has to follow the device to its new row
+    auto had_focus = hasKeyboardFocus(true);
+    auto new_index = up ? row_index_ - 1 : row_index_ + 1;
+    Component::SafePointer<ListBox> list(findParentComponentOfClass<ListBox>());
+
+    if (up)
+        output_preference_list_model_.moveRowUp(row_index_);
+    else
+        output_preference_list_model_.moveRowDown(row_index_);
+
+    if (had_focus && list != nullptr)
+    {
+        if (auto* row = dynamic_cast<FxOutputDeviceRow*>(list->getComponentForRowNumber(new_index)))
+        {
+            row->focusMoveButton(up);
+        }
+    }
+}
+
+void FxOutputDeviceRow::focusMoveButton(bool up)
+{
+    auto& preferred = up ? up_button_ : down_button_;
+    auto& other = up ? down_button_ : up_button_;
+
+    if (preferred.isVisible())
+        preferred.grabKeyboardFocus();
+    else if (other.isVisible())
+        other.grabKeyboardFocus();
 }
 
 void FxOutputDeviceRow::updateAccessibleText()
@@ -366,6 +399,12 @@ FxOutputPreference::FxOutputPreference()
     output_preference_model_.onRowMoved = [this](int row_index) {
         output_preference_list_.updateContent();
         output_preference_list_.selectRow(row_index);
+
+        // The screen reader reads the device's row as the focus follows it, then its new position,
+        // e.g. "position 2 of 5"
+        FxAccessibility::announce(TRANS("position <n> of <count>").replace("<n>", String(row_index + 1))
+                                                                  .replace("<count>", String(output_preference_model_.getNumRows())),
+                                  false);
     };
 
     output_preference_model_.onSelectionChanged = [this](int row_index) {

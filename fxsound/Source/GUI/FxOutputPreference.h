@@ -32,6 +32,9 @@ public:
     explicit FxOutputDeviceRow(FxOutputPreferenceListModel& model);
     void update(int index, bool is_row_selected, const DeviceConfig& device_config);
 
+    // Gives keyboard focus to the Move up (or Move down) button, or the other one when hidden
+    void focusMoveButton(bool up);
+
 private:
     static constexpr int BUTTON_WIDTH = 18;
     static constexpr int MARGIN = 5;
@@ -39,7 +42,15 @@ private:
 
     void paint(Graphics& g) override;
     void focusOfChildComponentChanged(FocusChangeType cause) override;
+
+    // The list's row element already names the device. Without this, the row component is an extra
+    // empty element in the row, which Narrator reads as the row's content (only "row 2 of 5" is heard).
+    std::unique_ptr<AccessibilityHandler> createAccessibilityHandler() override
+    {
+        return createIgnoredAccessibilityHandler(*this);
+    }
     void updateAccessibleText();
+    void moveRow(bool up);
     
     FxOutputPreferenceListModel& output_preference_list_model_;
     

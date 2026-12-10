@@ -79,6 +79,18 @@ protected:
 		bool keyPressed(const KeyPress& key) override;
 	};
 
+	// JUCE buttons click with Enter only. Windows buttons, check boxes and toggles also click with Space.
+	// The click comes when Space is released, once, however long the key is held.
+	class SpaceClicksButton : public KeyListener
+	{
+	public:
+		bool keyPressed(const KeyPress& key, Component* window) override;
+		bool keyStateChanged(bool is_key_down, Component* window) override;
+
+	private:
+		Component::SafePointer<Button> pressed_button_;
+	};
+
 	class TitleBar : public Component, private Button::Listener
 	{
 	public:
@@ -118,6 +130,7 @@ protected:
 
 	Component* content_;
 	TitleBar title_bar_;
+	SpaceClicksButton space_clicks_button_;
 	bool content_focus_first_;
     
     bool draw_shadow_;

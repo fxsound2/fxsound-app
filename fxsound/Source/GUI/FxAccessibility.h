@@ -20,17 +20,25 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <JuceHeader.h>
 
-// Screen reader helpers shared by the FxSound dialogs. Header only, and limited to APIs that
-// exist in both JUCE 6.1.6 (x86, Windows 7) and JUCE 9.x.
+// Screen reader helpers shared by the FxSound dialogs, limited to APIs that exist in both
+// JUCE 6.1.6 (x86, Windows 7) and JUCE 9.x.
 namespace FxAccessibility
 {
+    // Has the screen reader speak a status message, e.g. a change that does not move the focus.
+    // On Windows, JUCE's AccessibilityHandler::postAnnouncement speaks with a separate SAPI voice
+    // that talks over Narrator. This raises a UI Automation notification instead, which the screen
+    // reader speaks in its own voice and queue. interrupt: speak now and drop older notifications,
+    // instead of waiting for the screen reader to finish what it is reading.
+    void announce(const String& text, bool interrupt = true);
+
     // A ListBox keeps keyboard focus on itself and only reports a selection change on the list,
     // which Narrator does not read. Moving the accessibility focus to the selected row's element
     // makes screen readers announce the row's name (ListBoxModel::getNameForRow) as the user
     // moves through the list with the arrow keys. Keyboard focus stays on the ListBox.
     inline void focusListRow(ListBox& list, int row)
     {
-        if (row < 0 || !list.hasKeyboardFocus(true))
+        // Only when the list itself has keyboard focus, not a control inside one of its rows
+        if (row < 0 || !list.hasKeyboardFocus(false))
             return;
 
         auto* viewport = list.getViewport();
