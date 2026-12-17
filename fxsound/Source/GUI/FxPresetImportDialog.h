@@ -50,7 +50,7 @@ private:
         void focusFileList();
 
     private:
-        // Tabbing into the folder list puts the focus on a folder, as in a Windows list
+        // Tabbing into the folder list puts the screen reader's focus on a folder, without selecting it
         void globalFocusChanged(Component* focused) override;
 
         static constexpr int WIDTH = 400;

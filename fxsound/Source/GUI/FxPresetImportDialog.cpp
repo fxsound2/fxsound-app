@@ -318,14 +318,14 @@ void FxPresetImportDialog::PresetImportComponent::globalFocusChanged(Component* 
         || list->getListBoxModel()->getNumRows() == 0)
         return;
 
-    // The list itself got the focus (the dialog opened, or Tab): move the focus to the selected folder, or
-    // select the first folder, so the user sees and hears where they are. Selecting it moves the focus to it
-    // (selectionChanged).
-    auto row = list->getLastRowSelected();
-    if (row < 0)
-        list->selectRow(0);
-    else
-        FxAccessibility::focusListRowAsync(*list, row);
+    // The list itself got the focus (the dialog opened, or Tab): move the screen reader's focus to the selected
+    // folder, or to the first folder, so the user hears where they are. Don't select the first folder: JUCE would
+    // put its name in the folder box, and Import would then search that subfolder instead of the folder shown.
+    // The first Down arrow selects it. The row may have been scrolled out of view (mouse wheel), leaving it no
+    // component to focus: scroll it back first.
+    auto row = jmax(0, list->getLastRowSelected());
+    list->scrollToEnsureRowIsOnscreen(row);
+    FxAccessibility::focusListRowAsync(*list, row);
 }
 
 void FxPresetImportDialog::PresetImportComponent::resized()
