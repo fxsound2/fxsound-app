@@ -23,6 +23,9 @@ FxPowerButton::FxPowerButton(const String &button_name) : DrawableButton(button_
 {
 	power_state_ = false;
 
+	// Expose the button as a toggle button so screen readers announce its on/off state
+	setToggleable(true);
+
 	power_on_image_ = Drawable::createFromImageData(FXIMAGE(PowerOnButton), FXIMAGESIZE(PowerOnButton));
 	power_off_image_ = Drawable::createFromImageData(FXIMAGE(PowerOffButton), FXIMAGESIZE(PowerOffButton));
 }
@@ -50,7 +53,8 @@ void FxPowerButton::paint(Graphics& g)
 
 bool FxPowerButton::keyPressed(const KeyPress& key)
 {
-	if (isEnabled() && key.isKeyCode(KeyPress::spaceKey))
+	// Windows buttons activate with both Space and Enter
+	if (isEnabled() && (key.isKeyCode(KeyPress::spaceKey) || key.isKeyCode(KeyPress::returnKey)))
 	{
 		triggerClick();
 		return true;
@@ -74,6 +78,7 @@ bool FxPowerButton::getPowerState()
 void FxPowerButton::setPowerState(bool power_state)
 {
 	power_state_ = power_state;
+	setToggleState(power_state, NotificationType::dontSendNotification);
 	repaint();
 }
 

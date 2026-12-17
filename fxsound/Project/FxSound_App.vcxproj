@@ -426,6 +426,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\Source\GUI\FxAccessibility.cpp" />
     <ClCompile Include="..\Source\GUI\FxDrawable.cpp" />
     <ClCompile Include="..\Source\GUI\FxAudioControls.cpp" />
     <ClCompile Include="..\Source\GUI\FxOutputPreference.cpp" />
@@ -563,6 +564,9 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_core\memory\juce_AllocationHooks.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_core\memory\juce_HeapBlock_test.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_core\memory\juce_MemoryBlock.cpp">
@@ -980,6 +984,9 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_LunaSvgFontReplacement.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_LunaSvgLimits.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_Ranges.cpp">
@@ -2785,6 +2792,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
     <ClCompile Include="..\JuceLibraryCode\include_juce_opengl.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\Source\GUI\FxAccessibility.h" />
     <ClInclude Include="..\Source\GUI\FxDrawable.h" />
     <ClInclude Include="..\Source\GUI\FxAudioControls.h" />
     <ClInclude Include="..\Source\GUI\FxOutputPreference.h" />
@@ -3046,6 +3054,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\ /y
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\contexts\juce_LowLevelGraphicsSoftwareRenderer.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\contexts\juce_ScopedBlendContext.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_JustifiedText.h" />
+    <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_LunaSvgLimits.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_Ranges.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_ShapedText.h" />
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_SimpleShapedText.h" />

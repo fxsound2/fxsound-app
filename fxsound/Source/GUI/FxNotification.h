@@ -57,6 +57,7 @@ private:
 
 	int line_count_;
 	int link_line_;
+	String announcement_;
 
 	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FxNotification)
 };

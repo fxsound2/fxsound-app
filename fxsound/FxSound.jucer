@@ -19,6 +19,7 @@
       <FILE id="vEEphR" name="dropdown_arrow_white.svg" compile="0" resource="1"
             file="Images/dropdown_arrow_white.svg"/>
       <FILE id="TsoVWk" name="remove.svg" compile="0" resource="1" file="Images/remove.svg"/>
+      <FILE id="fxRmHv" name="remove_hover.svg" compile="0" resource="1" file="Images/remove_hover.svg"/>
       <FILE id="CqCQSL" name="restore_defaults.svg" compile="0" resource="1"
             file="Images/restore_defaults.svg"/>
       <FILE id="RZGo6W" name="restore_defaults_black.svg" compile="0" resource="1"
@@ -127,6 +128,10 @@
     <GROUP id="{D719274A-0BE1-FA67-529B-B012A702512B}" name="Source">
       <GROUP id="{7D838BF2-5642-7BE7-DF78-745226F70630}" name="GUI">
         <GROUP id="{59F271E4-F186-3EBD-DA7B-97C454130F71}" name="Components">
+          <FILE id="fxA11y" name="FxAccessibility.cpp" compile="1" resource="0"
+                file="Source/GUI/FxAccessibility.cpp"/>
+          <FILE id="oEI6sC" name="FxAccessibility.h" compile="0" resource="0"
+                file="Source/GUI/FxAccessibility.h"/>
           <FILE id="dXYFRf" name="FxDrawable.cpp" compile="1" resource="0" file="Source/GUI/FxDrawable.cpp"/>
           <FILE id="UYDmE7" name="FxDrawable.h" compile="0" resource="0" file="Source/GUI/FxDrawable.h"/>
           <FILE id="N6P93n" name="FxAudioControls.cpp" compile="1" resource="0"

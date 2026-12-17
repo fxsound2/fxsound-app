@@ -20,7 +20,7 @@
 
 // [END_USER_CODE_SECTION]
 
-#define JUCE_PROJUCER_VERSION 0x90006
+#define JUCE_PROJUCER_VERSION 0x90007
 
 //==============================================================================
 #define JUCE_MODULE_AVAILABLE_juce_core                 1

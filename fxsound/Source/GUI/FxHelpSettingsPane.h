@@ -40,10 +40,42 @@ private:
 
 	void setText() override;
 
+	// Static text that can take keyboard focus and whose accessible name is its title, not its
+	// text, so screen readers can reach it with Tab and read it with its heading.
+	class FocusableText : public Label
+	{
+	public:
+		FocusableText() { setWantsKeyboardFocus(true); }
+
+		std::unique_ptr<AccessibilityHandler> createAccessibilityHandler() override
+		{
+			return std::make_unique<AccessibilityHandler>(*this, AccessibilityRole::staticText);
+		}
+	};
+
+	// A titled section. Screen readers see it as a group named after the section heading and
+	// announce that name when focus moves into it, e.g. "Support, group, Help center, link".
+	class Section : public Component
+	{
+	public:
+		Section()
+		{
+			setFocusContainerType(FocusContainerType::focusContainer);
+			setInterceptsMouseClicks(false, true);
+		}
+
+		std::unique_ptr<AccessibilityHandler> createAccessibilityHandler() override
+		{
+			return std::make_unique<AccessibilityHandler>(*this, AccessibilityRole::group);
+		}
+	};
+
+	Section support_section_;
+	Section maintenance_section_;
 	Label version_title_;
 	Label support_title_;
 	Label maintenance_title_;
-	Label version_text_;
+	FocusableText version_text_;
 	FxHyperlink changelog_link_;
 	FxHyperlink quicktour_link_;
 	FxHyperlink submitlogs_link_;

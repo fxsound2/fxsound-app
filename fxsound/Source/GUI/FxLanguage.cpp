@@ -141,6 +141,7 @@ FxLanguage::FxLanguage()
 {
     language_box_.setJustificationType(Justification::centredLeft);
     language_box_.setMouseCursor(MouseCursor::PointingHandCursor);
+    language_box_.setTitle(TRANS("Language"));
 
     setSize(WIDTH, HEIGHT);
     language_box_.setSize(WIDTH, HEIGHT);
@@ -182,6 +183,8 @@ void FxLanguage::resized()
 
 void FxLanguage::lookAndFeelChanged()
 {
+    language_box_.setTitle(TRANS("Language"));
+
     Component::SafePointer<ComboBox> combo_box(&language_box_);
     MessageManager::callAsync([combo_box]() {
         if (combo_box != nullptr)

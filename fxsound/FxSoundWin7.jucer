@@ -14,6 +14,8 @@
             file="Fonts/Gilroy-Semibold.ttf"/>
     </GROUP>
     <GROUP id="{1003D6EA-45C1-E8E4-DFD9-451D205D2F09}" name="Images">
+      <FILE id="GGWZ7Q" name="remove_hover.svg" compile="0" resource="1"
+            file="Images/remove_hover.svg"/>
       <FILE id="oXbb2f" name="dropdown_arrow_black.svg" compile="0" resource="1"
             file="Images/dropdown_arrow_black.svg"/>
       <FILE id="qNawI2" name="dropdown_arrow_white.svg" compile="0" resource="1"
@@ -127,6 +129,10 @@
     <GROUP id="{D719274A-0BE1-FA67-529B-B012A702512B}" name="Source">
       <GROUP id="{7D838BF2-5642-7BE7-DF78-745226F70630}" name="GUI">
         <GROUP id="{59F271E4-F186-3EBD-DA7B-97C454130F71}" name="Components">
+          <FILE id="WRPSJ9" name="FxAccessibility.cpp" compile="1" resource="0"
+                file="Source/GUI/FxAccessibility.cpp"/>
+          <FILE id="DrpmOZ" name="FxAccessibility.h" compile="0" resource="0"
+                file="Source/GUI/FxAccessibility.h"/>
           <FILE id="pJne9q" name="FxDrawable.cpp" compile="1" resource="0" file="Source/GUI/FxDrawable.cpp"/>
           <FILE id="jwxS77" name="FxDrawable.h" compile="0" resource="0" file="Source/GUI/FxDrawable.h"/>
           <FILE id="N6P93n" name="FxAudioControls.cpp" compile="1" resource="0"

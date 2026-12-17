@@ -18,6 +18,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <JuceHeader.h>
 #include "FxAudioSettingsPane.h"
+#include "FxAccessibility.h"
 #include "FxController.h"
 #include "FxModel.h"
 #include "FxTheme.h"
@@ -28,13 +29,10 @@ FxAudioSettingsPane::FxAudioSettingsPane() :
 	prioritize_new_output_toggle_(TRANS("Prioritize new output devices")),
 	reset_presets_button_(TRANS("Reset presets to factory defaults"))
 {
-	setFocusContainerType(FocusContainerType::keyboardFocusContainer);
-
 	output_preference_title_.setColour(Label::ColourIds::textColourId, getLookAndFeel().findColour(TextButton::textColourOnId));
 	output_preference_title_.setJustificationType(Justification::centredLeft);
 
 	output_preference_.setMouseCursor(MouseCursor::PointingHandCursor);
-	output_preference_.setWantsKeyboardFocus(true);
 	output_preference_.setEnabled(true);
 
 	prioritize_new_output_toggle_.setMouseCursor(MouseCursor::PointingHandCursor);
@@ -91,6 +89,8 @@ void FxAudioSettingsPane::resized()
 
     y = output_preference_.getBottom() + 10;
     prioritize_new_output_toggle_.setBounds(X_MARGIN, y, width, TOGGLE_BUTTON_HEIGHT);
+	// The focus ring follows a control's bounds: fit the check box to its (translated) text
+	FxAccessibility::fitWidthToText(prioritize_new_output_toggle_);
 
 	auto group_x = static_cast<float>(output_preference_title_.getX() - GROUP_MARGIN);
 	auto group_y = static_cast<float>(output_preference_title_.getY() - GROUP_MARGIN);
@@ -117,6 +117,7 @@ void FxAudioSettingsPane::setText()
 		output_preference_title_.setFont(theme->getNormalFont().withHeight(15.0f));
 	}
 	output_preference_title_.setText(TRANS("Output Device Preference"), NotificationType::dontSendNotification);
+	output_preference_.setListTitle(TRANS("Output Device Preference"));
 
 	prioritize_new_output_toggle_.setButtonText(TRANS("Prioritize new output devices"));
 

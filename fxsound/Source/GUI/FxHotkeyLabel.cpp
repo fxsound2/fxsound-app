@@ -18,9 +18,45 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxHotkeyLabel.h"
 #include "FxController.h"
 #include "FxTheme.h"
+#include "FxAccessibility.h"
+
+namespace
+{
+	// Exposes the hotkey editor as an edit field named after its hotkey, whose read-only value is the
+	// current key combination. Label's own handler would use the key text as the name.
+	class FxHotkeyEditorAccessibilityHandler : public AccessibilityHandler
+	{
+	public:
+		explicit FxHotkeyEditorAccessibilityHandler(Label& editor)
+			: AccessibilityHandler(editor, AccessibilityRole::editableText, AccessibilityActions(),
+								   AccessibilityHandler::Interfaces(std::make_unique<ValueInterface>(editor))),
+			  editor_(editor)
+		{
+		}
+
+		String getHelp() const override { return editor_.getTooltip(); }
+
+	private:
+		class ValueInterface : public AccessibilityTextValueInterface
+		{
+		public:
+			explicit ValueInterface(Label& editor) : editor_(editor) {}
+
+			bool isReadOnly() const override { return true; }
+			String getCurrentValueAsString() const override { return editor_.getText().trim(); }
+			void setValueAsString(const String&) override {}
+
+		private:
+			Label& editor_;
+		};
+
+		Label& editor_;
+	};
+}
 
 FxHotkeyLabel::FxHotkeyLabel(const String& name, const String& command) : name_(name), hotkey_editor_(command)
 {
+	hotkey_editor_.setHotkeyName(name);
 	auto& theme = dynamic_cast<FxTheme&>(getLookAndFeel());
 
 	label_.setJustificationType(Justification::topLeft);
@@ -61,6 +97,8 @@ FxHotkeyEditor::FxHotkeyEditor(const String& command)
 
 	setWantsKeyboardFocus(true);
 	setMouseClickGrabsKeyboardFocus(true);
+	// Shows its focus with its own border (paint), not a second ring around it
+	FxAccessibility::FocusRing::setDrawsOwnFocus(*this);
 
 	auto& theme = dynamic_cast<FxTheme&>(getLookAndFeel());
 	setFont(theme.getSmallFont().withHeight(12.5f));
@@ -73,6 +111,22 @@ FxHotkeyEditor::FxHotkeyEditor(const String& command)
 	setBounds(0, 0, HOTKEY_EDITOR_WIDTH, HOTKEY_EDITOR_HEIGHT);
 }
 
+void FxHotkeyEditor::setHotkeyName(const String& name)
+{
+	hotkey_name_ = name;
+	updateAccessibleText();
+}
+
+std::unique_ptr<AccessibilityHandler> FxHotkeyEditor::createAccessibilityHandler()
+{
+	return std::make_unique<FxHotkeyEditorAccessibilityHandler>(*this);
+}
+
+void FxHotkeyEditor::updateAccessibleText()
+{
+	setTitle(TRANS(hotkey_name_));
+}
+
 bool FxHotkeyEditor::keyPressed(const KeyPress& key)
 {
 	if (key.getKeyCode() == KeyPress::deleteKey)
@@ -81,6 +135,7 @@ bool FxHotkeyEditor::keyPressed(const KeyPress& key)
 		vk_ = 0;
 		FxController::getInstance().setHotkey(command_, 0, 0);
 		setKeyText();
+		announceKeyText();
 		return true;
 	}
 
@@ -163,6 +218,7 @@ bool FxHotkeyEditor::keyPressed(const KeyPress& key)
 		}
 
 		setKeyText();
+		announceKeyText();
 
 		return true;
 	}
@@ -188,16 +244,12 @@ void FxHotkeyEditor::paint(juce::Graphics& g)
 
 	juce::Rectangle<int> bounds = getLocalBounds();
 
-	int borderThickness;
-	Colour textColour;
-	if (hasKeyboardFocus(false))
-	{
-		borderThickness = 2;
-	}
-	else
-	{
-		borderThickness = 1;
-	}
+	// Focused (it is being edited, by keyboard or mouse): the border in the HotkeyBox focus style (FxTheme), in
+	// place of the 1 pixel border. The corners are the style's in both states.
+	auto focused = hasKeyboardFocus(false) && isEnabled();
+	const auto& style = FxTheme::getFocusStyle(FxTheme::FocusKind::HotkeyBox);
+	auto borderThickness = focused ? style.thickness : 1.0f;
+	auto borderColour = focused ? FxTheme::getFocusColour(FxTheme::FocusKind::HotkeyBox) : getLookAndFeel().findColour(TextEditor::textColourId);
 
 	auto& theme = dynamic_cast<FxTheme&>(getLookAndFeel());
 	if (isEnabled())
@@ -213,12 +265,11 @@ void FxHotkeyEditor::paint(juce::Graphics& g)
 	}
 	else
 	{
-		borderThickness = 1;
 		setColour(Label::textColourId, theme.findColour(TextEditor::textColourId));
 	}
 
-	g.setColour(getLookAndFeel().findColour(TextEditor::textColourId));
-	g.drawRoundedRectangle(bounds.reduced(borderThickness, borderThickness).toFloat(), 5.0f, static_cast<float>(borderThickness));
+	g.setColour(borderColour);
+	g.drawRoundedRectangle(bounds.toFloat().reduced(borderThickness), style.corner_radius, borderThickness);
 }
 
 void FxHotkeyEditor::lookAndFeelChanged()
@@ -231,7 +282,20 @@ void FxHotkeyEditor::lookAndFeelChanged()
 	}
 
 	setTooltip(TRANS("Press Ctrl + Alt/Shift + 0-9/A-Z to change the hotkey"));
+	updateAccessibleText();
 	setKeyText();   // re-translates "Not configured" / Ctrl / Alt / Shift
+}
+
+void FxHotkeyEditor::announceKeyText()
+{
+	// Read out the whole new shortcut. setKeyText() sends no value change event while the field has the
+	// focus: screen readers would echo only the changed part of the text first (e.g. "capital O").
+	auto text = key_text_.trim();
+	while (text.contains("  "))
+	{
+		text = text.replace("  ", " ");
+	}
+	FxAccessibility::announce(text);
 }
 
 void FxHotkeyEditor::setKeyText()
@@ -267,4 +331,13 @@ void FxHotkeyEditor::setKeyText()
 	}
 
 	setText(key_text_, NotificationType::dontSendNotification);
+
+	// While the field has the focus, a change comes from a key press here, and announceKeyText() reads it
+	if (!hasKeyboardFocus(false))
+	{
+		if (auto* handler = getAccessibilityHandler())
+		{
+			handler->notifyAccessibilityEvent(AccessibilityEvent::valueChanged);
+		}
+	}
 }

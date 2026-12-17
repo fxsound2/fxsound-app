@@ -2897,6 +2897,17 @@ static const unsigned char temp_binary_data_5[] =
 
 const char* remove_svg = (const char*) temp_binary_data_5;
 
+//================== remove_hover.svg ==================
+static const unsigned char temp_binary_data_103[] =
+"<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
+"    <g fill-rule=\"evenodd\" stroke-width=\"1\">\r\n"
+"        <circle cx=\"8\" cy=\"8\" r=\"7.5\" fill=\"#D51535\" stroke=\"#D51535\"/>\r\n"
+"        <line x1=\"4\" y1=\"8\" x2=\"12\" y2=\"8\" stroke=\"#000000\"/>\r\n"
+"    </g>\r\n"
+"</svg>\r\n";
+
+const char* remove_hover_svg = (const char*) temp_binary_data_103;
+
 //================== restore_defaults.svg ==================
 static const unsigned char temp_binary_data_6[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
@@ -4528,7 +4539,23 @@ static const unsigned char temp_binary_data_72[] =
 120,83,111,117,110,100,32,216,165,217,132,217,137,32,216,165,216,185,216,167,216,175,216,169,32,216,167,217,132,216,170,216,180,216,186,217,138,217,132,32,217,132,216,170,216,183,216,168,217,138,217,130,32,217,135,216,176,216,167,32,216,167,217,132,216,
 170,216,186,217,138,217,138,216,177,46,32,217,135,217,132,32,216,170,216,177,217,138,216,175,32,216,165,216,185,216,167,216,175,216,169,32,216,167,217,132,216,170,216,180,216,186,217,138,217,132,32,216,167,217,132,216,162,217,134,216,159,34,13,10,34,
 82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,216,165,216,185,216,167,216,175,216,169,32,216,167,217,132,216,170,216,180,216,186,217,138,217,132,32,216,167,217,132,216,162,217,134,34,13,10,34,76,97,116,101,114,34,32,61,32,34,217,132,216,167,
-216,173,217,130,217,139,216,167,34,0,0 };
+216,173,217,130,217,139,216,167,34,13,10,34,67,108,111,115,101,34,32,61,32,34,216,165,216,186,217,132,216,167,217,130,34,13,10,34,77,101,110,117,34,32,61,32,34,216,167,217,132,217,130,216,167,216,166,217,133,216,169,34,13,10,34,77,105,110,105,109,105,
+122,101,34,32,61,32,34,216,170,216,181,216,186,217,138,216,177,34,13,10,34,80,111,119,101,114,34,32,61,32,34,216,167,217,132,216,170,216,180,216,186,217,138,217,132,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,
+119,34,32,61,32,34,216,167,217,132,216,170,216,168,216,175,217,138,217,132,32,216,165,217,132,217,137,32,216,167,217,132,216,185,216,177,216,182,32,216,167,217,132,217,133,216,182,216,186,217,136,216,183,34,13,10,34,83,119,105,116,99,104,32,116,111,32,
+102,117,108,108,32,118,105,101,119,34,32,61,32,34,216,167,217,132,216,170,216,168,216,175,217,138,217,132,32,216,165,217,132,217,137,32,216,167,217,132,216,185,216,177,216,182,32,216,167,217,132,217,131,216,167,217,133,217,132,34,13,10,34,80,114,101,
+115,101,116,34,32,61,32,34,216,167,217,132,216,165,216,185,216,175,216,167,216,175,32,216,167,217,132,217,133,216,179,216,168,217,130,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,216,172,217,135,216,167,216,178,32,216,
+167,217,132,216,170,216,180,216,186,217,138,217,132,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,216,167,217,132,217,133,216,172,217,132,216,175,216,167,216,170,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,
+216,167,217,132,217,133,216,172,217,132,216,175,32,216,167,217,132,216,173,216,167,217,132,217,138,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,216,167,217,132,217,133,216,172,217,132,216,175,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,
+32,102,111,108,100,101,114,34,32,61,32,34,216,167,217,132,216,167,217,134,216,170,217,130,216,167,217,132,32,216,165,217,132,217,137,32,216,167,217,132,217,133,216,172,217,132,216,175,32,216,167,217,132,216,163,216,181,217,132,34,13,10,34,77,111,118,
+101,32,117,112,34,32,61,32,34,217,134,217,130,217,132,32,217,132,216,163,216,185,217,132,217,137,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,217,134,217,130,217,132,32,217,132,216,163,216,179,217,129,217,132,34,13,10,34,82,101,109,111,
+118,101,34,32,61,32,34,216,165,216,178,216,167,217,132,216,169,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,216,167,217,132,216,165,216,185,216,175,216,167,216,175,32,216,167,217,132,217,133,216,179,
+216,168,217,130,32,217,132,217,128,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,217,131,216,179,216,168,32,216,167,217,132,217,134,216,183,216,167,217,130,32,60,110,62,34,13,10,34,66,97,110,100,
+32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,216,170,216,177,216,175,216,175,32,216,167,217,132,217,134,216,183,216,167,217,130,32,60,110,62,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,216,167,217,132,217,136,216,179,216,183,
+34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,216,165,216,184,217,135,216,167,216,177,32,216,167,217,132,217,133,216,185,216,167,216,175,217,132,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,
+216,165,216,184,217,135,216,167,216,177,32,216,167,217,132,217,133,216,164,216,171,216,177,216,167,216,170,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,217,133,216,173,216,175,216,175,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,
+34,32,61,32,34,216,186,217,138,216,177,32,217,133,216,173,216,175,216,175,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,216,167,217,132,217,133,217,136,216,182,216,185,32,60,110,62,32,217,
+133,217,134,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,217,138,217,136,216,172,216,175,32,216,165,
+216,185,216,175,216,167,216,175,32,217,133,216,179,216,168,217,130,32,216,168,217,135,216,176,216,167,32,216,167,217,132,216,167,216,179,217,133,32,216,168,216,167,217,132,217,129,216,185,217,132,34,13,10,0,0 };
 
 const char* FxSound_ar_txt = (const char*) temp_binary_data_72;
 
@@ -4609,7 +4636,7 @@ static const unsigned char temp_binary_data_73[] =
 "\"Preset files not found in the selected folder.\" = \"Profili nisu prona\xc4\x91""eni u odabranom folderu.\"\r\n"
 "\"Settings\" = \"Pode\xc5\xa1""avanja\"\r\n"
 "\"Donate\" = \"Donacija\"\r\n"
-"\"General\" = \"Op\xc5\xa1te Opcije\"\r\n"
+"\"General\" = \"Op\xc5\xa1te\"\r\n"
 "\"Help\" = \"Pomo\xc4\x87\"\r\n"
 "\"General Preferences\" = \"Op\xc5\xa1ta Pode\xc5\xa1""avanja\"\r\n"
 "\"Launch on system startup\" = \"Pokreni zajedno sa sistemom\"\r\n"
@@ -4694,7 +4721,32 @@ static const unsigned char temp_binary_data_73[] =
 "\"Use hardware-accelerated graphics\" = \"Koristi hardverski ubrzanu grafiku\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound se mora ponovo pokrenuti da bi se primijenila ova promjena. Ponovo pokrenuti sada?\"\r\n"
 "\"Restart now\" = \"Ponovo pokreni sada\"\r\n"
-"\"Later\" = \"Kasnije\"";
+"\"Later\" = \"Kasnije\"\r\n"
+"\"Close\" = \"Zatvori\"\r\n"
+"\"Menu\" = \"Meni\"\r\n"
+"\"Minimize\" = \"Minimiziraj\"\r\n"
+"\"Power\" = \"Napajanje\"\r\n"
+"\"Switch to compact view\" = \"Prebaci na kompaktni prikaz\"\r\n"
+"\"Switch to full view\" = \"Prebaci na puni prikaz\"\r\n"
+"\"Preset\" = \"Unaprijed postavljena postavka\"\r\n"
+"\"Playback device\" = \"Ure\xc4\x91""aj za reprodukciju\"\r\n"
+"\"Folders\" = \"Folderi\"\r\n"
+"\"Current folder\" = \"Trenutni folder\"\r\n"
+"\"Folder\" = \"Folder\"\r\n"
+"\"Go to parent folder\" = \"Idi u nadre\xc4\x91""eni folder\"\r\n"
+"\"Move up\" = \"Pomjeri gore\"\r\n"
+"\"Move down\" = \"Pomjeri dolje\"\r\n"
+"\"Remove\" = \"Ukloni\"\r\n"
+"\"Preset for <device>\" = \"Unaprijed postavljena postavka za <device>\"\r\n"
+"\"Band <n> gain\" = \"Poja\xc4\x8d""anje opsega <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvencija opsega <n>\"\r\n"
+"\"Center\" = \"Sredina\"\r\n"
+"\"Show equalizer\" = \"Prika\xc5\xbei ekvilajzer\"\r\n"
+"\"Show effects\" = \"Prika\xc5\xbei efekte\"\r\n"
+"\"Selected\" = \"Odabrano\"\r\n"
+"\"Not selected\" = \"Nije odabrano\"\r\n"
+"\"position <n> of <count>\" = \"pozicija <n> od <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Unaprijed postavljena postavka s ovim imenom ve\xc4\x87 postoji\"\r\n";
 
 const char* FxSound_ba_txt = (const char*) temp_binary_data_73;
 
@@ -4957,7 +5009,25 @@ static const unsigned char temp_binary_data_74[] =
 119,63,34,32,61,32,34,70,120,83,111,117,110,100,32,209,130,209,128,209,143,208,177,208,178,208,176,32,208,180,208,176,32,209,129,208,181,32,209,128,208,181,209,129,209,130,208,176,209,128,209,130,208,184,209,128,208,176,44,32,208,183,208,176,32,208,180,
 208,176,32,209,129,208,181,32,208,191,209,128,208,184,208,187,208,190,208,182,208,184,32,209,130,208,176,208,183,208,184,32,208,191,209,128,208,190,208,188,209,143,208,189,208,176,46,32,208,160,208,181,209,129,209,130,208,176,209,128,209,130,208,184,
 209,128,208,176,208,189,208,181,32,209,129,208,181,208,179,208,176,63,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,208,160,208,181,209,129,209,130,208,176,209,128,209,130,208,184,209,128,208,176,208,189,208,181,32,209,129,208,181,
-208,179,208,176,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,208,190,45,208,186,209,138,209,129,208,189,208,190,34,13,10,0,0 };
+208,179,208,176,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,208,190,45,208,186,209,138,209,129,208,189,208,190,34,13,10,34,67,108,111,115,101,34,32,61,32,34,208,151,208,176,209,130,208,178,208,190,209,128,208,184,34,13,10,34,77,101,110,117,34,
+32,61,32,34,208,156,208,181,208,189,209,142,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,208,156,208,184,208,189,208,184,208,188,208,184,208,183,208,184,209,128,208,176,208,185,34,13,10,34,80,111,119,101,114,34,32,61,32,34,208,151,208,176,
+209,133,209,128,208,176,208,189,208,178,208,176,208,189,208,181,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,208,159,209,128,208,181,208,178,208,186,208,187,209,142,209,135,208,184,32,208,
+186,209,138,208,188,32,208,186,208,190,208,188,208,191,208,176,208,186,209,130,208,181,208,189,32,208,184,208,183,208,179,208,187,208,181,208,180,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,208,159,
+209,128,208,181,208,178,208,186,208,187,209,142,209,135,208,184,32,208,186,209,138,208,188,32,208,191,209,138,208,187,208,181,208,189,32,208,184,208,183,208,179,208,187,208,181,208,180,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,208,159,209,128,
+208,181,209,129,208,181,209,130,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,208,163,209,129,209,130,209,128,208,190,208,185,209,129,209,130,208,178,208,190,32,208,183,208,176,32,208,178,209,138,208,183,208,191,209,
+128,208,190,208,184,208,183,208,178,208,181,208,182,208,180,208,176,208,189,208,181,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,208,159,208,176,208,191,208,186,208,184,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,
+61,32,34,208,162,208,181,208,186,209,131,209,137,208,176,32,208,191,208,176,208,191,208,186,208,176,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,208,159,208,176,208,191,208,186,208,176,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,
+111,108,100,101,114,34,32,61,32,34,208,158,209,130,208,184,208,180,208,184,32,208,178,32,209,128,208,190,208,180,208,184,209,130,208,181,208,187,209,129,208,186,208,176,209,130,208,176,32,208,191,208,176,208,191,208,186,208,176,34,13,10,34,77,111,118,
+101,32,117,112,34,32,61,32,34,208,159,209,128,208,181,208,188,208,181,209,129,209,130,208,184,32,208,189,208,176,208,179,208,190,209,128,208,181,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,208,159,209,128,208,181,208,188,208,181,209,
+129,209,130,208,184,32,208,189,208,176,208,180,208,190,208,187,209,131,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,208,159,209,128,208,181,208,188,208,176,209,133,208,189,208,184,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,
+105,99,101,62,34,32,61,32,34,208,159,209,128,208,181,209,129,208,181,209,130,32,208,183,208,176,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,208,163,209,129,208,184,208,187,208,178,208,176,208,
+189,208,181,32,208,189,208,176,32,208,187,208,181,208,189,209,130,208,176,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,208,167,208,181,209,129,209,130,208,190,209,130,208,176,32,208,189,208,
+176,32,208,187,208,181,208,189,209,130,208,176,32,60,110,62,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,208,166,208,181,208,189,209,130,209,138,209,128,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,208,159,208,
+190,208,186,208,176,208,182,208,184,32,208,181,208,186,208,178,208,176,208,187,208,176,208,185,208,183,208,181,209,128,208,176,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,208,159,208,190,208,186,208,176,208,182,208,184,32,
+208,181,209,132,208,181,208,186,209,130,208,184,209,130,208,181,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,208,152,208,183,208,177,209,128,208,176,208,189,208,190,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,208,
+157,208,181,32,208,181,32,208,184,208,183,208,177,209,128,208,176,208,189,208,190,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,208,191,208,190,208,183,208,184,209,134,208,184,209,143,32,
+60,110,62,32,208,190,209,130,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,208,146,208,181,209,135,
+208,181,32,209,129,209,138,209,137,208,181,209,129,209,130,208,178,209,131,208,178,208,176,32,208,191,209,128,208,181,209,129,208,181,209,130,32,209,129,32,209,130,208,190,208,178,208,176,32,208,184,208,188,208,181,34,13,10,0,0 };
 
 const char* FxSound_bg_txt = (const char*) temp_binary_data_74;
 
@@ -5130,7 +5200,32 @@ static const unsigned char temp_binary_data_75[] =
 "\"Use hardware-accelerated graphics\" = \"Pou\xc5\xbe\xc3\xadt hardwarovou akceleraci grafiky\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound se mus\xc3\xad restartovat, aby se zm\xc4\x9bna projevila. Restartovat nyn\xc3\xad?\"\r\n"
 "\"Restart now\" = \"Restartovat nyn\xc3\xad\"\r\n"
-"\"Later\" = \"Pozd\xc4\x9bji\"";
+"\"Later\" = \"Pozd\xc4\x9bji\"\r\n"
+"\"Close\" = \"Zav\xc5\x99\xc3\xadt\"\r\n"
+"\"Menu\" = \"Nab\xc3\xad""dka\"\r\n"
+"\"Minimize\" = \"Minimalizovat\"\r\n"
+"\"Power\" = \"Nap\xc3\xa1jen\xc3\xad\"\r\n"
+"\"Switch to compact view\" = \"P\xc5\x99""epnout na kompaktn\xc3\xad zobrazen\xc3\xad\"\r\n"
+"\"Switch to full view\" = \"P\xc5\x99""epnout na \xc3\xbapln\xc3\xa9 zobrazen\xc3\xad\"\r\n"
+"\"Preset\" = \"P\xc5\x99""edvolba\"\r\n"
+"\"Playback device\" = \"P\xc5\x99""ehr\xc3\xa1vac\xc3\xad za\xc5\x99\xc3\xadzen\xc3\xad\"\r\n"
+"\"Folders\" = \"Slo\xc5\xbeky\"\r\n"
+"\"Current folder\" = \"Aktu\xc3\xa1ln\xc3\xad slo\xc5\xbeka\"\r\n"
+"\"Folder\" = \"Slo\xc5\xbeka\"\r\n"
+"\"Go to parent folder\" = \"P\xc5\x99""ej\xc3\xadt do nad\xc5\x99""azen\xc3\xa9 slo\xc5\xbeky\"\r\n"
+"\"Move up\" = \"Posunout nahoru\"\r\n"
+"\"Move down\" = \"Posunout dol\xc5\xaf\"\r\n"
+"\"Remove\" = \"Odebrat\"\r\n"
+"\"Preset for <device>\" = \"P\xc5\x99""edvolba pro <device>\"\r\n"
+"\"Band <n> gain\" = \"Zes\xc3\xadlen\xc3\xad p\xc3\xa1sma <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvence p\xc3\xa1sma <n>\"\r\n"
+"\"Center\" = \"St\xc5\x99""ed\"\r\n"
+"\"Show equalizer\" = \"Zobrazit ekvaliz\xc3\xa9r\"\r\n"
+"\"Show effects\" = \"Zobrazit efekty\"\r\n"
+"\"Selected\" = \"Vybr\xc3\xa1no\"\r\n"
+"\"Not selected\" = \"Nevybr\xc3\xa1no\"\r\n"
+"\"position <n> of <count>\" = \"pozice <n> z <count>\"\r\n"
+"\"A preset with this name already exists\" = \"P\xc5\x99""edvolba s t\xc3\xadmto n\xc3\xa1zvem ji\xc5\xbe existuje\"\r\n";
 
 const char* FxSound_cs_txt = (const char*) temp_binary_data_75;
 
@@ -5300,7 +5395,32 @@ static const unsigned char temp_binary_data_76[] =
 "\"Use hardware-accelerated graphics\" = \"Hardwarebeschleunigte Grafik verwenden\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound muss neu gestartet werden, um diese \xc3\x84nderung zu \xc3\xbc""bernehmen. Jetzt neu starten?\"\r\n"
 "\"Restart now\" = \"Jetzt neu starten\"\r\n"
-"\"Later\" = \"Sp\xc3\xa4ter\"";
+"\"Later\" = \"Sp\xc3\xa4ter\"\r\n"
+"\"Close\" = \"Schlie\xc3\x9f""en\"\r\n"
+"\"Menu\" = \"Men\xc3\xbc\"\r\n"
+"\"Minimize\" = \"Minimieren\"\r\n"
+"\"Power\" = \"Ein/Aus\"\r\n"
+"\"Switch to compact view\" = \"Zur kompakten Ansicht wechseln\"\r\n"
+"\"Switch to full view\" = \"Zur vollst\xc3\xa4ndigen Ansicht wechseln\"\r\n"
+"\"Preset\" = \"Voreinstellung\"\r\n"
+"\"Playback device\" = \"Wiedergabeger\xc3\xa4t\"\r\n"
+"\"Folders\" = \"Ordner\"\r\n"
+"\"Current folder\" = \"Aktueller Ordner\"\r\n"
+"\"Folder\" = \"Ordner\"\r\n"
+"\"Go to parent folder\" = \"Zum \xc3\xbc""bergeordneten Ordner wechseln\"\r\n"
+"\"Move up\" = \"Nach oben\"\r\n"
+"\"Move down\" = \"Nach unten\"\r\n"
+"\"Remove\" = \"Entfernen\"\r\n"
+"\"Preset for <device>\" = \"Voreinstellung f\xc3\xbcr <device>\"\r\n"
+"\"Band <n> gain\" = \"Verst\xc3\xa4rkung Band <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequenz Band <n>\"\r\n"
+"\"Center\" = \"Mitte\"\r\n"
+"\"Show equalizer\" = \"Equalizer anzeigen\"\r\n"
+"\"Show effects\" = \"Effekte anzeigen\"\r\n"
+"\"Selected\" = \"Ausgew\xc3\xa4hlt\"\r\n"
+"\"Not selected\" = \"Nicht ausgew\xc3\xa4hlt\"\r\n"
+"\"position <n> of <count>\" = \"Position <n> von <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Eine Voreinstellung mit diesem Namen ist bereits vorhanden\"\r\n";
 
 const char* FxSound_de_txt = (const char*) temp_binary_data_76;
 
@@ -5466,7 +5586,32 @@ static const unsigned char temp_binary_data_77[] =
 "\"Use hardware-accelerated graphics\" = \"Usar gr\xc3\xa1""ficos acelerados por hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound necesita reiniciarse para aplicar este cambio. \xc2\xbfReiniciar ahora?\"\r\n"
 "\"Restart now\" = \"Reiniciar ahora\"\r\n"
-"\"Later\" = \"M\xc3\xa1s tarde\"";
+"\"Later\" = \"M\xc3\xa1s tarde\"\r\n"
+"\"Close\" = \"Cerrar\"\r\n"
+"\"Menu\" = \"Men\xc3\xba\"\r\n"
+"\"Minimize\" = \"Minimizar\"\r\n"
+"\"Power\" = \"Encendido\"\r\n"
+"\"Switch to compact view\" = \"Cambiar a vista compacta\"\r\n"
+"\"Switch to full view\" = \"Cambiar a vista completa\"\r\n"
+"\"Preset\" = \"Preajuste\"\r\n"
+"\"Playback device\" = \"Dispositivo de reproducci\xc3\xb3n\"\r\n"
+"\"Folders\" = \"Carpetas\"\r\n"
+"\"Current folder\" = \"Carpeta actual\"\r\n"
+"\"Folder\" = \"Carpeta\"\r\n"
+"\"Go to parent folder\" = \"Ir a la carpeta superior\"\r\n"
+"\"Move up\" = \"Subir\"\r\n"
+"\"Move down\" = \"Bajar\"\r\n"
+"\"Remove\" = \"Quitar\"\r\n"
+"\"Preset for <device>\" = \"Preajuste para <device>\"\r\n"
+"\"Band <n> gain\" = \"Ganancia de la banda <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frecuencia de la banda <n>\"\r\n"
+"\"Center\" = \"Centro\"\r\n"
+"\"Show equalizer\" = \"Mostrar ecualizador\"\r\n"
+"\"Show effects\" = \"Mostrar efectos\"\r\n"
+"\"Selected\" = \"Seleccionado\"\r\n"
+"\"Not selected\" = \"No seleccionado\"\r\n"
+"\"position <n> of <count>\" = \"posici\xc3\xb3n <n> de <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Ya existe un preajuste con este nombre\"\r\n";
 
 const char* FxSound_es_txt = (const char*) temp_binary_data_77;
 
@@ -5717,7 +5862,23 @@ static const unsigned char temp_binary_data_78[] =
 216,186,219,140,219,140,216,177,216,140,32,70,120,83,111,117,110,100,32,216,168,216,167,219,140,216,175,32,216,175,217,136,216,168,216,167,216,177,217,135,32,216,177,216,167,217,135,226,128,140,216,167,217,134,216,175,216,167,216,178,219,140,32,216,180,
 217,136,216,175,46,32,216,167,218,169,217,134,217,136,217,134,32,216,175,217,136,216,168,216,167,216,177,217,135,32,216,177,216,167,217,135,226,128,140,216,167,217,134,216,175,216,167,216,178,219,140,32,216,180,217,136,216,175,216,159,34,13,10,34,82,
 101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,216,177,216,167,217,135,226,128,140,216,167,217,134,216,175,216,167,216,178,219,140,32,217,133,216,172,216,175,216,175,32,216,167,218,169,217,134,217,136,217,134,34,13,10,34,76,97,116,101,114,34,32,
-61,32,34,216,168,216,185,216,175,216,167,217,139,34,0,0 };
+61,32,34,216,168,216,185,216,175,216,167,217,139,34,13,10,34,67,108,111,115,101,34,32,61,32,34,216,168,216,179,216,170,217,134,34,13,10,34,77,101,110,117,34,32,61,32,34,217,133,217,134,217,136,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,
+218,169,217,136,218,134,218,169,32,218,169,216,177,216,175,217,134,34,13,10,34,80,111,119,101,114,34,32,61,32,34,216,177,217,136,216,180,217,134,47,216,174,216,167,217,133,217,136,216,180,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,
+97,99,116,32,118,105,101,119,34,32,61,32,34,216,170,216,186,219,140,219,140,216,177,32,216,168,217,135,32,217,134,217,133,216,167,219,140,32,217,129,216,180,216,177,216,175,217,135,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,
+105,101,119,34,32,61,32,34,216,170,216,186,219,140,219,140,216,177,32,216,168,217,135,32,217,134,217,133,216,167,219,140,32,218,169,216,167,217,133,217,132,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,
+217,134,216,184,219,140,217,133,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,216,175,216,179,216,170,218,175,216,167,217,135,32,217,190,216,174,216,180,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,217,190,217,
+136,216,180,217,135,226,128,140,217,135,216,167,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,217,190,217,136,216,180,217,135,32,217,129,216,185,217,132,219,140,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,217,
+190,217,136,216,180,217,135,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,216,177,217,129,216,170,217,134,32,216,168,217,135,32,217,190,217,136,216,180,217,135,32,217,136,216,167,217,132,216,175,34,
+13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,216,167,217,134,216,170,217,130,216,167,217,132,32,216,168,217,135,32,216,168,216,167,217,132,216,167,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,216,167,217,134,216,170,217,130,216,167,
+217,132,32,216,168,217,135,32,217,190,216,167,219,140,219,140,217,134,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,216,173,216,176,217,129,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,217,190,219,
+140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,168,216,177,216,167,219,140,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,216,168,217,135,216,177,217,135,32,216,168,216,
+167,217,134,216,175,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,217,129,216,177,218,169,216,167,217,134,216,179,32,216,168,216,167,217,134,216,175,32,60,110,62,34,13,10,34,67,101,110,116,101,
+114,34,32,61,32,34,217,136,216,179,216,183,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,217,134,217,133,216,167,219,140,216,180,32,216,167,218,169,217,136,217,132,216,167,219,140,216,178,216,177,34,13,10,34,83,104,111,
+119,32,101,102,102,101,99,116,115,34,32,61,32,34,217,134,217,133,216,167,219,140,216,180,32,216,167,217,129,218,169,216,170,226,128,140,217,135,216,167,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,216,167,217,134,216,170,216,174,216,167,216,
+168,32,216,180,216,175,217,135,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,216,167,217,134,216,170,216,174,216,167,216,168,32,217,134,216,180,216,175,217,135,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,
+102,32,60,99,111,117,110,116,62,34,32,61,32,34,217,133,217,136,217,130,216,185,219,140,216,170,32,60,110,62,32,216,167,216,178,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,
+32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,219,140,32,216,168,216,167,32,216,167,219,140,217,134,32,217,134,216,167,217,133,32,216,167,216,178,32,
+217,130,216,168,217,132,32,217,136,216,172,217,136,216,175,32,216,175,216,167,216,177,216,175,34,13,10,0,0 };
 
 const char* FxSound_fa_txt = (const char*) temp_binary_data_78;
 
@@ -5886,7 +6047,32 @@ static const unsigned char temp_binary_data_79[] =
 "\"Use hardware-accelerated graphics\" = \"K\xc3\xa4yt\xc3\xa4 laitteistokiihdytetty\xc3\xa4 grafiikkaa\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound on k\xc3\xa4ynnistett\xc3\xa4v\xc3\xa4 uudelleen, jotta muutos tulee voimaan. K\xc3\xa4ynnistet\xc3\xa4\xc3\xa4nk\xc3\xb6 uudelleen nyt?\"\r\n"
 "\"Restart now\" = \"K\xc3\xa4ynnist\xc3\xa4 uudelleen nyt\"\r\n"
-"\"Later\" = \"My\xc3\xb6hemmin\"";
+"\"Later\" = \"My\xc3\xb6hemmin\"\r\n"
+"\"Close\" = \"Sulje\"\r\n"
+"\"Menu\" = \"Valikko\"\r\n"
+"\"Minimize\" = \"Pienenn\xc3\xa4\"\r\n"
+"\"Power\" = \"Virta\"\r\n"
+"\"Switch to compact view\" = \"Vaihda kompaktiin n\xc3\xa4kym\xc3\xa4\xc3\xa4n\"\r\n"
+"\"Switch to full view\" = \"Vaihda t\xc3\xa4yteen n\xc3\xa4kym\xc3\xa4\xc3\xa4n\"\r\n"
+"\"Preset\" = \"Esiasetus\"\r\n"
+"\"Playback device\" = \"Toistolaite\"\r\n"
+"\"Folders\" = \"Kansiot\"\r\n"
+"\"Current folder\" = \"Nykyinen kansio\"\r\n"
+"\"Folder\" = \"Kansio\"\r\n"
+"\"Go to parent folder\" = \"Siirry yl\xc3\xa4kansioon\"\r\n"
+"\"Move up\" = \"Siirr\xc3\xa4 yl\xc3\xb6s\"\r\n"
+"\"Move down\" = \"Siirr\xc3\xa4 alas\"\r\n"
+"\"Remove\" = \"Poista\"\r\n"
+"\"Preset for <device>\" = \"Esiasetus laitteelle <device>\"\r\n"
+"\"Band <n> gain\" = \"Kaistan <n> vahvistus\"\r\n"
+"\"Band <n> frequency\" = \"Kaistan <n> taajuus\"\r\n"
+"\"Center\" = \"Keskell\xc3\xa4\"\r\n"
+"\"Show equalizer\" = \"N\xc3\xa4yt\xc3\xa4 taajuuskorjain\"\r\n"
+"\"Show effects\" = \"N\xc3\xa4yt\xc3\xa4 efektit\"\r\n"
+"\"Selected\" = \"Valittu\"\r\n"
+"\"Not selected\" = \"Ei valittu\"\r\n"
+"\"position <n> of <count>\" = \"sijainti <n>/<count>\"\r\n"
+"\"A preset with this name already exists\" = \"T\xc3\xa4m\xc3\xa4nniminen esiasetus on jo olemassa\"\r\n";
 
 const char* FxSound_fi_txt = (const char*) temp_binary_data_79;
 
@@ -6057,7 +6243,32 @@ static const unsigned char temp_binary_data_80[] =
 "\"Use hardware-accelerated graphics\" = \"Utiliser l\\'acc\xc3\xa9l\xc3\xa9ration mat\xc3\xa9rielle graphique\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound doit red\xc3\xa9marrer pour appliquer cette modification. Red\xc3\xa9marrer maintenant ?\"\r\n"
 "\"Restart now\" = \"Red\xc3\xa9marrer maintenant\"\r\n"
-"\"Later\" = \"Plus tard\"";
+"\"Later\" = \"Plus tard\"\r\n"
+"\"Close\" = \"Fermer\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"R\xc3\xa9""duire\"\r\n"
+"\"Power\" = \"Marche/Arr\xc3\xaat\"\r\n"
+"\"Switch to compact view\" = \"Passer en vue compacte\"\r\n"
+"\"Switch to full view\" = \"Passer en vue compl\xc3\xa8te\"\r\n"
+"\"Preset\" = \"Pr\xc3\xa9r\xc3\xa9glage\"\r\n"
+"\"Playback device\" = \"P\xc3\xa9riph\xc3\xa9rique de lecture\"\r\n"
+"\"Folders\" = \"Dossiers\"\r\n"
+"\"Current folder\" = \"Dossier actuel\"\r\n"
+"\"Folder\" = \"Dossier\"\r\n"
+"\"Go to parent folder\" = \"Aller au dossier parent\"\r\n"
+"\"Move up\" = \"Monter\"\r\n"
+"\"Move down\" = \"Descendre\"\r\n"
+"\"Remove\" = \"Supprimer\"\r\n"
+"\"Preset for <device>\" = \"Pr\xc3\xa9r\xc3\xa9glage pour <device>\"\r\n"
+"\"Band <n> gain\" = \"Gain de la bande <n>\"\r\n"
+"\"Band <n> frequency\" = \"Fr\xc3\xa9quence de la bande <n>\"\r\n"
+"\"Center\" = \"Centre\"\r\n"
+"\"Show equalizer\" = \"Afficher l\xe2\x80\x99\xc3\xa9galiseur\"\r\n"
+"\"Show effects\" = \"Afficher les effets\"\r\n"
+"\"Selected\" = \"S\xc3\xa9lectionn\xc3\xa9\"\r\n"
+"\"Not selected\" = \"Non s\xc3\xa9lectionn\xc3\xa9\"\r\n"
+"\"position <n> of <count>\" = \"position <n> sur <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Un pr\xc3\xa9r\xc3\xa9glage portant ce nom existe d\xc3\xa9j\xc3\xa0\"\r\n";
 
 const char* FxSound_fr_txt = (const char*) temp_binary_data_80;
 
@@ -6222,7 +6433,32 @@ static const unsigned char temp_binary_data_81[] =
 "\"Use hardware-accelerated graphics\" = \"Koristi hardverski ubrzanu grafiku\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound se mora ponovno pokrenuti kako bi se primijenila ova promjena. Ponovno pokrenuti sada?\"\r\n"
 "\"Restart now\" = \"Ponovno pokreni sada\"\r\n"
-"\"Later\" = \"Kasnije\"";
+"\"Later\" = \"Kasnije\"\r\n"
+"\"Close\" = \"Zatvori\"\r\n"
+"\"Menu\" = \"Izbornik\"\r\n"
+"\"Minimize\" = \"Minimiziraj\"\r\n"
+"\"Power\" = \"Napajanje\"\r\n"
+"\"Switch to compact view\" = \"Prebaci na kompaktni prikaz\"\r\n"
+"\"Switch to full view\" = \"Prebaci na puni prikaz\"\r\n"
+"\"Preset\" = \"Unaprijed postavljena postavka\"\r\n"
+"\"Playback device\" = \"Ure\xc4\x91""aj za reprodukciju\"\r\n"
+"\"Folders\" = \"Mape\"\r\n"
+"\"Current folder\" = \"Trenutna mapa\"\r\n"
+"\"Folder\" = \"Mapa\"\r\n"
+"\"Go to parent folder\" = \"Idi u nadre\xc4\x91""enu mapu\"\r\n"
+"\"Move up\" = \"Pomakni gore\"\r\n"
+"\"Move down\" = \"Pomakni dolje\"\r\n"
+"\"Remove\" = \"Ukloni\"\r\n"
+"\"Preset for <device>\" = \"Unaprijed postavljena postavka za <device>\"\r\n"
+"\"Band <n> gain\" = \"Poja\xc4\x8d""anje pojasa <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvencija pojasa <n>\"\r\n"
+"\"Center\" = \"Sredina\"\r\n"
+"\"Show equalizer\" = \"Prika\xc5\xbei ekvilajzer\"\r\n"
+"\"Show effects\" = \"Prika\xc5\xbei efekte\"\r\n"
+"\"Selected\" = \"Odabrano\"\r\n"
+"\"Not selected\" = \"Nije odabrano\"\r\n"
+"\"position <n> of <count>\" = \"polo\xc5\xbe""aj <n> od <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Unaprijed postavljena postavka s ovim nazivom ve\xc4\x87 postoji\"\r\n";
 
 const char* FxSound_hr_txt = (const char*) temp_binary_data_81;
 
@@ -6397,7 +6633,32 @@ static const unsigned char temp_binary_data_82[] =
 "\"Use hardware-accelerated graphics\" = \"Hardveresen gyors\xc3\xadtott grafika haszn\xc3\xa1lata\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"A m\xc3\xb3""dos\xc3\xadt\xc3\xa1s alkalmaz\xc3\xa1s\xc3\xa1hoz az FxSound \xc3\xbajraind\xc3\xadt\xc3\xa1sa sz\xc3\xbcks\xc3\xa9ges. \xc3\x9ajraind\xc3\xadtja most?\"\r\n"
 "\"Restart now\" = \"\xc3\x9ajraind\xc3\xadt\xc3\xa1s most\"\r\n"
-"\"Later\" = \"K\xc3\xa9s\xc5\x91""bb\"";
+"\"Later\" = \"K\xc3\xa9s\xc5\x91""bb\"\r\n"
+"\"Close\" = \"Bez\xc3\xa1r\xc3\xa1s\"\r\n"
+"\"Menu\" = \"Men\xc3\xbc\"\r\n"
+"\"Minimize\" = \"Kis m\xc3\xa9ret\"\r\n"
+"\"Power\" = \"Be/ki\"\r\n"
+"\"Switch to compact view\" = \"V\xc3\xa1lt\xc3\xa1s kompakt n\xc3\xa9zetre\"\r\n"
+"\"Switch to full view\" = \"V\xc3\xa1lt\xc3\xa1s teljes n\xc3\xa9zetre\"\r\n"
+"\"Preset\" = \"El\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s\"\r\n"
+"\"Playback device\" = \"Lej\xc3\xa1tsz\xc3\xb3 eszk\xc3\xb6z\"\r\n"
+"\"Folders\" = \"Mapp\xc3\xa1k\"\r\n"
+"\"Current folder\" = \"Aktu\xc3\xa1lis mappa\"\r\n"
+"\"Folder\" = \"Mappa\"\r\n"
+"\"Go to parent folder\" = \"Ugr\xc3\xa1s a sz\xc3\xbcl\xc5\x91mapp\xc3\xa1""ba\"\r\n"
+"\"Move up\" = \"Mozgat\xc3\xa1s fel\"\r\n"
+"\"Move down\" = \"Mozgat\xc3\xa1s le\"\r\n"
+"\"Remove\" = \"Elt\xc3\xa1vol\xc3\xadt\xc3\xa1s\"\r\n"
+"\"Preset for <device>\" = \"El\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s ehhez: <device>\"\r\n"
+"\"Band <n> gain\" = \"<n>. s\xc3\xa1v er\xc5\x91s\xc3\xadt\xc3\xa9se\"\r\n"
+"\"Band <n> frequency\" = \"<n>. s\xc3\xa1v frekvenci\xc3\xa1ja\"\r\n"
+"\"Center\" = \"K\xc3\xb6z\xc3\xa9p\"\r\n"
+"\"Show equalizer\" = \"Hangsz\xc3\xadnszab\xc3\xa1lyz\xc3\xb3 megjelen\xc3\xadt\xc3\xa9se\"\r\n"
+"\"Show effects\" = \"Effektek megjelen\xc3\xadt\xc3\xa9se\"\r\n"
+"\"Selected\" = \"Kijel\xc3\xb6lve\"\r\n"
+"\"Not selected\" = \"Nincs kijel\xc3\xb6lve\"\r\n"
+"\"position <n> of <count>\" = \"<n>. poz\xc3\xad""ci\xc3\xb3 a(z) <count> k\xc3\xb6z\xc3\xbcl\"\r\n"
+"\"A preset with this name already exists\" = \"M\xc3\xa1r l\xc3\xa9tezik ilyen nev\xc5\xb1 el\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s\"\r\n";
 
 const char* fxsound_hu_txt = (const char*) temp_binary_data_82;
 
@@ -6562,7 +6823,32 @@ static const unsigned char temp_binary_data_83[] =
 "\"Use hardware-accelerated graphics\" = \"Gunakan grafis dengan akselerasi perangkat keras\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound perlu dimulai ulang untuk menerapkan perubahan ini. Mulai ulang sekarang?\"\r\n"
 "\"Restart now\" = \"Mulai ulang sekarang\"\r\n"
-"\"Later\" = \"Nanti\"";
+"\"Later\" = \"Nanti\"\r\n"
+"\"Close\" = \"Tutup\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimalkan\"\r\n"
+"\"Power\" = \"Daya\"\r\n"
+"\"Switch to compact view\" = \"Beralih ke tampilan ringkas\"\r\n"
+"\"Switch to full view\" = \"Beralih ke tampilan penuh\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Perangkat pemutaran\"\r\n"
+"\"Folders\" = \"Daftar folder\"\r\n"
+"\"Current folder\" = \"Folder saat ini\"\r\n"
+"\"Folder\" = \"Folder\"\r\n"
+"\"Go to parent folder\" = \"Buka folder induk\"\r\n"
+"\"Move up\" = \"Pindahkan ke atas\"\r\n"
+"\"Move down\" = \"Pindahkan ke bawah\"\r\n"
+"\"Remove\" = \"Hapus\"\r\n"
+"\"Preset for <device>\" = \"Preset untuk <device>\"\r\n"
+"\"Band <n> gain\" = \"Penguatan band <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekuensi band <n>\"\r\n"
+"\"Center\" = \"Tengah\"\r\n"
+"\"Show equalizer\" = \"Tampilkan equalizer\"\r\n"
+"\"Show effects\" = \"Tampilkan efek\"\r\n"
+"\"Selected\" = \"Dipilih\"\r\n"
+"\"Not selected\" = \"Tidak dipilih\"\r\n"
+"\"position <n> of <count>\" = \"posisi <n> dari <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Preset dengan nama ini sudah ada\"\r\n";
 
 const char* FxSound_id_txt = (const char*) temp_binary_data_83;
 
@@ -6730,7 +7016,32 @@ static const unsigned char temp_binary_data_84[] =
 "\"Use hardware-accelerated graphics\" = \"Usa la grafica con accelerazione hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound deve essere riavviato per applicare questa modifica. Riavviare ora?\"\r\n"
 "\"Restart now\" = \"Riavvia ora\"\r\n"
-"\"Later\" = \"Pi\xc3\xb9 tardi\"";
+"\"Later\" = \"Pi\xc3\xb9 tardi\"\r\n"
+"\"Close\" = \"Chiudi\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Riduci a icona\"\r\n"
+"\"Power\" = \"Accensione\"\r\n"
+"\"Switch to compact view\" = \"Passa alla visualizzazione compatta\"\r\n"
+"\"Switch to full view\" = \"Passa alla visualizzazione completa\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Dispositivo di riproduzione\"\r\n"
+"\"Folders\" = \"Cartelle\"\r\n"
+"\"Current folder\" = \"Cartella corrente\"\r\n"
+"\"Folder\" = \"Cartella\"\r\n"
+"\"Go to parent folder\" = \"Vai alla cartella superiore\"\r\n"
+"\"Move up\" = \"Sposta su\"\r\n"
+"\"Move down\" = \"Sposta gi\xc3\xb9\"\r\n"
+"\"Remove\" = \"Rimuovi\"\r\n"
+"\"Preset for <device>\" = \"Preset per <device>\"\r\n"
+"\"Band <n> gain\" = \"Guadagno banda <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequenza banda <n>\"\r\n"
+"\"Center\" = \"Centro\"\r\n"
+"\"Show equalizer\" = \"Mostra equalizzatore\"\r\n"
+"\"Show effects\" = \"Mostra effetti\"\r\n"
+"\"Selected\" = \"Selezionato\"\r\n"
+"\"Not selected\" = \"Non selezionato\"\r\n"
+"\"position <n> of <count>\" = \"posizione <n> di <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Esiste gi\xc3\xa0 un preset con questo nome\"\r\n";
 
 const char* FxSound_it_txt = (const char*) temp_binary_data_84;
 
@@ -6948,7 +7259,22 @@ static const unsigned char temp_binary_data_85[] =
 111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,227,129,147,227,129,174,229,
 164,137,230,155,180,227,130,146,233,129,169,231,148,168,227,129,153,227,130,139,227,129,171,227,129,175,32,70,120,83,111,117,110,100,32,227,130,146,229,134,141,232,181,183,229,139,149,227,129,153,227,130,139,229,191,133,232,166,129,227,129,140,227,129,
 130,227,130,138,227,129,190,227,129,153,227,128,130,228,187,138,227,129,153,227,129,144,229,134,141,232,181,183,229,139,149,227,129,151,227,129,190,227,129,153,227,129,139,239,188,159,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,
-228,187,138,227,129,153,227,129,144,229,134,141,232,181,183,229,139,149,34,13,10,34,76,97,116,101,114,34,32,61,32,34,229,190,140,227,129,167,34,0,0 };
+228,187,138,227,129,153,227,129,144,229,134,141,232,181,183,229,139,149,34,13,10,34,76,97,116,101,114,34,32,61,32,34,229,190,140,227,129,167,34,13,10,34,67,108,111,115,101,34,32,61,32,34,233,150,137,227,129,152,227,130,139,34,13,10,34,77,101,110,117,
+34,32,61,32,34,227,131,161,227,131,139,227,131,165,227,131,188,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,230,156,128,229,176,143,229,140,150,34,13,10,34,80,111,119,101,114,34,32,61,32,34,233,155,187,230,186,144,34,13,10,34,83,119,105,
+116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,227,130,179,227,131,179,227,131,145,227,130,175,227,131,136,232,161,168,231,164,186,227,129,171,229,136,135,227,130,138,230,155,191,227,129,136,34,13,10,34,83,119,105,
+116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,227,131,149,227,131,171,232,161,168,231,164,186,227,129,171,229,136,135,227,130,138,230,155,191,227,129,136,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,227,131,151,227,131,
+170,227,130,187,227,131,131,227,131,136,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,229,134,141,231,148,159,227,131,135,227,131,144,227,130,164,227,130,185,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,227,
+131,149,227,130,169,227,131,171,227,131,128,228,184,128,232,166,167,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,231,143,190,229,156,168,227,129,174,227,131,149,227,130,169,227,131,171,227,131,128,34,13,10,34,70,111,
+108,100,101,114,34,32,61,32,34,227,131,149,227,130,169,227,131,171,227,131,128,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,232,166,170,227,131,149,227,130,169,227,131,171,227,131,128,227,129,184,231,
+167,187,229,139,149,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,228,184,138,227,129,184,231,167,187,229,139,149,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,228,184,139,227,129,184,231,167,187,229,139,149,34,13,10,34,82,101,109,
+111,118,101,34,32,61,32,34,229,137,138,233,153,164,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,60,100,101,118,105,99,101,62,32,227,129,174,227,131,151,227,131,170,227,130,187,227,131,131,227,131,136,
+34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,227,131,144,227,131,179,227,131,137,32,60,110,62,32,227,129,174,227,130,178,227,130,164,227,131,179,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,
+32,61,32,34,227,131,144,227,131,179,227,131,137,32,60,110,62,32,227,129,174,229,145,168,230,179,162,230,149,176,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,228,184,173,229,164,174,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,
+34,32,61,32,34,227,130,164,227,130,179,227,131,169,227,130,164,227,130,182,227,131,188,227,130,146,232,161,168,231,164,186,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,227,130,168,227,131,149,227,130,167,227,130,175,227,131,
+136,227,130,146,232,161,168,231,164,186,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,233,129,184,230,138,158,230,184,136,227,129,191,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,230,156,170,233,129,184,230,138,158,
+34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,60,99,111,117,110,116,62,32,228,184,173,32,60,110,62,32,231,149,170,231,155,174,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,
+32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,227,129,147,227,129,174,229,144,141,229,137,141,227,129,174,227,131,151,227,131,170,227,130,187,227,131,131,227,131,136,227,129,175,230,151,162,
+227,129,171,229,173,152,229,156,168,227,129,151,227,129,190,227,129,153,34,13,10,0,0 };
 
 const char* FxSound_ja_txt = (const char*) temp_binary_data_85;
 
@@ -6989,7 +7315,7 @@ static const unsigned char temp_binary_data_86[] =
 101,120,112,111,114,116,32,112,97,116,104,44,32,100,111,32,121,111,117,32,119,97,110,116,32,116,111,32,111,118,101,114,119,114,105,116,101,32,116,104,101,32,112,114,101,115,101,116,32,102,105,108,101,63,34,32,61,32,34,235,130,180,235,179,180,235,130,
 180,234,184,176,32,234,178,189,235,161,156,236,151,144,32,237,148,132,235,166,172,236,133,139,32,237,140,140,236,157,188,32,37,115,236,157,180,40,234,176,128,41,32,236,157,180,235,175,184,32,236,158,136,236,138,181,235,139,136,235,139,164,46,32,237,148,
 132,235,166,172,236,133,139,32,237,140,140,236,157,188,236,157,132,32,235,141,174,236,150,180,236,147,176,236,139,156,234,178,160,236,138,181,235,139,136,234,185,140,63,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,37,115,46,34,32,61,32,34,70,120,
-83,111,117,110,100,234,176,128,32,37,115,32,236,158,136,236,138,181,235,139,136,235,139,164,46,34,13,10,34,111,110,34,32,61,32,34,236,188,156,236,167,144,34,13,10,34,111,102,102,34,32,61,32,34,234,186,188,236,167,144,34,13,10,34,80,114,101,115,101,116,
+83,111,117,110,100,234,176,128,32,37,115,32,236,158,136,236,138,181,235,139,136,235,139,164,46,34,13,10,34,111,110,34,32,61,32,34,236,188,156,236,160,184,34,13,10,34,111,102,102,34,32,61,32,34,234,186,188,236,160,184,34,13,10,34,80,114,101,115,101,116,
 58,32,34,32,61,32,34,237,148,132,235,166,172,236,133,139,58,32,34,13,10,34,67,108,97,114,105,116,121,34,32,61,32,34,236,132,160,235,170,133,235,143,132,34,13,10,34,65,109,98,105,101,110,99,101,34,32,61,32,34,234,179,181,234,176,132,234,176,144,34,13,
 10,34,83,117,114,114,111,117,110,100,32,83,111,117,110,100,34,32,61,32,34,236,132,156,235,157,188,236,154,180,235,147,156,32,236,130,172,236,154,180,235,147,156,34,13,10,34,68,121,110,97,109,105,99,32,66,111,111,115,116,34,32,61,32,34,235,139,164,236,
 157,180,235,130,152,235,175,185,32,235,182,128,236,138,164,237,138,184,34,13,10,34,66,97,115,115,32,66,111,111,115,116,34,32,61,32,34,235,178,160,236,157,180,236,138,164,32,235,182,128,236,138,164,237,138,184,34,13,10,34,69,110,104,97,110,99,101,115,
@@ -7146,7 +7472,20 @@ static const unsigned char temp_binary_data_86[] =
 32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,236,157,180,32,235,179,128,234,178,189,32,236,130,172,237,149,173,236,157,132,
 32,236,160,129,236,154,169,237,149,152,235,160,164,235,169,180,32,70,120,83,111,117,110,100,235,165,188,32,235,139,164,236,139,156,32,236,139,156,236,158,145,237,149,180,236,149,188,32,237,149,169,235,139,136,235,139,164,46,32,236,167,128,234,184,136,
 32,235,139,164,236,139,156,32,236,139,156,236,158,145,237,149,152,236,139,156,234,178,160,236,138,181,235,139,136,234,185,140,63,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,236,167,128,234,184,136,32,235,139,164,236,139,156,32,
-236,139,156,236,158,145,34,13,10,34,76,97,116,101,114,34,32,61,32,34,235,130,152,236,164,145,236,151,144,34,0,0 };
+236,139,156,236,158,145,34,13,10,34,76,97,116,101,114,34,32,61,32,34,235,130,152,236,164,145,236,151,144,34,13,10,34,67,108,111,115,101,34,32,61,32,34,235,139,171,234,184,176,34,13,10,34,77,101,110,117,34,32,61,32,34,235,169,148,235,137,180,34,13,10,
+34,77,105,110,105,109,105,122,101,34,32,61,32,34,236,181,156,236,134,140,237,153,148,34,13,10,34,80,111,119,101,114,34,32,61,32,34,236,160,132,236,155,144,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,
+32,61,32,34,236,187,180,237,140,169,237,138,184,32,235,179,180,234,184,176,235,161,156,32,236,160,132,237,153,152,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,236,160,132,236,178,180,32,235,179,180,
+234,184,176,235,161,156,32,236,160,132,237,153,152,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,237,148,132,235,166,172,236,133,139,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,236,158,172,236,131,157,32,236,158,
+165,236,185,152,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,237,143,180,235,141,148,32,235,170,169,235,161,157,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,237,152,132,236,158,172,32,237,143,180,235,141,148,
+34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,237,143,180,235,141,148,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,236,131,129,236,156,132,32,237,143,180,235,141,148,235,161,156,32,236,157,180,
+235,143,153,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,236,156,132,235,161,156,32,236,157,180,235,143,153,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,236,149,132,235,158,152,235,161,156,32,236,157,180,235,143,153,34,13,10,34,
+82,101,109,111,118,101,34,32,61,32,34,236,160,156,234,177,176,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,60,100,101,118,105,99,101,62,236,157,152,32,237,148,132,235,166,172,236,133,139,34,13,10,34,
+66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,235,176,180,235,147,156,32,60,110,62,32,234,178,140,236,157,184,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,235,176,180,235,147,156,32,60,110,
+62,32,236,163,188,237,140,140,236,136,152,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,236,164,145,236,149,153,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,236,157,180,237,128,132,235,157,188,236,157,180,236,160,
+128,32,237,145,156,236,139,156,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,237,154,168,234,179,188,32,237,145,156,236,139,156,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,236,132,160,237,131,157,235,144,168,34,
+13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,236,132,160,237,131,157,32,236,149,136,32,235,144,168,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,60,99,111,117,110,
+116,62,234,176,156,32,236,164,145,32,60,110,62,235,178,136,236,167,184,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,236,157,180,
+32,236,157,180,235,166,132,236,157,152,32,237,148,132,235,166,172,236,133,139,236,157,180,32,236,157,180,235,175,184,32,236,158,136,236,138,181,235,139,136,235,139,164,34,13,10,0,0 };
 
 const char* FxSound_ko_txt = (const char*) temp_binary_data_86;
 
@@ -7309,7 +7648,32 @@ static const unsigned char temp_binary_data_87[] =
 "\"Use hardware-accelerated graphics\" = \"Hardwareversnelde graphics gebruiken\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound moet opnieuw worden gestart om deze wijziging toe te passen. Nu opnieuw starten?\"\r\n"
 "\"Restart now\" = \"Nu opnieuw starten\"\r\n"
-"\"Later\" = \"Later\"";
+"\"Later\" = \"Later\"\r\n"
+"\"Close\" = \"Sluiten\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimaliseren\"\r\n"
+"\"Power\" = \"Aan/uit\"\r\n"
+"\"Switch to compact view\" = \"Overschakelen naar compacte weergave\"\r\n"
+"\"Switch to full view\" = \"Overschakelen naar volledige weergave\"\r\n"
+"\"Preset\" = \"Voorinstelling\"\r\n"
+"\"Playback device\" = \"Afspeelapparaat\"\r\n"
+"\"Folders\" = \"Mappen\"\r\n"
+"\"Current folder\" = \"Huidige map\"\r\n"
+"\"Folder\" = \"Map\"\r\n"
+"\"Go to parent folder\" = \"Naar bovenliggende map\"\r\n"
+"\"Move up\" = \"Omhoog\"\r\n"
+"\"Move down\" = \"Omlaag\"\r\n"
+"\"Remove\" = \"Verwijderen\"\r\n"
+"\"Preset for <device>\" = \"Voorinstelling voor <device>\"\r\n"
+"\"Band <n> gain\" = \"Versterking band <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequentie band <n>\"\r\n"
+"\"Center\" = \"Midden\"\r\n"
+"\"Show equalizer\" = \"Equalizer weergeven\"\r\n"
+"\"Show effects\" = \"Effecten weergeven\"\r\n"
+"\"Selected\" = \"Geselecteerd\"\r\n"
+"\"Not selected\" = \"Niet geselecteerd\"\r\n"
+"\"position <n> of <count>\" = \"positie <n> van <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Er bestaat al een voorinstelling met deze naam\"\r\n";
 
 const char* FxSound_nl_txt = (const char*) temp_binary_data_87;
 
@@ -7474,7 +7838,32 @@ static const unsigned char temp_binary_data_88[] =
 "\"Use hardware-accelerated graphics\" = \"Bruk maskinvareakselerert grafikk\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound m\xc3\xa5 startes p\xc3\xa5 nytt for at endringen skal tre i kraft. Vil du starte p\xc3\xa5 nytt n\xc3\xa5?\"\r\n"
 "\"Restart now\" = \"Start p\xc3\xa5 nytt n\xc3\xa5\"\r\n"
-"\"Later\" = \"Senere\"";
+"\"Later\" = \"Senere\"\r\n"
+"\"Close\" = \"Lukk\"\r\n"
+"\"Menu\" = \"Meny\"\r\n"
+"\"Minimize\" = \"Minimer\"\r\n"
+"\"Power\" = \"Av/p\xc3\xa5\"\r\n"
+"\"Switch to compact view\" = \"Bytt til kompakt visning\"\r\n"
+"\"Switch to full view\" = \"Bytt til full visning\"\r\n"
+"\"Preset\" = \"Forh\xc3\xa5ndsinnstilling\"\r\n"
+"\"Playback device\" = \"Avspillingsenhet\"\r\n"
+"\"Folders\" = \"Mapper\"\r\n"
+"\"Current folder\" = \"Gjeldende mappe\"\r\n"
+"\"Folder\" = \"Mappe\"\r\n"
+"\"Go to parent folder\" = \"G\xc3\xa5 til overordnet mappe\"\r\n"
+"\"Move up\" = \"Flytt opp\"\r\n"
+"\"Move down\" = \"Flytt ned\"\r\n"
+"\"Remove\" = \"Fjern\"\r\n"
+"\"Preset for <device>\" = \"Forh\xc3\xa5ndsinnstilling for <device>\"\r\n"
+"\"Band <n> gain\" = \"Forsterkning b\xc3\xa5nd <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvens b\xc3\xa5nd <n>\"\r\n"
+"\"Center\" = \"Midten\"\r\n"
+"\"Show equalizer\" = \"Vis equalizer\"\r\n"
+"\"Show effects\" = \"Vis effekter\"\r\n"
+"\"Selected\" = \"Valgt\"\r\n"
+"\"Not selected\" = \"Ikke valgt\"\r\n"
+"\"position <n> of <count>\" = \"posisjon <n> av <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Det finnes allerede en forh\xc3\xa5ndsinnstilling med dette navnet\"\r\n";
 
 const char* FxSound_no_txt = (const char*) temp_binary_data_88;
 
@@ -7648,7 +8037,32 @@ static const unsigned char temp_binary_data_89[] =
 "\"Use hardware-accelerated graphics\" = \"U\xc5\xbcyj sprz\xc4\x99towej akceleracji grafiki\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"Aby zastosowa\xc4\x87 t\xc4\x99 zmian\xc4\x99, nale\xc5\xbcy ponownie uruchomi\xc4\x87 FxSound. Uruchomi\xc4\x87 ponownie teraz?\"\r\n"
 "\"Restart now\" = \"Uruchom ponownie teraz\"\r\n"
-"\"Later\" = \"P\xc3\xb3\xc5\xbaniej\"";
+"\"Later\" = \"P\xc3\xb3\xc5\xbaniej\"\r\n"
+"\"Close\" = \"Zamknij\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimalizuj\"\r\n"
+"\"Power\" = \"Zasilanie\"\r\n"
+"\"Switch to compact view\" = \"Prze\xc5\x82\xc4\x85""cz na widok kompaktowy\"\r\n"
+"\"Switch to full view\" = \"Prze\xc5\x82\xc4\x85""cz na widok pe\xc5\x82ny\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Urz\xc4\x85""dzenie do odtwarzania\"\r\n"
+"\"Folders\" = \"Foldery\"\r\n"
+"\"Current folder\" = \"Bie\xc5\xbc\xc4\x85""cy folder\"\r\n"
+"\"Folder\" = \"Folder\"\r\n"
+"\"Go to parent folder\" = \"Przejd\xc5\xba do folderu nadrz\xc4\x99""dnego\"\r\n"
+"\"Move up\" = \"Przenie\xc5\x9b w g\xc3\xb3r\xc4\x99\"\r\n"
+"\"Move down\" = \"Przenie\xc5\x9b w d\xc3\xb3\xc5\x82\"\r\n"
+"\"Remove\" = \"Usu\xc5\x84\"\r\n"
+"\"Preset for <device>\" = \"Preset dla <device>\"\r\n"
+"\"Band <n> gain\" = \"Wzmocnienie pasma <n>\"\r\n"
+"\"Band <n> frequency\" = \"Cz\xc4\x99stotliwo\xc5\x9b\xc4\x87 pasma <n>\"\r\n"
+"\"Center\" = \"\xc5\x9arodek\"\r\n"
+"\"Show equalizer\" = \"Poka\xc5\xbc korektor\"\r\n"
+"\"Show effects\" = \"Poka\xc5\xbc efekty\"\r\n"
+"\"Selected\" = \"Zaznaczone\"\r\n"
+"\"Not selected\" = \"Niezaznaczone\"\r\n"
+"\"position <n> of <count>\" = \"pozycja <n> z <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Preset o tej nazwie ju\xc5\xbc istnieje\"\r\n";
 
 const char* FxSound_pl_txt = (const char*) temp_binary_data_89;
 
@@ -7815,7 +8229,32 @@ static const unsigned char temp_binary_data_90[] =
 "\"Use hardware-accelerated graphics\" = \"Usar gr\xc3\xa1""ficos acelerados por hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"O FxSound precisa ser reiniciado para aplicar esta altera\xc3\xa7\xc3\xa3o. Reiniciar agora?\"\r\n"
 "\"Restart now\" = \"Reiniciar agora\"\r\n"
-"\"Later\" = \"Mais tarde\"";
+"\"Later\" = \"Mais tarde\"\r\n"
+"\"Close\" = \"Fechar\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimizar\"\r\n"
+"\"Power\" = \"Ligar/desligar\"\r\n"
+"\"Switch to compact view\" = \"Alternar para visualiza\xc3\xa7\xc3\xa3o compacta\"\r\n"
+"\"Switch to full view\" = \"Alternar para visualiza\xc3\xa7\xc3\xa3o completa\"\r\n"
+"\"Preset\" = \"Predefini\xc3\xa7\xc3\xa3o\"\r\n"
+"\"Playback device\" = \"Dispositivo de reprodu\xc3\xa7\xc3\xa3o\"\r\n"
+"\"Folders\" = \"Pastas\"\r\n"
+"\"Current folder\" = \"Pasta atual\"\r\n"
+"\"Folder\" = \"Pasta\"\r\n"
+"\"Go to parent folder\" = \"Ir para a pasta pai\"\r\n"
+"\"Move up\" = \"Mover para cima\"\r\n"
+"\"Move down\" = \"Mover para baixo\"\r\n"
+"\"Remove\" = \"Remover\"\r\n"
+"\"Preset for <device>\" = \"Predefini\xc3\xa7\xc3\xa3o para <device>\"\r\n"
+"\"Band <n> gain\" = \"Ganho da banda <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequ\xc3\xaancia da banda <n>\"\r\n"
+"\"Center\" = \"Centro\"\r\n"
+"\"Show equalizer\" = \"Mostrar equalizador\"\r\n"
+"\"Show effects\" = \"Mostrar efeitos\"\r\n"
+"\"Selected\" = \"Selecionado\"\r\n"
+"\"Not selected\" = \"N\xc3\xa3o selecionado\"\r\n"
+"\"position <n> of <count>\" = \"posi\xc3\xa7\xc3\xa3o <n> de <count>\"\r\n"
+"\"A preset with this name already exists\" = \"J\xc3\xa1 existe uma predefini\xc3\xa7\xc3\xa3o com este nome\"\r\n";
 
 const char* FxSound_ptbr_txt = (const char*) temp_binary_data_90;
 
@@ -7981,7 +8420,32 @@ static const unsigned char temp_binary_data_91[] =
 "\"Use hardware-accelerated graphics\" = \"Usar gr\xc3\xa1""ficos acelerados por hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"O FxSound precisa de ser reiniciado para aplicar esta altera\xc3\xa7\xc3\xa3o. Reiniciar agora?\"\r\n"
 "\"Restart now\" = \"Reiniciar agora\"\r\n"
-"\"Later\" = \"Mais tarde\"";
+"\"Later\" = \"Mais tarde\"\r\n"
+"\"Close\" = \"Fechar\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimizar\"\r\n"
+"\"Power\" = \"Ligar/desligar\"\r\n"
+"\"Switch to compact view\" = \"Mudar para vista compacta\"\r\n"
+"\"Switch to full view\" = \"Mudar para vista completa\"\r\n"
+"\"Preset\" = \"Predefini\xc3\xa7\xc3\xa3o\"\r\n"
+"\"Playback device\" = \"Dispositivo de reprodu\xc3\xa7\xc3\xa3o\"\r\n"
+"\"Folders\" = \"Pastas\"\r\n"
+"\"Current folder\" = \"Pasta atual\"\r\n"
+"\"Folder\" = \"Pasta\"\r\n"
+"\"Go to parent folder\" = \"Ir para a pasta superior\"\r\n"
+"\"Move up\" = \"Mover para cima\"\r\n"
+"\"Move down\" = \"Mover para baixo\"\r\n"
+"\"Remove\" = \"Remover\"\r\n"
+"\"Preset for <device>\" = \"Predefini\xc3\xa7\xc3\xa3o para <device>\"\r\n"
+"\"Band <n> gain\" = \"Ganho da banda <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequ\xc3\xaancia da banda <n>\"\r\n"
+"\"Center\" = \"Centro\"\r\n"
+"\"Show equalizer\" = \"Mostrar equalizador\"\r\n"
+"\"Show effects\" = \"Mostrar efeitos\"\r\n"
+"\"Selected\" = \"Selecionado\"\r\n"
+"\"Not selected\" = \"N\xc3\xa3o selecionado\"\r\n"
+"\"position <n> of <count>\" = \"posi\xc3\xa7\xc3\xa3o <n> de <count>\"\r\n"
+"\"A preset with this name already exists\" = \"J\xc3\xa1 existe uma predefini\xc3\xa7\xc3\xa3o com este nome\"\r\n";
 
 const char* FxSound_pt_txt = (const char*) temp_binary_data_91;
 
@@ -8152,7 +8616,32 @@ static const unsigned char temp_binary_data_92[] =
 "\"Use hardware-accelerated graphics\" = \"Utilizeaz\xc4\x83 grafica accelerat\xc4\x83 hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound trebuie repornit pentru a aplica aceast\xc4\x83 modificare. Reporni\xc8\x9bi acum?\"\r\n"
 "\"Restart now\" = \"Reporne\xc8\x99te acum\"\r\n"
-"\"Later\" = \"Mai t\xc3\xa2rziu\"";
+"\"Later\" = \"Mai t\xc3\xa2rziu\"\r\n"
+"\"Close\" = \"\xc3\x8enchide\"\r\n"
+"\"Menu\" = \"Meniu\"\r\n"
+"\"Minimize\" = \"Minimizeaz\xc4\x83\"\r\n"
+"\"Power\" = \"Pornire/oprire\"\r\n"
+"\"Switch to compact view\" = \"Comut\xc4\x83 la vizualizarea compact\xc4\x83\"\r\n"
+"\"Switch to full view\" = \"Comut\xc4\x83 la vizualizarea complet\xc4\x83\"\r\n"
+"\"Preset\" = \"Presetare\"\r\n"
+"\"Playback device\" = \"Dispozitiv de redare\"\r\n"
+"\"Folders\" = \"Dosare\"\r\n"
+"\"Current folder\" = \"Dosarul curent\"\r\n"
+"\"Folder\" = \"Dosar\"\r\n"
+"\"Go to parent folder\" = \"Mergi la dosarul p\xc4\x83rinte\"\r\n"
+"\"Move up\" = \"Mut\xc4\x83 \xc3\xaen sus\"\r\n"
+"\"Move down\" = \"Mut\xc4\x83 \xc3\xaen jos\"\r\n"
+"\"Remove\" = \"Elimin\xc4\x83\"\r\n"
+"\"Preset for <device>\" = \"Presetare pentru <device>\"\r\n"
+"\"Band <n> gain\" = \"C\xc3\xa2\xc8\x99tigul benzii <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frecven\xc8\x9b""a benzii <n>\"\r\n"
+"\"Center\" = \"Centru\"\r\n"
+"\"Show equalizer\" = \"Afi\xc8\x99""eaz\xc4\x83 egalizatorul\"\r\n"
+"\"Show effects\" = \"Afi\xc8\x99""eaz\xc4\x83 efectele\"\r\n"
+"\"Selected\" = \"Selectat\"\r\n"
+"\"Not selected\" = \"Neselectat\"\r\n"
+"\"position <n> of <count>\" = \"pozi\xc8\x9bia <n> din <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Exist\xc4\x83 deja o presetare cu acest nume\"\r\n";
 
 const char* FxSound_ro_txt = (const char*) temp_binary_data_92;
 
@@ -8414,7 +8903,25 @@ static const unsigned char temp_binary_data_93[] =
 139,32,208,191,209,128,208,184,208,188,208,181,208,189,208,184,209,130,209,140,32,209,141,209,130,208,190,32,208,184,208,183,208,188,208,181,208,189,208,181,208,189,208,184,208,181,44,32,208,189,208,181,208,190,208,177,209,133,208,190,208,180,208,184,
 208,188,208,190,32,208,191,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,209,140,32,70,120,83,111,117,110,100,46,32,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,
 130,209,140,32,209,129,208,181,208,185,209,135,208,176,209,129,63,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,209,140,32,209,129,208,
-181,208,185,209,135,208,176,209,129,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,208,190,208,183,208,182,208,181,34,0,0 };
+181,208,185,209,135,208,176,209,129,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,208,190,208,183,208,182,208,181,34,13,10,34,67,108,111,115,101,34,32,61,32,34,208,151,208,176,208,186,209,128,209,139,209,130,209,140,34,13,10,34,77,101,110,117,
+34,32,61,32,34,208,156,208,181,208,189,209,142,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,208,161,208,178,208,181,209,128,208,189,209,131,209,130,209,140,34,13,10,34,80,111,119,101,114,34,32,61,32,34,208,159,208,184,209,130,208,176,208,
+189,208,184,208,181,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,186,208,187,209,142,209,135,208,184,209,130,209,140,32,208,178,32,208,186,208,190,208,188,
+208,191,208,176,208,186,209,130,208,189,209,139,208,185,32,208,178,208,184,208,180,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,186,208,187,209,142,209,135,208,184,
+209,130,209,140,32,208,178,32,208,191,208,190,208,187,208,189,209,139,208,185,32,208,178,208,184,208,180,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,208,168,208,176,208,177,208,187,208,190,208,189,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,
+118,105,99,101,34,32,61,32,34,208,163,209,129,209,130,209,128,208,190,208,185,209,129,209,130,208,178,208,190,32,208,178,208,190,209,129,208,191,209,128,208,190,208,184,208,183,208,178,208,181,208,180,208,181,208,189,208,184,209,143,34,13,10,34,70,111,
+108,100,101,114,115,34,32,61,32,34,208,159,208,176,208,191,208,186,208,184,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,208,162,208,181,208,186,209,131,209,137,208,176,209,143,32,208,191,208,176,208,191,208,186,208,
+176,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,208,159,208,176,208,191,208,186,208,176,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,208,159,208,181,209,128,208,181,208,185,209,130,208,184,32,
+208,178,32,209,128,208,190,208,180,208,184,209,130,208,181,208,187,209,140,209,129,208,186,209,131,209,142,32,208,191,208,176,208,191,208,186,209,131,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,208,181,
+209,129,209,130,208,184,209,130,209,140,32,208,178,208,178,208,181,209,128,209,133,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,208,181,209,129,209,130,208,184,209,130,209,140,32,208,178,208,189,
+208,184,208,183,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,208,163,208,180,208,176,208,187,208,184,209,130,209,140,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,208,168,208,176,208,177,208,187,
+208,190,208,189,32,208,180,208,187,209,143,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,208,163,209,129,208,184,208,187,208,181,208,189,208,184,208,181,32,208,191,208,190,208,187,208,190,209,
+129,209,139,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,208,167,208,176,209,129,209,130,208,190,209,130,208,176,32,208,191,208,190,208,187,208,190,209,129,209,139,32,60,110,62,34,13,10,34,67,
+101,110,116,101,114,34,32,61,32,34,208,166,208,181,208,189,209,130,209,128,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,208,159,208,190,208,186,208,176,208,183,208,176,209,130,209,140,32,209,141,208,186,208,178,208,
+176,208,187,208,176,208,185,208,183,208,181,209,128,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,208,159,208,190,208,186,208,176,208,183,208,176,209,130,209,140,32,209,141,209,132,209,132,208,181,208,186,209,130,209,139,34,
+13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,208,146,209,139,208,177,209,128,208,176,208,189,208,190,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,208,157,208,181,32,208,178,209,139,208,177,209,128,208,176,208,189,208,
+190,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,208,191,208,190,208,183,208,184,209,134,208,184,209,143,32,60,110,62,32,208,184,208,183,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,
+114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,208,168,208,176,208,177,208,187,208,190,208,189,32,209,129,32,209,130,208,176,208,186,208,184,208,188,32,
+208,184,208,188,208,181,208,189,208,181,208,188,32,209,131,208,182,208,181,32,209,129,209,131,209,137,208,181,209,129,209,130,208,178,209,131,208,181,209,130,34,13,10,0,0 };
 
 const char* FxSound_ru_txt = (const char*) temp_binary_data_93;
 
@@ -8580,7 +9087,33 @@ static const unsigned char temp_binary_data_94[] =
 "\"Use hardware-accelerated graphics\" = \"Uporabi strojno pospe\xc5\xa1""eno grafiko\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"Za uveljavitev te spremembe je treba FxSound znova zagnati. \xc5\xbd""elite znova zagnati zdaj?\"\r\n"
 "\"Restart now\" = \"Znova za\xc5\xbe""eni zdaj\"\r\n"
-"\"Later\" = \"Pozneje\"";
+"\"Later\" = \"Pozneje\"\r\n"
+"\"Close\" = \"Zapri\"\r\n"
+"\"Menu\" = \"Meni\"\r\n"
+"\"Minimize\" = \"Pomanj\xc5\xa1""aj\"\r\n"
+"\"Power\" = \"Vklop/izklop\"\r\n"
+"\"Switch to compact view\" = \"Preklopi na strnjen pogled\"\r\n"
+"\"Switch to full view\" = \"Preklopi na celoten pogled\"\r\n"
+"\"Preset\" = \"Prednastavitev\"\r\n"
+"\"Playback device\" = \"Naprava za predvajanje\"\r\n"
+"\"Folders\" = \"Mape\"\r\n"
+"\"Current folder\" = \"Trenutna mapa\"\r\n"
+"\"Folder\" = \"Mapa\"\r\n"
+"\"Go to parent folder\" = \"Pojdi v nadrejeno mapo\"\r\n"
+"\"Output Device Preference\" = \"Nastavitev izhodne naprave\"\r\n"
+"\"Move up\" = \"Premakni gor\"\r\n"
+"\"Move down\" = \"Premakni dol\"\r\n"
+"\"Remove\" = \"Odstrani\"\r\n"
+"\"Preset for <device>\" = \"Prednastavitev za <device>\"\r\n"
+"\"Band <n> gain\" = \"Oja\xc4\x8d""anje pasu <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvenca pasu <n>\"\r\n"
+"\"Center\" = \"Sredina\"\r\n"
+"\"Show equalizer\" = \"Prika\xc5\xbei izena\xc4\x8d""evalnik\"\r\n"
+"\"Show effects\" = \"Prika\xc5\xbei u\xc4\x8dinke\"\r\n"
+"\"Selected\" = \"Izbrano\"\r\n"
+"\"Not selected\" = \"Ni izbrano\"\r\n"
+"\"position <n> of <count>\" = \"polo\xc5\xbe""aj <n> od <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Prednastavitev s tem imenom \xc5\xbe""e obstaja\"\r\n";
 
 const char* FxSound_sl_txt = (const char*) temp_binary_data_94;
 
@@ -8748,7 +9281,32 @@ static const unsigned char temp_binary_data_95[] =
 "\"Use hardware-accelerated graphics\" = \"Anv\xc3\xa4nd maskinvaruaccelererad grafik\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound m\xc3\xa5ste startas om f\xc3\xb6r att \xc3\xa4ndringen ska b\xc3\xb6rja g\xc3\xa4lla. Starta om nu?\"\r\n"
 "\"Restart now\" = \"Starta om nu\"\r\n"
-"\"Later\" = \"Senare\"";
+"\"Later\" = \"Senare\"\r\n"
+"\"Close\" = \"St\xc3\xa4ng\"\r\n"
+"\"Menu\" = \"Meny\"\r\n"
+"\"Minimize\" = \"Minimera\"\r\n"
+"\"Power\" = \"Av/p\xc3\xa5\"\r\n"
+"\"Switch to compact view\" = \"V\xc3\xa4xla till kompakt vy\"\r\n"
+"\"Switch to full view\" = \"V\xc3\xa4xla till fullst\xc3\xa4ndig vy\"\r\n"
+"\"Preset\" = \"F\xc3\xb6rinst\xc3\xa4llning\"\r\n"
+"\"Playback device\" = \"Uppspelningsenhet\"\r\n"
+"\"Folders\" = \"Mappar\"\r\n"
+"\"Current folder\" = \"Aktuell mapp\"\r\n"
+"\"Folder\" = \"Mapp\"\r\n"
+"\"Go to parent folder\" = \"G\xc3\xa5 till \xc3\xb6verordnad mapp\"\r\n"
+"\"Move up\" = \"Flytta upp\"\r\n"
+"\"Move down\" = \"Flytta ned\"\r\n"
+"\"Remove\" = \"Ta bort\"\r\n"
+"\"Preset for <device>\" = \"F\xc3\xb6rinst\xc3\xa4llning f\xc3\xb6r <device>\"\r\n"
+"\"Band <n> gain\" = \"F\xc3\xb6rst\xc3\xa4rkning band <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvens band <n>\"\r\n"
+"\"Center\" = \"Mitten\"\r\n"
+"\"Show equalizer\" = \"Visa equalizer\"\r\n"
+"\"Show effects\" = \"Visa effekter\"\r\n"
+"\"Selected\" = \"Markerad\"\r\n"
+"\"Not selected\" = \"Inte markerad\"\r\n"
+"\"position <n> of <count>\" = \"position <n> av <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Det finns redan en f\xc3\xb6rinst\xc3\xa4llning med det h\xc3\xa4r namnet\"\r\n";
 
 const char* FxSound_sv_txt = (const char*) temp_binary_data_95;
 
@@ -9067,7 +9625,29 @@ static const unsigned char temp_binary_data_96[] =
 178,224,184,163,224,185,140,224,184,151,32,70,120,83,111,117,110,100,32,224,185,128,224,184,158,224,184,183,224,185,136,224,184,173,224,185,131,224,184,138,224,185,137,224,184,129,224,184,178,224,184,163,224,185,128,224,184,155,224,184,165,224,184,181,
 224,185,136,224,184,162,224,184,153,224,185,129,224,184,155,224,184,165,224,184,135,224,184,153,224,184,181,224,185,137,32,224,184,163,224,184,181,224,184,170,224,184,149,224,184,178,224,184,163,224,185,140,224,184,151,224,184,149,224,184,173,224,184,
 153,224,184,153,224,184,181,224,185,137,224,184,171,224,184,163,224,184,183,224,184,173,224,185,132,224,184,161,224,185,136,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,224,184,163,224,184,181,224,184,170,224,184,149,224,184,178,
-224,184,163,224,185,140,224,184,151,224,184,149,224,184,173,224,184,153,224,184,153,224,184,181,224,185,137,34,13,10,34,76,97,116,101,114,34,32,61,32,34,224,184,160,224,184,178,224,184,162,224,184,171,224,184,165,224,184,177,224,184,135,34,0,0 };
+224,184,163,224,185,140,224,184,151,224,184,149,224,184,173,224,184,153,224,184,153,224,184,181,224,185,137,34,13,10,34,76,97,116,101,114,34,32,61,32,34,224,184,160,224,184,178,224,184,162,224,184,171,224,184,165,224,184,177,224,184,135,34,13,10,34,67,
+108,111,115,101,34,32,61,32,34,224,184,155,224,184,180,224,184,148,34,13,10,34,77,101,110,117,34,32,61,32,34,224,185,128,224,184,161,224,184,153,224,184,185,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,224,184,162,224,185,136,224,184,173,
+224,185,128,224,184,165,224,185,135,224,184,129,224,184,170,224,184,184,224,184,148,34,13,10,34,80,111,119,101,114,34,32,61,32,34,224,185,128,224,184,155,224,184,180,224,184,148,47,224,184,155,224,184,180,224,184,148,34,13,10,34,83,119,105,116,99,104,
+32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,224,184,170,224,184,165,224,184,177,224,184,154,224,185,128,224,184,155,224,185,135,224,184,153,224,184,161,224,184,184,224,184,161,224,184,161,224,184,173,224,184,135,224,185,129,
+224,184,154,224,184,154,224,184,162,224,185,136,224,184,173,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,224,184,170,224,184,165,224,184,177,224,184,154,224,185,128,224,184,155,224,185,135,224,184,
+153,224,184,161,224,184,184,224,184,161,224,184,161,224,184,173,224,184,135,224,185,129,224,184,154,224,184,154,224,185,128,224,184,149,224,185,135,224,184,161,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,224,184,158,224,184,163,224,184,181,224,
+185,128,224,184,139,224,185,135,224,184,149,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,224,184,173,224,184,184,224,184,155,224,184,129,224,184,163,224,184,147,224,185,140,224,185,128,224,184,165,224,185,136,224,184,
+153,224,185,128,224,184,170,224,184,181,224,184,162,224,184,135,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,224,184,163,224,184,178,224,184,162,224,184,129,224,184,178,224,184,163,224,185,130,224,184,159,224,184,165,224,185,128,224,184,148,
+224,184,173,224,184,163,224,185,140,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,224,185,130,224,184,159,224,184,165,224,185,128,224,184,148,224,184,173,224,184,163,224,185,140,224,184,155,224,184,177,224,184,136,224,
+184,136,224,184,184,224,184,154,224,184,177,224,184,153,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,224,185,130,224,184,159,224,184,165,224,185,128,224,184,148,224,184,173,224,184,163,224,185,140,34,13,10,34,71,111,32,116,111,32,112,97,114,101,
+110,116,32,102,111,108,100,101,114,34,32,61,32,34,224,185,132,224,184,155,224,184,162,224,184,177,224,184,135,224,185,130,224,184,159,224,184,165,224,185,128,224,184,148,224,184,173,224,184,163,224,185,140,224,184,171,224,184,165,224,184,177,224,184,
+129,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,224,184,162,224,185,137,224,184,178,224,184,162,224,184,130,224,184,182,224,185,137,224,184,153,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,224,184,162,224,185,137,224,184,178,
+224,184,162,224,184,165,224,184,135,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,224,184,165,224,184,154,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,224,184,158,224,184,163,224,184,181,224,185,
+128,224,184,139,224,185,135,224,184,149,224,184,170,224,184,179,224,184,171,224,184,163,224,184,177,224,184,154,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,224,185,128,224,184,129,224,184,153,
+224,184,130,224,184,173,224,184,135,224,185,129,224,184,154,224,184,153,224,184,148,224,185,140,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,224,184,132,224,184,167,224,184,178,224,184,161,224,
+184,150,224,184,181,224,185,136,224,184,130,224,184,173,224,184,135,224,185,129,224,184,154,224,184,153,224,184,148,224,185,140,32,60,110,62,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,224,184,149,224,184,163,224,184,135,224,184,129,224,184,165,
+224,184,178,224,184,135,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,224,185,129,224,184,170,224,184,148,224,184,135,224,184,173,224,184,181,224,184,132,224,184,167,224,184,173,224,185,132,224,184,165,224,185,128,224,
+184,139,224,184,173,224,184,163,224,185,140,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,224,185,129,224,184,170,224,184,148,224,184,135,224,185,128,224,184,173,224,184,159,224,185,128,224,184,159,224,184,129,224,184,149,224,
+185,140,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,224,185,128,224,184,165,224,184,183,224,184,173,224,184,129,224,185,129,224,184,165,224,185,137,224,184,167,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,224,185,
+132,224,184,161,224,185,136,224,185,132,224,184,148,224,185,137,224,185,128,224,184,165,224,184,183,224,184,173,224,184,129,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,224,184,149,224,
+184,179,224,185,129,224,184,171,224,184,153,224,185,136,224,184,135,32,60,110,62,32,224,184,136,224,184,178,224,184,129,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,
+108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,224,184,161,224,184,181,224,184,158,224,184,163,224,184,181,224,185,128,224,184,139,224,185,135,224,184,149,224,184,138,224,184,183,224,185,136,224,184,173,224,184,153,224,184,181,224,185,
+137,224,184,173,224,184,162,224,184,185,224,185,136,224,185,129,224,184,165,224,185,137,224,184,167,34,13,10,0,0 };
 
 const char* FxSound_th_txt = (const char*) temp_binary_data_96;
 
@@ -9241,7 +9821,32 @@ static const unsigned char temp_binary_data_97[] =
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"Bu de\xc4\x9fi\xc5\x9fikli\xc4\x9fin uygulanmas\xc4\xb1 i\xc3\xa7in FxSound\\'un yeniden ba\xc5\x9flat\xc4\xb1lmas\xc4\xb1 gerekiyor. \xc5\x9eimdi yeniden ba\xc5\x9flat\xc4\xb1ls\xc4"
 "\xb1n m\xc4\xb1?\"\r\n"
 "\"Restart now\" = \"\xc5\x9eimdi yeniden ba\xc5\x9flat\"\r\n"
-"\"Later\" = \"Daha sonra\"";
+"\"Later\" = \"Daha sonra\"\r\n"
+"\"Close\" = \"Kapat\"\r\n"
+"\"Menu\" = \"Men\xc3\xbc\"\r\n"
+"\"Minimize\" = \"K\xc3\xbc\xc3\xa7\xc3\xbclt\"\r\n"
+"\"Power\" = \"G\xc3\xbc\xc3\xa7\"\r\n"
+"\"Switch to compact view\" = \"Kompakt g\xc3\xb6r\xc3\xbcn\xc3\xbcme ge\xc3\xa7\"\r\n"
+"\"Switch to full view\" = \"Tam g\xc3\xb6r\xc3\xbcn\xc3\xbcme ge\xc3\xa7\"\r\n"
+"\"Preset\" = \"\xc3\x96n ayar\"\r\n"
+"\"Playback device\" = \"Oynatma ayg\xc4\xb1t\xc4\xb1\"\r\n"
+"\"Folders\" = \"Klas\xc3\xb6rler\"\r\n"
+"\"Current folder\" = \"Ge\xc3\xa7""erli klas\xc3\xb6r\"\r\n"
+"\"Folder\" = \"Klas\xc3\xb6r\"\r\n"
+"\"Go to parent folder\" = \"\xc3\x9cst klas\xc3\xb6re git\"\r\n"
+"\"Move up\" = \"Yukar\xc4\xb1 ta\xc5\x9f\xc4\xb1\"\r\n"
+"\"Move down\" = \"A\xc5\x9f""a\xc4\x9f\xc4\xb1 ta\xc5\x9f\xc4\xb1\"\r\n"
+"\"Remove\" = \"Kald\xc4\xb1r\"\r\n"
+"\"Preset for <device>\" = \"<device> i\xc3\xa7in \xc3\xb6n ayar\"\r\n"
+"\"Band <n> gain\" = \"Bant <n> kazanc\xc4\xb1\"\r\n"
+"\"Band <n> frequency\" = \"Bant <n> frekans\xc4\xb1\"\r\n"
+"\"Center\" = \"Orta\"\r\n"
+"\"Show equalizer\" = \"Ekolayz\xc4\xb1r\xc4\xb1 g\xc3\xb6ster\"\r\n"
+"\"Show effects\" = \"Efektleri g\xc3\xb6ster\"\r\n"
+"\"Selected\" = \"Se\xc3\xa7ili\"\r\n"
+"\"Not selected\" = \"Se\xc3\xa7ili de\xc4\x9fil\"\r\n"
+"\"position <n> of <count>\" = \"konum <n>/<count>\"\r\n"
+"\"A preset with this name already exists\" = \"Bu ada sahip bir \xc3\xb6n ayar zaten var\"\r\n";
 
 const char* FxSound_tr_txt = (const char*) temp_binary_data_97;
 
@@ -9405,7 +10010,32 @@ static const unsigned char temp_binary_data_98[] =
 "\"Use hardware-accelerated graphics\" = \"Use hardware-accelerated graphics\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound needs to restart to apply this change. Restart now?\"\r\n"
 "\"Restart now\" = \"Restart now\"\r\n"
-"\"Later\" = \"Later\"\r\n";
+"\"Later\" = \"Later\"\r\n"
+"\"Close\" = \"Close\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimize\"\r\n"
+"\"Power\" = \"Power\"\r\n"
+"\"Switch to compact view\" = \"Switch to compact view\"\r\n"
+"\"Switch to full view\" = \"Switch to full view\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Playback device\"\r\n"
+"\"Folders\" = \"Folders\"\r\n"
+"\"Current folder\" = \"Current folder\"\r\n"
+"\"Folder\" = \"Folder\"\r\n"
+"\"Go to parent folder\" = \"Go to parent folder\"\r\n"
+"\"Move up\" = \"Move up\"\r\n"
+"\"Move down\" = \"Move down\"\r\n"
+"\"Remove\" = \"Remove\"\r\n"
+"\"Preset for <device>\" = \"Preset for <device>\"\r\n"
+"\"Band <n> gain\" = \"Band <n> gain\"\r\n"
+"\"Band <n> frequency\" = \"Band <n> frequency\"\r\n"
+"\"Center\" = \"Center\"\r\n"
+"\"Show equalizer\" = \"Show equalizer\"\r\n"
+"\"Show effects\" = \"Show effects\"\r\n"
+"\"Selected\" = \"Selected\"\r\n"
+"\"Not selected\" = \"Not selected\"\r\n"
+"\"position <n> of <count>\" = \"position <n> of <count>\"\r\n"
+"\"A preset with this name already exists\" = \"A preset with this name already exists\"\r\n";
 
 const char* FxSound_txt = (const char*) temp_binary_data_98;
 
@@ -9661,7 +10291,25 @@ static const unsigned char temp_binary_data_99[] =
 130,208,190,209,129,209,131,208,178,208,176,209,130,208,184,32,209,134,209,142,32,208,183,208,188,209,150,208,189,209,131,44,32,208,191,208,190,209,130,209,128,209,150,208,177,208,189,208,190,32,208,191,208,181,209,128,208,181,208,183,208,176,208,191,
 209,131,209,129,209,130,208,184,209,130,208,184,32,70,120,83,111,117,110,100,46,32,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,208,184,32,208,183,208,176,209,128,208,176,208,183,63,34,13,10,34,82,101,
 115,116,97,114,116,32,110,111,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,208,184,32,208,183,208,176,209,128,208,176,208,183,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,209,
-150,208,183,208,189,209,150,209,136,208,181,34,0,0 };
+150,208,183,208,189,209,150,209,136,208,181,34,13,10,34,67,108,111,115,101,34,32,61,32,34,208,151,208,176,208,186,209,128,208,184,209,130,208,184,34,13,10,34,77,101,110,117,34,32,61,32,34,208,156,208,181,208,189,209,142,34,13,10,34,77,105,110,105,109,
+105,122,101,34,32,61,32,34,208,151,208,179,208,190,209,128,208,189,209,131,209,130,208,184,34,13,10,34,80,111,119,101,114,34,32,61,32,34,208,150,208,184,208,178,208,187,208,181,208,189,208,189,209,143,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,
+111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,208,186,208,189,209,131,209,130,208,184,32,208,189,208,176,32,208,186,208,190,208,188,208,191,208,176,208,186,209,130,208,189,208,184,208,185,32,208,178,208,
+184,208,179,208,187,209,143,208,180,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,208,186,208,189,209,131,209,130,208,184,32,208,189,208,176,32,208,191,208,190,
+208,178,208,189,208,184,208,185,32,208,178,208,184,208,179,208,187,209,143,208,180,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,208,159,209,128,208,181,209,129,208,181,209,130,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,
+61,32,34,208,159,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,209,150,208,180,209,130,208,178,208,190,209,128,208,181,208,189,208,189,209,143,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,208,159,208,176,208,191,208,186,
+208,184,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,208,159,208,190,209,130,208,190,209,135,208,189,208,176,32,208,191,208,176,208,191,208,186,208,176,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,208,159,208,
+176,208,191,208,186,208,176,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,208,159,208,181,209,128,208,181,208,185,209,130,208,184,32,208,180,208,190,32,208,177,208,176,209,130,209,140,208,186,209,150,
+208,178,209,129,209,140,208,186,208,190,209,151,32,208,191,208,176,208,191,208,186,208,184,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,209,150,209,129,209,130,208,184,209,130,208,184,32,208,178,208,179,
+208,190,209,128,209,131,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,209,150,209,129,209,130,208,184,209,130,208,184,32,208,178,208,189,208,184,208,183,34,13,10,34,82,101,109,111,118,101,34,32,61,
+32,34,208,146,208,184,208,180,208,176,208,187,208,184,209,130,208,184,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,208,159,209,128,208,181,209,129,208,181,209,130,32,208,180,208,187,209,143,32,60,100,
+101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,208,159,209,150,208,180,209,129,208,184,208,187,208,181,208,189,208,189,209,143,32,209,129,208,188,209,131,208,179,208,184,32,60,110,62,34,13,10,34,66,97,110,
+100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,208,167,208,176,209,129,209,130,208,190,209,130,208,176,32,209,129,208,188,209,131,208,179,208,184,32,60,110,62,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,208,166,208,181,208,
+189,209,130,209,128,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,208,159,208,190,208,186,208,176,208,183,208,176,209,130,208,184,32,208,181,208,186,208,178,208,176,208,187,208,176,208,185,208,183,208,181,209,128,34,
+13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,208,159,208,190,208,186,208,176,208,183,208,176,209,130,208,184,32,208,181,209,132,208,181,208,186,209,130,208,184,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,208,146,208,
+184,208,177,209,128,208,176,208,189,208,190,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,208,157,208,181,32,208,178,208,184,208,177,209,128,208,176,208,189,208,190,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,
+111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,208,191,208,190,208,183,208,184,209,134,209,150,209,143,32,60,110,62,32,208,183,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,
+101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,208,159,209,128,208,181,209,129,208,181,209,130,32,209,150,208,183,32,209,130,208,176,208,186,208,190,209,142,32,208,189,208,176,208,183,208,178,208,190,209,142,32,208,178,208,
+182,208,181,32,209,150,209,129,208,189,209,131,209,148,34,13,10,0,0 };
 
 const char* FxSound_ua_txt = (const char*) temp_binary_data_99;
 
@@ -9854,7 +10502,32 @@ static const unsigned char temp_binary_data_100[] =
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"C\xe1\xba\xa7n kh\xe1\xbb\x9fi \xc4\x91\xe1\xbb\x99ng l\xe1\xba\xa1i FxSound \xc4\x91\xe1\xbb\x83 \xc3\xa1p d\xe1\xbb\xa5ng thay \xc4\x91\xe1\xbb\x95i n\xc3\xa0y. Kh\xe1\xbb\x9fi \xc4"
 "\x91\xe1\xbb\x99ng l\xe1\xba\xa1i ngay?\"\r\n"
 "\"Restart now\" = \"Kh\xe1\xbb\x9fi \xc4\x91\xe1\xbb\x99ng l\xe1\xba\xa1i ngay\"\r\n"
-"\"Later\" = \"\xc4\x90\xe1\xbb\x83 sau\"";
+"\"Later\" = \"\xc4\x90\xe1\xbb\x83 sau\"\r\n"
+"\"Close\" = \"\xc4\x90\xc3\xb3ng\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Thu nh\xe1\xbb\x8f\"\r\n"
+"\"Power\" = \"Ngu\xe1\xbb\x93n\"\r\n"
+"\"Switch to compact view\" = \"Chuy\xe1\xbb\x83n sang ch\xe1\xba\xbf \xc4\x91\xe1\xbb\x99 xem thu g\xe1\xbb\x8dn\"\r\n"
+"\"Switch to full view\" = \"Chuy\xe1\xbb\x83n sang ch\xe1\xba\xbf \xc4\x91\xe1\xbb\x99 xem \xc4\x91\xe1\xba\xa7y \xc4\x91\xe1\xbb\xa7\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Thi\xe1\xba\xbft b\xe1\xbb\x8b ph\xc3\xa1t\"\r\n"
+"\"Folders\" = \"Danh s\xc3\xa1""ch th\xc6\xb0 m\xe1\xbb\xa5""c\"\r\n"
+"\"Current folder\" = \"Th\xc6\xb0 m\xe1\xbb\xa5""c hi\xe1\xbb\x87n t\xe1\xba\xa1i\"\r\n"
+"\"Folder\" = \"Th\xc6\xb0 m\xe1\xbb\xa5""c\"\r\n"
+"\"Go to parent folder\" = \"\xc4\x90\xe1\xba\xbfn th\xc6\xb0 m\xe1\xbb\xa5""c cha\"\r\n"
+"\"Move up\" = \"Di chuy\xe1\xbb\x83n l\xc3\xaan\"\r\n"
+"\"Move down\" = \"Di chuy\xe1\xbb\x83n xu\xe1\xbb\x91ng\"\r\n"
+"\"Remove\" = \"X\xc3\xb3""a\"\r\n"
+"\"Preset for <device>\" = \"Preset cho <device>\"\r\n"
+"\"Band <n> gain\" = \"\xc4\x90\xe1\xbb\x99 l\xe1\xbb\xa3i d\xe1\xba\xa3i <n>\"\r\n"
+"\"Band <n> frequency\" = \"T\xe1\xba\xa7n s\xe1\xbb\x91 d\xe1\xba\xa3i <n>\"\r\n"
+"\"Center\" = \"Gi\xe1\xbb\xaf""a\"\r\n"
+"\"Show equalizer\" = \"Hi\xe1\xbb\x87n b\xe1\xbb\x99 ch\xe1\xbb\x89nh \xc3\xa2m\"\r\n"
+"\"Show effects\" = \"Hi\xe1\xbb\x87n hi\xe1\xbb\x87u \xe1\xbb\xa9ng\"\r\n"
+"\"Selected\" = \"\xc4\x90\xc3\xa3 ch\xe1\xbb\x8dn\"\r\n"
+"\"Not selected\" = \"Ch\xc6\xb0""a ch\xe1\xbb\x8dn\"\r\n"
+"\"position <n> of <count>\" = \"v\xe1\xbb\x8b tr\xc3\xad <n> tr\xc3\xaan <count>\"\r\n"
+"\"A preset with this name already exists\" = \"\xc4\x90\xc3\xa3 c\xc3\xb3 preset v\xe1\xbb\x9bi t\xc3\xaan n\xc3\xa0y\"\r\n";
 
 const char* FxSound_vi_txt = (const char*) temp_binary_data_100;
 
@@ -10021,7 +10694,20 @@ static const unsigned char temp_binary_data_101[] =
 10,34,85,115,101,32,104,97,114,100,119,97,114,101,45,97,99,99,101,108,101,114,97,116,101,100,32,103,114,97,112,104,105,99,115,34,32,61,32,34,228,189,191,231,148,168,231,161,172,228,187,182,229,138,160,233,128,159,229,155,190,229,189,162,34,13,10,34,70,
 120,83,111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,233,156,128,232,166,129,
 233,135,141,230,150,176,229,144,175,229,138,168,32,70,120,83,111,117,110,100,32,230,137,141,232,131,189,229,186,148,231,148,168,230,173,164,230,155,180,230,148,185,227,128,130,231,171,139,229,141,179,233,135,141,230,150,176,229,144,175,229,138,168,239,
-188,159,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,231,171,139,229,141,179,233,135,141,230,150,176,229,144,175,229,138,168,34,13,10,34,76,97,116,101,114,34,32,61,32,34,231,168,141,229,144,142,34,0,0 };
+188,159,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,231,171,139,229,141,179,233,135,141,230,150,176,229,144,175,229,138,168,34,13,10,34,76,97,116,101,114,34,32,61,32,34,231,168,141,229,144,142,34,13,10,34,67,108,111,115,101,34,
+32,61,32,34,229,133,179,233,151,173,34,13,10,34,77,101,110,117,34,32,61,32,34,232,143,156,229,141,149,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,230,156,128,229,176,143,229,140,150,34,13,10,34,80,111,119,101,114,34,32,61,32,34,231,148,
+181,230,186,144,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,229,136,135,230,141,162,229,136,176,231,178,190,231,174,128,232,167,134,229,155,190,34,13,10,34,83,119,105,116,99,104,32,116,111,
+32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,229,136,135,230,141,162,229,136,176,229,174,140,230,149,180,232,167,134,229,155,190,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,233,162,132,232,174,190,34,13,10,34,80,108,97,121,98,97,99,107,
+32,100,101,118,105,99,101,34,32,61,32,34,230,146,173,230,148,190,232,174,190,229,164,135,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,230,150,135,228,187,182,229,164,185,229,136,151,232,161,168,34,13,10,34,67,117,114,114,101,110,116,32,102,111,
+108,100,101,114,34,32,61,32,34,229,189,147,229,137,141,230,150,135,228,187,182,229,164,185,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,230,150,135,228,187,182,229,164,185,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,
+101,114,34,32,61,32,34,232,189,172,229,136,176,228,184,138,231,186,167,230,150,135,228,187,182,229,164,185,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,228,184,138,231,167,187,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,228,184,
+139,231,167,187,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,231,167,187,233,153,164,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,60,100,101,118,105,99,101,62,32,231,154,132,233,162,132,232,174,
+190,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,233,162,145,230,174,181,32,60,110,62,32,229,162,158,231,155,138,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,233,162,145,230,174,
+181,32,60,110,62,32,233,162,145,231,142,135,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,229,177,133,228,184,173,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,230,152,190,231,164,186,229,157,135,232,161,161,229,
+153,168,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,230,152,190,231,164,186,230,149,136,230,158,156,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,229,183,178,233,128,137,230,139,169,34,13,10,34,78,111,116,32,115,
+101,108,101,99,116,101,100,34,32,61,32,34,230,156,170,233,128,137,230,139,169,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,231,172,172,32,60,110,62,32,228,184,170,239,188,140,229,133,177,
+32,60,99,111,117,110,116,62,32,228,184,170,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,229,183,178,229,173,152,229,156,168,229,
+144,140,229,144,141,233,162,132,232,174,190,34,13,10,0,0 };
 
 const char* FxSound_zhCN_txt = (const char*) temp_binary_data_101;
 
@@ -10191,7 +10877,19 @@ static const unsigned char temp_binary_data_102[] =
 115,34,32,61,32,34,228,189,191,231,148,168,231,161,172,233,171,148,229,138,160,233,128,159,229,156,150,229,189,162,34,13,10,34,70,120,83,111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,
 32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,233,156,128,232,166,129,233,135,141,230,150,176,229,149,159,229,139,149,32,70,120,83,111,117,110,100,32,230,137,141,232,131,189,229,165,151,231,
 148,168,230,173,164,232,174,138,230,155,180,227,128,130,231,171,139,229,141,179,233,135,141,230,150,176,229,149,159,229,139,149,239,188,159,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,231,171,139,229,141,179,233,135,141,230,150,
-176,229,149,159,229,139,149,34,13,10,34,76,97,116,101,114,34,32,61,32,34,231,168,141,229,190,140,34,0,0 };
+176,229,149,159,229,139,149,34,13,10,34,76,97,116,101,114,34,32,61,32,34,231,168,141,229,190,140,34,13,10,34,67,108,111,115,101,34,32,61,32,34,233,151,156,233,150,137,34,13,10,34,77,101,110,117,34,32,61,32,34,233,129,184,229,150,174,34,13,10,34,77,105,
+110,105,109,105,122,101,34,32,61,32,34,230,156,128,229,176,143,229,140,150,34,13,10,34,80,111,119,101,114,34,32,61,32,34,233,155,187,230,186,144,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,
+229,136,135,230,143,155,232,135,179,231,178,190,231,176,161,230,170,162,232,166,150,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,229,136,135,230,143,155,232,135,179,229,174,140,230,149,180,230,170,
+162,232,166,150,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,233,160,144,232,168,173,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,230,146,173,230,148,190,232,163,157,231,189,174,34,13,10,34,70,111,108,100,101,114,
+115,34,32,61,32,34,232,179,135,230,150,153,229,164,190,230,184,133,229,150,174,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,231,155,174,229,137,141,232,179,135,230,150,153,229,164,190,34,13,10,34,70,111,108,100,101,
+114,34,32,61,32,34,232,179,135,230,150,153,229,164,190,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,231,167,187,232,135,179,228,184,138,229,177,164,232,179,135,230,150,153,229,164,190,34,13,10,34,77,
+111,118,101,32,117,112,34,32,61,32,34,228,184,138,231,167,187,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,228,184,139,231,167,187,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,231,167,187,233,153,164,34,13,10,34,80,114,101,115,101,
+116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,60,100,101,118,105,99,101,62,32,231,154,132,233,160,144,232,168,173,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,233,160,187,230,174,181,32,60,110,62,32,229,
+162,158,231,155,138,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,233,160,187,230,174,181,32,60,110,62,32,233,160,187,231,142,135,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,231,189,174,228,184,173,
+34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,233,161,175,231,164,186,231,173,137,229,140,150,229,153,168,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,233,161,175,231,164,186,230,149,136,230,
+158,156,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,229,183,178,233,129,184,229,143,150,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,230,156,170,233,129,184,229,143,150,34,13,10,34,112,111,115,105,116,105,111,110,
+32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,231,172,172,32,60,110,62,32,229,128,139,239,188,140,229,133,177,32,60,99,111,117,110,116,62,32,229,128,139,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,
+115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,229,183,178,230,156,137,229,144,140,229,144,141,231,154,132,233,160,144,232,168,173,34,13,10,0,0 };
 
 const char* FxSound_zhTW_txt = (const char*) temp_binary_data_102;
 
@@ -10213,6 +10911,7 @@ const char* getNamedResource (const char* resourceNameUTF8, int& numBytes)
         case 0x11e57540:  numBytes = 685; return dropdown_arrow_black_svg;
         case 0x5fdd8c6a:  numBytes = 685; return dropdown_arrow_white_svg;
         case 0x41800429:  numBytes = 269; return remove_svg;
+        case 0xc97dd6e6:  numBytes = 289; return remove_hover_svg;
         case 0x702e1508:  numBytes = 593; return restore_defaults_svg;
         case 0x2a0031c8:  numBytes = 605; return restore_defaults_black_svg;
         case 0x86ab90db:  numBytes = 603; return restore_defaults_blue_svg;
@@ -10279,37 +10978,37 @@ const char* getNamedResource (const char* resourceNameUTF8, int& numBytes)
         case 0x1fdee048:  numBytes = 1396; return settings_svg;
         case 0x9eeab69d:  numBytes = 4894; return Slider_Thumb_svg;
         case 0x36e2b8a1:  numBytes = 4109; return Slider_Thumb_bw_svg;
-        case 0xda29b4a4:  numBytes = 15656; return FxSound_ar_txt;
-        case 0xdaeefdb2:  numBytes = 11970; return FxSound_ba_txt;
-        case 0xdb438ab8:  numBytes = 17125; return FxSound_bg_txt;
-        case 0xdda17d63:  numBytes = 12417; return FxSound_cs_txt;
-        case 0xde910cf4:  numBytes = 13183; return FxSound_de_txt;
-        case 0xe10b2ea1:  numBytes = 12671; return FxSound_es_txt;
-        case 0xe1c2602e:  numBytes = 16370; return FxSound_fa_txt;
-        case 0xe2331c36:  numBytes = 12463; return FxSound_fi_txt;
-        case 0xe2b1efbf:  numBytes = 13094; return FxSound_fr_txt;
-        case 0xe61ba0fd:  numBytes = 11824; return FxSound_hr_txt;
-        case 0x1833c740:  numBytes = 13405; return fxsound_hu_txt;
-        case 0xe70b308e:  numBytes = 12286; return FxSound_id_txt;
-        case 0xe7eca89e:  numBytes = 12562; return FxSound_it_txt;
-        case 0xe895c2aa:  numBytes = 14105; return FxSound_ja_txt;
-        case 0xeb0fe457:  numBytes = 12984; return FxSound_ko_txt;
-        case 0xf00427b1:  numBytes = 12225; return FxSound_nl_txt;
-        case 0xf02e6e34:  numBytes = 12293; return FxSound_no_txt;
-        case 0xf36dd8ef:  numBytes = 13003; return FxSound_pl_txt;
-        case 0x7b843fc7:  numBytes = 12724; return FxSound_ptbr_txt;
-        case 0xf3de94f7:  numBytes = 12619; return FxSound_pt_txt;
-        case 0xf701d0b0:  numBytes = 12751; return FxSound_ro_txt;
-        case 0xf7565db6:  numBytes = 17041; return FxSound_ru_txt;
-        case 0xf88c62cc:  numBytes = 12052; return FxSound_sl_txt;
-        case 0xf9194dd6:  numBytes = 12342; return FxSound_sv_txt;
-        case 0xfa08dd67:  numBytes = 20513; return FxSound_th_txt;
-        case 0xfa95c871:  numBytes = 12516; return FxSound_tr_txt;
-        case 0x4464a26e:  numBytes = 11528; return FxSound_txt;
-        case 0xfb5b117f:  numBytes = 16631; return FxSound_ua_txt;
-        case 0xfd80a626:  numBytes = 13674; return FxSound_vi_txt;
-        case 0xd8a3b00c:  numBytes = 10928; return FxSound_zhCN_txt;
-        case 0xf624e624:  numBytes = 11089; return FxSound_zhTW_txt;
+        case 0xda29b4a4:  numBytes = 16796; return FxSound_ar_txt;
+        case 0xdaeefdb2:  numBytes = 12947; return FxSound_ba_txt;
+        case 0xdb438ab8:  numBytes = 18369; return FxSound_bg_txt;
+        case 0xdda17d63:  numBytes = 13380; return FxSound_cs_txt;
+        case 0xde910cf4:  numBytes = 14158; return FxSound_de_txt;
+        case 0xe10b2ea1:  numBytes = 13598; return FxSound_es_txt;
+        case 0xe1c2602e:  numBytes = 17480; return FxSound_fa_txt;
+        case 0xe2331c36:  numBytes = 13376; return FxSound_fi_txt;
+        case 0xe2b1efbf:  numBytes = 14043; return FxSound_fr_txt;
+        case 0xe61ba0fd:  numBytes = 12804; return FxSound_hr_txt;
+        case 0x1833c740:  numBytes = 14396; return fxsound_hu_txt;
+        case 0xe70b308e:  numBytes = 13190; return FxSound_id_txt;
+        case 0xe7eca89e:  numBytes = 13511; return FxSound_it_txt;
+        case 0xe895c2aa:  numBytes = 15117; return FxSound_ja_txt;
+        case 0xeb0fe457:  numBytes = 13906; return FxSound_ko_txt;
+        case 0xf00427b1:  numBytes = 13173; return FxSound_nl_txt;
+        case 0xf02e6e34:  numBytes = 13212; return FxSound_no_txt;
+        case 0xf36dd8ef:  numBytes = 13943; return FxSound_pl_txt;
+        case 0x7b843fc7:  numBytes = 13697; return FxSound_ptbr_txt;
+        case 0xf3de94f7:  numBytes = 13573; return FxSound_pt_txt;
+        case 0xf701d0b0:  numBytes = 13706; return FxSound_ro_txt;
+        case 0xf7565db6:  numBytes = 18273; return FxSound_ru_txt;
+        case 0xf88c62cc:  numBytes = 13034; return FxSound_sl_txt;
+        case 0xf9194dd6:  numBytes = 13266; return FxSound_sv_txt;
+        case 0xfa08dd67:  numBytes = 21947; return FxSound_th_txt;
+        case 0xfa95c871:  numBytes = 13408; return FxSound_tr_txt;
+        case 0x4464a26e:  numBytes = 12383; return FxSound_txt;
+        case 0xfb5b117f:  numBytes = 17857; return FxSound_ua_txt;
+        case 0xfd80a626:  numBytes = 14650; return FxSound_vi_txt;
+        case 0xd8a3b00c:  numBytes = 11788; return FxSound_zhCN_txt;
+        case 0xf624e624:  numBytes = 11949; return FxSound_zhTW_txt;
         default: break;
     }
 
@@ -10325,6 +11024,7 @@ const char* namedResourceList[] =
     "dropdown_arrow_black_svg",
     "dropdown_arrow_white_svg",
     "remove_svg",
+    "remove_hover_svg",
     "restore_defaults_svg",
     "restore_defaults_black_svg",
     "restore_defaults_blue_svg",
@@ -10432,6 +11132,7 @@ const char* originalFilenames[] =
     "dropdown_arrow_black.svg",
     "dropdown_arrow_white.svg",
     "remove.svg",
+    "remove_hover.svg",
     "restore_defaults.svg",
     "restore_defaults_black.svg",
     "restore_defaults_blue.svg",

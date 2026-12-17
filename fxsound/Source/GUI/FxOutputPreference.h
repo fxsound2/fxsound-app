@@ -28,9 +28,36 @@ class FxOutputPreferenceListModel;
 
 class FxOutputDeviceRow : public Component
 {
+    // Shows its hover image while it has keyboard focus, instead of a focus ring
+    class FocusImageButton : public DrawableButton
+    {
+    public:
+        using DrawableButton::DrawableButton;
+
+        std::function<void()> onFocusChange;
+
+    private:
+        void focusGained(FocusChangeType cause) override
+        {
+            DrawableButton::focusGained(cause);
+            if (onFocusChange)
+                onFocusChange();
+        }
+
+        void focusLost(FocusChangeType cause) override
+        {
+            DrawableButton::focusLost(cause);
+            if (onFocusChange)
+                onFocusChange();
+        }
+    };
+
 public:
     explicit FxOutputDeviceRow(FxOutputPreferenceListModel& model);
     void update(int index, bool is_row_selected, const DeviceConfig& device_config);
+
+    // Gives keyboard focus to the Move up (or Move down) button, or the other one when hidden
+    void focusMoveButton(bool up);
 
 private:
     static constexpr int BUTTON_WIDTH = 18;
@@ -38,6 +65,17 @@ private:
     static constexpr int PRESET_LIST_WIDTH = 150;
 
     void paint(Graphics& g) override;
+    void focusOfChildComponentChanged(FocusChangeType cause) override;
+
+    // The list's row element already names the device. Without this, the row component is an extra
+    // empty element in the row, which Narrator reads as the row's content (only "row 2 of 5" is heard).
+    std::unique_ptr<AccessibilityHandler> createAccessibilityHandler() override
+    {
+        return createIgnoredAccessibilityHandler(*this);
+    }
+    void updateAccessibleText();
+    void updateButtonImages();
+    void moveRow(bool up);
     
     FxOutputPreferenceListModel& output_preference_list_model_;
     
@@ -46,9 +84,10 @@ private:
     std::unique_ptr<Drawable> up_selected_image_;
     std::unique_ptr<Drawable> down_selected_image_;
     std::unique_ptr<Drawable> remove_image_;
-    DrawableButton up_button_;
-    DrawableButton down_button_;
-    DrawableButton remove_button_;
+    std::unique_ptr<Drawable> remove_hover_image_;
+    FocusImageButton up_button_;
+    FocusImageButton down_button_;
+    FocusImageButton remove_button_;
     Label device_name_;
     ComboBox preset_list_;
 
@@ -69,6 +108,10 @@ public:
 
     void paintListBoxItem(int rowNumber, juce::Graphics& g, int width, int height, bool rowIsSelected) override;
 
+    String getNameForRow(int rowNumber) override;
+
+    void selectedRowsChanged(int lastRowSelected) override;
+
     Component* refreshComponentForRow(int rowNumber, bool isRowSelected, Component* existingComponent) override;
 
     void moveRowUp(int index);
@@ -83,6 +126,7 @@ public:
 
     std::function<void()> onModelChanged;
     std::function<void(int row_index)> onRowMoved;
+    std::function<void(int row_index)> onSelectionChanged;
 
 private:
     void persist();
@@ -99,6 +143,7 @@ public:
     FxOutputPreference();
 
     void update();
+    void setListTitle(const String& title);
 
 private:
     static constexpr int ROW_HEIGHT = 40;
