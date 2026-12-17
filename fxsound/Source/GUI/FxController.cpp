@@ -2307,6 +2307,13 @@ void FxController::timerCallback()
 	}
 }
 
+// Audio device diagnostics from AudioPassthru: why processing could not start or stopped, including the
+// failing Windows audio call and its HRESULT. Written to fxsound.log so users can attach it to bug reports.
+void FxController::onLogMessage(const std::wstring& message)
+{
+	logMessage(String(message.c_str()));
+}
+
 void FxController::onSoundDeviceChange(bool processing)
 {
 	if (session_id_ != WTSGetActiveConsoleSessionId())

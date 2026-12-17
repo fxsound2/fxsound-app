@@ -75,6 +75,7 @@ int PT_DECLSPEC sndDevicesInitialSetupCaptureDevice(PT_HANDLE *hp_sndDevices, in
 	hr = cast_handle->pCaptureDevice->Activate(cast_handle->IID_IAudioClient, CLSCTX_ALL, NULL, (void**)&cast_handle->pAudioClientCapture);
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IMMDevice::Activate(IAudioClient) on FxSound capture device", hr);
 		*ip_status = SND_DEVICES_DEVICE_ACTIVATION_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_ACTIVATION_FAILED);
 	}
@@ -91,6 +92,7 @@ int PT_DECLSPEC sndDevicesInitialSetupCaptureDevice(PT_HANDLE *hp_sndDevices, in
 		hr = cast_handle->pCaptureDevice->Activate(cast_handle->IID_IAudioEndpointVolume, CLSCTX_ALL, NULL, (void**)&(cast_handle->pEndptVolCapture) );
 		if (FAILED(hr))
 		{
+			SND_DEVICES_RECORD_FAILURE(L"IMMDevice::Activate(IAudioEndpointVolume) on FxSound capture device", hr);
 			*ip_status = SND_DEVICES_DEVICE_ACTIVATION_FAILED;
 			SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_ACTIVATION_FAILED);
 		}
@@ -105,6 +107,7 @@ int PT_DECLSPEC sndDevicesInitialSetupCaptureDevice(PT_HANDLE *hp_sndDevices, in
 		hr = cast_handle->pEndptVolCapture->RegisterControlChangeNotify( (IAudioEndpointVolumeCallback*)&(cast_handle->EPVolEventsCapture) );
 		if (FAILED(hr))
 		{
+			SND_DEVICES_RECORD_FAILURE(L"IAudioEndpointVolume::RegisterControlChangeNotify on FxSound capture device", hr);
 			cast_handle->pEndptVolCapture->Release();
 			cast_handle->pEndptVolCapture = NULL;
 			*ip_status = SND_DEVICES_REGISTER_FAILED;
@@ -119,6 +122,7 @@ int PT_DECLSPEC sndDevicesInitialSetupCaptureDevice(PT_HANDLE *hp_sndDevices, in
 	hr = cast_handle->pAudioClientCapture->GetMixFormat(&pwfx);
 	if (FAILED(hr) || pwfx == NULL)
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetMixFormat on FxSound capture device", hr);
 		*ip_status = SND_DEVICES_DEVICE_GET_FORMAT_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_GET_FORMAT_FAILED);
 	}
@@ -177,6 +181,7 @@ int PT_DECLSPEC sndDevicesFinalSetupCaptureDevice(PT_HANDLE *hp_sndDevices, int 
 	hr = cast_handle->pAudioClientCapture->GetMixFormat(&pwfx);
 	if (FAILED(hr) || pwfx == NULL)
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetMixFormat on FxSound capture device", hr);
 		*ip_status = SND_DEVICES_DEVICE_GET_FORMAT_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_GET_FORMAT_FAILED);
 	}
@@ -187,6 +192,7 @@ int PT_DECLSPEC sndDevicesFinalSetupCaptureDevice(PT_HANDLE *hp_sndDevices, int 
 	CoTaskMemFree(pwfx);
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IAudioClient::Initialize (shared loopback capture) on FxSound capture device", hr);
 		*ip_status = SND_DEVICES_DEVICE_INIT_PROP_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_INIT_PROP_FAILED);
 	}
@@ -195,6 +201,7 @@ int PT_DECLSPEC sndDevicesFinalSetupCaptureDevice(PT_HANDLE *hp_sndDevices, int 
 	hr = cast_handle->pAudioClientCapture->GetBufferSize(&(cast_handle->bufferFrameSizeCapture));
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetBufferSize on FxSound capture device", hr);
 		*ip_status = SND_DEVICES_GET_BUFFER_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GET_BUFFER_FAILED);
 	}
@@ -203,6 +210,7 @@ int PT_DECLSPEC sndDevicesFinalSetupCaptureDevice(PT_HANDLE *hp_sndDevices, int 
 	hr = cast_handle->pAudioClientCapture->GetService(cast_handle->IID_IAudioCaptureClient, (void**)&cast_handle->pAudioCaptureLoopback);
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetService(IAudioCaptureClient) on FxSound capture device", hr);
 		*ip_status = SND_DEVICES_GET_SERVICE_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GET_SERVICE_FAILED);
 	}
@@ -292,6 +300,7 @@ int PT_DECLSPEC sndDevicesInitialSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, i
 	hr = cast_handle->pPlaybackDevice->Activate( cast_handle->IID_IAudioClient, CLSCTX_ALL, NULL, (void**)&cast_handle->pAudioClientPlayback);
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IMMDevice::Activate(IAudioClient) on output device", hr);
 		*ip_status = SND_DEVICES_DEVICE_ACTIVATION_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_ACTIVATION_FAILED);
 	}
@@ -308,6 +317,7 @@ int PT_DECLSPEC sndDevicesInitialSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, i
 		hr = cast_handle->pPlaybackDevice->Activate(cast_handle->IID_IAudioEndpointVolume, CLSCTX_ALL, NULL, (void**)&cast_handle->pEndptVolPlayback);
 		if (FAILED(hr))
 		{
+			SND_DEVICES_RECORD_FAILURE(L"IMMDevice::Activate(IAudioEndpointVolume) on output device", hr);
 			*ip_status = SND_DEVICES_DEVICE_ACTIVATION_FAILED;
 			SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_ACTIVATION_FAILED);
 		}
@@ -349,6 +359,7 @@ int PT_DECLSPEC sndDevicesInitialSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, i
 		hr = cast_handle->pEndptVolPlayback->RegisterControlChangeNotify( (IAudioEndpointVolumeCallback*)&(cast_handle->EPVolEventsPlayback) );
 		if (FAILED(hr))
 		{
+			SND_DEVICES_RECORD_FAILURE(L"IAudioEndpointVolume::RegisterControlChangeNotify on output device", hr);
 			cast_handle->pEndptVolPlayback->Release();
 			cast_handle->pEndptVolPlayback = NULL;
 			*ip_status = SND_DEVICES_REGISTER_FAILED;
@@ -361,6 +372,7 @@ int PT_DECLSPEC sndDevicesInitialSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, i
 	hr = cast_handle->pAudioClientPlayback->GetMixFormat(&pwfx);
 	if (FAILED(hr) || pwfx == NULL)
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetMixFormat on output device", hr);
 		*ip_status = SND_DEVICES_DEVICE_GET_FORMAT_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_GET_FORMAT_FAILED);
 	}
@@ -402,6 +414,7 @@ int PT_DECLSPEC sndDevicesFinalSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, int
 	hr = cast_handle->pPlaybackDevice->Activate(cast_handle->IID_IAudioClient, CLSCTX_ALL, NULL, (void**)&cast_handle->pAudioClientPlayback);
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IMMDevice::Activate(IAudioClient) on output device", hr);
 		*ip_status = SND_DEVICES_DEVICE_ACTIVATION_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_ACTIVATION_FAILED);
 	}
@@ -428,6 +441,7 @@ int PT_DECLSPEC sndDevicesFinalSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, int
 	hr = cast_handle->pAudioClientPlayback->GetMixFormat(&pwfx);
 	if (FAILED(hr) || pwfx == NULL)
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetMixFormat on output device", hr);
 		*ip_status = SND_DEVICES_DEVICE_GET_FORMAT_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_GET_FORMAT_FAILED);
 	}
@@ -436,6 +450,8 @@ int PT_DECLSPEC sndDevicesFinalSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, int
 	// Some devices (e.g. Bluetooth) return a mix format from GetMixFormat that their driver
 	// then rejects in Initialize with AUDCLNT_E_UNSUPPORTED_FORMAT.
 	WAVEFORMATEX *pClosestMatch = NULL;
+	const wchar_t *initializeCall;	// For the diagnostics log: which call the final attempt failed in,
+	HRESULT initializeCallHr;		// and the HRESULT that call itself returned (hr may be E_FAIL instead).
 
 	cast_handle->playbackDeviceIsUnavailable = FALSE;
 
@@ -445,16 +461,26 @@ int PT_DECLSPEC sndDevicesFinalSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, int
 		CoTaskMemFree(pwfx);
 		pwfx = NULL;
 		SAFE_RELEASE(cast_handle->pAudioClientPlayback);
+		initializeCall = L"IMMDevice::Activate(IAudioClient) on output device, before closest-match Initialize";
 		hr = cast_handle->pPlaybackDevice->Activate(cast_handle->IID_IAudioClient, CLSCTX_ALL, NULL, (void**)&cast_handle->pAudioClientPlayback);
 		if (SUCCEEDED(hr) && cast_handle->pAudioClientPlayback != NULL)
+		{
+			initializeCall = L"IAudioClient::Initialize (shared) on output device, with IsFormatSupported closest match";
 			hr = cast_handle->pAudioClientPlayback->Initialize(AUDCLNT_SHAREMODE_SHARED, StreamFlags, cast_handle->hnsRequestedDurationPlayback, 0, pClosestMatch, NULL);
+			initializeCallHr = hr;
+		}
 		else
+		{
+			initializeCallHr = FAILED(hr) ? hr : E_POINTER;	// E_POINTER: Activate succeeded but returned no client.
 			hr = E_FAIL;
+		}
 	}
 	else
 	{
 		// Format is supported (S_OK) or IsFormatSupported gave no match — try pwfx directly.
+		initializeCall = L"IAudioClient::Initialize (shared) on output device, with its mix format";
 		hr = cast_handle->pAudioClientPlayback->Initialize(AUDCLNT_SHAREMODE_SHARED, StreamFlags, cast_handle->hnsRequestedDurationPlayback, 0, pwfx, NULL);
+		initializeCallHr = hr;
 		CoTaskMemFree(pwfx);
 		pwfx = NULL;
 
@@ -462,17 +488,26 @@ int PT_DECLSPEC sndDevicesFinalSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, int
 		{
 			// Unexpected rejection — retry with closest match as a fallback.
 			SAFE_RELEASE(cast_handle->pAudioClientPlayback);
+			initializeCall = L"IMMDevice::Activate(IAudioClient) on output device, before closest-match Initialize retry";
 			hr = cast_handle->pPlaybackDevice->Activate(cast_handle->IID_IAudioClient, CLSCTX_ALL, NULL, (void**)&cast_handle->pAudioClientPlayback);
 			if (SUCCEEDED(hr) && cast_handle->pAudioClientPlayback != NULL)
+			{
+				initializeCall = L"IAudioClient::Initialize (shared) on output device, closest-match retry after AUDCLNT_E_UNSUPPORTED_FORMAT";
 				hr = cast_handle->pAudioClientPlayback->Initialize(AUDCLNT_SHAREMODE_SHARED, StreamFlags, cast_handle->hnsRequestedDurationPlayback, 0, pClosestMatch, NULL);
+				initializeCallHr = hr;
+			}
 			else
+			{
+				initializeCallHr = FAILED(hr) ? hr : E_POINTER;	// E_POINTER: Activate succeeded but returned no client.
 				hr = E_FAIL;
+			}
 		}
 	}
 	CoTaskMemFree(pClosestMatch);
 
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(initializeCall, initializeCallHr);
 		if (hr == AUDCLNT_E_DEVICE_IN_USE || hr == AUDCLNT_E_UNSUPPORTED_FORMAT)
 			cast_handle->playbackDeviceIsUnavailable = TRUE;
 		*ip_status = SND_DEVICES_AUDIO_CLIENT_INIT_FAILED;
@@ -483,6 +518,7 @@ int PT_DECLSPEC sndDevicesFinalSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, int
 	hr = cast_handle->pAudioClientPlayback->GetBufferSize(&cast_handle->bufferFrameSizePlayback);
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetBufferSize on output device", hr);
 		*ip_status = SND_DEVICES_GET_BUFFER_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GET_BUFFER_FAILED);
 	}
@@ -494,6 +530,7 @@ int PT_DECLSPEC sndDevicesFinalSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, int
 	hr = cast_handle->pAudioClientPlayback->GetService( cast_handle->IID_IAudioRenderClient, (void**)&(cast_handle->pAudioClientPlaybackRender));
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetService(IAudioRenderClient) on output device", hr);
 		*ip_status = SND_DEVICES_GET_SERVICE_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GET_SERVICE_FAILED);
 	}

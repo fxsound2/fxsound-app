@@ -111,11 +111,11 @@ int PT_DECLSPEC sndDevicesDoCapture(PT_HANDLE *hp_sndDevices, float **fpp_buffer
 		}
 
 		hr = cast_handle->pAudioClientCapture->GetCurrentPadding(&numFramesQueuedUpToCapture);
-		if (FAILED(hr)) goto Exit;
+		if (FAILED(hr)) { SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetCurrentPadding on FxSound capture device", hr); goto Exit; }
 
 		// This call returns the number of frames still awaiting playback in the playback buffer
 		hr = cast_handle->pAudioClientPlayback->GetCurrentPadding(&numFramesQueuedUpToPlay);
-		if (FAILED(hr)) goto Exit;
+		if (FAILED(hr)) { SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetCurrentPadding on output device", hr); goto Exit; }
 
 		numFramesQueuedUpToPlayReferencedToCapture = numFramesQueuedUpToPlay/cast_handle->upsampleRatio;
 
@@ -135,7 +135,7 @@ int PT_DECLSPEC sndDevicesDoCapture(PT_HANDLE *hp_sndDevices, float **fpp_buffer
 			{
 				cast_handle->playbackStreamIsTemporarilyPaused = 1;
 				hr = cast_handle->pAudioClientPlayback->Stop(); // Stop playback to allow PC to sleep if no audio is playing.
-				if (FAILED(hr)) goto Exit;
+				if (FAILED(hr)) { SND_DEVICES_RECORD_FAILURE(L"IAudioClient::Stop on output device (idle pause)", hr); goto Exit; }
 			}
 		}
 		else
@@ -162,7 +162,7 @@ int PT_DECLSPEC sndDevicesDoCapture(PT_HANDLE *hp_sndDevices, float **fpp_buffer
 		// The audio is streamed in small "packets", a number of frames (sample sets). So far it appears that
 		// packets are always 10ms in duration, independent of sampling freq, so at 44.1k we get 441 sample sets/packet.
 		hr = cast_handle->pAudioCaptureLoopback->GetNextPacketSize(&packetLength); // The number of frames in the next packet.
-		if (FAILED(hr)) goto Exit;
+		if (FAILED(hr)) { SND_DEVICES_RECORD_FAILURE(L"IAudioCaptureClient::GetNextPacketSize on FxSound capture device", hr); goto Exit; }
 
 		do // Loop to read the small data packets to fill capture buffer up to available playback size.
 		{
@@ -175,7 +175,7 @@ int PT_DECLSPEC sndDevicesDoCapture(PT_HANDLE *hp_sndDevices, float **fpp_buffer
 #else
 					NULL, NULL);
 #endif
-				if (FAILED(hr)) goto Exit;
+				if (FAILED(hr)) { SND_DEVICES_RECORD_FAILURE(L"IAudioCaptureClient::GetBuffer on FxSound capture device", hr); goto Exit; }
 
 				fptr = (float *)(cast_handle->pDataPacketCapture);
 
@@ -237,25 +237,25 @@ int PT_DECLSPEC sndDevicesDoCapture(PT_HANDLE *hp_sndDevices, float **fpp_buffer
 
 				// This release call is to be called as soon as possible following the GetBuffer call.
 				hr = cast_handle->pAudioCaptureLoopback->ReleaseBuffer(cast_handle->numCaptureFramesAvailable);
-				if (FAILED(hr)) goto Exit;
+				if (FAILED(hr)) { SND_DEVICES_RECORD_FAILURE(L"IAudioCaptureClient::ReleaseBuffer on FxSound capture device", hr); goto Exit; }
 
 				cast_handle->capturedFramesCount += cast_handle->numCaptureFramesAvailable;
 
 				hr = cast_handle->pAudioCaptureLoopback->GetNextPacketSize(&packetLength);
-				if (FAILED(hr)) goto Exit;
+				if (FAILED(hr)) { SND_DEVICES_RECORD_FAILURE(L"IAudioCaptureClient::GetNextPacketSize on FxSound capture device", hr); goto Exit; }
 			}
 
 			// The audio is streamed in small "packets", a number of frames (sample sets). So far it appears that
 			// packets are always 10ms in duration, independent of sampling freq, so at 44.1k we get 441 sample sets/packet.
 			hr = cast_handle->pAudioCaptureLoopback->GetNextPacketSize(&packetLength); // The number of frames in the next packet.
-			if (FAILED(hr)) goto Exit;
+			if (FAILED(hr)) { SND_DEVICES_RECORD_FAILURE(L"IAudioCaptureClient::GetNextPacketSize on FxSound capture device", hr); goto Exit; }
 
 		} while( (cast_handle->capturedFramesCount < numDesiredCaptureFrames ) // No sleep in this loop.
 			      && (packetLength > 0) );
 
 		// Check to see if we are in the case where no more capture frames are coming in and we need to playout the rest of the playback buffer.
 		hr = cast_handle->pAudioClientPlayback->GetCurrentPadding(&numFramesQueuedUpToPlay);
-		if (FAILED(hr)) goto Exit;
+		if (FAILED(hr)) { SND_DEVICES_RECORD_FAILURE(L"IAudioClient::GetCurrentPadding on output device", hr); goto Exit; }
 
 		// If we are not in startup mode (numFramesQueuedUpToPlay !=  0) and  playback buffer has shrunk to 1/4 or less desired size
 		// and no more capture buffers are coming in, transfer remaining capture buffers to playback.
@@ -390,7 +390,13 @@ Exit:
 	if(hr == S_OK)
 		*ip_resultFlag = SND_DEVICES_CAPTURE_PLAYBACK_SUCCESS;
 	else
+	{
+		// Every failing call above records itself before jumping here. A success code other than
+		// S_OK also ends the loop, so record that too when nothing else was recorded.
+		if (SUCCEEDED(hr))
+			SND_DEVICES_RECORD_FAILURE(L"capture loop: a call returned a success code other than S_OK", hr);
 		*ip_resultFlag = SND_DEVICES_CAPTURE_ERROR;
+	}
 
 	return(OKAY);
 }
@@ -416,8 +422,12 @@ int PT_DECLSPEC sndDevicesStartStopCapture(PT_HANDLE *hp_sndDevices, int i_start
 	if( i_startStopFlag == SND_DEVICES_START_CAPTURE )
 	{
 		cast_handle->stopAudioCaptureAndPlaybackLoop = 0;
+		// A failed Start does not stop processing here (it never has), but it leaves FxSound silent,
+		// so record it for the diagnostics log.
 		hr = cast_handle->pAudioClientCapture->Start(); // Start capturing, this starts filling of the internal capture buffers.
+		if (FAILED(hr)) SND_DEVICES_RECORD_FAILURE(L"IAudioClient::Start on FxSound capture device", hr);
 		hr = cast_handle->pAudioClientPlayback->Start(); // Start playback, this starts filling of the internal playback buffers.
+		if (FAILED(hr)) SND_DEVICES_RECORD_FAILURE(L"IAudioClient::Start on output device", hr);
 	}
 	else
 	{

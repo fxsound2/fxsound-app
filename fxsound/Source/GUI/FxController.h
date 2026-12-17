@@ -243,6 +243,7 @@ private:
 	static LRESULT CALLBACK eventCallback(HWND hwnd, const UINT message, const WPARAM w_param, const LPARAM l_param);
 	void timerCallback() override;
 	void onSoundDeviceChange(bool processing) override;
+	void onLogMessage(const std::wstring& message) override;
 	void onSystemSuspend();
 	void onSystemResume();
 	

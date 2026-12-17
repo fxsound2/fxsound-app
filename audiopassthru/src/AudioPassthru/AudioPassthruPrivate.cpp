@@ -34,6 +34,180 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 sndDevicesHdlType AudioPassthruPrivate::s_sndDevices_;
 AudioPassthruCallback* AudioPassthruPrivate::s_callback_ = nullptr;
 
+// ---------------------------------------------------------------------------------------------
+// Diagnostics log helpers.
+// These turn the sndDevices status codes, the last failed Windows audio call and the current
+// devices and formats into text for the application log, so a report of "FxSound is unable to
+// play processed audio" can say which call failed and with which HRESULT.
+// They run on the processTimer() thread only, never on the real-time processing thread.
+// ---------------------------------------------------------------------------------------------
+namespace
+{
+	const wchar_t* hresultName(HRESULT hr)
+	{
+		switch (hr)
+		{
+		case S_OK: return L"S_OK";
+		case S_FALSE: return L"S_FALSE";
+		case E_FAIL: return L"E_FAIL";
+		case E_INVALIDARG: return L"E_INVALIDARG";
+		case E_POINTER: return L"E_POINTER";
+		case E_OUTOFMEMORY: return L"E_OUTOFMEMORY";
+		case E_NOINTERFACE: return L"E_NOINTERFACE";
+		case E_ACCESSDENIED: return L"E_ACCESSDENIED";
+		case E_NOTIMPL: return L"E_NOTIMPL";
+		case E_UNEXPECTED: return L"E_UNEXPECTED";
+		case CO_E_NOTINITIALIZED: return L"CO_E_NOTINITIALIZED";
+		case REGDB_E_CLASSNOTREG: return L"REGDB_E_CLASSNOTREG";
+		case (HRESULT)0x80070490L: return L"HRESULT_FROM_WIN32(ERROR_NOT_FOUND)";
+		case AUDCLNT_E_NOT_INITIALIZED: return L"AUDCLNT_E_NOT_INITIALIZED";
+		case AUDCLNT_E_ALREADY_INITIALIZED: return L"AUDCLNT_E_ALREADY_INITIALIZED";
+		case AUDCLNT_E_WRONG_ENDPOINT_TYPE: return L"AUDCLNT_E_WRONG_ENDPOINT_TYPE";
+		case AUDCLNT_E_DEVICE_INVALIDATED: return L"AUDCLNT_E_DEVICE_INVALIDATED";
+		case AUDCLNT_E_NOT_STOPPED: return L"AUDCLNT_E_NOT_STOPPED";
+		case AUDCLNT_E_BUFFER_TOO_LARGE: return L"AUDCLNT_E_BUFFER_TOO_LARGE";
+		case AUDCLNT_E_OUT_OF_ORDER: return L"AUDCLNT_E_OUT_OF_ORDER";
+		case AUDCLNT_E_UNSUPPORTED_FORMAT: return L"AUDCLNT_E_UNSUPPORTED_FORMAT";
+		case AUDCLNT_E_INVALID_SIZE: return L"AUDCLNT_E_INVALID_SIZE";
+		case AUDCLNT_E_DEVICE_IN_USE: return L"AUDCLNT_E_DEVICE_IN_USE";
+		case AUDCLNT_E_BUFFER_OPERATION_PENDING: return L"AUDCLNT_E_BUFFER_OPERATION_PENDING";
+		case AUDCLNT_E_THREAD_NOT_REGISTERED: return L"AUDCLNT_E_THREAD_NOT_REGISTERED";
+		case AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED: return L"AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED";
+		case AUDCLNT_E_ENDPOINT_CREATE_FAILED: return L"AUDCLNT_E_ENDPOINT_CREATE_FAILED";
+		case AUDCLNT_E_SERVICE_NOT_RUNNING: return L"AUDCLNT_E_SERVICE_NOT_RUNNING";
+		case AUDCLNT_E_EVENTHANDLE_NOT_EXPECTED: return L"AUDCLNT_E_EVENTHANDLE_NOT_EXPECTED";
+		case AUDCLNT_E_EXCLUSIVE_MODE_ONLY: return L"AUDCLNT_E_EXCLUSIVE_MODE_ONLY";
+		case AUDCLNT_E_BUFDURATION_PERIOD_NOT_EQUAL: return L"AUDCLNT_E_BUFDURATION_PERIOD_NOT_EQUAL";
+		case AUDCLNT_E_EVENTHANDLE_NOT_SET: return L"AUDCLNT_E_EVENTHANDLE_NOT_SET";
+		case AUDCLNT_E_INCORRECT_BUFFER_SIZE: return L"AUDCLNT_E_INCORRECT_BUFFER_SIZE";
+		case AUDCLNT_E_BUFFER_SIZE_ERROR: return L"AUDCLNT_E_BUFFER_SIZE_ERROR";
+		case AUDCLNT_E_CPUUSAGE_EXCEEDED: return L"AUDCLNT_E_CPUUSAGE_EXCEEDED";
+		case AUDCLNT_E_BUFFER_ERROR: return L"AUDCLNT_E_BUFFER_ERROR";
+		case AUDCLNT_E_BUFFER_SIZE_NOT_ALIGNED: return L"AUDCLNT_E_BUFFER_SIZE_NOT_ALIGNED";
+		case AUDCLNT_E_INVALID_DEVICE_PERIOD: return L"AUDCLNT_E_INVALID_DEVICE_PERIOD";
+		case AUDCLNT_S_BUFFER_EMPTY: return L"AUDCLNT_S_BUFFER_EMPTY";
+		case AUDCLNT_S_THREAD_ALREADY_REGISTERED: return L"AUDCLNT_S_THREAD_ALREADY_REGISTERED";
+		case AUDCLNT_S_POSITION_STALLED: return L"AUDCLNT_S_POSITION_STALLED";
+		default: return nullptr;
+		}
+	}
+
+	// "0x88890004 AUDCLNT_E_DEVICE_INVALIDATED", plus the Windows message text when Windows has one.
+	std::wstring describeHresult(HRESULT hr)
+	{
+		wchar_t text[64];
+		swprintf(text, 64, L"0x%08X", (unsigned int)hr);
+		std::wstring description(text);
+
+		const wchar_t* name = hresultName(hr);
+		if (name != nullptr)
+		{
+			description += L" ";
+			description += name;
+		}
+
+		wchar_t* system_text = nullptr;
+		DWORD length = FormatMessageW(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+			NULL, (DWORD)hr, 0, (LPWSTR)&system_text, 0, NULL);
+		if (length > 0 && system_text != nullptr)
+		{
+			std::wstring message(system_text, length);
+			while (!message.empty() && (message.back() == L'\r' || message.back() == L'\n' || message.back() == L' ' || message.back() == L'.'))
+				message.pop_back();
+			if (!message.empty())
+				description += L" (" + message + L")";
+		}
+		if (system_text != nullptr)
+			LocalFree(system_text);
+
+		return description;
+	}
+
+	const wchar_t* statusName(int status)
+	{
+		switch (status)
+		{
+		case SND_DEVICES_DEVICE_OPERATION_COMPLETED: return L"DEVICE_OPERATION_COMPLETED";
+		case SND_DEVICES_GENERIC_FAILURE: return L"GENERIC_FAILURE";
+		case SND_DEVICES_DEVICE_NOT_PRESENT: return L"DEVICE_NOT_PRESENT";
+		case SND_DEVICES_PROPERTY_SET_FAILED: return L"PROPERTY_SET_FAILED";
+		case SND_DEVICES_RULES_NOT_POSSIBLE: return L"RULES_NOT_POSSIBLE";
+		case SND_DEVICES_INSTANCE_CREATE_FAILED: return L"INSTANCE_CREATE_FAILED";
+		case SND_DEVICES_ENUMERATE_FAILED: return L"ENUMERATE_FAILED";
+		case SND_DEVICES_REGISTER_FAILED: return L"REGISTER_FAILED";
+		case SND_DEVICES_GETCOUNT_FAILED: return L"GETCOUNT_FAILED";
+		case SND_DEVICES_GETID_FAILED: return L"GETID_FAILED";
+		case SND_DEVICES_GET_PADDING_FAILED: return L"GET_PADDING_FAILED";
+		case SND_DEVICES_GET_BUFFER_FAILED: return L"GET_BUFFER_FAILED";
+		case SND_DEVICES_RELEASE_BUFFER_FAILED: return L"RELEASE_BUFFER_FAILED";
+		case SND_DEVICES_NULL_CAPTURE_CLIENT: return L"NULL_CAPTURE_CLIENT";
+		case SND_DEVICES_NULL_PLAYBACK_CLIENT: return L"NULL_PLAYBACK_CLIENT";
+		case SND_DEVICES_NULL_LOOPBACK_CLIENT: return L"NULL_LOOPBACK_CLIENT";
+		case SND_DEVICES_PLAYBACK_RENDER_FAILED: return L"PLAYBACK_RENDER_FAILED";
+		case SND_DEVICES_DEVICE_ACTIVATION_FAILED: return L"DEVICE_ACTIVATION_FAILED";
+		case SND_DEVICES_DEVICE_GET_FORMAT_FAILED: return L"DEVICE_GET_FORMAT_FAILED";
+		case SND_DEVICES_DEVICE_SET_FORMAT_FAILED: return L"DEVICE_SET_FORMAT_FAILED";
+		case SND_DEVICES_DEVICE_INIT_PROP_FAILED: return L"DEVICE_INIT_PROP_FAILED";
+		case SND_DEVICES_CAPTURE_DEVICE_IS_NULL: return L"CAPTURE_DEVICE_IS_NULL";
+		case SND_DEVICES_SET_MASTER_VOLUME_FAILED: return L"SET_MASTER_VOLUME_FAILED";
+		case SND_DEVICES_GET_MASTER_VOLUME_FAILED: return L"GET_MASTER_VOLUME_FAILED";
+		case SND_DEVICES_NULL_VOLUME_ENDPOINT: return L"NULL_VOLUME_ENDPOINT";
+		case SND_DEVICES_SET_MUTE_FAILED: return L"SET_MUTE_FAILED";
+		case SND_DEVICES_NULL_CAPTURE_DEVICE: return L"NULL_CAPTURE_DEVICE";
+		case SND_DEVICES_NULL_PLAYBACK_DEVICE: return L"NULL_PLAYBACK_DEVICE";
+		case SND_DEVICES_GET_SERVICE_FAILED: return L"GET_SERVICE_FAILED";
+		case SND_DEVICES_AUDIO_CLIENT_INIT_FAILED: return L"AUDIO_CLIENT_INIT_FAILED";
+		case SND_DEVICES_NO_VALID_PLAYBACK_DEVICE: return L"NO_VALID_PLAYBACK_DEVICE";
+		case SND_DEVICES_ASK_USER_SELECT_PLAYBACK_DEVICE: return L"ASK_USER_SELECT_PLAYBACK_DEVICE";
+		case SND_DEVICES_CAPTURE_ERROR: return L"CAPTURE_ERROR";
+		case SND_DEVICES_PLAYBACK_ERROR: return L"PLAYBACK_ERROR";
+		case SND_DEVICES_CAPTURE_FORCED_EXIT: return L"CAPTURE_FORCED_EXIT";
+		default: return L"see sndDevices.h";
+		}
+	}
+
+	std::wstring describeStatus(int status)
+	{
+		wchar_t text[96];
+		swprintf(text, 96, L"%d %s", status, statusName(status));
+		return text;
+	}
+
+	// The part of a stream format that matters here. Only the WAVEFORMATEX part is kept by sndDevices,
+	// so an extensible format shows as tag 0xFFFE without its subformat.
+	std::wstring describeFormat(const WAVEFORMATEX& wfx)
+	{
+		if (wfx.nSamplesPerSec == 0)
+			return L"not read";
+
+		wchar_t text[128];
+		swprintf(text, 128, L"%u Hz, %u ch, %u bit, tag 0x%04X", (unsigned int)wfx.nSamplesPerSec, (unsigned int)wfx.nChannels,
+			(unsigned int)wfx.wBitsPerSample, (unsigned int)wfx.wFormatTag);
+		return text;
+	}
+
+	std::wstring describeDevice(const sndDevicesHdlType& sndDevices, int device_num)
+	{
+		if (device_num < 0 || device_num >= SND_DEVICES_MAX_NUM_DEVICES || device_num >= sndDevices.totalNumDevices)
+			return L"none";
+
+		wchar_t text[32];
+		swprintf(text, 32, L" (device %d)", device_num);
+		return L"\"" + std::wstring(sndDevices.deviceFriendlyName[device_num]) + L"\"" + text;
+	}
+
+	std::wstring timestamp()
+	{
+		SYSTEMTIME time;
+		GetLocalTime(&time);
+
+		wchar_t text[64];
+		swprintf(text, 64, L"%04u-%02u-%02u %02u:%02u:%02u.%03u", time.wYear, time.wMonth, time.wDay,
+			time.wHour, time.wMinute, time.wSecond, time.wMilliseconds);
+		return text;
+	}
+}
+
 AudioPassthruPrivate::AudioPassthruPrivate()
 {
 	hp_sndDevices_ = (PT_HANDLE *)&(s_sndDevices_);
@@ -44,6 +218,7 @@ AudioPassthruPrivate::AudioPassthruPrivate()
 	swprintf(wcp_playback_device_guid_, PT_MAX_GENERIC_STRLEN, L"");
 	b_no_valid_snd_device_dialog_shown_ = false;
 	debug_ = IS_TRUE;
+	thread_exit_result_ = SND_DEVICES_CAPTURE_PLAYBACK_SUCCESS;
 }
 
 AudioPassthruPrivate::~AudioPassthruPrivate()
@@ -248,6 +423,155 @@ void AudioPassthruPrivate::onDeviceChange()
 }
 
 /*
+* FUNCTION: logMessage()
+* DESCRIPTION:
+*
+*  Sends a diagnostics message to the registered callback for the application log.
+*  A message already logged in the last minute is counted instead of logged again, so a failure
+*  that repeats on every retry does not flood the log.
+*/
+void AudioPassthruPrivate::logMessage(const std::wstring& message)
+{
+	const DWORD repeat_interval_msecs = 60000;
+	const size_t max_recent_messages = 32;
+
+	if (s_callback_ == nullptr)
+		return;
+
+	DWORD now = GetTickCount();
+	int repeats = 0;
+
+	auto record = recent_log_messages_.find(message);
+	if (record != recent_log_messages_.end())
+	{
+		if (now - record->second.last_logged_tick < repeat_interval_msecs)
+		{
+			record->second.repeats++;
+			return;
+		}
+		repeats = record->second.repeats;
+	}
+	else if (recent_log_messages_.size() >= max_recent_messages)
+	{
+		recent_log_messages_.clear();
+	}
+
+	recent_log_messages_[message] = { now, 0 };
+
+	std::wstring text = L"[" + timestamp() + L"] " + message;
+	if (repeats > 0)
+	{
+		wchar_t repeats_text[96];
+		swprintf(repeats_text, 96, L"\r\n  (repeated %d times since it was last logged)", repeats);
+		text += repeats_text;
+	}
+
+	s_callback_->onLogMessage(text);
+}
+
+/*
+* FUNCTION: describeDevicesAndFailure()
+* DESCRIPTION:
+*
+*  The last failed Windows audio call, the devices and the stream formats, for the diagnostics log.
+*  processing_started: processing is running, so a recorded failure was not fatal, and none is not news.
+*  Only called while the processing thread is not running.
+*/
+std::wstring AudioPassthruPrivate::describeDevicesAndFailure(bool processing_started)
+{
+	std::wstring text;
+	wchar_t buffer[160];
+
+	if (s_sndDevices_.lastFailedCall != NULL)
+	{
+		text += L"\r\n  Failed call: " + std::wstring(s_sndDevices_.lastFailedCall) + L" returned " + describeHresult(s_sndDevices_.lastFailedCallHr);
+		if (processing_started)
+			text += L" (did not stop processing)";
+	}
+	else if (!processing_started)
+	{
+		text += L"\r\n  Failed call: none recorded";
+	}
+
+	text += L"\r\n  Output device: " + describeDevice(s_sndDevices_, s_sndDevices_.playbackDeviceNum) + L", format " + describeFormat(s_sndDevices_.wfxPlayback);
+	text += L"\r\n  FxSound device: " + describeDevice(s_sndDevices_, s_sndDevices_.dfxDeviceNum) + L", capture format " + describeFormat(s_sndDevices_.wfxCapture);
+
+	swprintf(buffer, 160, L"\r\n  Devices: %d total, %d real; buffer %d ms; upsample ratio %u",
+		s_sndDevices_.totalNumDevices, s_sndDevices_.numRealDevices, s_sndDevices_.bufferSizeMilliSecs, (unsigned int)s_sndDevices_.upsampleRatio);
+	text += buffer;
+
+	return text;
+}
+
+/*
+* FUNCTION: logReInitResult()
+* DESCRIPTION:
+*
+*  Logs the outcome of sndDevicesReInit(): why processing could not start, or the devices it started with.
+*/
+void AudioPassthruPrivate::logReInitResult(int reinit_return, int num_real_devices, int dfx_device_enabled, int status)
+{
+	std::wstring message;
+
+	if (reinit_return != OKAY)
+	{
+		message = L"Audio processing could not start: sndDevicesReInit() returned an internal error";
+	}
+	else if (num_real_devices <= 0)
+	{
+		message = L"Audio processing could not start: no output device was found";
+	}
+	else if (status != SND_DEVICES_DEVICE_OPERATION_COMPLETED)
+	{
+		message = L"Audio processing could not start: device setup failed with status " + describeStatus(status);
+	}
+	else if (dfx_device_enabled != IS_TRUE)
+	{
+		message = L"Audio processing could not start: the FxSound audio device was not found or is disabled";
+	}
+	else
+	{
+		message = L"Audio processing started";
+		message += describeDevicesAndFailure(true);
+		logMessage(message);
+		return;
+	}
+
+	message += L"\r\n  Module status: " + describeStatus(s_sndDevices_.function_status);
+	message += describeDevicesAndFailure(false);
+	logMessage(message);
+}
+
+/*
+* FUNCTION: logProcessingStopped()
+* DESCRIPTION:
+*
+*  Logs why the processing thread ended on its own (it was not stopped by killProcessingThread()).
+*/
+void AudioPassthruPrivate::logProcessingStopped(DWORD thread_exit_code)
+{
+	std::wstring message;
+
+	if (thread_exit_code != OKAY)
+	{
+		wchar_t text[96];
+		swprintf(text, 96, L"Audio processing stopped after an internal error (thread exit code %u)", (unsigned int)thread_exit_code);
+		message = text;
+	}
+	else if (thread_exit_result_ == SND_DEVICES_CAPTURE_FORCED_EXIT)
+	{
+		message = L"Audio processing stopped for a device change, restarting";
+	}
+	else
+	{
+		message = L"Audio processing stopped: the capture/playback loop ended with " + describeStatus(thread_exit_result_) + L", restarting";
+	}
+
+	message += describeDevicesAndFailure(false);
+	logMessage(message);
+}
+
+/*
 * FUNCTION: killProcessingThread()
 * DESCRIPTION:
 *
@@ -357,9 +681,9 @@ int AudioPassthruPrivate::processTimer()
 	BOOL bReturn;
 	BOOL b_need_to_start_thread;
 	DWORD d_ExitCode;
-	int numRealDevices;
-	int DfxDeviceEnabledFlag;
-	int statusFlag;
+	int numRealDevices = 0;
+	int DfxDeviceEnabledFlag = IS_FALSE;
+	int statusFlag = SND_DEVICES_DEVICE_OPERATION_COMPLETED;
 
 	b_need_to_start_thread = FALSE;
 
@@ -382,6 +706,7 @@ int AudioPassthruPrivate::processTimer()
 		bReturn = GetExitCodeThread(hProcessingThread_, &d_ExitCode);
 		if (d_ExitCode != STILL_ACTIVE)
 		{
+			logProcessingStopped(d_ExitCode);
 			b_need_to_start_thread = TRUE;
 			CloseHandle(hProcessingThread_);
 			hProcessingThread_ = NULL;
@@ -395,7 +720,12 @@ int AudioPassthruPrivate::processTimer()
 
 		/* Reinit the sndDevices module */
 		if (sndDevicesReInit(hp_sndDevices_, SND_DEVICES_INIT_FOR_PROCESSING, &numRealDevices, &DfxDeviceEnabledFlag, &statusFlag) != OKAY)
+		{
+			logReInitResult(NOT_OKAY_NO_BREAK, numRealDevices, DfxDeviceEnabledFlag, statusFlag);
 			return(NOT_OKAY);
+		}
+
+		logReInitResult(OKAY, numRealDevices, DfxDeviceEnabledFlag, statusFlag);
 
 		if (statusFlag != SND_DEVICES_DEVICE_OPERATION_COMPLETED)
 		{
@@ -436,6 +766,7 @@ int AudioPassthruPrivate::processTimer()
 		/* PTNOTE - added check on DfxDeviceEnabledFlag status, may need to take additional steps if no DFX device is preset. */
 		if ((numRealDevices > 0) && (DfxDeviceEnabledFlag == IS_TRUE))
 		{
+			thread_exit_result_ = SND_DEVICES_CAPTURE_PLAYBACK_SUCCESS;
 			hProcessingThread_ = CreateThread(NULL, 0, processingThread, (LPVOID)this, 0L, &ProcessingThreadID_);
 		}
 		else
@@ -480,7 +811,7 @@ DWORD AudioPassthruPrivate::threadWorker(void)
 	WAVEFORMATEX *pwfx;
 	int i_check_for_duplicate_buffers;
 	int i_valid_bits;
-	int resultFlag;
+	int resultFlag = SND_DEVICES_CAPTURE_PLAYBACK_SUCCESS;
 	DWORD setReturn;
 
 	// Raise the priority of this tread to improve performance. GetCurrentThread() is a call that
@@ -574,6 +905,9 @@ DWORD AudioPassthruPrivate::threadWorker(void)
 	}
 
 KillProcessingThread:
+
+	// Tell processTimer() why this thread ended, for the diagnostics log.
+	thread_exit_result_ = resultFlag;
 
 	// Stop capture.
 	if (sndDevicesStartStopCapture(hp_sndDevices_, SND_DEVICES_STOP_CAPTURE) != OKAY)
