@@ -10,7 +10,7 @@ effects for volume, timbre, and equalization.
 
 ## Architecture
 
-The application has three components, each with a different risk profile:
+The core application has three components, each with a different risk profile:
 
 1. **FxSound GUI** (`fxsound/`) — the JUCE-based application UI. Most
    contributions land here. Bugs are usually cosmetic, UX-related, or
@@ -24,27 +24,70 @@ The application has three components, each with a different risk profile:
    real-time-safety issues (allocations, locks, or blocking calls in the audio
    callback path) and numerical correctness in filter/effect code.
 
+Other parts of the repository:
+
+- `fxdiag/` — command-line diagnostics tool (audio devices and sessions, JSON
+  output); copied to `bin/<platform>/` after build.
+- `fxmcp/` — Go MCP server that exposes `fxdiag` and FxSound's command-line
+  options to AI assistants. Built with `fxmcp/build.ps1`. See `docs/MCP_SERVER.md`.
+- `Resources/` — git submodule of `fxsound2/Resources` (translation strings,
+  presets). Change strings in that repository, then update the submodule here;
+  don't edit the submodule contents directly.
+- `Installer/` — Advanced Installer projects (`fxsound.aip`, `fxsound.arm64.aip`,
+  update variants). `Installer/Output` and `*-cache` are build output.
+- `release/` — `changelog.txt` and `updates.txt` (updater feed: version, size,
+  SHA256, MD5 per architecture). Keep these consistent with the shipped installers.
+- `docs/` — user-facing docs (`COMMAND_LINE_OPTIONS.md`, `MCP_SERVER.md`).
+- The FxSound Audio Enhancer driver is in a separate repository
+  (`fxsound2/fxsound-driver`) and is not built here.
+
 ## Build environment
 
-- Visual Studio 2022, Windows SDK
-- JUCE 6.1.6 for x64/x86; latest JUCE framework build for ARM64
-- Solution: `fxsound/Project/FxSound.sln`
-- Running the app locally requires FxSound's virtual audio driver to already
-  be installed (via the normal FxSound installer), since the driver isn't
-  built from this source tree.
-- Note: when a solution is exported fresh from Projucer, `audiopassthru` and
-  `DfxDsp` project references may need to be re-added manually — this is a
-  known Projucer export quirk, not a code defect, if you see it in a PR.
+- Visual Studio 2026 (toolset v145), Windows SDK.
+- Main build: latest JUCE, `fxsound/FxSound.jucer` → `fxsound/Project/FxSound.sln`,
+  platforms x64, Win32 (x86) and ARM64.
+- Windows 7 build: JUCE 6.1.6 and Projucer 6.1.6, `fxsound/FxSoundWin7.jucer` →
+  `fxsound/ProjectWin7/FxSound.sln`. Code shared with the main build must still
+  compile against JUCE 6.1.6, so new JUCE APIs need a fallback or a guard.
+- Exporting `FxSoundWin7.jucer` overwrites the shared `fxsound/JuceLibraryCode`
+  (`AppConfig.h`, `BinaryData.*`, `JuceHeader.h`). Never commit the JUCE 6
+  versions of those files; re-export `FxSound.jucer` before building the main
+  solution again.
+- `fxsound/Project/Directory.Build.targets` forces `/GL-` so a Projucer export
+  can't re-enable whole-program optimization (AVX crash, #700). Keep it.
+- After a fresh Projucer export, `audiopassthru` and `DfxDsp` project references
+  must be re-added manually — a known Projucer quirk, not a code defect, if you
+  see it in a PR. Set the debugging working directory to
+  `$(SolutionDir)..\..\bin\$(PlatformTarget)` so presets load.
+- Running the app locally requires FxSound's virtual audio driver to already be
+  installed (via the normal FxSound installer).
+
+## Contribution conventions
+
+- Follow CONTRIBUTING.md.
+- Commits: conventional commits, all lowercase, one line, with the issue number,
+  e.g. `fix: [#17] focus rings for preset list`. Details go in the PR description.
+- Branches: `bugfix/…`, `feature/…`, `hotfix/…`, `docs/…`, branched from
+  `develop/windows`, and PRs target `develop/windows`. `main` holds released code
+  and is updated only by release PRs from `develop/windows`.
+- C++ in the GUI follows the Google C++ Style Guide; elsewhere match the module.
 
 ## PR review priorities
 
 When reviewing pull requests:
+- State whether the PR links an issue and whether that issue is in the current
+  milestone. End the review with a verdict: **release** (fits the current
+  milestone), **defer** (fine, but for a later release) or **needs changes**.
 - Flag any change to `audiopassthru/` or `dsp/` explicitly as higher-risk,
   even if the diff looks small.
 - In `dsp/`, check for anything that could block or allocate on the real-time
   audio thread.
 - In `audiopassthru/`, check for driver-interface assumptions that might not
   hold across Windows versions.
+- Check that GUI changes still build for the Windows 7 / JUCE 6.1.6 project and
+  don't commit regenerated `JuceLibraryCode` or Projucer reference changes.
+- UI changes: check new controls have accessible names and keyboard access, and
+  new user-visible strings are added through the `Resources` repository.
 - Standard C++ concerns apply otherwise: resource leaks, undefined behavior,
   thread safety, off-by-one errors.
 - Don't flag pure formatting/style differences unless they violate patterns
@@ -60,8 +103,11 @@ in a separate `@claude apply labels` step):
   Priority field, not a label, so state your suggestion in the comment rather
   than assuming it can be applied automatically.
 - **Related/duplicate issues**: search both open and closed issues.
-- **Fixed status**: check recent commits on `main` and closed issues/PRs to
-  see if this may already be fixed but not yet released.
+- **Fixed status**: check recent commits on `develop/windows` (not yet released)
+  and `main` (released), and closed issues/PRs, to see if this is already fixed
+  in a release or fixed but not yet released.
+- **Component**: GUI, audiopassthru, DSP, driver (belongs in `fxsound-driver`),
+  installer, or translation (belongs in `Resources`).
 
 ## Labels
 
@@ -76,3 +122,5 @@ in your comment instead of guessing.
   explicitly given permission and instruction to do so.
 - Don't make changes to `audiopassthru/` or `dsp/` in an automated fix without
   flagging it clearly for human review before merge.
+- Don't commit build output (`bin/`, `lib/`, `Installer/Output`, installer
+  caches) or edit `release/updates.txt` except as part of a release.
