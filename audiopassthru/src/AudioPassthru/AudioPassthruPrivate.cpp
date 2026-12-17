@@ -36,140 +36,18 @@ AudioPassthruCallback* AudioPassthruPrivate::s_callback_ = nullptr;
 
 // ---------------------------------------------------------------------------------------------
 // Diagnostics log helpers.
-// These turn the sndDevices status codes, the last failed Windows audio call and the current
-// devices and formats into text for the application log, so a report of "FxSound is unable to
-// play processed audio" can say which call failed and with which HRESULT.
+// These turn the last failed Windows audio call and the current devices and formats into text for
+// the application log, so a report of "FxSound is unable to play processed audio" can say which
+// call failed and with which HRESULT. Status codes are logged as numbers (see sndDevices.h) and
+// HRESULTs in hex (see winerror.h and audioclient.h).
 // They run on the processTimer() thread only, never on the real-time processing thread.
 // ---------------------------------------------------------------------------------------------
 namespace
 {
-	const wchar_t* hresultName(HRESULT hr)
+	std::wstring hexHresult(HRESULT hr)
 	{
-		switch (hr)
-		{
-		case S_OK: return L"S_OK";
-		case S_FALSE: return L"S_FALSE";
-		case E_FAIL: return L"E_FAIL";
-		case E_INVALIDARG: return L"E_INVALIDARG";
-		case E_POINTER: return L"E_POINTER";
-		case E_OUTOFMEMORY: return L"E_OUTOFMEMORY";
-		case E_NOINTERFACE: return L"E_NOINTERFACE";
-		case E_ACCESSDENIED: return L"E_ACCESSDENIED";
-		case E_NOTIMPL: return L"E_NOTIMPL";
-		case E_UNEXPECTED: return L"E_UNEXPECTED";
-		case CO_E_NOTINITIALIZED: return L"CO_E_NOTINITIALIZED";
-		case REGDB_E_CLASSNOTREG: return L"REGDB_E_CLASSNOTREG";
-		case (HRESULT)0x80070490L: return L"HRESULT_FROM_WIN32(ERROR_NOT_FOUND)";
-		case AUDCLNT_E_NOT_INITIALIZED: return L"AUDCLNT_E_NOT_INITIALIZED";
-		case AUDCLNT_E_ALREADY_INITIALIZED: return L"AUDCLNT_E_ALREADY_INITIALIZED";
-		case AUDCLNT_E_WRONG_ENDPOINT_TYPE: return L"AUDCLNT_E_WRONG_ENDPOINT_TYPE";
-		case AUDCLNT_E_DEVICE_INVALIDATED: return L"AUDCLNT_E_DEVICE_INVALIDATED";
-		case AUDCLNT_E_NOT_STOPPED: return L"AUDCLNT_E_NOT_STOPPED";
-		case AUDCLNT_E_BUFFER_TOO_LARGE: return L"AUDCLNT_E_BUFFER_TOO_LARGE";
-		case AUDCLNT_E_OUT_OF_ORDER: return L"AUDCLNT_E_OUT_OF_ORDER";
-		case AUDCLNT_E_UNSUPPORTED_FORMAT: return L"AUDCLNT_E_UNSUPPORTED_FORMAT";
-		case AUDCLNT_E_INVALID_SIZE: return L"AUDCLNT_E_INVALID_SIZE";
-		case AUDCLNT_E_DEVICE_IN_USE: return L"AUDCLNT_E_DEVICE_IN_USE";
-		case AUDCLNT_E_BUFFER_OPERATION_PENDING: return L"AUDCLNT_E_BUFFER_OPERATION_PENDING";
-		case AUDCLNT_E_THREAD_NOT_REGISTERED: return L"AUDCLNT_E_THREAD_NOT_REGISTERED";
-		case AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED: return L"AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED";
-		case AUDCLNT_E_ENDPOINT_CREATE_FAILED: return L"AUDCLNT_E_ENDPOINT_CREATE_FAILED";
-		case AUDCLNT_E_SERVICE_NOT_RUNNING: return L"AUDCLNT_E_SERVICE_NOT_RUNNING";
-		case AUDCLNT_E_EVENTHANDLE_NOT_EXPECTED: return L"AUDCLNT_E_EVENTHANDLE_NOT_EXPECTED";
-		case AUDCLNT_E_EXCLUSIVE_MODE_ONLY: return L"AUDCLNT_E_EXCLUSIVE_MODE_ONLY";
-		case AUDCLNT_E_BUFDURATION_PERIOD_NOT_EQUAL: return L"AUDCLNT_E_BUFDURATION_PERIOD_NOT_EQUAL";
-		case AUDCLNT_E_EVENTHANDLE_NOT_SET: return L"AUDCLNT_E_EVENTHANDLE_NOT_SET";
-		case AUDCLNT_E_INCORRECT_BUFFER_SIZE: return L"AUDCLNT_E_INCORRECT_BUFFER_SIZE";
-		case AUDCLNT_E_BUFFER_SIZE_ERROR: return L"AUDCLNT_E_BUFFER_SIZE_ERROR";
-		case AUDCLNT_E_CPUUSAGE_EXCEEDED: return L"AUDCLNT_E_CPUUSAGE_EXCEEDED";
-		case AUDCLNT_E_BUFFER_ERROR: return L"AUDCLNT_E_BUFFER_ERROR";
-		case AUDCLNT_E_BUFFER_SIZE_NOT_ALIGNED: return L"AUDCLNT_E_BUFFER_SIZE_NOT_ALIGNED";
-		case AUDCLNT_E_INVALID_DEVICE_PERIOD: return L"AUDCLNT_E_INVALID_DEVICE_PERIOD";
-		case AUDCLNT_S_BUFFER_EMPTY: return L"AUDCLNT_S_BUFFER_EMPTY";
-		case AUDCLNT_S_THREAD_ALREADY_REGISTERED: return L"AUDCLNT_S_THREAD_ALREADY_REGISTERED";
-		case AUDCLNT_S_POSITION_STALLED: return L"AUDCLNT_S_POSITION_STALLED";
-		default: return nullptr;
-		}
-	}
-
-	// "0x88890004 AUDCLNT_E_DEVICE_INVALIDATED", plus the Windows message text when Windows has one.
-	std::wstring describeHresult(HRESULT hr)
-	{
-		wchar_t text[64];
-		swprintf(text, 64, L"0x%08X", (unsigned int)hr);
-		std::wstring description(text);
-
-		const wchar_t* name = hresultName(hr);
-		if (name != nullptr)
-		{
-			description += L" ";
-			description += name;
-		}
-
-		wchar_t* system_text = nullptr;
-		DWORD length = FormatMessageW(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
-			NULL, (DWORD)hr, 0, (LPWSTR)&system_text, 0, NULL);
-		if (length > 0 && system_text != nullptr)
-		{
-			std::wstring message(system_text, length);
-			while (!message.empty() && (message.back() == L'\r' || message.back() == L'\n' || message.back() == L' ' || message.back() == L'.'))
-				message.pop_back();
-			if (!message.empty())
-				description += L" (" + message + L")";
-		}
-		if (system_text != nullptr)
-			LocalFree(system_text);
-
-		return description;
-	}
-
-	const wchar_t* statusName(int status)
-	{
-		switch (status)
-		{
-		case SND_DEVICES_DEVICE_OPERATION_COMPLETED: return L"DEVICE_OPERATION_COMPLETED";
-		case SND_DEVICES_GENERIC_FAILURE: return L"GENERIC_FAILURE";
-		case SND_DEVICES_DEVICE_NOT_PRESENT: return L"DEVICE_NOT_PRESENT";
-		case SND_DEVICES_PROPERTY_SET_FAILED: return L"PROPERTY_SET_FAILED";
-		case SND_DEVICES_RULES_NOT_POSSIBLE: return L"RULES_NOT_POSSIBLE";
-		case SND_DEVICES_INSTANCE_CREATE_FAILED: return L"INSTANCE_CREATE_FAILED";
-		case SND_DEVICES_ENUMERATE_FAILED: return L"ENUMERATE_FAILED";
-		case SND_DEVICES_REGISTER_FAILED: return L"REGISTER_FAILED";
-		case SND_DEVICES_GETCOUNT_FAILED: return L"GETCOUNT_FAILED";
-		case SND_DEVICES_GETID_FAILED: return L"GETID_FAILED";
-		case SND_DEVICES_GET_PADDING_FAILED: return L"GET_PADDING_FAILED";
-		case SND_DEVICES_GET_BUFFER_FAILED: return L"GET_BUFFER_FAILED";
-		case SND_DEVICES_RELEASE_BUFFER_FAILED: return L"RELEASE_BUFFER_FAILED";
-		case SND_DEVICES_NULL_CAPTURE_CLIENT: return L"NULL_CAPTURE_CLIENT";
-		case SND_DEVICES_NULL_PLAYBACK_CLIENT: return L"NULL_PLAYBACK_CLIENT";
-		case SND_DEVICES_NULL_LOOPBACK_CLIENT: return L"NULL_LOOPBACK_CLIENT";
-		case SND_DEVICES_PLAYBACK_RENDER_FAILED: return L"PLAYBACK_RENDER_FAILED";
-		case SND_DEVICES_DEVICE_ACTIVATION_FAILED: return L"DEVICE_ACTIVATION_FAILED";
-		case SND_DEVICES_DEVICE_GET_FORMAT_FAILED: return L"DEVICE_GET_FORMAT_FAILED";
-		case SND_DEVICES_DEVICE_SET_FORMAT_FAILED: return L"DEVICE_SET_FORMAT_FAILED";
-		case SND_DEVICES_DEVICE_INIT_PROP_FAILED: return L"DEVICE_INIT_PROP_FAILED";
-		case SND_DEVICES_CAPTURE_DEVICE_IS_NULL: return L"CAPTURE_DEVICE_IS_NULL";
-		case SND_DEVICES_SET_MASTER_VOLUME_FAILED: return L"SET_MASTER_VOLUME_FAILED";
-		case SND_DEVICES_GET_MASTER_VOLUME_FAILED: return L"GET_MASTER_VOLUME_FAILED";
-		case SND_DEVICES_NULL_VOLUME_ENDPOINT: return L"NULL_VOLUME_ENDPOINT";
-		case SND_DEVICES_SET_MUTE_FAILED: return L"SET_MUTE_FAILED";
-		case SND_DEVICES_NULL_CAPTURE_DEVICE: return L"NULL_CAPTURE_DEVICE";
-		case SND_DEVICES_NULL_PLAYBACK_DEVICE: return L"NULL_PLAYBACK_DEVICE";
-		case SND_DEVICES_GET_SERVICE_FAILED: return L"GET_SERVICE_FAILED";
-		case SND_DEVICES_AUDIO_CLIENT_INIT_FAILED: return L"AUDIO_CLIENT_INIT_FAILED";
-		case SND_DEVICES_NO_VALID_PLAYBACK_DEVICE: return L"NO_VALID_PLAYBACK_DEVICE";
-		case SND_DEVICES_ASK_USER_SELECT_PLAYBACK_DEVICE: return L"ASK_USER_SELECT_PLAYBACK_DEVICE";
-		case SND_DEVICES_CAPTURE_ERROR: return L"CAPTURE_ERROR";
-		case SND_DEVICES_PLAYBACK_ERROR: return L"PLAYBACK_ERROR";
-		case SND_DEVICES_CAPTURE_FORCED_EXIT: return L"CAPTURE_FORCED_EXIT";
-		default: return L"see sndDevices.h";
-		}
-	}
-
-	std::wstring describeStatus(int status)
-	{
-		wchar_t text[96];
-		swprintf(text, 96, L"%d %s", status, statusName(status));
+		wchar_t text[16];
+		swprintf(text, 16, L"0x%08X", (unsigned int)hr);
 		return text;
 	}
 
@@ -484,7 +362,7 @@ std::wstring AudioPassthruPrivate::describeDevicesAndFailure(bool processing_sta
 
 	if (s_sndDevices_.lastFailedCall != NULL)
 	{
-		text += L"\r\n  Failed call: " + std::wstring(s_sndDevices_.lastFailedCall) + L" returned " + describeHresult(s_sndDevices_.lastFailedCallHr);
+		text += L"\r\n  Failed call: " + std::wstring(s_sndDevices_.lastFailedCall) + L" returned " + hexHresult(s_sndDevices_.lastFailedCallHr);
 		if (processing_started)
 			text += L" (did not stop processing)";
 	}
@@ -523,7 +401,7 @@ void AudioPassthruPrivate::logReInitResult(int reinit_return, int num_real_devic
 	}
 	else if (status != SND_DEVICES_DEVICE_OPERATION_COMPLETED)
 	{
-		message = L"Audio processing could not start: device setup failed with status " + describeStatus(status);
+		message = L"Audio processing could not start: device setup failed with status " + std::to_wstring(status);
 	}
 	else if (dfx_device_enabled != IS_TRUE)
 	{
@@ -537,7 +415,7 @@ void AudioPassthruPrivate::logReInitResult(int reinit_return, int num_real_devic
 		return;
 	}
 
-	message += L"\r\n  Module status: " + describeStatus(s_sndDevices_.function_status);
+	message += L"\r\n  Module status: " + std::to_wstring(s_sndDevices_.function_status);
 	message += describeDevicesAndFailure(false);
 	logMessage(message);
 }
@@ -564,7 +442,7 @@ void AudioPassthruPrivate::logProcessingStopped(DWORD thread_exit_code)
 	}
 	else
 	{
-		message = L"Audio processing stopped: the capture/playback loop ended with " + describeStatus(thread_exit_result_) + L", restarting";
+		message = L"Audio processing stopped: the capture/playback loop ended with status " + std::to_wstring(thread_exit_result_) + L", restarting";
 	}
 
 	message += describeDevicesAndFailure(false);
