@@ -314,8 +314,9 @@ FxPresetImportDialog::PresetImportComponent::~PresetImportComponent()
 void FxPresetImportDialog::PresetImportComponent::globalFocusChanged(Component* focused)
 {
     auto* list = dynamic_cast<ListBox*>(import_dir_select_.getDisplayComponent());
-    if (list == nullptr || focused != list || list->getListBoxModel() == nullptr
-        || list->getListBoxModel()->getNumRows() == 0)
+    // An empty list needs no check: it has no row 0, so the scroll and the focus below do nothing. (The list's
+    // model is getModel() in JUCE 6 and getListBoxModel() in later JUCE: don't use either, so both build.)
+    if (list == nullptr || focused != list)
         return;
 
     // The list itself got the focus (the dialog opened, or Tab): move the screen reader's focus to the selected
