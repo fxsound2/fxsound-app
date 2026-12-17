@@ -18,6 +18,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <JuceHeader.h>
 #include "FxHelpSettingsPane.h"
+#include "FxAccessibility.h"
 #include "FxController.h"
 #include "FxTheme.h"
 
@@ -85,6 +86,10 @@ void FxHelpSettingsPane::resized()
 	maintenance_section_.setBounds(X_MARGIN, support_section_.getBottom()+20, section_width, TITLE_HEIGHT+10+TOGGLE_BUTTON_HEIGHT);
 	maintenance_title_.setBounds(0, 0, section_width, TITLE_HEIGHT);
 	auto_updates_toggle_.setBounds(5, maintenance_title_.getBottom() + 10, BUTTON_WIDTH, TOGGLE_BUTTON_HEIGHT);
+
+	// The focus ring follows a control's bounds: fit the focusable controls to their (translated) text
+	for (auto* control : std::initializer_list<Component*>{ &version_text_, &changelog_link_, &helpcenter_link_, &auto_updates_toggle_ })
+		FxAccessibility::fitWidthToText(*control);
 }
 
 void FxHelpSettingsPane::paint(Graphics& g)

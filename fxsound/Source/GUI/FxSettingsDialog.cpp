@@ -22,6 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxGeneralSettingsPane.h"
 #include "FxHelpSettingsPane.h"
 #include "FxTheme.h"
+#include "FxAccessibility.h"
 
 //==============================================================================
 FxSettingsDialog::FxSettingsDialog() : FxWindow("Settings"), tooltip_window_(this)
@@ -61,6 +62,17 @@ void FxSettingsDialog::SettingsButton::paint(Graphics& g)
 	}
 	auto rect = juce::Rectangle<float>(0, 0, (float)bounds.getHeight(), (float)bounds.getHeight());
 	g.fillRoundedRectangle(rect, (float)bounds.getHeight()/4);
+	// Keyboard focus: a border on the edge of the icon's rectangle. The rectangle fills the button's height, and
+	// a component cannot draw outside its bounds, so the border goes just inside the edge (half the line width),
+	// with the corner radius reduced to match.
+	if (FxAccessibility::FocusRing::showsFocus(*this))
+	{
+		const auto& style = FxTheme::getFocusStyle(FxTheme::FocusKind::SettingsTab);
+		auto inset = style.thickness / 2;
+		auto corner = style.corner_ratio > 0.0f ? rect.getHeight() * style.corner_ratio : style.corner_radius;
+		g.setColour(FxTheme::getFocusColour(FxTheme::FocusKind::SettingsTab));
+		g.drawRoundedRectangle(rect.reduced(inset), corner - inset, style.thickness);
+	}
 
 	image_->drawWithin(g, rect.reduced(10, 10), RectanglePlacement::centred, 1.0f);
 
@@ -75,7 +87,8 @@ void FxSettingsDialog::SettingsButton::paint(Graphics& g)
 	auto w = bounds.getWidth() - bounds.getHeight() + 5;
 
 	auto& theme = dynamic_cast<FxTheme&>(getLookAndFeel());
-	g.setFont(theme.getNormalFont().withHeight(15.0f));
+	auto font = theme.getNormalFont().withHeight(15.0f);
+	g.setFont(font);
 	g.drawText(TRANS(getName()), juce::Rectangle<int>(bounds.getHeight()+5, 0, w, bounds.getHeight()), Justification::centredLeft);
 }
 
@@ -143,6 +156,7 @@ FxSettingsDialog::SettingsComponent::SettingsComponent()
 void FxSettingsDialog::SettingsComponent::addPane(const String& name, const void* icon_data, int icon_data_size, std::unique_ptr<FxSettingsPane> pane)
 {
 	auto button = std::make_unique<SettingsButton>(name);
+	FxAccessibility::FocusRing::setDrawsOwnFocus(*button);
 	button->setToggleState(panes_.empty(), NotificationType::dontSendNotification);
 	button->setImage(Drawable::createFromImageData(icon_data, icon_data_size).get());
 	button->addListener(this);

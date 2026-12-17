@@ -2897,6 +2897,17 @@ static const unsigned char temp_binary_data_5[] =
 
 const char* remove_svg = (const char*) temp_binary_data_5;
 
+//================== remove_hover.svg ==================
+static const unsigned char temp_binary_data_103[] =
+"<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
+"    <g fill-rule=\"evenodd\" stroke-width=\"1\">\r\n"
+"        <circle cx=\"8\" cy=\"8\" r=\"7.5\" fill=\"#D51535\" stroke=\"#D51535\"/>\r\n"
+"        <line x1=\"4\" y1=\"8\" x2=\"12\" y2=\"8\" stroke=\"#000000\"/>\r\n"
+"    </g>\r\n"
+"</svg>\r\n";
+
+const char* remove_hover_svg = (const char*) temp_binary_data_103;
+
 //================== restore_defaults.svg ==================
 static const unsigned char temp_binary_data_6[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
@@ -10900,6 +10911,7 @@ const char* getNamedResource (const char* resourceNameUTF8, int& numBytes)
         case 0x11e57540:  numBytes = 685; return dropdown_arrow_black_svg;
         case 0x5fdd8c6a:  numBytes = 685; return dropdown_arrow_white_svg;
         case 0x41800429:  numBytes = 269; return remove_svg;
+        case 0xc97dd6e6:  numBytes = 289; return remove_hover_svg;
         case 0x702e1508:  numBytes = 593; return restore_defaults_svg;
         case 0x2a0031c8:  numBytes = 605; return restore_defaults_black_svg;
         case 0x86ab90db:  numBytes = 603; return restore_defaults_blue_svg;
@@ -11012,6 +11024,7 @@ const char* namedResourceList[] =
     "dropdown_arrow_black_svg",
     "dropdown_arrow_white_svg",
     "remove_svg",
+    "remove_hover_svg",
     "restore_defaults_svg",
     "restore_defaults_black_svg",
     "restore_defaults_blue_svg",
@@ -11119,6 +11132,7 @@ const char* originalFilenames[] =
     "dropdown_arrow_black.svg",
     "dropdown_arrow_white.svg",
     "remove.svg",
+    "remove_hover.svg",
     "restore_defaults.svg",
     "restore_defaults_black.svg",
     "restore_defaults_blue.svg",

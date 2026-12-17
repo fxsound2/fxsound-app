@@ -18,6 +18,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <JuceHeader.h>
 #include "FxGeneralSettingsPane.h"
+#include "FxAccessibility.h"
 #include "FxController.h"
 #include "FxModel.h"
 #include "FxMessage.h"
@@ -149,6 +150,10 @@ void FxGeneralSettingsPane::resized()
 	}
 
 	hotkeys_toggle_.setBounds(X_MARGIN, y, getWidth()-X_MARGIN, TOGGLE_BUTTON_HEIGHT);
+
+	// The focus ring follows a control's bounds: fit the check boxes to their (translated) text
+	for (auto* toggle : { &launch_toggle_, &hide_help_tips_toggle_, &hide_notifications_toggle_, &gpu_render_toggle_, &hotkeys_toggle_ })
+		FxAccessibility::fitWidthToText(*toggle);
 
 	y = hotkeys_toggle_.getBottom() + 5;
 	for (auto hotkey_label : hotkey_labels_)

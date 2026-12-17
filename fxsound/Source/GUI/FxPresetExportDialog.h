@@ -51,11 +51,12 @@ private:
         float colour_gradient_start_;
     };
 
-    class PresetExportComponent : public Component, public ListBoxModel, public Button::Listener, public KeyListener
+    class PresetExportComponent : public Component, public ListBoxModel, public Button::Listener, public KeyListener,
+                                  private FocusChangeListener
     {
     public:
         PresetExportComponent();
-        ~PresetExportComponent() = default;
+        ~PresetExportComponent() override;
 
         void resized() override;
 
@@ -80,6 +81,9 @@ private:
         // Keyboard cursor in the preset list. The list works as a checklist: the arrow keys move the
         // cursor and Space ticks (selects) the preset under it, as clicking does with the mouse.
         int cursor_row_ = -1;
+
+        // Tabbing into the list puts the cursor on a preset, as in a Windows list
+        void globalFocusChanged(Component* focused) override;
         bool keyboard_selection_ = false;
 
         Label select_presets_label_;

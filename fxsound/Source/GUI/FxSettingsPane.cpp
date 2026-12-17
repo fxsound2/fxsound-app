@@ -35,6 +35,8 @@ void FxSettingsPane::lookAndFeelChanged()
 {
 	updateTitle();
 	setText();
+	// Lay out again for the new text: controls are fitted to their text
+	resized();
 	repaint();
 }
 

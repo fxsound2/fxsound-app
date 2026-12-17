@@ -28,6 +28,30 @@ class FxOutputPreferenceListModel;
 
 class FxOutputDeviceRow : public Component
 {
+    // Shows its hover image while it has keyboard focus, instead of a focus ring
+    class FocusImageButton : public DrawableButton
+    {
+    public:
+        using DrawableButton::DrawableButton;
+
+        std::function<void()> onFocusChange;
+
+    private:
+        void focusGained(FocusChangeType cause) override
+        {
+            DrawableButton::focusGained(cause);
+            if (onFocusChange)
+                onFocusChange();
+        }
+
+        void focusLost(FocusChangeType cause) override
+        {
+            DrawableButton::focusLost(cause);
+            if (onFocusChange)
+                onFocusChange();
+        }
+    };
+
 public:
     explicit FxOutputDeviceRow(FxOutputPreferenceListModel& model);
     void update(int index, bool is_row_selected, const DeviceConfig& device_config);
@@ -50,6 +74,7 @@ private:
         return createIgnoredAccessibilityHandler(*this);
     }
     void updateAccessibleText();
+    void updateButtonImages();
     void moveRow(bool up);
     
     FxOutputPreferenceListModel& output_preference_list_model_;
@@ -59,9 +84,10 @@ private:
     std::unique_ptr<Drawable> up_selected_image_;
     std::unique_ptr<Drawable> down_selected_image_;
     std::unique_ptr<Drawable> remove_image_;
-    DrawableButton up_button_;
-    DrawableButton down_button_;
-    DrawableButton remove_button_;
+    std::unique_ptr<Drawable> remove_hover_image_;
+    FocusImageButton up_button_;
+    FocusImageButton down_button_;
+    FocusImageButton remove_button_;
     Label device_name_;
     ComboBox preset_list_;
 

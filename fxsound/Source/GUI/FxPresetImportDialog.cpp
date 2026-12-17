@@ -301,11 +301,31 @@ FxPresetImportDialog::PresetImportComponent::PresetImportComponent() :
     addAndMakeVisible(import_dir_select_);
 
     setSize(WIDTH, HEIGHT);
+
+    Desktop::getInstance().addFocusChangeListener(this);
 }
 
 FxPresetImportDialog::PresetImportComponent::~PresetImportComponent()
 {
+    Desktop::getInstance().removeFocusChangeListener(this);
     import_dir_select_.removeListener(this);
+}
+
+void FxPresetImportDialog::PresetImportComponent::globalFocusChanged(Component* focused)
+{
+    auto* list = dynamic_cast<ListBox*>(import_dir_select_.getDisplayComponent());
+    if (list == nullptr || focused != list || list->getListBoxModel() == nullptr
+        || list->getListBoxModel()->getNumRows() == 0)
+        return;
+
+    // The list itself got the focus (the dialog opened, or Tab): move the focus to the selected folder, or
+    // select the first folder, so the user sees and hears where they are. Selecting it moves the focus to it
+    // (selectionChanged).
+    auto row = list->getLastRowSelected();
+    if (row < 0)
+        list->selectRow(0);
+    else
+        FxAccessibility::focusListRowAsync(*list, row);
 }
 
 void FxPresetImportDialog::PresetImportComponent::resized()
@@ -344,10 +364,21 @@ void FxPresetImportDialog::PresetImportComponent::focusFileList()
 
 void FxPresetImportDialog::PresetImportComponent::selectionChanged()
 {
-    // Have screen readers announce the folder selected with the arrow keys
-    if (auto* list = dynamic_cast<ListBox*>(import_dir_select_.getDisplayComponent()))
+    // Have screen readers announce the folder selected with the arrow keys. Only while the list has the focus:
+    // typing in the folder box also calls this, and must keep the focus in the box.
+    auto* list = dynamic_cast<ListBox*>(import_dir_select_.getDisplayComponent());
+    if (list != nullptr && list->hasKeyboardFocus(true))
     {
         FxAccessibility::focusListRowAsync(*list, list->getLastRowSelected());
+    }
+
+    // The user is typing a folder in the folder box: clear the list's selection. When the box loses the focus
+    // (e.g. Import is clicked), JUCE puts the selected folder back in the box over the typed one, unless no
+    // folder is selected.
+    auto* folder_box = findFolderBox();
+    if (list != nullptr && folder_box != nullptr && folder_box->hasKeyboardFocus(false) && list->getNumSelectedRows() > 0)
+    {
+        list->deselectAllRows();
     }
 
     // Called for selection changes and for typing in the folder box

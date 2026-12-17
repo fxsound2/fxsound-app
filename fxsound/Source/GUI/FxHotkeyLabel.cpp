@@ -97,6 +97,8 @@ FxHotkeyEditor::FxHotkeyEditor(const String& command)
 
 	setWantsKeyboardFocus(true);
 	setMouseClickGrabsKeyboardFocus(true);
+	// Shows its focus with its own border (paint), not a second ring around it
+	FxAccessibility::FocusRing::setDrawsOwnFocus(*this);
 
 	auto& theme = dynamic_cast<FxTheme&>(getLookAndFeel());
 	setFont(theme.getSmallFont().withHeight(12.5f));
@@ -242,16 +244,12 @@ void FxHotkeyEditor::paint(juce::Graphics& g)
 
 	juce::Rectangle<int> bounds = getLocalBounds();
 
-	int borderThickness;
-	Colour textColour;
-	if (hasKeyboardFocus(false))
-	{
-		borderThickness = 2;
-	}
-	else
-	{
-		borderThickness = 1;
-	}
+	// Focused (it is being edited, by keyboard or mouse): the border in the HotkeyBox focus style (FxTheme), in
+	// place of the 1 pixel border. The corners are the style's in both states.
+	auto focused = hasKeyboardFocus(false) && isEnabled();
+	const auto& style = FxTheme::getFocusStyle(FxTheme::FocusKind::HotkeyBox);
+	auto borderThickness = focused ? style.thickness : 1.0f;
+	auto borderColour = focused ? FxTheme::getFocusColour(FxTheme::FocusKind::HotkeyBox) : getLookAndFeel().findColour(TextEditor::textColourId);
 
 	auto& theme = dynamic_cast<FxTheme&>(getLookAndFeel());
 	if (isEnabled())
@@ -267,12 +265,11 @@ void FxHotkeyEditor::paint(juce::Graphics& g)
 	}
 	else
 	{
-		borderThickness = 1;
 		setColour(Label::textColourId, theme.findColour(TextEditor::textColourId));
 	}
 
-	g.setColour(getLookAndFeel().findColour(TextEditor::textColourId));
-	g.drawRoundedRectangle(bounds.reduced(borderThickness, borderThickness).toFloat(), 5.0f, static_cast<float>(borderThickness));
+	g.setColour(borderColour);
+	g.drawRoundedRectangle(bounds.toFloat().reduced(borderThickness), style.corner_radius, borderThickness);
 }
 
 void FxHotkeyEditor::lookAndFeelChanged()

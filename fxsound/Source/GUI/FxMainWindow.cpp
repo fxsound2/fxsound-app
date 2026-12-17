@@ -472,6 +472,18 @@ bool FxMainWindow::keyPressed(const KeyPress& key)
 		return true;
 	}
 
+	// When the window opens, the window itself has the focus, and JUCE's Tab only moves between the controls
+	// inside it: start at the Menu button, the first control
+	if (key.isKeyCode(KeyPress::tabKey) && !key.getModifiers().isCtrlDown() && !key.getModifiers().isAltDown())
+	{
+		auto* focused = Component::getCurrentlyFocusedComponent();
+		if ((focused == nullptr || focused == this) && menu_button_.isShowing())
+		{
+			menu_button_.grabKeyboardFocus();
+			return true;
+		}
+	}
+
 	return Component::keyPressed(key);
 }
 

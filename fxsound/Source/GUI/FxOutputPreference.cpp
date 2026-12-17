@@ -29,10 +29,16 @@ FxOutputDeviceRow::FxOutputDeviceRow(FxOutputPreferenceListModel& model) : up_bu
     up_selected_image_ = Drawable::createFromImageData(FXIMAGE(ArrowUpSelected), FXIMAGESIZE(ArrowUpSelected));
     down_selected_image_ = Drawable::createFromImageData(FXIMAGE(ArrowDownSelected), FXIMAGESIZE(ArrowDownSelected));
     remove_image_ = Drawable::createFromImageData(FXIMAGE(RemoveButton), FXIMAGESIZE(RemoveButton));
+    remove_hover_image_ = Drawable::createFromImageData(FXIMAGE(RemoveButtonHover), FXIMAGESIZE(RemoveButtonHover));
+
+    for (auto* button : { &up_button_, &down_button_, &remove_button_ })
+    {
+        FxAccessibility::FocusRing::setDrawsOwnFocus(*button);
+        button->onFocusChange = [this]() { updateButtonImages(); };
+    }
 
     up_button_.setMouseCursor(MouseCursor::PointingHandCursor);
     up_button_.setSize(BUTTON_WIDTH, BUTTON_WIDTH);
-    up_button_.setImages(up_image_.get(), up_selected_image_.get(), up_image_.get());
     up_button_.setWantsKeyboardFocus(true);
     up_button_.onClick = [this]() {
         moveRow(true);
@@ -40,7 +46,6 @@ FxOutputDeviceRow::FxOutputDeviceRow(FxOutputPreferenceListModel& model) : up_bu
 
     down_button_.setMouseCursor(MouseCursor::PointingHandCursor);
     down_button_.setSize(BUTTON_WIDTH, BUTTON_WIDTH);
-    down_button_.setImages(down_image_.get(), down_selected_image_.get(), down_image_.get());
     down_button_.setWantsKeyboardFocus(true);
     down_button_.onClick = [this]() {
         moveRow(false);
@@ -48,7 +53,6 @@ FxOutputDeviceRow::FxOutputDeviceRow(FxOutputPreferenceListModel& model) : up_bu
 
     remove_button_.setMouseCursor(MouseCursor::PointingHandCursor);
     remove_button_.setSize(BUTTON_WIDTH, BUTTON_WIDTH);
-    remove_button_.setImages(remove_image_.get(), remove_image_.get());
     remove_button_.setWantsKeyboardFocus(true);
     remove_button_.onClick = [this]() {
         output_preference_list_model_.deleteRow(row_index_);
@@ -95,6 +99,7 @@ FxOutputDeviceRow::FxOutputDeviceRow(FxOutputPreferenceListModel& model) : up_bu
 
     row_index_ = -1;
     is_row_selected_ = false;
+    updateButtonImages();
 }
 
 void FxOutputDeviceRow::moveRow(bool up)
@@ -128,6 +133,20 @@ void FxOutputDeviceRow::focusMoveButton(bool up)
         preferred.grabKeyboardFocus();
     else if (other.isVisible())
         other.grabKeyboardFocus();
+}
+
+// The arrows show their selected image in the selected row and while hovered or focused. The Remove button
+// is filled while hovered or focused.
+void FxOutputDeviceRow::updateButtonImages()
+{
+    auto up = is_row_selected_ || up_button_.hasKeyboardFocus(false) ? up_selected_image_.get() : up_image_.get();
+    up_button_.setImages(up, up_selected_image_.get(), up);
+
+    auto down = is_row_selected_ || down_button_.hasKeyboardFocus(false) ? down_selected_image_.get() : down_image_.get();
+    down_button_.setImages(down, down_selected_image_.get(), down);
+
+    auto remove = remove_button_.hasKeyboardFocus(false) ? remove_hover_image_.get() : remove_image_.get();
+    remove_button_.setImages(remove, remove_hover_image_.get(), remove);
 }
 
 void FxOutputDeviceRow::updateAccessibleText()
@@ -205,16 +224,13 @@ void FxOutputDeviceRow::update(int index, bool is_row_selected, const DeviceConf
     if (is_row_selected != is_row_selected_)
     {
         is_row_selected_ = is_row_selected;
+        updateButtonImages();
         if (is_row_selected_)
         {
-            up_button_.setImages(up_selected_image_.get(), up_selected_image_.get(), up_selected_image_.get());
-            down_button_.setImages(down_selected_image_.get(), down_selected_image_.get(), down_selected_image_.get());
             preset_list_.setColour(ComboBox::ColourIds::outlineColourId, Colour(FXCOLOR(SelectedRowOutline)).withAlpha(1.0f));
         }
         else
         {
-            up_button_.setImages(up_image_.get(), up_selected_image_.get(), up_image_.get());
-            down_button_.setImages(down_image_.get(), down_selected_image_.get(), down_image_.get());
             preset_list_.setColour(ComboBox::ColourIds::outlineColourId, Colour(FXCOLOR(RowOutline)).withAlpha(0.5f));
         }
         repaint();

@@ -26,6 +26,9 @@ namespace BinaryData
     extern const char*   remove_svg;
     const int            remove_svgSize = 269;
 
+    extern const char*   remove_hover_svg;
+    const int            remove_hover_svgSize = 289;
+
     extern const char*   restore_defaults_svg;
     const int            restore_defaults_svgSize = 593;
 
@@ -318,7 +321,7 @@ namespace BinaryData
     const int            FxSound_zhTW_txtSize = 11949;
 
     // Number of elements in the namedResourceList and originalFileNames arrays.
-    const int namedResourceListSize = 103;
+    const int namedResourceListSize = 104;
 
     // Points to the start of a list of resource names.
     extern const char* namedResourceList[];

@@ -23,25 +23,25 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 const uint32 FxTheme::theme_colors_[FxThemeMode::NumModes][FxColor::NumColors] =
 { { 0x181818, 0x181818, 0x383838, 0x2b2b2b, 0xb1b1b1, 0x000000, 0xffffff, 0x0c0c0c, 0xffffff,
-	0x000000, 0xd51535, 0xe63462, 0x7f7f7f, 0x009cdd, 0xd51535, 0x0f0f0f, 0xe33250, 0xf7546f,
-	0xd51535, 0xfe566a, 0xef4b65, 0x742834, 0xf3f3f3, 0x414141, 0x000000, 0xb1b1b1, 0xe63462 },
+	0x000000, 0xd51535, 0xe63462, 0x8a8a8a, 0x009cdd, 0xd51535, 0x0f0f0f, 0xe33250, 0xf7546f,
+	0xd51535, 0xfe566a, 0xef4b65, 0x742834, 0xf3f3f3, 0x414141, 0x000000, 0xb1b1b1, 0xe63462, 0xe33250 },
 
   { 0xf5f5f5, 0xf5f5f5, 0xc7c7c7, 0xfafafa, 0x4e4e4e, 0xffffff, 0x000000, 0xe0e0e0, 0x000000,
-	0xd7d7d7, 0x1ac1ff, 0x23b6eb, 0x7f7f7f, 0x009cdd, 0xd51535, 0xe0e0e0, 0x0a4d66, 0x53ccff,
-	0x1ac1ff, 0x72d8ff, 0x33c8ff, 0x063244, 0x1c1c1c, 0xb9b9b9, 0xc0c0c0, 0x4e4e4e, 0x23b6eb} };
+	0xd7d7d7, 0x1ac1ff, 0x23b6eb, 0x666666, 0x009cdd, 0xd51535, 0xe0e0e0, 0x0a4d66, 0x53ccff,
+	0x1ac1ff, 0x72d8ff, 0x33c8ff, 0x063244, 0x1c1c1c, 0xb9b9b9, 0xc0c0c0, 0x4e4e4e, 0x23b6eb, 0x0a4d66 } };
 
 const char* FxTheme::theme_images_[FxThemeMode::NumModes][FxImage::NumImages] =
 { { BinaryData::logowhite_svg, BinaryData::logored_svg, BinaryData::FxSound_White_Bars_svg,
 	BinaryData::power_on_svg, BinaryData::power_off_svg, BinaryData::donate_svg, BinaryData::donate_hover_svg, BinaryData::menu_svg, BinaryData::menu_hover_svg,
 	BinaryData::minimize_svg, BinaryData::minimize_hover_svg, BinaryData::maximize_svg, BinaryData::maximize_hover_svg, BinaryData::min_window_svg, BinaryData::min_window_hover_svg,
-    BinaryData::flip_white_svg, BinaryData::flip_svg, BinaryData::restore_defaults_white_svg, BinaryData::restore_defaults_svg, BinaryData::remove_svg,
+    BinaryData::flip_white_svg, BinaryData::flip_svg, BinaryData::restore_defaults_white_svg, BinaryData::restore_defaults_svg, BinaryData::remove_svg, BinaryData::remove_hover_svg,
     BinaryData::arrow_next_svg, BinaryData::arrow_next_bw_svg, BinaryData::arrow_prev_svg, BinaryData::arrow_prev_bw_svg, BinaryData::arrow_up_svg, BinaryData::arrow_up_white_svg, BinaryData::arrow_down_svg,  BinaryData::arrow_down_white_svg, BinaryData::dropdown_arrow_white_svg, BinaryData::dropdown_arrow_hover_svg, BinaryData::dropdown_arrow_bw_svg,
 	BinaryData::Slider_Thumb_svg, BinaryData::Slider_Thumb_bw_svg },
 
   { BinaryData::logoblack_svg, BinaryData::logoblue_svg, BinaryData::FxSound_Black_Bars_svg,
 	BinaryData::power_on_blue_svg, BinaryData::power_off_black_svg, BinaryData::donate_blue_svg, BinaryData::donate_hover_blue_svg, BinaryData::menu_black_svg, BinaryData::menu_hover_blue_svg,
 	BinaryData::minimize_black_svg, BinaryData::minimize_hover_blue_svg, BinaryData::maximize_black_svg, BinaryData::maximize_hover_blue_svg, BinaryData::min_window_black_svg, BinaryData::min_window_hover_blue_svg,
-    BinaryData::flip_black_svg, BinaryData::flip_blue_svg, BinaryData::restore_defaults_black_svg, BinaryData::restore_defaults_blue_svg, BinaryData::remove_svg,
+    BinaryData::flip_black_svg, BinaryData::flip_blue_svg, BinaryData::restore_defaults_black_svg, BinaryData::restore_defaults_blue_svg, BinaryData::remove_svg, BinaryData::remove_hover_svg,
 	BinaryData::arrow_next_blue_svg, BinaryData::arrow_next_bw_svg, BinaryData::arrow_prev_blue_svg, BinaryData::arrow_prev_bw_svg, BinaryData::arrow_up_blue_svg, BinaryData::arrow_up_black_svg, BinaryData::arrow_down_blue_svg, BinaryData::arrow_down_black_svg, BinaryData::dropdown_arrow_black_svg, BinaryData::dropdown_arrow_hover_blue_svg, BinaryData::dropdown_arrow_bw_svg,
 	BinaryData::Slider_Thumb_blue_svg, BinaryData::Slider_Thumb_bw_svg } };
 
@@ -49,14 +49,14 @@ const int FxTheme::theme_image_sizes_[FxThemeMode::NumModes][FxImage::NumImages]
 { {BinaryData::logowhite_svgSize, BinaryData::logored_svgSize, BinaryData::FxSound_White_Bars_svgSize,
    BinaryData::power_on_svgSize, BinaryData::power_off_svgSize, BinaryData::donate_svgSize, BinaryData::donate_hover_svgSize, BinaryData::menu_svgSize, BinaryData::menu_hover_svgSize,
    BinaryData::minimize_svgSize, BinaryData::minimize_hover_svgSize, BinaryData::maximize_svgSize, BinaryData::maximize_hover_svgSize, BinaryData::min_window_svgSize, BinaryData::min_window_hover_svgSize,
-   BinaryData::flip_white_svgSize, BinaryData::flip_svgSize, BinaryData::restore_defaults_white_svgSize, BinaryData::restore_defaults_svgSize, BinaryData::remove_svgSize,
+   BinaryData::flip_white_svgSize, BinaryData::flip_svgSize, BinaryData::restore_defaults_white_svgSize, BinaryData::restore_defaults_svgSize, BinaryData::remove_svgSize, BinaryData::remove_hover_svgSize,
    BinaryData::arrow_next_svgSize, BinaryData::arrow_next_bw_svgSize, BinaryData::arrow_prev_svgSize, BinaryData::arrow_prev_bw_svgSize, BinaryData::arrow_up_svgSize, BinaryData::arrow_up_white_svgSize, BinaryData::arrow_down_svgSize,  BinaryData::arrow_down_white_svgSize, BinaryData::dropdown_arrow_white_svgSize, BinaryData::dropdown_arrow_hover_svgSize, BinaryData::dropdown_arrow_bw_svgSize,
    BinaryData::Slider_Thumb_svgSize, BinaryData::Slider_Thumb_bw_svgSize },
 
   { BinaryData::logoblack_svgSize, BinaryData::logoblue_svgSize, BinaryData::FxSound_Black_Bars_svgSize,
 	BinaryData::power_on_blue_svgSize, BinaryData::power_off_black_svgSize, BinaryData::donate_blue_svgSize, BinaryData::donate_hover_blue_svgSize, BinaryData::menu_black_svgSize, BinaryData::menu_hover_blue_svgSize,
 	BinaryData::minimize_black_svgSize, BinaryData::minimize_hover_blue_svgSize, BinaryData::maximize_black_svgSize, BinaryData::maximize_hover_blue_svgSize, BinaryData::min_window_black_svgSize, BinaryData::min_window_hover_blue_svgSize,
-    BinaryData::flip_black_svgSize, BinaryData::flip_blue_svgSize, BinaryData::restore_defaults_black_svgSize, BinaryData::restore_defaults_blue_svgSize, BinaryData::remove_svgSize,
+    BinaryData::flip_black_svgSize, BinaryData::flip_blue_svgSize, BinaryData::restore_defaults_black_svgSize, BinaryData::restore_defaults_blue_svgSize, BinaryData::remove_svgSize, BinaryData::remove_hover_svgSize,
 	BinaryData::arrow_next_blue_svgSize, BinaryData::arrow_next_bw_svgSize, BinaryData::arrow_prev_blue_svgSize, BinaryData::arrow_prev_bw_svgSize, BinaryData::arrow_up_blue_svgSize, BinaryData::arrow_up_black_svgSize, BinaryData::arrow_down_blue_svgSize, BinaryData::arrow_down_black_svgSize, BinaryData::dropdown_arrow_black_svgSize, BinaryData::dropdown_arrow_hover_blue_svgSize, BinaryData::dropdown_arrow_bw_svgSize,
 	BinaryData::Slider_Thumb_blue_svgSize, BinaryData::Slider_Thumb_bw_svgSize } };
 
@@ -75,7 +75,7 @@ void FxTheme::init()
 	setColour(ComboBox::ColourIds::arrowColourId, Colour(FXCOLOR(ImageButton)).withAlpha(1.0f));
 	setColour(ComboBox::ColourIds::backgroundColourId, Colour(FXCOLOR(ComboBoxBackground)).withAlpha(1.0f));
 	setColour(ComboBox::ColourIds::outlineColourId, Colour(FXCOLOR(ComboBoxBackground)).withAlpha(1.0f));
-	setColour(ComboBox::ColourIds::focusedOutlineColourId, Colour(FXCOLOR(SliderHighlight)).withAlpha(0.2f));
+	setColour(ComboBox::ColourIds::focusedOutlineColourId, getFocusColour(FocusKind::ComboBox));
 	setColour(ComboBox::ColourIds::textColourId, Colour(FXCOLOR(DefaultText)).withAlpha(1.0f));
 	setColour(TextEditor::ColourIds::backgroundColourId, Colour(FXCOLOR(DefaultFill)).withAlpha(1.0f));
 	setColour(TextEditor::ColourIds::outlineColourId, Colour(FXCOLOR(DefaultFill)).withAlpha(1.0f));
@@ -160,8 +160,10 @@ void FxTheme::drawComboBox(Graphics& g, int width, int height, bool,
 
 	if (box.hasKeyboardFocus(true))
 	{
+		const auto& style = getFocusStyle(FocusKind::ComboBox);
+		auto corner = style.corner_ratio > 0.0f ? static_cast<float>(height) * style.corner_ratio : style.corner_radius;
 		g.setColour(box.findColour(ComboBox::focusedOutlineColourId));
-		g.drawRoundedRectangle(boxBounds.toFloat().reduced(0.5f, 0.5f), cornerSize, 1.0f);
+		g.drawRoundedRectangle(boxBounds.toFloat().reduced(style.thickness), corner, style.thickness);
 	}
 	else
 	{
@@ -241,7 +243,16 @@ void FxTheme::drawLinearSlider(Graphics& g, int x, int y, int width, int height,
         {
             Colour colour = Colour(FXCOLOR(SliderHighlight)).withAlpha(0.1f);
             g.setFillType(colour);
-            g.fillRoundedRectangle(juce::Rectangle<float>(static_cast<float>(x + (width - SLIDER_THUMB_RADIUS*4) / 2), static_cast<float>(y), static_cast<float>(SLIDER_THUMB_RADIUS * 4), static_cast<float>(height)).expanded(0, SLIDER_THUMB_RADIUS), 20);
+            auto highlight = juce::Rectangle<float>(static_cast<float>(x + (width - SLIDER_THUMB_RADIUS*4) / 2), static_cast<float>(y), static_cast<float>(SLIDER_THUMB_RADIUS * 4), static_cast<float>(height)).expanded(0, SLIDER_THUMB_RADIUS);
+            g.fillRoundedRectangle(highlight, 20);
+
+            if (slider.hasKeyboardFocus(true))
+            {
+                g.setColour(getFocusColour());
+                // The highlight reaches past the slider's ends, where it is clipped: keep the border inside
+                auto border = highlight.getIntersection(slider.getLocalBounds().toFloat().reduced(getFocusStyle(FocusKind::Border).thickness / 2));
+                g.drawRoundedRectangle(border, jmin(20.0f, border.getWidth() / 2), getFocusStyle(FocusKind::Border).thickness);
+            }
         }
 	}
 	else if (style == Slider::LinearHorizontal)
@@ -275,7 +286,13 @@ void FxTheme::drawLinearSlider(Graphics& g, int x, int y, int width, int height,
 		{
 			Colour fill_colour = Colour(FXCOLOR(SliderHighlight)).withAlpha(0.1f);
 			g.setFillType(fill_colour);
-			g.fillRoundedRectangle(juce::Rectangle<int>(x, y, width, height).expanded(SLIDER_THUMB_RADIUS/2, SLIDER_THUMB_RADIUS/2).toFloat(), static_cast<float>(height + SLIDER_THUMB_RADIUS));
+			auto highlight = juce::Rectangle<int>(x, y, width, height).expanded(SLIDER_THUMB_RADIUS/2, SLIDER_THUMB_RADIUS/2).toFloat();
+			g.fillRoundedRectangle(highlight, static_cast<float>(height + SLIDER_THUMB_RADIUS));
+
+			g.setColour(getFocusColour());
+			// The highlight reaches past the slider's top and bottom, where it is clipped: keep the border inside
+			auto border = highlight.getIntersection(slider.getLocalBounds().toFloat().reduced(getFocusStyle(FocusKind::Border).thickness / 2));
+			g.drawRoundedRectangle(border, border.getHeight() / 2, getFocusStyle(FocusKind::Border).thickness);
 		}
 	}
 	else
@@ -333,6 +350,10 @@ void FxTheme::drawRotarySlider(Graphics& g, int x, int y, int width, int height,
 		DropShadow shadow;
 		shadow.colour = Colour(FXCOLOR(SliderHighlight)).withAlpha(0.1f);
 		shadow.drawForPath(g, backgroundArc);
+
+		const auto& knob = getFocusStyle(FocusKind::Knob);
+		g.setColour(getFocusColour(FocusKind::Knob));
+		g.drawEllipse(bounds.expanded(knob.margin), knob.thickness);
 	}
 
     auto thumbRadius = getSliderThumbRadius(slider);
@@ -668,6 +689,53 @@ void FxTheme::layoutFileBrowserComponent(FileBrowserComponent& browser_component
 	{
 		go_up_button->setTitle(TRANS("Go to parent folder"));
 	}
+
+	// The folder box's label ("Folder:") is attached to its left and gets at most the 50 pixels JUCE leaves
+	// there, which cuts off the label in this font, and longer translations. Move the box right to fit it.
+	auto* list_component = dynamic_cast<Component*>(file_list_component);
+	if (filename_box != nullptr && list_component != nullptr)
+	{
+		auto left = list_component->getX();
+		for (auto* child : browser_component.getChildren())
+		{
+			auto* label = dynamic_cast<Label*>(child);
+			if (label == nullptr || label->getAttachedComponent() != filename_box)
+				continue;
+
+#if JUCE_MAJOR_VERSION >= 8
+			auto text_width = static_cast<int>(std::ceil(GlyphArrangement::getStringWidth(label->getFont(), label->getText())));
+#else
+			auto text_width = label->getFont().getStringWidth(label->getText());
+#endif
+			auto box_x = left + text_width + label->getBorderSize().getLeftAndRight() + 4;
+			if (box_x > filename_box->getX())
+				filename_box->setBounds(filename_box->getBounds().withLeft(box_x));
+		}
+	}
+
+	// The current folder box is editable, so Tab stops on its text and its arrow is not a separate stop.
+	// As in Windows, F4 or Alt+Down opens its list.
+	if (current_path_box != nullptr && !current_path_box->getProperties()["FxOpenListKeys"])
+	{
+		struct OpenListKeys : public KeyListener
+		{
+			bool keyPressed(const KeyPress& key, Component* component) override
+			{
+				auto* box = dynamic_cast<ComboBox*>(component);
+				if (box == nullptr)
+					return false;
+				if (key.isKeyCode(KeyPress::F4Key) || (key.isKeyCode(KeyPress::downKey) && key.getModifiers().isAltDown()))
+				{
+					box->showPopup();
+					return true;
+				}
+				return false;
+			}
+		};
+		static OpenListKeys open_list_keys;
+		current_path_box->addKeyListener(&open_list_keys);
+		current_path_box->getProperties().set("FxOpenListKeys", true);
+	}
 }
 
 Button* FxTheme::createDocumentWindowButton(int buttonType)
@@ -752,4 +820,61 @@ Typeface::Ptr FxTheme::loadTypeface(String fileName)
         loaded_typefaces_.add(typeface);
     }
     return typeface;
+}
+
+const FxTheme::FocusStyle& FxTheme::getFocusStyle(FocusKind kind)
+{
+    // One row per FocusKind, in its order
+    static const FocusStyle styles[] =
+    {
+        // Border and Knob take their shape from the slider: Border's corners follow its highlight. TextBox draws a
+        // square outline (no corners). ComboBox's and SettingsTab's corner ratios match the rounded corners of the
+        // combo box's background (drawComboBox) and the tile (FxSettingsDialog).
+        //                   margin  size  thickness  alpha  corner_radius  corner_ratio
+        /* Control     */  { 3.0f,   0,    1.0f,      1.0f,  6.0f,          0.0f  },
+        /* IconButton  */  { 0.0f,   36,   1.0f,      0.5f,  6.0f,          0.0f  },
+        /* SmallIcon   */  { 0.0f,   28,   1.0f,      0.5f,  6.0f,          0.0f  },
+        /* CheckBox    */  { 5.0f,   0,    1.0f,      1.0f,  6.0f,          0.0f  },
+        /* Link        */  { 4.0f,   0,    1.0f,      1.0f,  6.0f,          0.0f  },
+        /* Border      */  { 0.0f,   0,    1.0f,      0.5f,  0.0f,          0.0f  },
+        /* TextBox     */  { 0.0f,   0,    1.0f,      1.0f,  0.0f,          0.0f  },
+        /* ComboBox    */  { 0.0f,   0,    1.0f,      1.0f,  0.0f,          0.2f  },
+        /* ListRow     */  { 0.0f,   0,    1.0f,      1.0f,  0.0f,          0.0f  },
+        /* HotkeyBox   */  { 0.0f,   0,    2.0f,      1.0f,  5.0f,          0.0f  },
+        /* SettingsTab */  { 2.0f,   0,    2.0f,      1.0f,  0.0f,          0.25f },
+        /* Knob        */  { 1.5f,   0,    1.0f,      0.5f,  0.0f,          0.0f  },
+    };
+    return styles[static_cast<int>(kind)];
+}
+
+Colour FxTheme::getFocusColour(FocusKind kind)
+{
+	return Colour(FXCOLOR(FocusRing)).withAlpha(getFocusStyle(kind).alpha);
+}
+
+void FxTheme::drawButtonBackground(Graphics& g, Button& button, const Colour& background_colour, bool highlighted, bool down)
+{
+    // LookAndFeel_V4 makes a focused button more saturated (x1.3 instead of x0.9). The focus ring shows the
+    // focus: keep the button's own colour
+    auto colour = button.hasKeyboardFocus(true) ? background_colour.withMultipliedSaturation(0.9f / 1.3f) : background_colour;
+    LookAndFeel_V4::drawButtonBackground(g, button, colour, highlighted, down);
+}
+
+void FxTheme::drawTextEditorOutline(Graphics& g, int width, int height, TextEditor& editor)
+{
+    // A combo box draws its own focus outline around its text box
+    if (editor.findParentComponentOfClass<ComboBox>() != nullptr)
+        return;
+
+    // Focused: the outline in the focus colour, on the text box's edge (like a combo box), instead of a ring
+    // around it
+    if (editor.isEnabled() && editor.hasKeyboardFocus(true) && !editor.isReadOnly())
+    {
+        auto thickness = getFocusStyle(FocusKind::TextBox).thickness;
+        g.setColour(getFocusColour(FocusKind::TextBox));
+        g.drawRect(juce::Rectangle<float>(0.0f, 0.0f, static_cast<float>(width), static_cast<float>(height)), thickness);
+        return;
+    }
+
+    LookAndFeel_V4::drawTextEditorOutline(g, width, height, editor);
 }

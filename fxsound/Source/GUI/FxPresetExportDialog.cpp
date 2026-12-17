@@ -75,6 +75,8 @@ void FxPresetExportDialog::PresetExportProgress::paint(Graphics& g)
 
 FxPresetExportDialog::PresetExportComponent::PresetExportComponent() : export_button_(TRANS("Export"))
 {
+    Desktop::getInstance().addFocusChangeListener(this);
+
     auto& theme = dynamic_cast<FxTheme&>(LookAndFeel::getDefaultLookAndFeel());
 
     select_presets_label_.setText(TRANS("Select the presets to export..."), NotificationType::dontSendNotification);
@@ -163,8 +165,9 @@ void FxPresetExportDialog::PresetExportComponent::paintListBoxItem(int rowNumber
     if (rowNumber == cursor_row_)
     {
         // Keyboard cursor
-        g.setColour(Colour(FXCOLOR(SelectedRowOutline)).withAlpha(1.0f));
-        g.drawRect(0, 0, width, height, 1);
+        const auto& style = FxTheme::getFocusStyle(FxTheme::FocusKind::ListRow);
+        g.setColour(FxTheme::getFocusColour(FxTheme::FocusKind::ListRow));
+        g.drawRect(juce::Rectangle<float>(0.0f, 0.0f, static_cast<float>(width), static_cast<float>(height)), style.thickness);
     }
 }
 
@@ -179,6 +182,22 @@ void FxPresetExportDialog::PresetExportComponent::listBoxItemClicked(int row, co
     if (focus_stays)
     {
         FxAccessibility::announce(preset_list_.isRowSelected(row) ? TRANS("Selected") : TRANS("Not selected"));
+    }
+}
+
+FxPresetExportDialog::PresetExportComponent::~PresetExportComponent()
+{
+    Desktop::getInstance().removeFocusChangeListener(this);
+}
+
+void FxPresetExportDialog::PresetExportComponent::globalFocusChanged(Component* focused)
+{
+    // The list got the focus without a cursor (the dialog opened, or Tab): put the cursor on the first ticked
+    // preset, or the first preset, without ticking it, so the user sees and hears where they are
+    if (focused == &preset_list_ && cursor_row_ < 0 && getNumRows() > 0)
+    {
+        auto first_ticked = preset_list_.getSelectedRow(0);
+        setCursorRow(first_ticked >= 0 ? first_ticked : 0);
     }
 }
 

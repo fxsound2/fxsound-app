@@ -21,6 +21,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <JuceHeader.h>
 #include "FxAudioControls.h"
+#include "FxAccessibility.h"
 #include "FxController.h"
 
 FxAudioControls::FxAudioControls() : flip_button_("flipButton", DrawableButton::ButtonStyle::ImageFitted)
@@ -54,6 +55,10 @@ FxAudioControls::FxAudioControls() : flip_button_("flipButton", DrawableButton::
 	updateFlipButtonTitle();
 
 	addAndMakeVisible(flip_button_);
+	// Tab goes to the flip button first, then into the panel it shows: it is placed at the top right, after the
+	// panel's top, so the default (top to bottom) order would put it after the panel's controls
+	flip_button_.setExplicitFocusOrder(1);
+	FxAccessibility::FocusRing::setFocusKind(flip_button_, FxTheme::FocusKind::SmallIconButton);
 
 	setSize(WIDTH, HEIGHT);
 }
@@ -412,6 +417,7 @@ FxEqualizerControl::FxEqualizerControl() :
 
 	restore_defaults_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	restore_defaults_button_.setWantsKeyboardFocus(true);
+	FxAccessibility::FocusRing::setFocusKind(restore_defaults_button_, FxTheme::FocusKind::SmallIconButton);
 	restore_defaults_button_.onClick = [this]() {
 		restoreDefaults();
 		};

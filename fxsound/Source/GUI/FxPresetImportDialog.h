@@ -39,7 +39,8 @@ public:
     void closeButtonPressed() override;
 
 private:
-    class PresetImportComponent : public Component, public Button::Listener, public FileBrowserListener
+    class PresetImportComponent : public Component, public Button::Listener, public FileBrowserListener,
+                                  private FocusChangeListener
     {
     public:
         PresetImportComponent();
@@ -49,6 +50,9 @@ private:
         void focusFileList();
 
     private:
+        // Tabbing into the folder list puts the focus on a folder, as in a Windows list
+        void globalFocusChanged(Component* focused) override;
+
         static constexpr int WIDTH = 400;
         static constexpr int HEIGHT = 400;
         static constexpr int BUTTON_WIDTH = 80;

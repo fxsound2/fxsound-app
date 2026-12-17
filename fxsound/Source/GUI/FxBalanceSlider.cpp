@@ -109,7 +109,15 @@ void FxBalanceSlider::paint(Graphics& g)
 	{
 		Colour colour = Colour(FXCOLOR(SliderHighlight)).withAlpha(0.1f);
 		g.setFillType(colour);
-		g.fillRoundedRectangle(juce::Rectangle<float>(x, y, width, height).expanded(FxTheme::SLIDER_THUMB_RADIUS / 2, FxTheme::SLIDER_THUMB_RADIUS / 2), height + FxTheme::SLIDER_THUMB_RADIUS);
+		auto highlight = juce::Rectangle<float>(x, y, width, height).expanded(FxTheme::SLIDER_THUMB_RADIUS / 2, FxTheme::SLIDER_THUMB_RADIUS / 2);
+		g.fillRoundedRectangle(highlight, height + FxTheme::SLIDER_THUMB_RADIUS);
+
+		// The same border as the other sliders (FxTheme::drawLinearSlider). The highlight reaches past the
+		// slider's top and bottom, where it is clipped: keep the border inside.
+		auto thickness = FxTheme::getFocusStyle(FxTheme::FocusKind::Border).thickness;
+		auto border = highlight.getIntersection(getLocalBounds().toFloat().reduced(thickness / 2));
+		g.setColour(FxTheme::getFocusColour(FxTheme::FocusKind::Border));
+		g.drawRoundedRectangle(border, border.getHeight() / 2, thickness);
 	}
 }
 

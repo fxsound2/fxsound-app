@@ -18,6 +18,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <JuceHeader.h>
 #include "FxAudioSettingsPane.h"
+#include "FxAccessibility.h"
 #include "FxController.h"
 #include "FxModel.h"
 #include "FxTheme.h"
@@ -88,6 +89,8 @@ void FxAudioSettingsPane::resized()
 
     y = output_preference_.getBottom() + 10;
     prioritize_new_output_toggle_.setBounds(X_MARGIN, y, width, TOGGLE_BUTTON_HEIGHT);
+	// The focus ring follows a control's bounds: fit the check box to its (translated) text
+	FxAccessibility::fitWidthToText(prioritize_new_output_toggle_);
 
 	auto group_x = static_cast<float>(output_preference_title_.getX() - GROUP_MARGIN);
 	auto group_y = static_cast<float>(output_preference_title_.getY() - GROUP_MARGIN);
