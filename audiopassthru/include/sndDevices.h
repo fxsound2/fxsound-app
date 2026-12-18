@@ -216,6 +216,18 @@ if((cast_handle->i_trace_on) && (cast_handle->slout_hdl)) \
  } \
 return(OKAY);}
 
+// Diagnostics: remember the last Windows audio (WASAPI/COM) call that failed and its HRESULT,
+// so AudioPassthru can log why processing could not start or why it stopped.
+// The call name must be a string literal. Recording is two plain stores, with no allocation,
+// locking or I/O, so it is safe to use on the real-time processing thread.
+#define SND_DEVICES_RECORD_FAILURE(call, hrValue) { \
+cast_handle->lastFailedCall = (call); \
+cast_handle->lastFailedCallHr = (hrValue); }
+
+#define SND_DEVICES_CLEAR_FAILURE() { \
+cast_handle->lastFailedCall = NULL; \
+cast_handle->lastFailedCallHr = S_OK; }
+
 // Device callback class declarations.
 class CsndDevicesMMNotificationClient : public IMMNotificationClient
 {
@@ -443,6 +455,13 @@ struct sndDevicesHdlType {
 
 	// Module common status flag, set by functions that can't complete their requestion operation
 	int function_status;
+
+	// Diagnostics, see SND_DEVICES_RECORD_FAILURE. Cleared at the start of each sndDevicesReInit().
+	// Written by the thread that made the failing call (the timer thread during re-init, the processing
+	// thread while running) and read by AudioPassthru on the timer thread only once that processing
+	// thread has exited, so no locking is needed.
+	const wchar_t *lastFailedCall;	// Name of the call that failed, NULL when none has failed.
+	HRESULT lastFailedCallHr;		// The HRESULT it returned.
 
 	void (*deviceChangeCallback)();
 };

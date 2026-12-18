@@ -20,6 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 /* Standard includes */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <windows.h>
 
 #include <mmreg.h>
@@ -63,6 +64,13 @@ int PT_DECLSPEC sndDevicesReInit(PT_HANDLE *hp_sndDevices, int i_initType, int *
 	*ipNumRealDevices = 0;
 	*ipDfxDeviceEnabledFlag = IS_FALSE;
 	cast_handle->function_status = SND_DEVICES_DEVICE_OPERATION_COMPLETED;	// Clear function error status code.
+	SND_DEVICES_CLEAR_FAILURE();	// Clear the diagnostics record of the last failed audio call.
+
+	// Clear the stream formats so the diagnostics log does not report the previous init's formats
+	// when this init fails before the capture or playback mix format is read again.
+	// Safe here: the processing thread that uses them is never running during a re-init.
+	memset(&(cast_handle->wfxCapture), 0, sizeof(cast_handle->wfxCapture));
+	memset(&(cast_handle->wfxPlayback), 0, sizeof(cast_handle->wfxPlayback));
 
 	//cast_handle->ignoreDeviceCallbacks = TRUE;
 	//cast_handle->ignoreVolumeCallbacks = TRUE;
@@ -179,6 +187,7 @@ int PT_DECLSPEC sndDevicesReInit(PT_HANDLE *hp_sndDevices, int i_initType, int *
 			hr = cast_handle->pEndptVolCapture->GetMute(&captureMuteState);
 			if (hr != S_OK)
 			{
+				SND_DEVICES_RECORD_FAILURE(L"IAudioEndpointVolume::GetMute on FxSound capture device", hr);
 				*ipDfxDeviceEnabledFlag = IS_FALSE;
 				*ip_status = SND_DEVICES_RULES_NOT_POSSIBLE;
 				SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_SET_MUTE_FAILED);
@@ -189,6 +198,7 @@ int PT_DECLSPEC sndDevicesReInit(PT_HANDLE *hp_sndDevices, int i_initType, int *
 			hr = cast_handle->pEndptVolPlayback->GetMasterVolumeLevelScalar(&playbackVolSetting);
 			if (hr != S_OK)
 			{
+				SND_DEVICES_RECORD_FAILURE(L"IAudioEndpointVolume::GetMasterVolumeLevelScalar on output device", hr);
 				*ipDfxDeviceEnabledFlag = IS_FALSE;
 				*ip_status = SND_DEVICES_RULES_NOT_POSSIBLE;
 				SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GET_MASTER_VOLUME_FAILED);
@@ -199,6 +209,7 @@ int PT_DECLSPEC sndDevicesReInit(PT_HANDLE *hp_sndDevices, int i_initType, int *
 			hr = cast_handle->pEndptVolCapture->SetMasterVolumeLevelScalar(playbackVolSetting, &(cast_handle->guidThisApplication));
 			if (hr != S_OK)
 			{
+				SND_DEVICES_RECORD_FAILURE(L"IAudioEndpointVolume::SetMasterVolumeLevelScalar on FxSound capture device", hr);
 				*ipDfxDeviceEnabledFlag = IS_FALSE;
 				*ip_status = SND_DEVICES_RULES_NOT_POSSIBLE;
 				SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_SET_MASTER_VOLUME_FAILED);
@@ -209,6 +220,7 @@ int PT_DECLSPEC sndDevicesReInit(PT_HANDLE *hp_sndDevices, int i_initType, int *
 			hr = cast_handle->pEndptVolCapture->SetMute(captureMuteState, &(cast_handle->guidThisApplication));
 			if ((hr != S_OK) && (hr != S_FALSE))	// Note, will return S_FALSE if the mute was already at that value, check for other errors.
 			{
+				SND_DEVICES_RECORD_FAILURE(L"IAudioEndpointVolume::SetMute on FxSound capture device", hr);
 				*ipDfxDeviceEnabledFlag = IS_FALSE;
 				*ip_status = SND_DEVICES_RULES_NOT_POSSIBLE;
 				SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_SET_MUTE_FAILED);
@@ -217,6 +229,7 @@ int PT_DECLSPEC sndDevicesReInit(PT_HANDLE *hp_sndDevices, int i_initType, int *
 			hr = cast_handle->pEndptVolPlayback->SetMute(captureMuteState, &(cast_handle->guidThisApplication));
 			if ((hr != S_OK) && (hr != S_FALSE))	// Note, will return S_FALSE if the mute was already at that value, check for other errors.
 			{
+				SND_DEVICES_RECORD_FAILURE(L"IAudioEndpointVolume::SetMute on output device", hr);
 				*ipDfxDeviceEnabledFlag = IS_FALSE;
 				*ip_status = SND_DEVICES_RULES_NOT_POSSIBLE;
 				SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_SET_MUTE_FAILED);
