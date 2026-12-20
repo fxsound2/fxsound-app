@@ -22,10 +22,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #ifndef _AUDIOPASSTHRU_H_
 #define _AUDIOPASSTHRU_H_ 
 
-#ifndef __ANDROID__
+#if defined(_WIN32)
 #include <Windows.h>
-#endif //WIN32
 #include <Mmdeviceapi.h>
+#else
+// Linux/PipeWire backend: no COM objects. Keep the same struct layout so the GUI is unchanged.
+typedef void IMMDevice;
+typedef wchar_t WCHAR;
+#endif
+#include <string>
 #include <vector> 
 #include "DfxDsp.h"
 
