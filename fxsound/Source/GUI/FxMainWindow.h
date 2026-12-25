@@ -63,6 +63,10 @@ private:
     void moved() override;
 	void lookAndFeelChanged() override;
 
+    // Turns the tooltips, focus-ring mouse tracking and help bubble on only while the window is on
+    // screen: each keeps a timer, or a window that gets display-refresh callbacks, running otherwise.
+    void updateBackgroundActivity();
+
 	FxLiteView lite_view_;
 	FxProView  pro_view_;
     FxPowerButton power_button_;
