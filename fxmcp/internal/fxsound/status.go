@@ -80,9 +80,9 @@ func statusFilePath() (string, error) {
 // ReadStatus spawns "FxSound.exe --status" and reads back the resulting
 // %APPDATA%\FxSound\status.json.
 //
-// --status requires an already-running instance (see IsFxSoundRunning); a
-// cold-start invocation silently no-ops, in which case this may read a
-// stale or absent file. There is no synchronous completion signal for the
+// --status requires an already-running instance; this returns an
+// ErrKindRequiresRunningInstance error rather than spawning anything if
+// there isn't one (see forwardToRunning). There is no completion signal for the
 // write, so this polls for the file's mtime to advance past the moment of
 // invocation, bounded by statusPollTotal.
 func ReadStatus(ctx context.Context, paths *Paths) (*Status, error) {
@@ -96,8 +96,12 @@ func ReadStatus(ctx context.Context, paths *Paths) (*Status, error) {
 		before = info.ModTime()
 	}
 
-	if _, err := Run(ctx, statusTimeout, paths.FxSoundExe, "--status"); err != nil {
+	sent, err := forwardToRunning(ctx, statusTimeout, paths.FxSoundExe, "--status")
+	if err != nil {
 		return nil, err
+	}
+	if !sent {
+		return nil, newError(ErrKindRequiresRunningInstance, nil, "FxSound is not running")
 	}
 
 	deadline := time.Now().Add(statusPollTotal)

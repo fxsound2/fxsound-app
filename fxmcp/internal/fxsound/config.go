@@ -80,22 +80,30 @@ func BuildCommandLine(flags map[string]string) ([]string, error) {
 // invocation uses -- sending them to a cold start would silently no-op.
 // Flags that both initConfig and applyConfig understand (power, preset,
 // output, view, language, num_bands, balance, filter_q, master_gain,
-// volume_leveling, run_minimized) don't need this: a single
-// invocation works whether or not FxSound is already running.
+// volume_leveling, run_minimized) don't need this: they are forwarded to
+// the running instance if there is one, and otherwise passed to the launch
+// that starts FxSound.
 func Apply(ctx context.Context, paths *Paths, flags map[string]string, requireRunning bool) error {
+	args, err := BuildCommandLine(flags)
+	if err != nil {
+		return err
+	}
 	if requireRunning {
 		if err := EnsureRunning(ctx, paths); err != nil {
 			return err
 		}
 	}
-	args, err := BuildCommandLine(flags)
-	if err != nil {
+	sent, err := forwardToRunning(ctx, applyConfigTimeout, paths.FxSoundExe, args...)
+	if sent || err != nil {
 		return err
 	}
-	if _, err := Run(ctx, applyConfigTimeout, paths.FxSoundExe, args...); err != nil {
+	if requireRunning {
+		return newError(ErrKindRequiresRunningInstance, nil, "FxSound.exe closed before the command could be sent")
+	}
+	if _, err := launchIfNotRunning(paths.FxSoundExe, args...); err != nil {
 		return err
 	}
-	return nil
+	return waitUntilReady(ctx, paths)
 }
 
 // EnsureRunning makes sure a live FxSound instance is up and responding
@@ -110,18 +118,16 @@ func Apply(ctx context.Context, paths *Paths, flags map[string]string, requireRu
 // cmd.Run/Wait): it becomes the persistent instance and runs until the
 // user quits it, not until this call returns.
 func EnsureRunning(ctx context.Context, paths *Paths) error {
-	running, err := IsFxSoundRunning()
-	if err != nil {
-		return fmt.Errorf("check running state: %w", err)
+	started, err := launchIfNotRunning(paths.FxSoundExe)
+	if err != nil || !started {
+		return err
 	}
-	if running {
-		return nil
-	}
+	return waitUntilReady(ctx, paths)
+}
 
-	if err := launch(paths.FxSoundExe); err != nil {
-		return newError(ErrKindRequiresRunningInstance, err, "launch FxSound.exe")
-	}
-
+// waitUntilReady waits (bounded) for a just-launched FxSound to appear as a
+// process and then to answer a --status read.
+func waitUntilReady(ctx context.Context, paths *Paths) error {
 	if err := pollUntil(ctx, launchPollTotal, launchPollTick, func() (bool, error) {
 		return IsFxSoundRunning()
 	}); err != nil {
