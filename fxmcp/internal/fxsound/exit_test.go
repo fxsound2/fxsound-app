@@ -40,6 +40,13 @@ func stubSpawns(t *testing.T, onRun func(args []string)) (runs, starts *[][]stri
 	return runs, starts
 }
 
+func setExitPolling(t *testing.T, total, tick time.Duration) {
+	t.Helper()
+	origTotal, origTick := exitPollTotal, exitPollTick
+	exitPollTotal, exitPollTick = total, tick
+	t.Cleanup(func() { exitPollTotal, exitPollTick = origTotal, origTick })
+}
+
 func wantKind(t *testing.T, err error, kind ErrorKind) {
 	t.Helper()
 	var fxErr *Error
@@ -49,8 +56,7 @@ func wantKind(t *testing.T, err error, kind ErrorKind) {
 }
 
 func TestExitWaitsForProcessToEnd(t *testing.T) {
-	exitPollTick = time.Millisecond
-	t.Cleanup(func() { exitPollTick = 200 * time.Millisecond })
+	setExitPolling(t, exitPollTotal, time.Millisecond)
 
 	sent, checksAfterSend := false, 0
 	stubRunning(t, func() bool {
@@ -90,14 +96,43 @@ func TestExitWhenNotRunningSpawnsNothing(t *testing.T) {
 
 // FxSound versions without --exit just keep running.
 func TestExitTimesOutIfStillRunning(t *testing.T) {
-	origTotal, origTick := exitPollTotal, exitPollTick
-	exitPollTotal, exitPollTick = 10*time.Millisecond, time.Millisecond
-	t.Cleanup(func() { exitPollTotal, exitPollTick = origTotal, origTick })
+	setExitPolling(t, 10*time.Millisecond, time.Millisecond)
 	stubRunning(t, func() bool { return true })
 	stubSpawns(t, nil)
 
 	_, err := Exit(context.Background(), fakePaths)
 	wantKind(t, err, ErrKindTimeout)
+}
+
+// A canceled call must not be reported as an FxSound version problem.
+func TestExitCanceledWhileWaiting(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	stubRunning(t, func() bool { return true })
+	stubSpawns(t, func([]string) { cancel() })
+
+	_, err := Exit(ctx, fakePaths)
+	wantKind(t, err, ErrKindUnknown)
+	if !errors.Is(err, context.Canceled) {
+		t.Errorf("error = %v, want it to wrap context.Canceled", err)
+	}
+}
+
+// If sending --exit fails, the result depends on whether FxSound closed.
+func TestExitCommandFails(t *testing.T) {
+	for _, closed := range []bool{true, false} {
+		sent := false
+		stubRunning(t, func() bool { return !sent || !closed })
+		stubSpawns(t, nil)
+		runProcess = func(context.Context, string, []string, *bytes.Buffer, *bytes.Buffer) error {
+			sent = true
+			return errors.New("exit status 1")
+		}
+
+		_, err := Exit(context.Background(), fakePaths)
+		if gotErr := err != nil; gotErr == closed {
+			t.Errorf("FxSound closed = %v: error = %v", closed, err)
+		}
+	}
 }
 
 func TestReadStatusWhenNotRunningSpawnsNothing(t *testing.T) {
@@ -125,5 +160,28 @@ func TestApplyColdStartLaunchesDetached(t *testing.T) {
 
 	if len(*runs) != 0 || len(*starts) != 1 || !slices.Equal((*starts)[0], []string{"--power=1"}) {
 		t.Errorf("runs = %v, starts = %v; want one detached --power=1", *runs, *starts)
+	}
+}
+
+// If FxSound is started by something else while Apply is deciding what to
+// do, the flags must still be delivered rather than silently dropped.
+func TestApplyDeliversFlagsIfFxSoundStartsMeanwhile(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	checks := 0
+	stubRunning(t, func() bool { checks++; return checks > 1 })
+	runs, starts := stubSpawns(t, nil)
+	record := startProcess
+	startProcess = func(exePath string, args []string) error {
+		defer cancel() // skip waiting for readiness
+		return record(exePath, args)
+	}
+
+	_ = Apply(ctx, fakePaths, map[string]string{"power": "1"}, false)
+
+	if !slices.ContainsFunc(append(*runs, *starts...), func(args []string) bool {
+		return slices.Equal(args, []string{"--power=1"})
+	}) {
+		t.Errorf("--power=1 was never sent: runs = %v, starts = %v", *runs, *starts)
 	}
 }

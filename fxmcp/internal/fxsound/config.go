@@ -92,15 +92,14 @@ func Apply(ctx context.Context, paths *Paths, flags map[string]string, requireRu
 		if err := EnsureRunning(ctx, paths); err != nil {
 			return err
 		}
-	}
-	sent, err := forwardToRunning(ctx, applyConfigTimeout, paths.FxSoundExe, args...)
-	if sent || err != nil {
+		sent, err := forwardToRunning(ctx, applyConfigTimeout, paths.FxSoundExe, args...)
+		if err == nil && !sent {
+			return newError(ErrKindRequiresRunningInstance, nil, "FxSound.exe closed before the command could be sent")
+		}
 		return err
 	}
-	if requireRunning {
-		return newError(ErrKindRequiresRunningInstance, nil, "FxSound.exe closed before the command could be sent")
-	}
-	if _, err := launchIfNotRunning(paths.FxSoundExe, args...); err != nil {
+	started, err := forwardOrLaunch(ctx, applyConfigTimeout, paths.FxSoundExe, args...)
+	if err != nil || !started {
 		return err
 	}
 	return waitUntilReady(ctx, paths)

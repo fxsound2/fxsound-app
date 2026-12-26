@@ -36,6 +36,7 @@ Other common uses:
 .\build.cmd -Mcpb                                  # also package bin\fxmcp.mcpb
 .\build.cmd -Platforms x64 -Configuration Debug   # one architecture, with symbols
 .\build.cmd -OutputRoot C:\temp\fxmcp             # leave the binaries in bin\ alone
+.\build.cmd -SkipTests                             # skip go vet and the unit tests
 ```
 
 A build replaces `bin\<arch>\fxmcp.exe` with an unsigned binary, so sign it
