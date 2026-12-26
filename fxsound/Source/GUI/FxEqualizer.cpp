@@ -153,6 +153,8 @@ void FxEqualizer::sliderDragStarted(Slider* slider)
                 band_gain_values_[i] = controller.getEqBandBoostCut(i);
             }
         }
+
+        repaint();
     }
 }
 
@@ -174,6 +176,8 @@ void FxEqualizer::sliderDragEnded(Slider* slider)
                 band_boosts_[i]->setValue(band_gain_values_[i], NotificationType::dontSendNotification);
             }
         }
+
+        repaint();
     }
 }
 
@@ -206,7 +210,11 @@ void FxEqualizer::timerCallback()
             }            
         }
 
-        if (!done)
+        if (done)
+        {
+            repaint();
+        }
+        else
         {
             stopTimer();
         }
@@ -477,6 +485,16 @@ void FxEqualizer::FxEqSlider::setGainValue(float value)
 
     auto y = getPositionOfValue(value) - (FxTheme::SLIDER_THUMB_RADIUS *3);
     gain_label_.setBounds(gain_label_.getBounds().withY(static_cast<int>(y)));
+
+    repaintCurve();
+}
+
+void FxEqualizer::FxEqSlider::repaintCurve()
+{
+    if (auto* equalizer = getParentComponent())
+    {
+        equalizer->repaint();
+    }
 }
 
 void FxEqualizer::FxEqSlider::showValue(bool show)
@@ -515,6 +533,8 @@ void FxEqualizer::FxEqSlider::valueChanged()
         auto y = getPositionOfValue(value) - (FxTheme::SLIDER_THUMB_RADIUS*3);
         gain_label_.setBounds(gain_label_.getBounds().withY(static_cast<int>(y)));
     }
+
+    repaintCurve();
 }
 
 bool FxEqualizer::FxEqSlider::keyPressed(const KeyPress& key)

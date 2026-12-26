@@ -731,7 +731,13 @@ void FxMainWindow::mouseEnter(const MouseEvent&)
 
 void FxMainWindow::modelChanged(FxModel::Event)
 {
-	power_button_.setPowerState(FxModel::getModel().getPowerState());
+	auto power_state = FxModel::getModel().getPowerState();
+	if (power_button_.getPowerState() != power_state)
+	{
+		// The views enable or disable their controls when they are painted
+		repaint();
+	}
+	power_button_.setPowerState(power_state);
 }
 
 void FxMainWindow::userTriedToCloseWindow()
