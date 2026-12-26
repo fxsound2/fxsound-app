@@ -342,7 +342,28 @@ void FxMainWindow::show()
 		SetWindowPos(hwnd, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
 	}
 
+	monitor_ = nullptr;
+	refreshDisplays();
 	updateBackgroundActivity();
+}
+
+void FxMainWindow::refreshDisplays()
+{
+	auto* peer = getPeer();
+	if (peer == nullptr)
+	{
+		return;
+	}
+
+	auto hwnd = (HWND)peer->getNativeHandle();
+	auto monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONULL);
+	if (monitor != nullptr && monitor != monitor_)
+	{
+		monitor_ = monitor;
+		// Posted, so that JUCE has finished moving the window when it handles the message
+		PostMessage(hwnd, WM_DISPLAYCHANGE, 32,
+			MAKELPARAM(GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN)));
+	}
 }
 
 void FxMainWindow::updateBackgroundActivity()
@@ -752,6 +773,8 @@ void FxMainWindow::closeButtonPressed()
 
 void FxMainWindow::moved()
 {
+	refreshDisplays();
+
 	if (FxController::getInstance().getCurrentView() == ViewType::Pro)
 	{
 		auto bounds = getBounds();
