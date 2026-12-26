@@ -428,16 +428,37 @@ bool DfxInstall::InstallIntelDriver(std::string& log)
         }
     }
 
-    cmd = fxdevcon + L" install \"" + inf_path + L"\"";
-    if (CmdExec(cmd, driver_path, output))
+    if (FindFxSoundDevice())
     {
-        log = log + "fxdevcon install " + os + output + "\r\n";
-        if (output.find("Success", 0) == std::string::npos)
-        {
-            return false;
-        }
+        // Another application may have installed the driver. fxdevcon install always creates
+        // a new device, so installing again would result in a duplicate audio output.
+        log = log + "FxSound Audio Enhancer already installed\r\n";
 
-        Sleep(1000);
+        // The value is still set if an earlier uninstall could not remove our own device, keep it
+        DWORD driver_installed = 0;
+        if (!GetDriverInstalled(driver_installed) && !SetDriverInstalled(0))
+        {
+            log = log + "Failed to record the existing driver\r\n";
+        }
+    }
+    else
+    {
+        cmd = fxdevcon + L" install \"" + inf_path + L"\"";
+        if (CmdExec(cmd, driver_path, output))
+        {
+            log = log + "fxdevcon install " + os + output + "\r\n";
+            if (output.find("Success", 0) == std::string::npos)
+            {
+                return false;
+            }
+
+            if (!SetDriverInstalled(1))
+            {
+                log = log + "Failed to record the driver installation\r\n";
+            }
+
+            Sleep(1000);
+        }
     }
 
     if (!EnableDFXDriver())
@@ -526,20 +547,6 @@ bool DfxInstall::InstallIntelDriver(std::string& log)
 
 bool DfxInstall::InstallARMDriver(std::string& log)
 {
-    std::vector<AudioDevice> audio_devices;
-
-    if (EnumAudioOutputs(audio_devices))
-    {
-        for (auto audio_device : audio_devices)
-        {
-            if (audio_device.device_name.find(L"FxSound Audio Enhancer", 0) == 0)
-            {
-                log = log + "FxSound Audio Enhancer already installed\r\n";
-                return true;
-            }
-        }
-    }
-
     if (working_dir_[working_dir_.length() - 1] != L'\\')
     {
         working_dir_ += L"\\";
@@ -553,18 +560,40 @@ bool DfxInstall::InstallARMDriver(std::string& log)
     fxdevcon = driver_path + L"fxdevcon64.exe";
     inf_path = driver_path + L"fxvad.inf";
 
-    std::wstring cmd = fxdevcon + L" install \"" + inf_path + L"\"" + L" root\\fxvad";
+    std::wstring cmd;
     std::string output;
 
-    if (CmdExec(cmd, driver_path, output))
+    if (FindFxSoundDevice())
     {
-        log = log + "fxdevcon install ARM64 " + output + "\r\n";
-        if (output.find("Success", 0) == std::string::npos)
-        {
-            return false;
-        }
+        // Another application may have installed the driver. fxdevcon install always creates
+        // a new device, so installing again would result in a duplicate audio output.
+        log = log + "FxSound Audio Enhancer already installed\r\n";
 
-        Sleep(1000);
+        // The value is still set if an earlier uninstall could not remove our own device, keep it
+        DWORD driver_installed = 0;
+        if (!GetDriverInstalled(driver_installed) && !SetDriverInstalled(0))
+        {
+            log = log + "Failed to record the existing driver\r\n";
+        }
+    }
+    else
+    {
+        cmd = fxdevcon + L" install \"" + inf_path + L"\"" + L" root\\fxvad";
+        if (CmdExec(cmd, driver_path, output))
+        {
+            log = log + "fxdevcon install ARM64 " + output + "\r\n";
+            if (output.find("Success", 0) == std::string::npos)
+            {
+                return false;
+            }
+
+            if (!SetDriverInstalled(1))
+            {
+                log = log + "Failed to record the driver installation\r\n";
+            }
+
+            Sleep(1000);
+        }
     }
 
     if (!EnableDFXDriver())
@@ -575,7 +604,7 @@ bool DfxInstall::InstallARMDriver(std::string& log)
 
     std::wstring reg_path = std::wstring(L"Software\\DFX\\") + WVENDOR_CODE + std::wstring(L"\\devices");
 
-    audio_devices.clear();
+    std::vector<AudioDevice> audio_devices;
     std::wstring device_id;
     if (EnumAudioOutputs(audio_devices))
     {
@@ -662,6 +691,14 @@ bool DfxInstall::UninstallIntelDriver(std::string& log)
         fxdevcon = driver_path + L"fxdevcon64.exe";
     }
 
+    DWORD driver_installed = 0;
+    if (GetDriverInstalled(driver_installed) && driver_installed == 0)
+    {
+        log = log + "FxSound Audio Enhancer was installed by another application, not removed\r\n";
+        ClearDriverInstalled();
+        return true;
+    }
+
     std::string output;
     std::wstring cmd = fxdevcon + L" remove";
     if (CmdExec(cmd, driver_path, output))
@@ -673,6 +710,7 @@ bool DfxInstall::UninstallIntelDriver(std::string& log)
         }
         else
         {
+            ClearDriverInstalled();
             return true;
         }
     }
@@ -696,6 +734,14 @@ bool DfxInstall::UninstallARMDriver(std::string& log)
     driver_path = working_dir_ + DRIVERS_FOLDER + L"win10\\arm64\\";
     fxdevcon = driver_path + L"fxdevcon64.exe";
 
+    DWORD driver_installed = 0;
+    if (GetDriverInstalled(driver_installed) && driver_installed == 0)
+    {
+        log = log + "FxSound Audio Enhancer was installed by another application, not removed\r\n";
+        ClearDriverInstalled();
+        return true;
+    }
+
     std::string output;
     std::wstring cmd = fxdevcon + L" remove root\\fxvad";
     if (CmdExec(cmd, driver_path, output))
@@ -707,6 +753,7 @@ bool DfxInstall::UninstallARMDriver(std::string& log)
         }
         else
         {
+            ClearDriverInstalled();
             return true;
         }
     }
@@ -962,6 +1009,95 @@ bool DfxInstall::IsWindows10()
     wbem_loc->Release();
 
     return false;
+}
+
+/* Returns true if a working Root\FXVAD device exists. A device which is disabled, failed to start
+   or waiting for a restart to be removed is not considered, so that the driver gets installed. */
+bool DfxInstall::FindFxSoundDevice()
+{
+    HDEVINFO devs = SetupDiGetClassDevs(NULL, NULL, NULL, DIGCF_ALLCLASSES | DIGCF_PRESENT);
+    if (devs == INVALID_HANDLE_VALUE)
+    {
+        return false;
+    }
+
+    bool found = false;
+    SP_DEVINFO_DATA dev_info = {};
+    dev_info.cbSize = sizeof(SP_DEVINFO_DATA);
+
+    for (DWORD i = 0; !found && SetupDiEnumDeviceInfo(devs, i, &dev_info); i++)
+    {
+        // Hardware ids are a REG_MULTI_SZ list, the buffer is kept double zero-terminated
+        wchar_t hardware_ids[1024] = {};
+        if (!SetupDiGetDeviceRegistryProperty(devs, &dev_info, SPDRP_HARDWAREID, NULL,
+            (PBYTE)hardware_ids, sizeof(hardware_ids) - 2 * sizeof(wchar_t), NULL))
+        {
+            continue;
+        }
+
+        for (const wchar_t* id = hardware_ids; *id != L'\0'; id += wcslen(id) + 1)
+        {
+            if (_wcsicmp(id, FXVAD_HARDWARE_ID) == 0)
+            {
+                ULONG status = 0;
+                ULONG problem = 0;
+                if (CM_Get_DevNode_Status(&status, &problem, dev_info.DevInst, 0) == CR_SUCCESS)
+                {
+                    found = (status & DN_STARTED) && !(status & (DN_HAS_PROBLEM | DN_WILL_BE_REMOVED | DN_NEED_RESTART));
+                }
+                break;
+            }
+        }
+    }
+
+    SetupDiDestroyDeviceInfoList(devs);
+
+    return found;
+}
+
+REGSAM DfxInstall::GetRegistryAccess(REGSAM access_mask)
+{
+    return cpu_arch_ == CpuArch::x64 ? access_mask | KEY_WOW64_64KEY : access_mask;
+}
+
+bool DfxInstall::GetDriverInstalled(DWORD& driver_installed)
+{
+    HKEY h_key;
+    if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, REG_PATH_DFX_DEVICES, 0, GetRegistryAccess(KEY_QUERY_VALUE), &h_key) != ERROR_SUCCESS)
+    {
+        return false;
+    }
+
+    DWORD type = 0;
+    DWORD size = sizeof(driver_installed);
+    auto ret = RegQueryValueEx(h_key, REG_VALUE_DRIVER_INSTALLED, NULL, &type, (LPBYTE)&driver_installed, &size);
+    RegCloseKey(h_key);
+
+    return ret == ERROR_SUCCESS && type == REG_DWORD;
+}
+
+bool DfxInstall::SetDriverInstalled(DWORD driver_installed)
+{
+    HKEY h_key;
+    if (RegCreateKeyEx(HKEY_LOCAL_MACHINE, REG_PATH_DFX_DEVICES, 0, NULL, 0, GetRegistryAccess(KEY_SET_VALUE), NULL, &h_key, NULL) != ERROR_SUCCESS)
+    {
+        return false;
+    }
+
+    auto ret = RegSetValueEx(h_key, REG_VALUE_DRIVER_INSTALLED, 0, REG_DWORD, (const BYTE*)&driver_installed, sizeof(driver_installed));
+    RegCloseKey(h_key);
+
+    return ret == ERROR_SUCCESS;
+}
+
+void DfxInstall::ClearDriverInstalled()
+{
+    HKEY h_key;
+    if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, REG_PATH_DFX_DEVICES, 0, GetRegistryAccess(KEY_SET_VALUE), &h_key) == ERROR_SUCCESS)
+    {
+        RegDeleteValue(h_key, REG_VALUE_DRIVER_INSTALLED);
+        RegCloseKey(h_key);
+    }
 }
 
 bool DfxInstall::EnableDFXDriver()
