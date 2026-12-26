@@ -116,6 +116,11 @@ private:
 
 	static constexpr wchar_t FXVAD_HARDWARE_ID[] = L"Root\\FXVAD";
 
+	// 1 if this installer created the device, 0 if it reused a device of another application.
+	// The value does not exist for installations done before it was introduced.
+	static constexpr wchar_t REG_VALUE_DRIVER_INSTALLED[] = L"driver_installed";
+	static constexpr wchar_t REG_PATH_DFX_DEVICES[] = L"Software\\DFX\\23\\devices";
+
 	static constexpr DWORD ENABLE_DEVICE = 0x1;
 	static constexpr DWORD DISABLE_DEVICE = 0x10000001;
 	static constexpr wchar_t REG_PATH_DEVICES[] = LR"(SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Render\)";
@@ -130,6 +135,10 @@ private:
     bool IsWindows10();
 
 	bool FindFxSoundDevice();
+	REGSAM GetRegistryAccess(REGSAM access_mask);
+	bool GetDriverInstalled(DWORD& driver_installed);
+	bool SetDriverInstalled(DWORD driver_installed);
+	void ClearDriverInstalled();
 	bool EnableDFXDriver();
 	bool EnumAudioOutputs(std::vector<DfxInstall::AudioDevice>& audio_devices);
 	std::wstring GetAudioOutputName(IMMDevice* p_device);
