@@ -1,0 +1,4 @@
+# Catalog (.cat) files hold the hash of the exact INF bytes, so INF files must
+# keep their CRLF line endings in every checkout and raw download.
+*.inf -text
+*.cat binary

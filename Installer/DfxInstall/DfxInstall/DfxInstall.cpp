@@ -428,16 +428,25 @@ bool DfxInstall::InstallIntelDriver(std::string& log)
         }
     }
 
-    cmd = fxdevcon + L" install \"" + inf_path + L"\"";
-    if (CmdExec(cmd, driver_path, output))
+    if (FindFxSoundDevice())
     {
-        log = log + "fxdevcon install " + os + output + "\r\n";
-        if (output.find("Success", 0) == std::string::npos)
+        // Another application may have installed the driver. fxdevcon install always creates
+        // a new device, so installing again would result in a duplicate audio output.
+        log = log + "FxSound Audio Enhancer already installed\r\n";
+    }
+    else
+    {
+        cmd = fxdevcon + L" install \"" + inf_path + L"\"";
+        if (CmdExec(cmd, driver_path, output))
         {
-            return false;
-        }
+            log = log + "fxdevcon install " + os + output + "\r\n";
+            if (output.find("Success", 0) == std::string::npos)
+            {
+                return false;
+            }
 
-        Sleep(1000);
+            Sleep(1000);
+        }
     }
 
     if (!EnableDFXDriver())
@@ -962,6 +971,50 @@ bool DfxInstall::IsWindows10()
     wbem_loc->Release();
 
     return false;
+}
+
+/* Returns true if a working Root\FXVAD device exists. A device which is disabled, failed to start
+   or waiting for a restart to be removed is not considered, so that the driver gets installed. */
+bool DfxInstall::FindFxSoundDevice()
+{
+    HDEVINFO devs = SetupDiGetClassDevs(NULL, NULL, NULL, DIGCF_ALLCLASSES | DIGCF_PRESENT);
+    if (devs == INVALID_HANDLE_VALUE)
+    {
+        return false;
+    }
+
+    bool found = false;
+    SP_DEVINFO_DATA dev_info = {};
+    dev_info.cbSize = sizeof(SP_DEVINFO_DATA);
+
+    for (DWORD i = 0; !found && SetupDiEnumDeviceInfo(devs, i, &dev_info); i++)
+    {
+        // Hardware ids are a REG_MULTI_SZ list, the buffer is kept double zero-terminated
+        wchar_t hardware_ids[1024] = {};
+        if (!SetupDiGetDeviceRegistryProperty(devs, &dev_info, SPDRP_HARDWAREID, NULL,
+            (PBYTE)hardware_ids, sizeof(hardware_ids) - 2 * sizeof(wchar_t), NULL))
+        {
+            continue;
+        }
+
+        for (const wchar_t* id = hardware_ids; *id != L'\0'; id += wcslen(id) + 1)
+        {
+            if (_wcsicmp(id, FXVAD_HARDWARE_ID) == 0)
+            {
+                ULONG status = 0;
+                ULONG problem = 0;
+                if (CM_Get_DevNode_Status(&status, &problem, dev_info.DevInst, 0) == CR_SUCCESS)
+                {
+                    found = (status & DN_STARTED) && !(status & (DN_HAS_PROBLEM | DN_WILL_BE_REMOVED | DN_NEED_RESTART));
+                }
+                break;
+            }
+        }
+    }
+
+    SetupDiDestroyDeviceInfoList(devs);
+
+    return found;
 }
 
 bool DfxInstall::EnableDFXDriver()
