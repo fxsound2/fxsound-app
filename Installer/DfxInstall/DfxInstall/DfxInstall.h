@@ -114,6 +114,8 @@ private:
 	static constexpr char VENDOR_CODE[] = "23";
 	static constexpr wchar_t WVENDOR_CODE[] = L"23";
 
+	static constexpr wchar_t FXVAD_HARDWARE_ID[] = L"Root\\FXVAD";
+
 	static constexpr DWORD ENABLE_DEVICE = 0x1;
 	static constexpr DWORD DISABLE_DEVICE = 0x10000001;
 	static constexpr wchar_t REG_PATH_DEVICES[] = LR"(SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Render\)";
@@ -127,6 +129,7 @@ private:
 	bool FindDFXDriver(const std::wstring& version);
     bool IsWindows10();
 
+	bool FindFxSoundDevice();
 	bool EnableDFXDriver();
 	bool EnumAudioOutputs(std::vector<DfxInstall::AudioDevice>& audio_devices);
 	std::wstring GetAudioOutputName(IMMDevice* p_device);
