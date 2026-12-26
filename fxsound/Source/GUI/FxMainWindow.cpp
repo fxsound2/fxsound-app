@@ -25,6 +25,49 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxPresetNameEditor.h"
 #include "FxAccessibility.h"
 
+namespace
+{
+	// Asks Windows 11 to round the window's corners. An opaque window is far cheaper to repaint than a
+	// transparent (layered) one, which Windows recomposites whole on every repaint. Returns false where
+	// Windows does not support the attribute (before Windows 11). dwmapi is loaded at run time, so the
+	// Windows 7 build needs no extra library.
+	bool roundWindowCorners(HWND hwnd)
+	{
+		using DwmSetWindowAttributeFunc = HRESULT(WINAPI*)(HWND, DWORD, LPCVOID, DWORD);
+		constexpr DWORD dwmwa_window_corner_preference = 33;	// DWMWA_WINDOW_CORNER_PREFERENCE
+		constexpr DWORD dwmwcp_round = 2;						// DWMWCP_ROUND
+
+		static auto dwm_set_window_attribute = []() -> DwmSetWindowAttributeFunc
+		{
+			auto module = LoadLibraryW(L"dwmapi.dll");
+			return module != nullptr
+				? reinterpret_cast<DwmSetWindowAttributeFunc>(GetProcAddress(module, "DwmSetWindowAttribute"))
+				: nullptr;
+		}();
+
+		if (hwnd != nullptr && dwm_set_window_attribute != nullptr)
+		{
+			auto preference = dwmwcp_round;
+			return SUCCEEDED(dwm_set_window_attribute(hwnd, dwmwa_window_corner_preference, &preference, sizeof(preference)));
+		}
+		return false;
+	}
+
+	// Finds out whether roundWindowCorners works, using a hidden window. The main window's opacity has to
+	// be decided before it is on the desktop, because JUCE recreates the native window to change it.
+	bool canRoundWindowCorners()
+	{
+		auto hwnd = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, 1, 1, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
+		if (hwnd == nullptr)
+		{
+			return false;
+		}
+		auto rounded = roundWindowCorners(hwnd);
+		DestroyWindow(hwnd);
+		return rounded;
+	}
+}
+
 class FxPresetMenuItem : public PopupMenu::CustomComponent, private TextEditor::Listener
 {
 public:
@@ -218,7 +261,9 @@ FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"men
 {
 	setName("FxSound");
 	setTitle("FxSound");
-	setOpaque(false);
+	// Opaque where Windows can round the corners (Windows 11), because a transparent window costs the
+	// visualizer several times more CPU (#110). Elsewhere it stays transparent and paints its own corners.
+	setOpaque(canRoundWindowCorners());
     enableShadow(false);
 
 	setWantsKeyboardFocus(true);
@@ -256,8 +301,6 @@ FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"men
 	minimize_button_.setWantsKeyboardFocus(true);
 	minimize_button_.addListener(this);
 
-	help_bubble_.addToDesktop(0);
-	FxController::getInstance().setRenderingEngine(help_bubble_);
 	help_bubble_.setAlwaysOnTop(true);
 
 	setLookAndFeel();
@@ -290,17 +333,57 @@ void FxMainWindow::show()
 	if (peer)
 	{
 		HWND hwnd = (HWND)peer->getNativeHandle();
+		if (isOpaque())
+			roundWindowCorners(hwnd);
 		if (IsIconic(hwnd)) // If minimized, restore first
 			ShowWindow(hwnd, SW_RESTORE);
 
 		SetForegroundWindow(hwnd); // Bring to front
 		SetWindowPos(hwnd, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
 	}
+
+	monitor_ = nullptr;
+	refreshDisplays();
+	updateBackgroundActivity();
+}
+
+void FxMainWindow::refreshDisplays()
+{
+	auto* peer = getPeer();
+	if (peer == nullptr)
+	{
+		return;
+	}
+
+	auto hwnd = (HWND)peer->getNativeHandle();
+	auto monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONULL);
+	if (monitor != nullptr && monitor != monitor_)
+	{
+		monitor_ = monitor;
+		// Posted, so that JUCE has finished moving the window when it handles the message
+		PostMessage(hwnd, WM_DISPLAYCHANGE, 32,
+			MAKELPARAM(GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN)));
+	}
+}
+
+void FxMainWindow::updateBackgroundActivity()
+{
+	auto on_screen = isVisible() && isOnDesktop();
+
+	focus_ring_.setMouseTracking(on_screen);
+	pro_view_.setTooltipsEnabled(on_screen && pro_view_.getParentComponent() == this);
+
+	if (!on_screen && help_bubble_.isOnDesktop())
+	{
+		help_bubble_.setVisible(false);
+		help_bubble_.removeFromDesktop();
+	}
 }
 
 void FxMainWindow::showLiteView()
 {
 	setContent(&lite_view_);
+	updateBackgroundActivity();
     setResizeImage();
 	setAlwaysOnTop(FxController::getInstance().isAlwaysOnTop());
 
@@ -314,6 +397,7 @@ void FxMainWindow::showProView()
 {
     pro_view_.update();
 	setContent(&pro_view_);
+	updateBackgroundActivity();
     setResizeImage();
 	setAlwaysOnTop(FxController::getInstance().isAlwaysOnTop());
 	
@@ -499,6 +583,8 @@ void FxMainWindow::visibilityChanged()
 			SetWindowLong(hwnd, GWL_STYLE, style | WS_MINIMIZEBOX);
 		}
 	}
+
+	updateBackgroundActivity();
 }
 
 void FxMainWindow::showMenu()
@@ -654,13 +740,25 @@ void FxMainWindow::mouseEnter(const MouseEvent&)
 		text.setJustification(Justification::centred);
 		text.setFont(theme.getSmallFont());
 
+		if (!help_bubble_.isOnDesktop())
+		{
+			help_bubble_.addToDesktop(0);
+			FxController::getInstance().setRenderingEngine(help_bubble_);
+		}
+
 		help_bubble_.showAt(&menu_button_, text, 0, true, false);
 	}
 }
 
 void FxMainWindow::modelChanged(FxModel::Event)
 {
-	power_button_.setPowerState(FxModel::getModel().getPowerState());
+	auto power_state = FxModel::getModel().getPowerState();
+	if (power_button_.getPowerState() != power_state)
+	{
+		// The views enable or disable their controls when they are painted
+		repaint();
+	}
+	power_button_.setPowerState(power_state);
 }
 
 void FxMainWindow::userTriedToCloseWindow()
@@ -675,6 +773,8 @@ void FxMainWindow::closeButtonPressed()
 
 void FxMainWindow::moved()
 {
+	refreshDisplays();
+
 	if (FxController::getInstance().getCurrentView() == ViewType::Pro)
 	{
 		auto bounds = getBounds();

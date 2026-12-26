@@ -69,6 +69,9 @@ private:
         bool keyPressed(const KeyPress& key) override;
         void mouseDown(const juce::MouseEvent& event) override;
 
+        // The equalizer draws the curve through the sliders, outside their bounds
+        void repaintCurve();
+
         Label gain_label_;
         int band_;
     };

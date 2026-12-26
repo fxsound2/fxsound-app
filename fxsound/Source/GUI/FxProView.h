@@ -38,6 +38,10 @@ public:
 
 	void update();
 
+	// A TooltipWindow polls the mouse on a timer and with a global mouse listener for as long as it
+	// exists: create it only while the view is on screen.
+	void setTooltipsEnabled(bool enabled);
+
     void setLookAndFeel();
 
 private:
@@ -61,7 +65,7 @@ private:
 
 	FxAudioControls audio_controls_;
 	FxEqualizer equalizer_;
-    TooltipWindow tool_tip_;
+    std::unique_ptr<TooltipWindow> tool_tip_;
     FxVisualizer visualizer_;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (FxProView)
