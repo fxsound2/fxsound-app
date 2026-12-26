@@ -17,22 +17,30 @@ Windows registry/process APIs to find and drive them).
 
 ## Building
 
-Release binaries for all three architectures FxSound itself ships for
-(x64, x86, arm64) are built with `build.ps1`, which places each one at
+`build.cmd` runs `build.ps1` without needing a change to the PowerShell
+execution policy, and passes any arguments on. It runs `go vet` and the unit
+tests, then builds release binaries for all three architectures FxSound itself
+ships for (x64, x86, arm64), placing each one at
 `fxsound-app\bin\<arch>\fxmcp.exe` — alongside that architecture's
 `FxSound.exe`/`fxdiag.exe`, matching `fxdiag.vcxproj`'s own
 `copy $(TargetPath) ..\bin\$(PlatformTarget)\` post-build convention:
 
 ```powershell
 cd fxmcp
-.\build.ps1
+.\build.cmd
 ```
 
-Or a single architecture/configuration:
+Other common uses:
 
 ```powershell
-.\build.ps1 -Platforms x64 -Configuration Debug
+.\build.cmd -Mcpb                                  # also package bin\fxmcp.mcpb
+.\build.cmd -Platforms x64 -Configuration Debug   # one architecture, with symbols
+.\build.cmd -OutputRoot C:\temp\fxmcp             # leave the binaries in bin\ alone
+.\build.cmd -SkipTests                             # skip go vet and the unit tests
 ```
+
+A build replaces `bin\<arch>\fxmcp.exe` with an unsigned binary, so sign it
+again before building the installer.
 
 This produces self-contained `fxmcp.exe` binaries (the
 `docs/COMMAND_LINE_OPTIONS.md` reference is embedded into each one at
@@ -123,7 +131,8 @@ common cause.
 - `fxsound_set_power`, `fxsound_select_preset`, `fxsound_set_output_device` — single-setting, work whether or not FxSound is already running
 - `fxsound_save_preset`, `fxsound_overwrite_preset`, `fxsound_undo_preset`, `fxsound_rename_preset`, `fxsound_delete_preset` — preset management, require a running instance
 - `fxsound_set_eq_bands`, `fxsound_set_eq_band_gains`, `fxsound_set_effects` — batch EQ/effects changes, require a running instance
-- `fxsound_apply_settings` — composite tool covering the full flag surface in one atomic call
+- `fxsound_apply_settings` — composite tool covering every setting in one atomic call
+- `fxsound_exit` — closes FxSound (`--exit`) and waits for the process to end; never starts FxSound if it isn't running. Needs FxSound 1.2.19 or later
 
 ### Prompts
 - `diagnose-audio-issue` (arg: `symptom`)
@@ -153,6 +162,9 @@ doesn't run meaningfully in a non-Windows CI.
 against your real, running FxSound instance and restores your original
 power/preset/output/equalizer/effects settings afterward (best-effort) —
 expect brief, visible changes to your actual FxSound app while it runs.
+
+`cmd/fxmcp/exit_test.go` closes and restarts FxSound, so it only runs when
+`FXMCP_TEST_EXIT=1` is set.
 
 ### Keeping the embedded docs in sync
 

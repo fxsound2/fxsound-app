@@ -33,6 +33,7 @@ Values containing spaces (preset names, device names) must be wrapped in double 
 | `--set_band_gain=<band:gain[,band:gain...]>` | `band` = 0-based band index, `gain` = decimal, `-12.0`–`+12.0` | Sets one or more equalizer band boost/cut values in dB on a running instance. `band` must be less than the current number of bands, or the pair is ignored. Running instance only. |
 | `--set_effect=<name:value[,name:value...]>` | `name` = one of `fidelity`/`clarity`, `ambience`, `surround`, `dynamicboost`/`dynamic_boost`, `bass`/`bassboost`/`bass_boost`; `value` = decimal, `0.0`–`10.0` | Sets one or more effect levels on a running instance. Out-of-range values are ignored (left unchanged) rather than reset to a default. Running instance only. |
 | `--status` | *(flag, no value)* | Writes the running instance's current state (power, presets, output devices, equalizer, effects) as JSON to `%APPDATA%\FxSound\status.json`; any other options passed alongside `--status` are ignored. |
+| `--exit` | *(flag, no value)* | Closes the running instance, as **Exit** in the tray menu does: a modified preset is saved automatically first. The command returns before FxSound has finished closing, so a script that needs it gone (e.g. to replace `fxsound.exe`) should wait for the `fxsound.exe` process to end. Running instance only: if FxSound isn't running, `--exit` is ignored and FxSound starts as usual, with any other options applied. On a running instance, any other options passed alongside `--exit` are ignored, except `--status`, which is checked first. |
 | `--run_minimized` | *(flag, no value)* | Starts FxSound minimized to the system tray without showing the main window. On a running instance, only affects visibility for that launch (hides the main window instead of bringing it to the front). |
 
 ## Preset commands
@@ -125,4 +126,10 @@ Print the running instance's current status as JSON:
 
 ```
 fxsound.exe --status
+```
+
+Close the running instance:
+
+```
+fxsound.exe --exit
 ```
