@@ -547,20 +547,6 @@ bool DfxInstall::InstallIntelDriver(std::string& log)
 
 bool DfxInstall::InstallARMDriver(std::string& log)
 {
-    std::vector<AudioDevice> audio_devices;
-
-    if (EnumAudioOutputs(audio_devices))
-    {
-        for (auto audio_device : audio_devices)
-        {
-            if (audio_device.device_name.find(L"FxSound Audio Enhancer", 0) == 0)
-            {
-                log = log + "FxSound Audio Enhancer already installed\r\n";
-                return true;
-            }
-        }
-    }
-
     if (working_dir_[working_dir_.length() - 1] != L'\\')
     {
         working_dir_ += L"\\";
@@ -574,18 +560,40 @@ bool DfxInstall::InstallARMDriver(std::string& log)
     fxdevcon = driver_path + L"fxdevcon64.exe";
     inf_path = driver_path + L"fxvad.inf";
 
-    std::wstring cmd = fxdevcon + L" install \"" + inf_path + L"\"" + L" root\\fxvad";
+    std::wstring cmd;
     std::string output;
 
-    if (CmdExec(cmd, driver_path, output))
+    if (FindFxSoundDevice())
     {
-        log = log + "fxdevcon install ARM64 " + output + "\r\n";
-        if (output.find("Success", 0) == std::string::npos)
-        {
-            return false;
-        }
+        // Another application may have installed the driver. fxdevcon install always creates
+        // a new device, so installing again would result in a duplicate audio output.
+        log = log + "FxSound Audio Enhancer already installed\r\n";
 
-        Sleep(1000);
+        // The value is still set if an earlier uninstall could not remove our own device, keep it
+        DWORD driver_installed = 0;
+        if (!GetDriverInstalled(driver_installed) && !SetDriverInstalled(0))
+        {
+            log = log + "Failed to record the existing driver\r\n";
+        }
+    }
+    else
+    {
+        cmd = fxdevcon + L" install \"" + inf_path + L"\"" + L" root\\fxvad";
+        if (CmdExec(cmd, driver_path, output))
+        {
+            log = log + "fxdevcon install ARM64 " + output + "\r\n";
+            if (output.find("Success", 0) == std::string::npos)
+            {
+                return false;
+            }
+
+            if (!SetDriverInstalled(1))
+            {
+                log = log + "Failed to record the driver installation\r\n";
+            }
+
+            Sleep(1000);
+        }
     }
 
     if (!EnableDFXDriver())
@@ -596,7 +604,7 @@ bool DfxInstall::InstallARMDriver(std::string& log)
 
     std::wstring reg_path = std::wstring(L"Software\\DFX\\") + WVENDOR_CODE + std::wstring(L"\\devices");
 
-    audio_devices.clear();
+    std::vector<AudioDevice> audio_devices;
     std::wstring device_id;
     if (EnumAudioOutputs(audio_devices))
     {
@@ -726,6 +734,14 @@ bool DfxInstall::UninstallARMDriver(std::string& log)
     driver_path = working_dir_ + DRIVERS_FOLDER + L"win10\\arm64\\";
     fxdevcon = driver_path + L"fxdevcon64.exe";
 
+    DWORD driver_installed = 0;
+    if (GetDriverInstalled(driver_installed) && driver_installed == 0)
+    {
+        log = log + "FxSound Audio Enhancer was installed by another application, not removed\r\n";
+        ClearDriverInstalled();
+        return true;
+    }
+
     std::string output;
     std::wstring cmd = fxdevcon + L" remove root\\fxvad";
     if (CmdExec(cmd, driver_path, output))
@@ -737,6 +753,7 @@ bool DfxInstall::UninstallARMDriver(std::string& log)
         }
         else
         {
+            ClearDriverInstalled();
             return true;
         }
     }
