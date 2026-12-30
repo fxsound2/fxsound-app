@@ -65,7 +65,7 @@ void FxView::showErrorNotification(bool show)
 {
     if (show)
     {
-        error_notification_.setMessage(TRANS("FxSound is unable to play processed audio through the selected output device.\nAnother application could be using it in exclusive mode or the device could be\ndisconnected. To disable exclusive mode follow these "),
+        error_notification_.setMessage(TRANS("FxSound is unable to play processed audio through the selected output device.\r\nAnother application could be using it in exclusive mode or the device could be\r\ndisconnected. To disable exclusive mode follow these "),
             { TRANS("steps."), "https://www.fxsound.com/learning-center/no-sound-with-fxsound-realtek" });
         auto component_bounds = endpoint_list_.getBounds();
         auto x = component_bounds.getX() - (FxNotification::MAX_WIDTH - component_bounds.getWidth());

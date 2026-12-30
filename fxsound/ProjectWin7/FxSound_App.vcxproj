@@ -2188,6 +2188,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\Win7\ /y</Command
     <None Include="..\..\Resources\Strings\FxSound.bg.txt" />
     <None Include="..\..\Resources\Strings\FxSound.cs.txt" />
     <None Include="..\..\Resources\Strings\FxSound.de.txt" />
+    <None Include="..\..\Resources\Strings\FxSound.el.txt" />
     <None Include="..\..\Resources\Strings\FxSound.es.txt" />
     <None Include="..\..\Resources\Strings\FxSound.fa.txt" />
     <None Include="..\..\Resources\Strings\FxSound.fi.txt" />
