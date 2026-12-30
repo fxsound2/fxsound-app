@@ -1017,6 +1017,14 @@ void FxController::autoSaveModifiedPreset()
 		autoSavePreset(model.getSelectedPreset());
 }
 
+// Stops the timer and the handling of device changes. Must be called before AudioPassthru is destroyed.
+// Does not take lock_: a device change that is already being handled is waited for by ~AudioPassthru().
+void FxController::shutdown()
+{
+	shutting_down_ = true;
+	stopTimer();
+}
+
 bool FxController::exit()
 {
 	autoSaveModifiedPreset();
@@ -2220,6 +2228,10 @@ LRESULT CALLBACK FxController::eventCallback(HWND hwnd, const UINT message, cons
 
 void FxController::timerCallback()
 {
+	// A device change that was being handled at shutdown can start the timer again.
+	if (shutting_down_)
+		return;
+
 	if (output_changed_)
 	{
 		output_changed_ = false;
@@ -2322,6 +2334,9 @@ void FxController::onLogMessage(const std::wstring& message)
 
 void FxController::onSoundDeviceChange(bool processing)
 {
+	if (shutting_down_)
+		return;
+
 	if (session_id_ != WTSGetActiveConsoleSessionId())
 		return; // Ignore device changes on another user session
 
