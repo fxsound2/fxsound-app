@@ -105,6 +105,8 @@ HRESULT STDMETHODCALLTYPE CsndDevicesMMNotificationClient::OnDefaultDeviceChange
 
   std::unique_lock<std::mutex> list_lock(cast_handle->deviceListLock);
 
+  cast_handle->defaultDeviceChangeCount++;
+
   if (cast_handle->dfxDeviceNum == SND_DEVICES_DEVICE_NOT_PRESENT)
 	return(S_OK);
 

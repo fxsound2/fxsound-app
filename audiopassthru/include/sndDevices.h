@@ -25,6 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <Audioclient.h>
 #include <Functiondiscoverykeys_devpkey.h>
 #include <endpointvolume.h>
+#include <atomic>
 #include <mutex>
 #include "slout.h"
 
@@ -354,13 +355,13 @@ struct sndDevicesHdlType {
 	GUID guidThisApplication; // For identifying in callbacks device volume control changes made by this app
 
 	// The device list below is only changed on the thread that calls AudioPassthru. The Windows device and
-	// volume callbacks only read pwszID, totalNumDevices and the device numbers, and set defaultDeviceNum.
-	// This lock guards those fields: hold it to change them, to read them in a callback, and to read
-	// defaultDeviceNum. Hold it only for copies and comparisons, never across a Windows audio call or
+	// volume callbacks only read pwszID, totalNumDevices and the device numbers, and set defaultDeviceNum,
+	// defaultDeviceChangeCount and savedPlaybackMute. This lock guards those fields and the saved playback
+	// settings: hold it to change them, to read them in a callback, and to read the ones a callback sets.
+	// Hold it only for copies and comparisons, never across a Windows audio call or
 	// deviceChangeCallback: unregistering a volume callback waits for a running device callback, so a
 	// callback waiting for this lock would then deadlock. Never used on the audio processing thread.
-	// Exception: playbackDeviceNum is also set without the lock while the output is being chosen. It always holds
-	// a usable value, so the volume callback only needs to read it once.
+	// Exception: playbackDeviceNum is atomic, as it is also set without the lock while the output is being chosen.
 	std::mutex deviceListLock;
 
 	IMMDevice *pAllDevices[SND_DEVICES_MAX_NUM_DEVICES]; // Object pointers for each device.
@@ -429,7 +430,8 @@ struct sndDevicesHdlType {
 	int dfxDeviceNum;	// The combo 44.1k and 48k hz. DFX device
 	//int dfx48DeviceNum;	// The 48k hz. DFX device
 	int defaultDeviceNum;
-	int playbackDeviceNum;
+	unsigned int defaultDeviceChangeCount = 0;	// Counts notifications, so sndDevices_GetAll() can tell that one came while it ran.
+	std::atomic<int> playbackDeviceNum;
 	int captureDeviceNum;
 	int priorDefaultDeviceNum;
 	int totalNumDevices;

@@ -243,6 +243,7 @@ static void sndDevices_RestoreSavedPlaybackDeviceSettings(struct sndDevicesHdlTy
 	IMMDevice *pDevice;
 	IAudioEndpointVolume *pEndptVol = NULL;
 	int deviceIndex;
+	BOOL savedMute;
 	HRESULT hr;
 
 	if( !cast_handle->playbackSettingsAreSaved )
@@ -262,7 +263,11 @@ static void sndDevices_RestoreSavedPlaybackDeviceSettings(struct sndDevicesHdlTy
 	if( FAILED(hr) || (pEndptVol == NULL) )
 		return;
 
-	pEndptVol->SetMute(cast_handle->savedPlaybackMute, &(cast_handle->guidThisApplication));
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+		savedMute = cast_handle->savedPlaybackMute;
+	}
+	pEndptVol->SetMute(savedMute, &(cast_handle->guidThisApplication));
 
 	pEndptVol->Release();
 }
@@ -341,6 +346,7 @@ int PT_DECLSPEC sndDevicesInitialSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, i
 			{
 				// Switching away, so put the device's own mute setting back.
 				sndDevices_RestoreSavedPlaybackDeviceSettings(cast_handle);
+				std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 				cast_handle->playbackSettingsAreSaved = FALSE;
 			}
 
@@ -348,6 +354,7 @@ int PT_DECLSPEC sndDevicesInitialSetupPlaybackDevice(PT_HANDLE *hp_sndDevices, i
 			{
 				if( SUCCEEDED(cast_handle->pEndptVolPlayback->GetMute(&playbackMuteSetting)) )
 				{
+					std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 					wcscpy(cast_handle->savedPlaybackDeviceID, playbackDeviceID);
 					cast_handle->savedPlaybackMute = playbackMuteSetting;
 					cast_handle->playbackSettingsAreSaved = TRUE;
