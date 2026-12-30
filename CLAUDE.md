@@ -53,8 +53,9 @@ Other parts of the repository:
   (`AppConfig.h`, `BinaryData.*`, `JuceHeader.h`). Never commit the JUCE 6
   versions of those files; re-export `FxSound.jucer` before building the main
   solution again.
-- `fxsound/Project/Directory.Build.targets` forces `/GL-` so a Projucer export
-  can't re-enable whole-program optimization (AVX crash, #700). Keep it.
+- `fxsound/Project/Directory.Build.targets` turns off whole-program
+  optimization (`/GL-`) for `Main.cpp`, which prevents a startup crash on CPUs
+  without AVX (#700). It is there so that a Projucer export can't remove it. Keep it.
 - After a fresh Projucer export, `audiopassthru` and `DfxDsp` project references
   must be re-added manually — a known Projucer quirk, not a code defect, if you
   see it in a PR. Set the debugging working directory to
@@ -68,8 +69,9 @@ Other parts of the repository:
 - Commits: conventional commits, all lowercase, one line, with the issue number,
   e.g. `fix: [#17] focus rings for preset list`. Details go in the PR description.
 - Branches: `bugfix/…`, `feature/…`, `hotfix/…`, `docs/…`, branched from
-  `develop/windows`, and PRs target `develop/windows`. `main` holds released code
-  and is updated only by release PRs from `develop/windows`.
+  `develop/windows`, and PRs target `develop/windows`. `main` is
+  updated by release PRs from `develop/windows` and sometimes by hotfix, docs or
+  workflow changes, so it can hold fixes that aren't released yet.
 - C++ in the GUI follows the Google C++ Style Guide; elsewhere match the module.
 
 ## PR review priorities
@@ -99,13 +101,15 @@ When triaging an issue, report (don't apply labels unless explicitly asked to
 in a separate `@claude apply labels` step):
 - **Type**: bug, feature request, question, or build/installation issue.
 - **Priority**: Urgent/High/Medium/Low, based on severity and how many users
-  are likely affected — but note this is set on the GitHub Projects board's
-  Priority field, not a label, so state your suggestion in the comment rather
-  than assuming it can be applied automatically.
+  are likely affected — but note this is set in the organization's
+  Priority issue field, not a label, so state your suggestion in the comment rather
+  than assuming it can be applied automatically. To read the current value:
+  `gh api repos/fxsound2/fxsound-app/issues/<n> --jq '.issue_field_values'`.
 - **Related/duplicate issues**: search both open and closed issues.
-- **Fixed status**: check recent commits on `develop/windows` (not yet released)
-  and `main` (released), and closed issues/PRs, to see if this is already fixed
-  in a release or fixed but not yet released.
+- **Fixed status**: check recent commits on `develop/windows` and `main`, and closed
+  issues/PRs. A fix is released only if a release tag contains it (`v1.2.x.0`,
+  `latest`, or `beta` for a beta); being on `main` isn't enough. Say whether it is
+  released, only in a beta, or fixed but not yet released.
 - **Component**: GUI, audiopassthru, DSP, driver (belongs in `fxsound-driver`),
   installer, or translation (belongs in `Resources`).
 
@@ -118,7 +122,7 @@ in your comment instead of guessing.
 ## What not to do
 
 - Don't merge, close, or assign issues/PRs yourself.
-- Don't modify the GitHub Projects Priority field unless a workflow has been
+- Don't modify the Priority issue field unless a workflow has been
   explicitly given permission and instruction to do so.
 - Don't make changes to `audiopassthru/` or `dsp/` in an automated fix without
   flagging it clearly for human review before merge.
