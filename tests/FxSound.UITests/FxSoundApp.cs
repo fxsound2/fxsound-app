@@ -270,6 +270,25 @@ public sealed class FxSoundApp : IDisposable
         return System.Text.Json.JsonDocument.Parse(File.ReadAllText(status_file));
     }
 
+    /// <summary>
+    /// Skips the test if FxSound has Import Presets and Export Presets disabled: it is off, or the selected
+    /// preset has unsaved changes. Checked through the status because a disabled menu item is not exposed to
+    /// UI Automation, so it cannot be told apart from a missing one.
+    /// </summary>
+    public void SkipIfImportAndExportAreDisabled()
+    {
+        using var status = ReadStatus();
+        var root = status.RootElement;
+        Skip.If(!root.GetProperty("power").GetBoolean(), "Import and Export Presets are disabled: FxSound is off");
+
+        var selected = root.GetProperty("selected_preset").GetString();
+        var presets = root.GetProperty("presets");
+        var modified = presets.GetProperty("user_defined").EnumerateArray()
+            .Concat(presets.GetProperty("built_in").EnumerateArray())
+            .Any(p => p.GetProperty("name").GetString() == selected && p.GetProperty("modified").GetBoolean());
+        Skip.If(modified, $"Import and Export Presets are disabled: preset '{selected}' has unsaved changes");
+    }
+
     /// <summary>Name and control type of an element, e.g. "Power (Button)".</summary>
     public static string Describe(AutomationElement? element)
     {

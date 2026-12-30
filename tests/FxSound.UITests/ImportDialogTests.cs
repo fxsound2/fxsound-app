@@ -31,13 +31,8 @@ public sealed class ImportDialogTests : IDisposable
 
     private Window OpenImportDialog()
     {
-        // Import is disabled while FxSound is off or the current preset has unsaved changes
+        app_.SkipIfImportAndExportAreDisabled();
         var item = app_.OpenMainMenu("Import Presets");
-        if (!item.IsEnabled)
-        {
-            FxSoundApp.PressKey(VirtualKeyShort.ESCAPE);
-            Skip.If(true, "'Import Presets' is disabled (FxSound is off or the preset is modified)");
-        }
         item.Patterns.Invoke.Pattern.Invoke();
 
         var dialog = app_.WaitForWindow(ImportWindowName);

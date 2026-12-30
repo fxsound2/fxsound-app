@@ -31,12 +31,8 @@ public sealed class ExportDialogTests : IDisposable
 
     private Window OpenExportDialog()
     {
+        app_.SkipIfImportAndExportAreDisabled();
         var item = app_.OpenMainMenu("Export Presets");
-        if (!item.IsEnabled)
-        {
-            FxSoundApp.PressKey(VirtualKeyShort.ESCAPE);
-            Skip.If(true, "'Export Presets' is disabled");
-        }
         item.Patterns.Invoke.Pattern.Invoke();
 
         var dialog = app_.WaitForWindow(ExportWindowName);
