@@ -63,6 +63,14 @@ private:
     void moved() override;
 	void lookAndFeelChanged() override;
 
+    // Turns the tooltips, focus-ring mouse tracking and help bubble on only while the window is on
+    // screen: each keeps a timer, or a window that gets display-refresh callbacks, running otherwise.
+    void updateBackgroundActivity();
+
+    // Makes JUCE look up the monitors again. It repaints a window only on its monitor's refresh, and can
+    // miss a monitor connected while FxSound is running, which leaves the window frozen there.
+    void refreshDisplays();
+
 	FxLiteView lite_view_;
 	FxProView  pro_view_;
     FxPowerButton power_button_;
@@ -80,6 +88,9 @@ private:
     std::unique_ptr<Drawable> minimize_hover_image_;
 	std::unique_ptr<Drawable> donate_image_;
 	std::unique_ptr<Drawable> donate_hover_image_;
+
+    // The monitor (HMONITOR) the window was last on
+    void* monitor_ = nullptr;
 
     // Last, so it is destroyed while the components it may be drawing next to still exist
     FxAccessibility::FocusRing focus_ring_;

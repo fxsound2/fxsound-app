@@ -213,14 +213,25 @@ namespace FxAccessibility
     FocusRing::FocusRing()
     {
         Desktop::getInstance().addFocusChangeListener(this);
-        Desktop::getInstance().addGlobalMouseListener(this);
     }
 
     FocusRing::~FocusRing()
     {
-        Desktop::getInstance().removeGlobalMouseListener(this);
+        setMouseTracking(false);
         Desktop::getInstance().removeFocusChangeListener(this);
         setTarget(nullptr);
+    }
+
+    void FocusRing::setMouseTracking(bool on)
+    {
+        if (mouse_tracking_ == on)
+            return;
+
+        mouse_tracking_ = on;
+        if (on)
+            Desktop::getInstance().addGlobalMouseListener(this);
+        else
+            Desktop::getInstance().removeGlobalMouseListener(this);
     }
 
     void FocusRing::mouseDown(const MouseEvent&)

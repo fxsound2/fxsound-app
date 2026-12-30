@@ -1946,6 +1946,12 @@ void FxController::setNumEqBands(int num_bands)
 {
 	dfx_dsp_.setNumBands(num_bands);
 	settings_.setInt("num_bands", num_bands);
+
+	// The equalizer recreates its bands when it is painted
+	if (main_window_ != nullptr)
+	{
+		main_window_->repaint();
+	}
 }
 
 float FxController::getVolumeLeveling()

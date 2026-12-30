@@ -359,29 +359,19 @@ void FxWindow::TitleBar::resized()
 	close_button_.setBounds(right_placement.appliedTo(close_button_.getLocalBounds(), getLocalBounds()));
 	RectanglePlacement left_placement = { RectanglePlacement::xLeft | RectanglePlacement::yMid | RectanglePlacement::doNotResize };
 	
-	if (!title_.isVisible())
+	// updateLogo positions the logo with a transform. Do not set its bounds here: they would no longer cover
+	// the area it draws in, and an opaque window would erase the logo without redrawing it on a partial repaint.
+	auto icon_width = ICON_WIDTH;
+	if (title_.isVisible())
 	{
-		auto bounds = juce::Rectangle<int>(0, 0, ICON_WIDTH, ICON_HEIGHT);
-		RectanglePlacement icon_placement = { RectanglePlacement::xLeft | RectanglePlacement::yTop | RectanglePlacement::doNotResize };
-
-		icon_->setBounds(icon_placement.appliedTo(bounds, getLocalBounds()));
-		if (animation_icon_.get() != nullptr)
-		{
-			animation_icon_->setBounds(icon_placement.appliedTo(bounds, getLocalBounds()));
-		}
-	}
-	else
-	{
-		auto width = (ICON_HEIGHT - 1)*icon_->getWidth() / icon_->getHeight();
-		auto bounds = juce::Rectangle<int>(0, 0, width, ICON_HEIGHT - 1);
-		icon_->setBounds(bounds);
-		title_.setBounds(left_placement.appliedTo(title_.getLocalBounds(), getLocalBounds()).withX(width + 2));
+		icon_width = (ICON_HEIGHT - 1) * icon_->getWidth() / icon_->getHeight();
+		title_.setBounds(left_placement.appliedTo(title_.getLocalBounds(), getLocalBounds()).withX(icon_width + 2));
 	}
 
 	if (!toolbar_buttons_.empty())
 	{
 		int x_right = close_button_.getWidth() + 20;
-		int x_left = icon_->getWidth() + 15;
+		int x_left = icon_width + 15;
 
 		for (auto& item : toolbar_buttons_)
 		{

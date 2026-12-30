@@ -25,7 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxTheme.h"
 
 //==============================================================================
-FxProView::FxProView() : tool_tip_(this)
+FxProView::FxProView()
 {
 	addAndMakeVisible(audio_controls_);
 	addAndMakeVisible(equalizer_);
@@ -36,13 +36,26 @@ FxProView::FxProView() : tool_tip_(this)
 	equalizer_.addMouseListener(this, true);
 	audio_controls_.addMouseListener(this, true);
 
-    auto& theme = dynamic_cast<LookAndFeel_V4&>(getLookAndFeel());
-
-    tool_tip_.setColour(TooltipWindow::ColourIds::textColourId, theme.getCurrentColourScheme().getUIColour(LookAndFeel_V4::ColourScheme::defaultText));
-    tool_tip_.setOpaque(false);
-
 	setOpaque(false);
 	setSize(WIDTH, HEIGHT);
+}
+
+void FxProView::setTooltipsEnabled(bool enabled)
+{
+    if (!enabled)
+    {
+        tool_tip_.reset();
+        return;
+    }
+
+    if (tool_tip_ != nullptr)
+        return;
+
+    tool_tip_ = std::make_unique<TooltipWindow>(this);
+
+    auto& theme = dynamic_cast<LookAndFeel_V4&>(getLookAndFeel());
+    tool_tip_->setColour(TooltipWindow::ColourIds::textColourId, theme.getCurrentColourScheme().getUIColour(LookAndFeel_V4::ColourScheme::defaultText));
+    tool_tip_->setOpaque(false);
 }
 
 void FxProView::startVisualizer()
