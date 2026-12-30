@@ -89,6 +89,7 @@ func TestApplySpawnsExactlyOnce(t *testing.T) {
 		return nil
 	}
 	t.Cleanup(func() { runProcess = orig })
+	stubRunning(t, func() bool { return true })
 
 	paths := &Paths{FxSoundExe: `C:\fake\FxSound.exe`}
 	flags := map[string]string{

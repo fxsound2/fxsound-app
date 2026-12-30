@@ -39,6 +39,8 @@ FxEqualizer::FxEqualizer()
         labels_[i].reset(new Label());
         band_boosts_[i].reset(new FxEqSlider(i, MAX_GAIN));
         center_frequencies_[i].reset(new FxBandCenterFreqSlider(i, *labels_[i]));
+        band_boosts_[i]->setTitle(TRANS("Band <n> gain").replace("<n>", String(i + 1)));
+        center_frequencies_[i]->setTitle(TRANS("Band <n> frequency").replace("<n>", String(i + 1)));
        
         labels_[i]->setJustificationType(Justification::centredTop);
         addAndMakeVisible(labels_[i].get());
@@ -93,6 +95,8 @@ void FxEqualizer::reinit(int num_bands)
         labels_[i].reset(new Label());
         band_boosts_[i].reset(new FxEqSlider(i, MAX_GAIN));
         center_frequencies_[i].reset(new FxBandCenterFreqSlider(i, *labels_[i]));
+        band_boosts_[i]->setTitle(TRANS("Band <n> gain").replace("<n>", String(i + 1)));
+        center_frequencies_[i]->setTitle(TRANS("Band <n> frequency").replace("<n>", String(i + 1)));
         
         labels_[i]->setJustificationType(Justification::centredTop);
         addAndMakeVisible(labels_[i].get());
@@ -334,6 +338,28 @@ void FxEqualizer::updateTooltips(int num_bands)
     }
 }
 
+void FxEqualizer::updateAccessibleNames()
+{
+    // Band sliders read their centre frequency (the text under the slider), e.g. "Band 3 gain, 250 Hz".
+    // With more than 10 bands the frequency knobs are hidden, so this is the only place it is read.
+    for (size_t i = 0; i < band_boosts_.size() && i < labels_.size(); i++)
+    {
+        auto band = String(static_cast<int>(i) + 1);
+        auto frequency = labels_[i]->getText().replace("\n", " ").trim();
+        auto title = TRANS("Band <n> gain").replace("<n>", band);
+        if (frequency.isNotEmpty())
+        {
+            title += ", " + frequency;
+        }
+        if (band_boosts_[i]->getTitle() != title)
+        {
+            band_boosts_[i]->setTitle(title);
+        }
+
+        center_frequencies_[i]->setTitle(TRANS("Band <n> frequency").replace("<n>", band));
+    }
+}
+
 void FxEqualizer::paint(Graphics& g)
 {
     auto& controller = FxController::getInstance();
@@ -344,6 +370,8 @@ void FxEqualizer::paint(Graphics& g)
     {
 		reinit(num_bands);
     }
+
+    updateAccessibleNames();
 
     g.setFillType(FillType(Colour(FXCOLOR(ControlBackground)).withAlpha(1.0f)));
     g.fillRoundedRectangle(getLocalBounds().toFloat(), 8.0f);
@@ -436,6 +464,7 @@ FxEqualizer::FxEqSlider::FxEqSlider(int band, float)
     gain_label_.setInterceptsMouseClicks(false, false);
     addChildComponent(gain_label_);
 
+    setTextValueSuffix(" dB");
     setWantsKeyboardFocus(true);
 }
 
@@ -529,6 +558,12 @@ FxEqualizer::FxBandCenterFreqSlider::FxBandCenterFreqSlider(int band, Label& fre
     band_ = band;
 
     setMouseCursor(MouseCursor::PointingHandCursor);
+
+    // Read by screen readers as the slider value
+    textFromValueFunction = [](double value) {
+        return value >= 1000.0 ? String::formatted("%.2f kHz", value / 1000.0)
+                               : String::formatted("%.0f Hz", value);
+    };
 
     setWantsKeyboardFocus(true);
 }

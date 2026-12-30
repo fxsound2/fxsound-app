@@ -362,6 +362,12 @@ void FxController::applyConfig(const String& commandline)
 		return;
 	}
 
+	if (arg_list.containsOption("--exit"))
+	{
+		exit();
+		return;
+	}
+
 	auto power_state = arg_list.getValueForOption("--power");
 	auto view = arg_list.getValueForOption("--view");
 	auto output_device = arg_list.getValueForOption("--output").unquoted();
@@ -1009,6 +1015,14 @@ void FxController::autoSaveModifiedPreset()
 	auto& model = FxModel::getModel();
 	if (model.isPresetModified())
 		autoSavePreset(model.getSelectedPreset());
+}
+
+// Stops the timer and the handling of device changes. Must be called before AudioPassthru is destroyed.
+// A device notification that arrives after this is ignored.
+void FxController::shutdown()
+{
+	shutting_down_ = true;
+	stopTimer();
 }
 
 bool FxController::exit()
@@ -2214,6 +2228,10 @@ LRESULT CALLBACK FxController::eventCallback(HWND hwnd, const UINT message, cons
 
 void FxController::timerCallback()
 {
+	// Nothing may use AudioPassthru after shutdown(), even if the timer was started again.
+	if (shutting_down_)
+		return;
+
 	if (output_changed_)
 	{
 		output_changed_ = false;
@@ -2307,8 +2325,38 @@ void FxController::timerCallback()
 	}
 }
 
+// Audio device diagnostics from AudioPassthru: why processing could not start or stopped, including the
+// failing Windows audio call and its HRESULT. Written to fxsound.log so users can attach it to bug reports.
+void FxController::onLogMessage(const std::wstring& message)
+{
+	logMessage(String(message.c_str()));
+}
+
 void FxController::onSoundDeviceChange(bool processing)
 {
+	if (processing)
+	{
+		handleSoundDeviceChange(true);
+	}
+	else
+	{
+		// This is a Windows thread. AudioPassthru must only be used on the message thread, and waiting here
+		// could deadlock with it (see AudioPassthruCallback), so let the message thread handle the change.
+		triggerAsyncUpdate();
+	}
+}
+
+// Handles a Windows device notification passed on by onSoundDeviceChange()
+void FxController::handleAsyncUpdate()
+{
+	handleSoundDeviceChange(false);
+}
+
+void FxController::handleSoundDeviceChange(bool processing)
+{
+	if (shutting_down_)
+		return;
+
 	if (session_id_ != WTSGetActiveConsoleSessionId())
 		return; // Ignore device changes on another user session
 

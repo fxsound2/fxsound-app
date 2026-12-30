@@ -23,6 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxLiteView.h"
 #include "FxProView.h"
 #include "FxPowerButton.h"
+#include "FxAccessibility.h"
 
 //==============================================================================
 /*
@@ -79,6 +80,9 @@ private:
     std::unique_ptr<Drawable> minimize_hover_image_;
 	std::unique_ptr<Drawable> donate_image_;
 	std::unique_ptr<Drawable> donate_hover_image_;
+
+    // Last, so it is destroyed while the components it may be drawing next to still exist
+    FxAccessibility::FocusRing focus_ring_;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (FxMainWindow)
 };

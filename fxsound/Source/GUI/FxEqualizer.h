@@ -110,6 +110,7 @@ private:
 	void paint(Graphics& g) override;
 
     void updateTooltips(int num_bands);
+    void updateAccessibleNames();
 
 	std::vector<std::unique_ptr<Label>> labels_;
     std::vector<std::unique_ptr<FxEqSlider>> band_boosts_;

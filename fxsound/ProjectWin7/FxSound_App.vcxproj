@@ -26,28 +26,28 @@
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <WholeProgramOptimization>false</WholeProgramOptimization>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WindowsTargetPlatformVersion Condition="'$(WindowsTargetPlatformVersion)' == ''">$([Microsoft.Build.Utilities.ToolLocationHelper]::GetLatestSDKTargetPlatformVersion('Windows', '10.0'))</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <WholeProgramOptimization>false</WholeProgramOptimization>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WindowsTargetPlatformVersion Condition="'$(WindowsTargetPlatformVersion)' == ''">$([Microsoft.Build.Utilities.ToolLocationHelper]::GetLatestSDKTargetPlatformVersion('Windows', '10.0'))</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WindowsTargetPlatformVersion Condition="'$(WindowsTargetPlatformVersion)' == ''">$([Microsoft.Build.Utilities.ToolLocationHelper]::GetLatestSDKTargetPlatformVersion('Windows', '10.0'))</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WindowsTargetPlatformVersion Condition="'$(WindowsTargetPlatformVersion)' == ''">$([Microsoft.Build.Utilities.ToolLocationHelper]::GetLatestSDKTargetPlatformVersion('Windows', '10.0'))</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
@@ -274,6 +274,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\Win7\ /y</Command
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\Source\GUI\FxAccessibility.cpp" />
     <ClCompile Include="..\Source\GUI\FxDrawable.cpp" />
     <ClCompile Include="..\Source\GUI\FxAudioControls.cpp" />
     <ClCompile Include="..\Source\GUI\FxOutputPreference.cpp" />
@@ -295,6 +296,10 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\Win7\ /y</Command
     <ClCompile Include="..\Source\GUI\FxPresetImportDialog.cpp" />
     <ClCompile Include="..\Source\GUI\FxPresetExportDialog.cpp" />
     <ClCompile Include="..\Source\GUI\FxSettingsDialog.cpp" />
+    <ClCompile Include="..\Source\GUI\FxSettingsPane.cpp" />
+    <ClCompile Include="..\Source\GUI\FxAudioSettingsPane.cpp" />
+    <ClCompile Include="..\Source\GUI\FxGeneralSettingsPane.cpp" />
+    <ClCompile Include="..\Source\GUI\FxHelpSettingsPane.cpp" />
     <ClCompile Include="..\Source\GUI\FxTheme.cpp" />
     <ClCompile Include="..\Source\GUI\FxMessage.cpp" />
     <ClCompile Include="..\Source\GUI\FxMainWindow.cpp" />
@@ -1590,6 +1595,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\Win7\ /y</Command
     <ClCompile Include="..\JuceLibraryCode\include_juce_opengl.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\Source\GUI\FxAccessibility.h" />
     <ClInclude Include="..\Source\GUI\FxDrawable.h" />
     <ClInclude Include="..\Source\GUI\FxAudioControls.h" />
     <ClInclude Include="..\Source\GUI\FxOutputPreference.h" />
@@ -1611,6 +1617,10 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\Win7\ /y</Command
     <ClInclude Include="..\Source\GUI\FxPresetImportDialog.h" />
     <ClInclude Include="..\Source\GUI\FxPresetExportDialog.h" />
     <ClInclude Include="..\Source\GUI\FxSettingsDialog.h" />
+    <ClInclude Include="..\Source\GUI\FxSettingsPane.h" />
+    <ClInclude Include="..\Source\GUI\FxAudioSettingsPane.h" />
+    <ClInclude Include="..\Source\GUI\FxGeneralSettingsPane.h" />
+    <ClInclude Include="..\Source\GUI\FxHelpSettingsPane.h" />
     <ClInclude Include="..\Source\GUI\FxTheme.h" />
     <ClInclude Include="..\Source\GUI\FxMessage.h" />
     <ClInclude Include="..\Source\GUI\FxMainWindow.h" />
@@ -2103,6 +2113,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\Win7\ /y</Command
     <None Include="..\Fonts\Gilroy-Bold.ttf" />
     <None Include="..\Fonts\Gilroy-Regular.ttf" />
     <None Include="..\Fonts\Gilroy-Semibold.ttf" />
+    <None Include="..\Images\remove_hover.svg" />
     <None Include="..\Images\dropdown_arrow_black.svg" />
     <None Include="..\Images\dropdown_arrow_white.svg" />
     <None Include="..\Images\remove.svg" />
@@ -2177,6 +2188,7 @@ copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\Win7\ /y</Command
     <None Include="..\..\Resources\Strings\FxSound.bg.txt" />
     <None Include="..\..\Resources\Strings\FxSound.cs.txt" />
     <None Include="..\..\Resources\Strings\FxSound.de.txt" />
+    <None Include="..\..\Resources\Strings\FxSound.el.txt" />
     <None Include="..\..\Resources\Strings\FxSound.es.txt" />
     <None Include="..\..\Resources\Strings\FxSound.fa.txt" />
     <None Include="..\..\Resources\Strings\FxSound.fi.txt" />

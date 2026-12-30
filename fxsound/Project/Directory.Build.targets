@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    MSVC 14.52 with /GL (LTCG) inlines the Windows SDK's AVX2 wmemchr (ucrt\wchar.h)
+    into FxSoundApplication::initialise and emits an unguarded VEX instruction (vpxor)
+    ahead of the _Avx2WmemEnabled CPU check. On CPUs without AVX the app crashes at
+    startup with 0xC000001D (illegal instruction). Keep Main.cpp out of LTCG.
+
+    This lives here, not in FxSound.jucer, so Projucer re-saves and .jucer merges
+    cannot drop it. MSBuild imports this file automatically for projects in this folder.
+  -->
+  <ItemGroup>
+    <ClCompile Update="..\Source\Main.cpp">
+      <AdditionalOptions>/GL- %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemGroup>
+</Project>

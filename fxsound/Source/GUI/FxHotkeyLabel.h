@@ -24,7 +24,13 @@ class FxHotkeyEditor : public Label
 public:
 	FxHotkeyEditor(const String& command);
 
+	// Untranslated name of the hotkey (e.g. "Turn FxSound On/Off"), used as the accessible name
+	void setHotkeyName(const String& name);
+
 private:
+	std::unique_ptr<AccessibilityHandler> createAccessibilityHandler() override;
+	void updateAccessibleText();
+
 	static constexpr int HOTKEY_EDITOR_WIDTH = 120;
 	static constexpr int HOTKEY_EDITOR_HEIGHT = 20;
 
@@ -32,11 +38,14 @@ private:
 	void focusGained(FocusChangeType) override;
 	void focusLost(FocusChangeType) override;
 	void paint(juce::Graphics& g) override;
+	void lookAndFeelChanged() override;
 
 	void setKeyText();
+	void announceKeyText();
 
 	String key_text_;
 	String command_;
+	String hotkey_name_;
 	int mod_;
 	int vk_;
 };

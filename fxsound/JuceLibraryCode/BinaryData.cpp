@@ -2897,8 +2897,19 @@ static const unsigned char temp_binary_data_5[] =
 
 const char* remove_svg = (const char*) temp_binary_data_5;
 
-//================== restore_defaults.svg ==================
+//================== remove_hover.svg ==================
 static const unsigned char temp_binary_data_6[] =
+"<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
+"    <g fill-rule=\"evenodd\" stroke-width=\"1\">\r\n"
+"        <circle cx=\"8\" cy=\"8\" r=\"7.5\" fill=\"#D51535\" stroke=\"#D51535\"/>\r\n"
+"        <line x1=\"4\" y1=\"8\" x2=\"12\" y2=\"8\" stroke=\"#000000\"/>\r\n"
+"    </g>\r\n"
+"</svg>\r\n";
+
+const char* remove_hover_svg = (const char*) temp_binary_data_6;
+
+//================== restore_defaults.svg ==================
+static const unsigned char temp_binary_data_7[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>restore_defaults</title>\r\n"
@@ -2911,10 +2922,10 @@ static const unsigned char temp_binary_data_6[] =
 "    </g>\r\n"
 "</svg>\r\n";
 
-const char* restore_defaults_svg = (const char*) temp_binary_data_6;
+const char* restore_defaults_svg = (const char*) temp_binary_data_7;
 
 //================== restore_defaults_black.svg ==================
-static const unsigned char temp_binary_data_7[] =
+static const unsigned char temp_binary_data_8[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>restore_defaults_black</title>\r\n"
@@ -2927,10 +2938,10 @@ static const unsigned char temp_binary_data_7[] =
 "    </g>\r\n"
 "</svg>\r\n";
 
-const char* restore_defaults_black_svg = (const char*) temp_binary_data_7;
+const char* restore_defaults_black_svg = (const char*) temp_binary_data_8;
 
 //================== restore_defaults_blue.svg ==================
-static const unsigned char temp_binary_data_8[] =
+static const unsigned char temp_binary_data_9[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>restore_defaults_blue</title>\r\n"
@@ -2943,10 +2954,10 @@ static const unsigned char temp_binary_data_8[] =
 "    </g>\r\n"
 "</svg>\r\n";
 
-const char* restore_defaults_blue_svg = (const char*) temp_binary_data_8;
+const char* restore_defaults_blue_svg = (const char*) temp_binary_data_9;
 
 //================== restore_defaults_white.svg ==================
-static const unsigned char temp_binary_data_9[] =
+static const unsigned char temp_binary_data_10[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>restore_defaults_white</title>\r\n"
@@ -2959,10 +2970,10 @@ static const unsigned char temp_binary_data_9[] =
 "    </g>\r\n"
 "</svg>\r\n";
 
-const char* restore_defaults_white_svg = (const char*) temp_binary_data_9;
+const char* restore_defaults_white_svg = (const char*) temp_binary_data_10;
 
 //================== flip.svg ==================
-static const unsigned char temp_binary_data_10[] =
+static const unsigned char temp_binary_data_11[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>flip</title>\r\n"
@@ -2975,10 +2986,10 @@ static const unsigned char temp_binary_data_10[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* flip_svg = (const char*) temp_binary_data_10;
+const char* flip_svg = (const char*) temp_binary_data_11;
 
 //================== flip_black.svg ==================
-static const unsigned char temp_binary_data_11[] =
+static const unsigned char temp_binary_data_12[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>flip_black</title>\r\n"
@@ -2991,10 +3002,10 @@ static const unsigned char temp_binary_data_11[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* flip_black_svg = (const char*) temp_binary_data_11;
+const char* flip_black_svg = (const char*) temp_binary_data_12;
 
 //================== flip_blue.svg ==================
-static const unsigned char temp_binary_data_12[] =
+static const unsigned char temp_binary_data_13[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>flip_blue</title>\r\n"
@@ -3007,10 +3018,10 @@ static const unsigned char temp_binary_data_12[] =
 "    </g>\r\n"
 "</svg>\r\n";
 
-const char* flip_blue_svg = (const char*) temp_binary_data_12;
+const char* flip_blue_svg = (const char*) temp_binary_data_13;
 
 //================== flip_white.svg ==================
-static const unsigned char temp_binary_data_13[] =
+static const unsigned char temp_binary_data_14[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>flip_white</title>\r\n"
@@ -3023,28 +3034,28 @@ static const unsigned char temp_binary_data_13[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* flip_white_svg = (const char*) temp_binary_data_13;
+const char* flip_white_svg = (const char*) temp_binary_data_14;
 
 //================== arrow_down_black.svg ==================
-static const unsigned char temp_binary_data_14[] =
-"<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
-"<svg viewBox=\"0 0 6 5\" width=\"6\" height=\"5\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
-"  <polygon\r\n"
-"    fill=\"#4E4E4E\"\r\n"
-"    fill-rule=\"nonzero\"\r\n"
-"    points=\"0.5 1.25 \r\n"
-"            5.5 1.25 \r\n"
-"            3.0 3.75\"\r\n"
-"  />\r\n"
-"</svg>";
-
-const char* arrow_down_black_svg = (const char*) temp_binary_data_14;
-
-//================== arrow_down_white.svg ==================
 static const unsigned char temp_binary_data_15[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 6 5\" width=\"6\" height=\"5\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <polygon\r\n"
+"    fill=\"#4E4E4E\"\r\n"
+"    fill-rule=\"nonzero\"\r\n"
+"    points=\"0.5 1.25 \r\n"
+"            5.5 1.25 \r\n"
+"            3.0 3.75\"\r\n"
+"  />\r\n"
+"</svg>";
+
+const char* arrow_down_black_svg = (const char*) temp_binary_data_15;
+
+//================== arrow_down_white.svg ==================
+static const unsigned char temp_binary_data_16[] =
+"<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
+"<svg viewBox=\"0 0 6 5\" width=\"6\" height=\"5\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
+"  <polygon\r\n"
 "    fill=\"#B1B1B1\"\r\n"
 "    fill-rule=\"nonzero\"\r\n"
 "    points=\"0.5 1.25 \r\n"
@@ -3053,10 +3064,10 @@ static const unsigned char temp_binary_data_15[] =
 "  />\r\n"
 "</svg>";
 
-const char* arrow_down_white_svg = (const char*) temp_binary_data_15;
+const char* arrow_down_white_svg = (const char*) temp_binary_data_16;
 
 //================== arrow_up_black.svg ==================
-static const unsigned char temp_binary_data_16[] =
+static const unsigned char temp_binary_data_17[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 6 5\" width=\"6\" height=\"5\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <polygon\r\n"
@@ -3068,10 +3079,10 @@ static const unsigned char temp_binary_data_16[] =
 "  />\r\n"
 "</svg>\r\n";
 
-const char* arrow_up_black_svg = (const char*) temp_binary_data_16;
+const char* arrow_up_black_svg = (const char*) temp_binary_data_17;
 
 //================== arrow_up_white.svg ==================
-static const unsigned char temp_binary_data_17[] =
+static const unsigned char temp_binary_data_18[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 6 5\" width=\"6\" height=\"5\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <polygon\r\n"
@@ -3083,10 +3094,10 @@ static const unsigned char temp_binary_data_17[] =
 "  />\r\n"
 "</svg>\r\n";
 
-const char* arrow_up_white_svg = (const char*) temp_binary_data_17;
+const char* arrow_up_white_svg = (const char*) temp_binary_data_18;
 
 //================== arrow_down.svg ==================
-static const unsigned char temp_binary_data_18[] =
+static const unsigned char temp_binary_data_19[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 6 5\" width=\"6\" height=\"5\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <polygon\r\n"
@@ -3098,10 +3109,10 @@ static const unsigned char temp_binary_data_18[] =
 "  />\r\n"
 "</svg>";
 
-const char* arrow_down_svg = (const char*) temp_binary_data_18;
+const char* arrow_down_svg = (const char*) temp_binary_data_19;
 
 //================== arrow_down_blue.svg ==================
-static const unsigned char temp_binary_data_19[] =
+static const unsigned char temp_binary_data_20[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 6 5\" width=\"6\" height=\"5\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <polygon\r\n"
@@ -3113,10 +3124,10 @@ static const unsigned char temp_binary_data_19[] =
 "  />\r\n"
 "</svg>";
 
-const char* arrow_down_blue_svg = (const char*) temp_binary_data_19;
+const char* arrow_down_blue_svg = (const char*) temp_binary_data_20;
 
 //================== arrow_up.svg ==================
-static const unsigned char temp_binary_data_20[] =
+static const unsigned char temp_binary_data_21[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 6 5\" width=\"6\" height=\"5\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <polygon\r\n"
@@ -3128,10 +3139,10 @@ static const unsigned char temp_binary_data_20[] =
 "  />\r\n"
 "</svg>\r\n";
 
-const char* arrow_up_svg = (const char*) temp_binary_data_20;
+const char* arrow_up_svg = (const char*) temp_binary_data_21;
 
 //================== arrow_up_blue.svg ==================
-static const unsigned char temp_binary_data_21[] =
+static const unsigned char temp_binary_data_22[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 6 5\" width=\"6\" height=\"5\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <polygon\r\n"
@@ -3143,10 +3154,10 @@ static const unsigned char temp_binary_data_21[] =
 "  />\r\n"
 "</svg>";
 
-const char* arrow_up_blue_svg = (const char*) temp_binary_data_21;
+const char* arrow_up_blue_svg = (const char*) temp_binary_data_22;
 
 //================== logo-red.svg ==================
-static const unsigned char temp_binary_data_22[] =
+static const unsigned char temp_binary_data_23[] =
 "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 526.19 75.15\"><defs><style>.cls-1{fill:#e63462;}</style></defs><g id=\"Layer_2\" data-name=\"Layer 2\"><g id=\"Layer_1-2\" data-name=\"Layer 1\"><rect class=\"cls-1\" x=\"80\" y=\"46.8\" width="
 "\"13.48\" height=\"27.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"60\" y=\"24.8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"40\" y=\"5.79\" width=\"13.48\" height=\"68.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"20\" y=\""
 "24.8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" y=\"46.79\" width=\"13.48\" height=\"27.36\" rx=\"2.83\"/><path class=\"cls-1\" d=\"M118.51,9.36A2,2,0,0,1,119,7.85a2,2,0,0,1,1.37-.56h42.75q2.07,0,2.07,2.16v7.83a2.22,2.22,0,"
@@ -3178,10 +3189,10 @@ static const unsigned char temp_binary_data_22[] =
 "0,6.64,1.4,16.55,16.55,0,0,0,6.71-1.38,17.45,17.45,0,0,0,5.49-3.73,18.21,18.21,0,0,0,3.71-5.49A17.67,17.67,0,0,0,514,46v-.32a17.55,17.55,0,0,0-1.35-6.8A18.48,18.48,0,0,0,509,33.14a17.92,17.92,0,0,0-5.51-3.91,16,16,0,0,0-6.82-1.46A15.05,15.05,0,0,0,49"
 "0,29.23a17.29,17.29,0,0,0-5.28,3.91,18,18,0,0,0-3.51,5.69A18.65,18.65,0,0,0,480,45.63Z\"/></g></g></svg>";
 
-const char* logored_svg = (const char*) temp_binary_data_22;
+const char* logored_svg = (const char*) temp_binary_data_23;
 
 //================== logo-white.svg ==================
-static const unsigned char temp_binary_data_23[] =
+static const unsigned char temp_binary_data_24[] =
 "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 526.19 75.15\"><defs><style>.cls-1{fill:#fff;}</style></defs><g id=\"Layer_2\" data-name=\"Layer 2\"><g id=\"Layer_1-2\" data-name=\"Layer 1\"><rect class=\"cls-1\" x=\"80\" y=\"46.8\" width=\"1"
 "3.48\" height=\"27.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"60\" y=\"24.8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"40\" y=\"5.79\" width=\"13.48\" height=\"68.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"20\" y=\"24"
 ".8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" y=\"46.79\" width=\"13.48\" height=\"27.36\" rx=\"2.83\"/><path class=\"cls-1\" d=\"M118.51,9.36A2,2,0,0,1,119,7.85a2,2,0,0,1,1.37-.56h42.75q2.07,0,2.07,2.16v7.83a2.22,2.22,0,0,"
@@ -3213,10 +3224,10 @@ static const unsigned char temp_binary_data_23[] =
 "6.64,1.4,16.55,16.55,0,0,0,6.71-1.38,17.45,17.45,0,0,0,5.49-3.73,18.21,18.21,0,0,0,3.71-5.49A17.67,17.67,0,0,0,514,46v-.32a17.55,17.55,0,0,0-1.35-6.8A18.48,18.48,0,0,0,509,33.14a17.92,17.92,0,0,0-5.51-3.91,16,16,0,0,0-6.82-1.46A15.05,15.05,0,0,0,490,"
 "29.23a17.29,17.29,0,0,0-5.28,3.91,18,18,0,0,0-3.51,5.69A18.65,18.65,0,0,0,480,45.63Z\"/></g></g></svg>";
 
-const char* logowhite_svg = (const char*) temp_binary_data_23;
+const char* logowhite_svg = (const char*) temp_binary_data_24;
 
 //================== maximize_black.svg ==================
-static const unsigned char temp_binary_data_24[] =
+static const unsigned char temp_binary_data_25[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3230,10 +3241,10 @@ static const unsigned char temp_binary_data_24[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* maximize_black_svg = (const char*) temp_binary_data_24;
+const char* maximize_black_svg = (const char*) temp_binary_data_25;
 
 //================== maximize_hover_blue.svg ==================
-static const unsigned char temp_binary_data_25[] =
+static const unsigned char temp_binary_data_26[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3247,10 +3258,10 @@ static const unsigned char temp_binary_data_25[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* maximize_hover_blue_svg = (const char*) temp_binary_data_25;
+const char* maximize_hover_blue_svg = (const char*) temp_binary_data_26;
 
 //================== menu_black.svg ==================
-static const unsigned char temp_binary_data_26[] =
+static const unsigned char temp_binary_data_27[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"14px\" height=\"10px\" viewBox=\"0 0 14 10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3263,10 +3274,10 @@ static const unsigned char temp_binary_data_26[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* menu_black_svg = (const char*) temp_binary_data_26;
+const char* menu_black_svg = (const char*) temp_binary_data_27;
 
 //================== menu_hover_blue.svg ==================
-static const unsigned char temp_binary_data_27[] =
+static const unsigned char temp_binary_data_28[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"14px\" height=\"10px\" viewBox=\"0 0 14 10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3279,10 +3290,10 @@ static const unsigned char temp_binary_data_27[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* menu_hover_blue_svg = (const char*) temp_binary_data_27;
+const char* menu_hover_blue_svg = (const char*) temp_binary_data_28;
 
 //================== min_window_black.svg ==================
-static const unsigned char temp_binary_data_28[] =
+static const unsigned char temp_binary_data_29[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"14px\" height=\"10px\" viewBox=\"0 0 14 10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3295,10 +3306,10 @@ static const unsigned char temp_binary_data_28[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* min_window_black_svg = (const char*) temp_binary_data_28;
+const char* min_window_black_svg = (const char*) temp_binary_data_29;
 
 //================== min_window_hover_blue.svg ==================
-static const unsigned char temp_binary_data_29[] =
+static const unsigned char temp_binary_data_30[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"14px\" height=\"10px\" viewBox=\"0 0 14 10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3311,10 +3322,10 @@ static const unsigned char temp_binary_data_29[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* min_window_hover_blue_svg = (const char*) temp_binary_data_29;
+const char* min_window_hover_blue_svg = (const char*) temp_binary_data_30;
 
 //================== logo-blue.svg ==================
-static const unsigned char temp_binary_data_30[] =
+static const unsigned char temp_binary_data_31[] =
 "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 526.19 75.15\"><defs><style>.cls-1{fill:#23B6EB;}</style></defs><g id=\"Layer_2\" data-name=\"Layer 2\"><g id=\"Layer_1-2\" data-name=\"Layer 1\"><rect class=\"cls-1\" x=\"80\" y=\"46.8\" width="
 "\"13.48\" height=\"27.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"60\" y=\"24.8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"40\" y=\"5.79\" width=\"13.48\" height=\"68.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"20\" y=\""
 "24.8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" y=\"46.79\" width=\"13.48\" height=\"27.36\" rx=\"2.83\"/><path class=\"cls-1\" d=\"M118.51,9.36A2,2,0,0,1,119,7.85a2,2,0,0,1,1.37-.56h42.75q2.07,0,2.07,2.16v7.83a2.22,2.22,0,"
@@ -3346,10 +3357,10 @@ static const unsigned char temp_binary_data_30[] =
 "0,6.64,1.4,16.55,16.55,0,0,0,6.71-1.38,17.45,17.45,0,0,0,5.49-3.73,18.21,18.21,0,0,0,3.71-5.49A17.67,17.67,0,0,0,514,46v-.32a17.55,17.55,0,0,0-1.35-6.8A18.48,18.48,0,0,0,509,33.14a17.92,17.92,0,0,0-5.51-3.91,16,16,0,0,0-6.82-1.46A15.05,15.05,0,0,0,49"
 "0,29.23a17.29,17.29,0,0,0-5.28,3.91,18,18,0,0,0-3.51,5.69A18.65,18.65,0,0,0,480,45.63Z\"/></g></g></svg>";
 
-const char* logoblue_svg = (const char*) temp_binary_data_30;
+const char* logoblue_svg = (const char*) temp_binary_data_31;
 
 //================== donate_blue.svg ==================
-static const unsigned char temp_binary_data_31[] =
+static const unsigned char temp_binary_data_32[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"30px\" height=\"31px\" viewBox=\"0 0 30 31\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g fill=\"none\" stroke=\"#23B6EB\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\r\n"
@@ -3361,10 +3372,10 @@ static const unsigned char temp_binary_data_31[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* donate_blue_svg = (const char*) temp_binary_data_31;
+const char* donate_blue_svg = (const char*) temp_binary_data_32;
 
 //================== donate_hover_blue.svg ==================
-static const unsigned char temp_binary_data_32[] =
+static const unsigned char temp_binary_data_33[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"30px\" height=\"31px\" viewBox=\"0 0 30 31\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g fill=\"none\" stroke=\"#23B6EB\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\r\n"
@@ -3376,10 +3387,10 @@ static const unsigned char temp_binary_data_32[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* donate_hover_blue_svg = (const char*) temp_binary_data_32;
+const char* donate_hover_blue_svg = (const char*) temp_binary_data_33;
 
 //================== dropdown_arrow_hover_blue.svg ==================
-static const unsigned char temp_binary_data_33[] =
+static const unsigned char temp_binary_data_34[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"11px\" height=\"7px\" viewBox=\"0 0 11 7\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3392,10 +3403,10 @@ static const unsigned char temp_binary_data_33[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* dropdown_arrow_hover_blue_svg = (const char*) temp_binary_data_33;
+const char* dropdown_arrow_hover_blue_svg = (const char*) temp_binary_data_34;
 
 //================== arrow_next_blue.svg ==================
-static const unsigned char temp_binary_data_34[] =
+static const unsigned char temp_binary_data_35[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 7 11\" width=\"7\" height=\"11\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g id=\"Design\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\" transform=\"matrix(0, -1, 1, 0, -0.096447, 11.303554)\">\r\n"
@@ -3405,10 +3416,10 @@ static const unsigned char temp_binary_data_34[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* arrow_next_blue_svg = (const char*) temp_binary_data_34;
+const char* arrow_next_blue_svg = (const char*) temp_binary_data_35;
 
 //================== arrow_prev_blue.svg ==================
-static const unsigned char temp_binary_data_35[] =
+static const unsigned char temp_binary_data_36[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 7 11\" width=\"7\" height=\"11\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g id=\"Design\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\" transform=\"matrix(0, 1, -1, 0, 7.057106, -0.296447)\">\r\n"
@@ -3418,18 +3429,18 @@ static const unsigned char temp_binary_data_35[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* arrow_prev_blue_svg = (const char*) temp_binary_data_35;
+const char* arrow_prev_blue_svg = (const char*) temp_binary_data_36;
 
 //================== FxSound Black Bars.svg ==================
-static const unsigned char temp_binary_data_36[] =
+static const unsigned char temp_binary_data_37[] =
 "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 299.83 219.26\"><defs><style>.cls-1{fill:#000;}</style></defs><g id=\"Layer_2\" data-name=\"Layer 2\"><g id=\"Layer_1-2\" data-name=\"Layer 1\"><rect class=\"cls-1\" x=\"256.61\" y=\"131.52\" wi"
 "dth=\"43.22\" height=\"87.75\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"192.46\" y=\"60.97\" width=\"43.22\" height=\"158.29\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"128.31\" width=\"43.22\" height=\"219.26\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"64.1"
 "6\" y=\"60.96\" width=\"43.22\" height=\"158.3\" rx=\"2.83\"/><rect class=\"cls-1\" y=\"131.51\" width=\"43.22\" height=\"87.75\" rx=\"2.83\"/></g></g></svg>";
 
-const char* FxSound_Black_Bars_svg = (const char*) temp_binary_data_36;
+const char* FxSound_Black_Bars_svg = (const char*) temp_binary_data_37;
 
 //================== minimize_black.svg ==================
-static const unsigned char temp_binary_data_37[] =
+static const unsigned char temp_binary_data_38[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"18px\" height=\"18px\" viewBox=\"0 0 18 18\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3444,10 +3455,10 @@ static const unsigned char temp_binary_data_37[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* minimize_black_svg = (const char*) temp_binary_data_37;
+const char* minimize_black_svg = (const char*) temp_binary_data_38;
 
 //================== minimize_hover_blue.svg ==================
-static const unsigned char temp_binary_data_38[] =
+static const unsigned char temp_binary_data_39[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"18px\" height=\"18px\" viewBox=\"0 0 18 18\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3462,10 +3473,10 @@ static const unsigned char temp_binary_data_38[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* minimize_hover_blue_svg = (const char*) temp_binary_data_38;
+const char* minimize_hover_blue_svg = (const char*) temp_binary_data_39;
 
 //================== power_off_black.svg ==================
-static const unsigned char temp_binary_data_39[] =
+static const unsigned char temp_binary_data_40[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"30px\" height=\"31px\" viewBox=\"0 0 30 31\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 61.2 (89653) - https://sketch.com -->\r\n"
@@ -3491,10 +3502,10 @@ static const unsigned char temp_binary_data_39[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* power_off_black_svg = (const char*) temp_binary_data_39;
+const char* power_off_black_svg = (const char*) temp_binary_data_40;
 
 //================== power_on_blue.svg ==================
-static const unsigned char temp_binary_data_40[] =
+static const unsigned char temp_binary_data_41[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"30px\" height=\"31px\" viewBox=\"0 0 30 31\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 61.2 (89653) - https://sketch.com -->\r\n"
@@ -3520,10 +3531,10 @@ static const unsigned char temp_binary_data_40[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* power_on_blue_svg = (const char*) temp_binary_data_40;
+const char* power_on_blue_svg = (const char*) temp_binary_data_41;
 
 //================== Slider_Thumb_blue.svg ==================
-static const unsigned char temp_binary_data_41[] =
+static const unsigned char temp_binary_data_42[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"64px\" height=\"64px\" viewBox=\"0 0 64 64\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>E5470804-7859-4DCC-BEE7-06AD729626EC</title>\r\n"
@@ -3583,10 +3594,10 @@ static const unsigned char temp_binary_data_41[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* Slider_Thumb_blue_svg = (const char*) temp_binary_data_41;
+const char* Slider_Thumb_blue_svg = (const char*) temp_binary_data_42;
 
 //================== logo-black.svg ==================
-static const unsigned char temp_binary_data_42[] =
+static const unsigned char temp_binary_data_43[] =
 "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 526.19 75.15\"><defs><style>.cls-1{fill:#000;}</style></defs><g id=\"Layer_2\" data-name=\"Layer 2\"><g id=\"Layer_1-2\" data-name=\"Layer 1\"><rect class=\"cls-1\" x=\"80\" y=\"46.8\" width=\"1"
 "3.48\" height=\"27.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"60\" y=\"24.8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"40\" y=\"5.79\" width=\"13.48\" height=\"68.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"20\" y=\"24"
 ".8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" y=\"46.79\" width=\"13.48\" height=\"27.36\" rx=\"2.83\"/><path class=\"cls-1\" d=\"M118.51,9.36A2,2,0,0,1,119,7.85a2,2,0,0,1,1.37-.56h42.75q2.07,0,2.07,2.16v7.83a2.22,2.22,0,0,"
@@ -3618,10 +3629,10 @@ static const unsigned char temp_binary_data_42[] =
 "6.64,1.4,16.55,16.55,0,0,0,6.71-1.38,17.45,17.45,0,0,0,5.49-3.73,18.21,18.21,0,0,0,3.71-5.49A17.67,17.67,0,0,0,514,46v-.32a17.55,17.55,0,0,0-1.35-6.8A18.48,18.48,0,0,0,509,33.14a17.92,17.92,0,0,0-5.51-3.91,16,16,0,0,0-6.82-1.46A15.05,15.05,0,0,0,490,"
 "29.23a17.29,17.29,0,0,0-5.28,3.91,18,18,0,0,0-3.51,5.69A18.65,18.65,0,0,0,480,45.63Z\"/></g></g></svg>";
 
-const char* logoblack_svg = (const char*) temp_binary_data_42;
+const char* logoblack_svg = (const char*) temp_binary_data_43;
 
 //================== donate.svg ==================
-static const unsigned char temp_binary_data_43[] =
+static const unsigned char temp_binary_data_44[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"30px\" height=\"31px\" viewBox=\"0 0 30 31\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g fill=\"none\" stroke=\"#E63462\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\r\n"
@@ -3633,10 +3644,10 @@ static const unsigned char temp_binary_data_43[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* donate_svg = (const char*) temp_binary_data_43;
+const char* donate_svg = (const char*) temp_binary_data_44;
 
 //================== donate_hover.svg ==================
-static const unsigned char temp_binary_data_44[] =
+static const unsigned char temp_binary_data_45[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"30px\" height=\"31px\" viewBox=\"0 0 30 31\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g fill=\"none\" stroke=\"#E63462\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\r\n"
@@ -3648,10 +3659,10 @@ static const unsigned char temp_binary_data_44[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* donate_hover_svg = (const char*) temp_binary_data_44;
+const char* donate_hover_svg = (const char*) temp_binary_data_45;
 
 //================== speaker.svg ==================
-static const unsigned char temp_binary_data_45[] =
+static const unsigned char temp_binary_data_46[] =
 "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g id=\"24 / basic / speaker\">\r\n"
 "    <!-- Speaker body with rounded corners -->\r\n"
@@ -3664,10 +3675,10 @@ static const unsigned char temp_binary_data_45[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* speaker_svg = (const char*) temp_binary_data_45;
+const char* speaker_svg = (const char*) temp_binary_data_46;
 
 //================== min_window.svg ==================
-static const unsigned char temp_binary_data_46[] =
+static const unsigned char temp_binary_data_47[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"14px\" height=\"10px\" viewBox=\"0 0 14 10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3680,10 +3691,10 @@ static const unsigned char temp_binary_data_46[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* min_window_svg = (const char*) temp_binary_data_46;
+const char* min_window_svg = (const char*) temp_binary_data_47;
 
 //================== min_window_hover.svg ==================
-static const unsigned char temp_binary_data_47[] =
+static const unsigned char temp_binary_data_48[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"14px\" height=\"10px\" viewBox=\"0 0 14 10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3696,10 +3707,10 @@ static const unsigned char temp_binary_data_47[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* min_window_hover_svg = (const char*) temp_binary_data_47;
+const char* min_window_hover_svg = (const char*) temp_binary_data_48;
 
 //================== arrow_next_bw.svg ==================
-static const unsigned char temp_binary_data_48[] =
+static const unsigned char temp_binary_data_49[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 7 11\" width=\"7\" height=\"11\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g id=\"Design\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\" transform=\"matrix(0, -1, 1, 0, 0.1, 11.300002)\">\r\n"
@@ -3713,10 +3724,10 @@ static const unsigned char temp_binary_data_48[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* arrow_next_bw_svg = (const char*) temp_binary_data_48;
+const char* arrow_next_bw_svg = (const char*) temp_binary_data_49;
 
 //================== arrow_prev.svg ==================
-static const unsigned char temp_binary_data_49[] =
+static const unsigned char temp_binary_data_50[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 7 11\" width=\"7\" height=\"11\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g id=\"Design\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\" transform=\"matrix(0, 1, -1, 0, 7.057106, -0.296447)\">\r\n"
@@ -3726,10 +3737,10 @@ static const unsigned char temp_binary_data_49[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* arrow_prev_svg = (const char*) temp_binary_data_49;
+const char* arrow_prev_svg = (const char*) temp_binary_data_50;
 
 //================== arrow_next.svg ==================
-static const unsigned char temp_binary_data_50[] =
+static const unsigned char temp_binary_data_51[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 7 11\" width=\"7\" height=\"11\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g id=\"Design\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\" transform=\"matrix(0, -1, 1, 0, -0.096447, 11.303554)\">\r\n"
@@ -3739,10 +3750,10 @@ static const unsigned char temp_binary_data_50[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* arrow_next_svg = (const char*) temp_binary_data_50;
+const char* arrow_next_svg = (const char*) temp_binary_data_51;
 
 //================== arrow_prev_bw.svg ==================
-static const unsigned char temp_binary_data_51[] =
+static const unsigned char temp_binary_data_52[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg viewBox=\"0 0 7 11\" width=\"7\" height=\"11\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <g id=\"Design\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\" transform=\"matrix(0, 1, -1, 0, 6.9, -0.3)\">\r\n"
@@ -3756,10 +3767,10 @@ static const unsigned char temp_binary_data_51[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* arrow_prev_bw_svg = (const char*) temp_binary_data_51;
+const char* arrow_prev_bw_svg = (const char*) temp_binary_data_52;
 
 //================== Button_OFF.svg ==================
-static const unsigned char temp_binary_data_52[] =
+static const unsigned char temp_binary_data_53[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg width=\"100px\" height=\"100px\" viewBox=\"0 0 100 100\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <title>Oval</title>\r\n"
@@ -3794,10 +3805,10 @@ static const unsigned char temp_binary_data_52[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* Button_OFF_svg = (const char*) temp_binary_data_52;
+const char* Button_OFF_svg = (const char*) temp_binary_data_53;
 
 //================== Button_ON.svg ==================
-static const unsigned char temp_binary_data_53[] =
+static const unsigned char temp_binary_data_54[] =
 "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"
 "<svg width=\"102px\" height=\"102px\" viewBox=\"0 0 102 102\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "  <title>Oval</title>\r\n"
@@ -3843,10 +3854,10 @@ static const unsigned char temp_binary_data_53[] =
 "  </g>\r\n"
 "</svg>";
 
-const char* Button_ON_svg = (const char*) temp_binary_data_53;
+const char* Button_ON_svg = (const char*) temp_binary_data_54;
 
 //================== dropdown_arrow_bw.svg ==================
-static const unsigned char temp_binary_data_54[] =
+static const unsigned char temp_binary_data_55[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"11px\" height=\"7px\" viewBox=\"0 0 11 7\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>chevron-down</title>\r\n"
@@ -3861,10 +3872,10 @@ static const unsigned char temp_binary_data_54[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* dropdown_arrow_bw_svg = (const char*) temp_binary_data_54;
+const char* dropdown_arrow_bw_svg = (const char*) temp_binary_data_55;
 
 //================== dropdown_arrow_hover.svg ==================
-static const unsigned char temp_binary_data_55[] =
+static const unsigned char temp_binary_data_56[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"11px\" height=\"7px\" viewBox=\"0 0 11 7\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3877,10 +3888,10 @@ static const unsigned char temp_binary_data_55[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* dropdown_arrow_hover_svg = (const char*) temp_binary_data_55;
+const char* dropdown_arrow_hover_svg = (const char*) temp_binary_data_56;
 
 //================== FxSound Logo.svg ==================
-static const unsigned char temp_binary_data_56[] =
+static const unsigned char temp_binary_data_57[] =
 "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 526.19 75.15\"><defs><style>.cls-1{fill:#fff;}</style></defs><g id=\"Layer_2\" data-name=\"Layer 2\"><g id=\"Layer_1-2\" data-name=\"Layer 1\"><rect class=\"cls-1\" x=\"80\" y=\"46.8\" width=\"1"
 "3.48\" height=\"27.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"60\" y=\"24.8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"40\" y=\"5.79\" width=\"13.48\" height=\"68.36\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"20\" y=\"24"
 ".8\" width=\"13.48\" height=\"49.35\" rx=\"2.83\"/><rect class=\"cls-1\" y=\"46.79\" width=\"13.48\" height=\"27.36\" rx=\"2.83\"/><path class=\"cls-1\" d=\"M118.51,9.36A2,2,0,0,1,119,7.85a2,2,0,0,1,1.37-.56h42.75q2.07,0,2.07,2.16v7.83a2.22,2.22,0,0,"
@@ -3912,18 +3923,18 @@ static const unsigned char temp_binary_data_56[] =
 "6.64,1.4,16.55,16.55,0,0,0,6.71-1.38,17.45,17.45,0,0,0,5.49-3.73,18.21,18.21,0,0,0,3.71-5.49A17.67,17.67,0,0,0,514,46v-.32a17.55,17.55,0,0,0-1.35-6.8A18.48,18.48,0,0,0,509,33.14a17.92,17.92,0,0,0-5.51-3.91,16,16,0,0,0-6.82-1.46A15.05,15.05,0,0,0,490,"
 "29.23a17.29,17.29,0,0,0-5.28,3.91,18,18,0,0,0-3.51,5.69A18.65,18.65,0,0,0,480,45.63Z\"/></g></g></svg>";
 
-const char* FxSound_Logo_svg = (const char*) temp_binary_data_56;
+const char* FxSound_Logo_svg = (const char*) temp_binary_data_57;
 
 //================== FxSound White Bars.svg ==================
-static const unsigned char temp_binary_data_57[] =
+static const unsigned char temp_binary_data_58[] =
 "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 299.83 219.26\"><defs><style>.cls-1{fill:#fff;}</style></defs><g id=\"Layer_2\" data-name=\"Layer 2\"><g id=\"Layer_1-2\" data-name=\"Layer 1\"><rect class=\"cls-1\" x=\"256.61\" y=\"131.52\" wi"
 "dth=\"43.22\" height=\"87.75\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"192.46\" y=\"60.97\" width=\"43.22\" height=\"158.29\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"128.31\" width=\"43.22\" height=\"219.26\" rx=\"2.83\"/><rect class=\"cls-1\" x=\"64.1"
 "6\" y=\"60.96\" width=\"43.22\" height=\"158.3\" rx=\"2.83\"/><rect class=\"cls-1\" y=\"131.51\" width=\"43.22\" height=\"87.75\" rx=\"2.83\"/></g></g></svg>";
 
-const char* FxSound_White_Bars_svg = (const char*) temp_binary_data_57;
+const char* FxSound_White_Bars_svg = (const char*) temp_binary_data_58;
 
 //================== fxsound.png ==================
-static const unsigned char temp_binary_data_58[] =
+static const unsigned char temp_binary_data_59[] =
 { 137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,0,32,0,0,0,32,8,6,0,0,0,115,122,122,244,0,0,0,9,112,72,89,115,0,0,11,18,0,0,11,18,1,210,221,126,252,0,0,1,54,73,68,65,84,88,133,237,87,219,141,131,48,16,156,228,82,128,75,128,191,251,52,29,80,130,75,112,
 9,148,224,14,40,193,37,152,14,104,129,18,232,0,58,240,105,173,24,57,22,247,8,38,56,39,49,210,42,246,176,222,25,161,213,18,35,64,13,192,0,176,47,14,115,215,122,128,60,64,56,14,233,13,212,25,196,125,212,31,0,90,0,159,241,43,57,8,236,114,119,146,13,215,
 156,226,132,205,6,24,99,208,90,187,160,117,10,54,53,144,49,198,122,208,122,107,157,164,55,176,182,126,22,255,183,7,14,53,208,182,45,172,181,152,166,9,69,81,124,155,71,207,40,135,114,149,82,127,54,241,107,163,132,80,74,57,174,239,251,133,165,53,113,244,
@@ -3931,10 +3942,10 @@ static const unsigned char temp_binary_data_58[] =
 218,30,241,104,20,66,184,209,218,52,205,194,113,206,221,55,159,70,45,99,204,113,244,171,181,118,17,114,148,67,185,116,198,159,151,82,186,154,84,59,214,59,255,19,158,6,200,192,62,3,127,27,156,118,214,171,153,183,157,245,114,234,113,252,245,28,192,23,38,
 203,148,221,53,152,2,5,0,0,0,0,73,69,78,68,174,66,96,130,0,0 };
 
-const char* fxsound_png = (const char*) temp_binary_data_58;
+const char* fxsound_png = (const char*) temp_binary_data_59;
 
 //================== fxsound_large.png ==================
-static const unsigned char temp_binary_data_59[] =
+static const unsigned char temp_binary_data_60[] =
 { 137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,1,0,0,0,1,0,8,6,0,0,0,92,114,168,102,0,0,0,9,112,72,89,115,0,0,11,18,0,0,11,18,1,210,221,126,252,0,0,12,184,73,68,65,84,120,156,237,221,63,114,219,72,22,199,241,39,143,115,195,39,16,148,109,38,204,9,200,
 57,129,184,225,70,226,132,27,137,115,2,107,79,192,73,55,162,125,2,81,39,32,149,109,70,234,4,164,194,137,200,116,35,110,61,108,195,69,211,164,248,7,221,64,3,239,251,169,234,82,149,45,129,141,70,247,15,221,0,72,94,73,92,18,17,201,68,164,43,34,215,34,146,
 110,21,160,105,150,91,229,77,68,166,34,50,23,145,117,44,251,17,67,0,244,68,164,227,6,125,22,65,125,128,208,230,46,12,94,68,100,92,103,107,215,21,0,58,232,239,220,207,164,166,58,0,49,88,187,16,120,174,35,12,170,12,0,29,232,3,17,185,23,166,244,192,62,186,
@@ -3982,10 +3993,10 @@ static const unsigned char temp_binary_data_59[] =
 224,206,253,228,105,66,88,86,124,20,255,115,29,31,201,95,87,0,108,211,16,232,184,107,5,60,80,4,11,230,238,138,254,75,221,223,195,17,67,0,108,75,92,8,104,24,92,187,165,66,202,146,1,13,165,83,250,162,188,185,65,175,131,63,142,59,100,34,242,63,172,144,216,
 108,214,152,214,2,0,0,0,0,73,69,78,68,174,66,96,130,0,0 };
 
-const char* fxsound_large_png = (const char*) temp_binary_data_59;
+const char* fxsound_large_png = (const char*) temp_binary_data_60;
 
 //================== maximize.svg ==================
-static const unsigned char temp_binary_data_60[] =
+static const unsigned char temp_binary_data_61[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -3999,10 +4010,10 @@ static const unsigned char temp_binary_data_60[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* maximize_svg = (const char*) temp_binary_data_60;
+const char* maximize_svg = (const char*) temp_binary_data_61;
 
 //================== maximize_hover.svg ==================
-static const unsigned char temp_binary_data_61[] =
+static const unsigned char temp_binary_data_62[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -4016,10 +4027,10 @@ static const unsigned char temp_binary_data_61[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* maximize_hover_svg = (const char*) temp_binary_data_61;
+const char* maximize_hover_svg = (const char*) temp_binary_data_62;
 
 //================== menu.svg ==================
-static const unsigned char temp_binary_data_62[] =
+static const unsigned char temp_binary_data_63[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"14px\" height=\"10px\" viewBox=\"0 0 14 10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -4032,10 +4043,10 @@ static const unsigned char temp_binary_data_62[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* menu_svg = (const char*) temp_binary_data_62;
+const char* menu_svg = (const char*) temp_binary_data_63;
 
 //================== menu_hover.svg ==================
-static const unsigned char temp_binary_data_63[] =
+static const unsigned char temp_binary_data_64[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"14px\" height=\"10px\" viewBox=\"0 0 14 10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -4048,10 +4059,10 @@ static const unsigned char temp_binary_data_63[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* menu_hover_svg = (const char*) temp_binary_data_63;
+const char* menu_hover_svg = (const char*) temp_binary_data_64;
 
 //================== minimize.svg ==================
-static const unsigned char temp_binary_data_64[] =
+static const unsigned char temp_binary_data_65[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"18px\" height=\"18px\" viewBox=\"0 0 18 18\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -4066,10 +4077,10 @@ static const unsigned char temp_binary_data_64[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* minimize_svg = (const char*) temp_binary_data_64;
+const char* minimize_svg = (const char*) temp_binary_data_65;
 
 //================== minimize_hover.svg ==================
-static const unsigned char temp_binary_data_65[] =
+static const unsigned char temp_binary_data_66[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"18px\" height=\"18px\" viewBox=\"0 0 18 18\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->\r\n"
@@ -4084,10 +4095,10 @@ static const unsigned char temp_binary_data_65[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* minimize_hover_svg = (const char*) temp_binary_data_65;
+const char* minimize_hover_svg = (const char*) temp_binary_data_66;
 
 //================== power_off.svg ==================
-static const unsigned char temp_binary_data_66[] =
+static const unsigned char temp_binary_data_67[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"30px\" height=\"31px\" viewBox=\"0 0 30 31\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 61.2 (89653) - https://sketch.com -->\r\n"
@@ -4113,10 +4124,10 @@ static const unsigned char temp_binary_data_66[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* power_off_svg = (const char*) temp_binary_data_66;
+const char* power_off_svg = (const char*) temp_binary_data_67;
 
 //================== power_on.svg ==================
-static const unsigned char temp_binary_data_67[] =
+static const unsigned char temp_binary_data_68[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"30px\" height=\"31px\" viewBox=\"0 0 30 31\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <!-- Generator: Sketch 61.2 (89653) - https://sketch.com -->\r\n"
@@ -4142,10 +4153,10 @@ static const unsigned char temp_binary_data_67[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* power_on_svg = (const char*) temp_binary_data_67;
+const char* power_on_svg = (const char*) temp_binary_data_68;
 
 //================== question.svg ==================
-static const unsigned char temp_binary_data_68[] =
+static const unsigned char temp_binary_data_69[] =
 "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "<g id=\"24 / chatting / question\">\r\n"
 "<path id=\"Path\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12 22C13.7246 22 15.387 21.562 16.8595 20.7418L21.0947 21.0947L20.7418 16.8595C21.562 15.387 22 13.7246 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 1"
@@ -4156,10 +4167,10 @@ static const unsigned char temp_binary_data_68[] =
 "</g>\r\n"
 "</svg>\r\n";
 
-const char* question_svg = (const char*) temp_binary_data_68;
+const char* question_svg = (const char*) temp_binary_data_69;
 
 //================== settings.svg ==================
-static const unsigned char temp_binary_data_69[] =
+static const unsigned char temp_binary_data_70[] =
 "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\r\n"
 "<g id=\"24 / basic / settings\">\r\n"
 "<path id=\"icon\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M18.6562 20.897L20.8733 18.6798L20.0925 15.843L20.4327 15.0305L23 13.5818V10.4464L20.44 8.99173L20.1055 8.18067L20.8961 5.34235L18.6774 3.12683L15.8403 3.90748L15.0296 3.56758L13.5808 "
@@ -4171,10 +4182,10 @@ static const unsigned char temp_binary_data_69[] =
 "</g>\r\n"
 "</svg>\r\n";
 
-const char* settings_svg = (const char*) temp_binary_data_69;
+const char* settings_svg = (const char*) temp_binary_data_70;
 
 //================== Slider_Thumb.svg ==================
-static const unsigned char temp_binary_data_70[] =
+static const unsigned char temp_binary_data_71[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"64px\" height=\"64px\" viewBox=\"0 0 64 64\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>E5470804-7859-4DCC-BEE7-06AD729626EC</title>\r\n"
@@ -4234,10 +4245,10 @@ static const unsigned char temp_binary_data_70[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* Slider_Thumb_svg = (const char*) temp_binary_data_70;
+const char* Slider_Thumb_svg = (const char*) temp_binary_data_71;
 
 //================== Slider_Thumb_bw.svg ==================
-static const unsigned char temp_binary_data_71[] =
+static const unsigned char temp_binary_data_72[] =
 "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
 "<svg width=\"16px\" height=\"16px\" viewBox=\"0 0 16 16\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\r\n"
 "    <title>oval</title>\r\n"
@@ -4290,10 +4301,10 @@ static const unsigned char temp_binary_data_71[] =
 "    </g>\r\n"
 "</svg>";
 
-const char* Slider_Thumb_bw_svg = (const char*) temp_binary_data_71;
+const char* Slider_Thumb_bw_svg = (const char*) temp_binary_data_72;
 
 //================== FxSound.ar.txt ==================
-static const unsigned char temp_binary_data_72[] =
+static const unsigned char temp_binary_data_73[] =
 { 108,97,110,103,117,97,103,101,58,32,65,114,97,98,105,99,13,10,99,111,117,110,116,114,105,101,115,58,32,69,71,32,115,97,13,10,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,32,105,115,115,117,101,32,119,105,116,104,32,121,111,117,
 114,32,112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,116,
 104,114,111,117,103,104,32,116,104,101,32,34,32,61,32,34,216,185,216,176,216,177,216,167,33,32,217,138,216,168,216,175,217,136,32,216,163,217,134,32,217,135,217,134,216,167,217,131,32,217,133,216,180,217,131,217,132,216,169,32,217,129,217,138,32,216,
@@ -4528,12 +4539,28 @@ static const unsigned char temp_binary_data_72[] =
 120,83,111,117,110,100,32,216,165,217,132,217,137,32,216,165,216,185,216,167,216,175,216,169,32,216,167,217,132,216,170,216,180,216,186,217,138,217,132,32,217,132,216,170,216,183,216,168,217,138,217,130,32,217,135,216,176,216,167,32,216,167,217,132,216,
 170,216,186,217,138,217,138,216,177,46,32,217,135,217,132,32,216,170,216,177,217,138,216,175,32,216,165,216,185,216,167,216,175,216,169,32,216,167,217,132,216,170,216,180,216,186,217,138,217,132,32,216,167,217,132,216,162,217,134,216,159,34,13,10,34,
 82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,216,165,216,185,216,167,216,175,216,169,32,216,167,217,132,216,170,216,180,216,186,217,138,217,132,32,216,167,217,132,216,162,217,134,34,13,10,34,76,97,116,101,114,34,32,61,32,34,217,132,216,167,
-216,173,217,130,217,139,216,167,34,0,0 };
+216,173,217,130,217,139,216,167,34,13,10,34,67,108,111,115,101,34,32,61,32,34,216,165,216,186,217,132,216,167,217,130,34,13,10,34,77,101,110,117,34,32,61,32,34,216,167,217,132,217,130,216,167,216,166,217,133,216,169,34,13,10,34,77,105,110,105,109,105,
+122,101,34,32,61,32,34,216,170,216,181,216,186,217,138,216,177,34,13,10,34,80,111,119,101,114,34,32,61,32,34,216,167,217,132,216,170,216,180,216,186,217,138,217,132,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,
+119,34,32,61,32,34,216,167,217,132,216,170,216,168,216,175,217,138,217,132,32,216,165,217,132,217,137,32,216,167,217,132,216,185,216,177,216,182,32,216,167,217,132,217,133,216,182,216,186,217,136,216,183,34,13,10,34,83,119,105,116,99,104,32,116,111,32,
+102,117,108,108,32,118,105,101,119,34,32,61,32,34,216,167,217,132,216,170,216,168,216,175,217,138,217,132,32,216,165,217,132,217,137,32,216,167,217,132,216,185,216,177,216,182,32,216,167,217,132,217,131,216,167,217,133,217,132,34,13,10,34,80,114,101,
+115,101,116,34,32,61,32,34,216,167,217,132,216,165,216,185,216,175,216,167,216,175,32,216,167,217,132,217,133,216,179,216,168,217,130,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,216,172,217,135,216,167,216,178,32,216,
+167,217,132,216,170,216,180,216,186,217,138,217,132,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,216,167,217,132,217,133,216,172,217,132,216,175,216,167,216,170,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,
+216,167,217,132,217,133,216,172,217,132,216,175,32,216,167,217,132,216,173,216,167,217,132,217,138,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,216,167,217,132,217,133,216,172,217,132,216,175,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,
+32,102,111,108,100,101,114,34,32,61,32,34,216,167,217,132,216,167,217,134,216,170,217,130,216,167,217,132,32,216,165,217,132,217,137,32,216,167,217,132,217,133,216,172,217,132,216,175,32,216,167,217,132,216,163,216,181,217,132,34,13,10,34,77,111,118,
+101,32,117,112,34,32,61,32,34,217,134,217,130,217,132,32,217,132,216,163,216,185,217,132,217,137,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,217,134,217,130,217,132,32,217,132,216,163,216,179,217,129,217,132,34,13,10,34,82,101,109,111,
+118,101,34,32,61,32,34,216,165,216,178,216,167,217,132,216,169,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,216,167,217,132,216,165,216,185,216,175,216,167,216,175,32,216,167,217,132,217,133,216,179,
+216,168,217,130,32,217,132,217,128,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,217,131,216,179,216,168,32,216,167,217,132,217,134,216,183,216,167,217,130,32,60,110,62,34,13,10,34,66,97,110,100,
+32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,216,170,216,177,216,175,216,175,32,216,167,217,132,217,134,216,183,216,167,217,130,32,60,110,62,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,216,167,217,132,217,136,216,179,216,183,
+34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,216,165,216,184,217,135,216,167,216,177,32,216,167,217,132,217,133,216,185,216,167,216,175,217,132,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,
+216,165,216,184,217,135,216,167,216,177,32,216,167,217,132,217,133,216,164,216,171,216,177,216,167,216,170,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,217,133,216,173,216,175,216,175,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,
+34,32,61,32,34,216,186,217,138,216,177,32,217,133,216,173,216,175,216,175,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,216,167,217,132,217,133,217,136,216,182,216,185,32,60,110,62,32,217,
+133,217,134,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,217,138,217,136,216,172,216,175,32,216,165,
+216,185,216,175,216,167,216,175,32,217,133,216,179,216,168,217,130,32,216,168,217,135,216,176,216,167,32,216,167,217,132,216,167,216,179,217,133,32,216,168,216,167,217,132,217,129,216,185,217,132,34,13,10,0,0 };
 
-const char* FxSound_ar_txt = (const char*) temp_binary_data_72;
+const char* FxSound_ar_txt = (const char*) temp_binary_data_73;
 
 //================== FxSound.ba.txt ==================
-static const unsigned char temp_binary_data_73[] =
+static const unsigned char temp_binary_data_74[] =
 "language: Bosnian\r\n"
 "countries: ba\r\n"
 "\r\n"
@@ -4609,7 +4636,7 @@ static const unsigned char temp_binary_data_73[] =
 "\"Preset files not found in the selected folder.\" = \"Profili nisu prona\xc4\x91""eni u odabranom folderu.\"\r\n"
 "\"Settings\" = \"Pode\xc5\xa1""avanja\"\r\n"
 "\"Donate\" = \"Donacija\"\r\n"
-"\"General\" = \"Op\xc5\xa1te Opcije\"\r\n"
+"\"General\" = \"Op\xc5\xa1te\"\r\n"
 "\"Help\" = \"Pomo\xc4\x87\"\r\n"
 "\"General Preferences\" = \"Op\xc5\xa1ta Pode\xc5\xa1""avanja\"\r\n"
 "\"Launch on system startup\" = \"Pokreni zajedno sa sistemom\"\r\n"
@@ -4694,12 +4721,37 @@ static const unsigned char temp_binary_data_73[] =
 "\"Use hardware-accelerated graphics\" = \"Koristi hardverski ubrzanu grafiku\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound se mora ponovo pokrenuti da bi se primijenila ova promjena. Ponovo pokrenuti sada?\"\r\n"
 "\"Restart now\" = \"Ponovo pokreni sada\"\r\n"
-"\"Later\" = \"Kasnije\"";
+"\"Later\" = \"Kasnije\"\r\n"
+"\"Close\" = \"Zatvori\"\r\n"
+"\"Menu\" = \"Meni\"\r\n"
+"\"Minimize\" = \"Minimiziraj\"\r\n"
+"\"Power\" = \"Napajanje\"\r\n"
+"\"Switch to compact view\" = \"Prebaci na kompaktni prikaz\"\r\n"
+"\"Switch to full view\" = \"Prebaci na puni prikaz\"\r\n"
+"\"Preset\" = \"Unaprijed postavljena postavka\"\r\n"
+"\"Playback device\" = \"Ure\xc4\x91""aj za reprodukciju\"\r\n"
+"\"Folders\" = \"Folderi\"\r\n"
+"\"Current folder\" = \"Trenutni folder\"\r\n"
+"\"Folder\" = \"Folder\"\r\n"
+"\"Go to parent folder\" = \"Idi u nadre\xc4\x91""eni folder\"\r\n"
+"\"Move up\" = \"Pomjeri gore\"\r\n"
+"\"Move down\" = \"Pomjeri dolje\"\r\n"
+"\"Remove\" = \"Ukloni\"\r\n"
+"\"Preset for <device>\" = \"Unaprijed postavljena postavka za <device>\"\r\n"
+"\"Band <n> gain\" = \"Poja\xc4\x8d""anje opsega <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvencija opsega <n>\"\r\n"
+"\"Center\" = \"Sredina\"\r\n"
+"\"Show equalizer\" = \"Prika\xc5\xbei ekvilajzer\"\r\n"
+"\"Show effects\" = \"Prika\xc5\xbei efekte\"\r\n"
+"\"Selected\" = \"Odabrano\"\r\n"
+"\"Not selected\" = \"Nije odabrano\"\r\n"
+"\"position <n> of <count>\" = \"pozicija <n> od <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Unaprijed postavljena postavka s ovim imenom ve\xc4\x87 postoji\"\r\n";
 
-const char* FxSound_ba_txt = (const char*) temp_binary_data_73;
+const char* FxSound_ba_txt = (const char*) temp_binary_data_74;
 
 //================== FxSound.bg.txt ==================
-static const unsigned char temp_binary_data_74[] =
+static const unsigned char temp_binary_data_75[] =
 { 108,97,110,103,117,97,103,101,58,32,66,117,108,103,97,114,105,97,110,13,10,99,111,117,110,116,114,105,101,115,58,32,98,103,13,10,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,32,105,115,115,117,101,32,119,105,116,104,32,121,111,
 117,114,32,112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,
 116,104,114,111,117,103,104,32,116,104,101,32,34,32,61,32,34,208,158,208,191,208,176,33,32,208,146,209,138,208,183,208,189,208,184,208,186,208,189,208,176,32,208,191,209,128,208,190,208,177,208,187,208,181,208,188,32,209,129,32,208,189,208,176,209,129,
@@ -4957,12 +5009,30 @@ static const unsigned char temp_binary_data_74[] =
 119,63,34,32,61,32,34,70,120,83,111,117,110,100,32,209,130,209,128,209,143,208,177,208,178,208,176,32,208,180,208,176,32,209,129,208,181,32,209,128,208,181,209,129,209,130,208,176,209,128,209,130,208,184,209,128,208,176,44,32,208,183,208,176,32,208,180,
 208,176,32,209,129,208,181,32,208,191,209,128,208,184,208,187,208,190,208,182,208,184,32,209,130,208,176,208,183,208,184,32,208,191,209,128,208,190,208,188,209,143,208,189,208,176,46,32,208,160,208,181,209,129,209,130,208,176,209,128,209,130,208,184,
 209,128,208,176,208,189,208,181,32,209,129,208,181,208,179,208,176,63,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,208,160,208,181,209,129,209,130,208,176,209,128,209,130,208,184,209,128,208,176,208,189,208,181,32,209,129,208,181,
-208,179,208,176,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,208,190,45,208,186,209,138,209,129,208,189,208,190,34,13,10,0,0 };
+208,179,208,176,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,208,190,45,208,186,209,138,209,129,208,189,208,190,34,13,10,34,67,108,111,115,101,34,32,61,32,34,208,151,208,176,209,130,208,178,208,190,209,128,208,184,34,13,10,34,77,101,110,117,34,
+32,61,32,34,208,156,208,181,208,189,209,142,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,208,156,208,184,208,189,208,184,208,188,208,184,208,183,208,184,209,128,208,176,208,185,34,13,10,34,80,111,119,101,114,34,32,61,32,34,208,151,208,176,
+209,133,209,128,208,176,208,189,208,178,208,176,208,189,208,181,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,208,159,209,128,208,181,208,178,208,186,208,187,209,142,209,135,208,184,32,208,
+186,209,138,208,188,32,208,186,208,190,208,188,208,191,208,176,208,186,209,130,208,181,208,189,32,208,184,208,183,208,179,208,187,208,181,208,180,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,208,159,
+209,128,208,181,208,178,208,186,208,187,209,142,209,135,208,184,32,208,186,209,138,208,188,32,208,191,209,138,208,187,208,181,208,189,32,208,184,208,183,208,179,208,187,208,181,208,180,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,208,159,209,128,
+208,181,209,129,208,181,209,130,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,208,163,209,129,209,130,209,128,208,190,208,185,209,129,209,130,208,178,208,190,32,208,183,208,176,32,208,178,209,138,208,183,208,191,209,
+128,208,190,208,184,208,183,208,178,208,181,208,182,208,180,208,176,208,189,208,181,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,208,159,208,176,208,191,208,186,208,184,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,
+61,32,34,208,162,208,181,208,186,209,131,209,137,208,176,32,208,191,208,176,208,191,208,186,208,176,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,208,159,208,176,208,191,208,186,208,176,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,
+111,108,100,101,114,34,32,61,32,34,208,158,209,130,208,184,208,180,208,184,32,208,178,32,209,128,208,190,208,180,208,184,209,130,208,181,208,187,209,129,208,186,208,176,209,130,208,176,32,208,191,208,176,208,191,208,186,208,176,34,13,10,34,77,111,118,
+101,32,117,112,34,32,61,32,34,208,159,209,128,208,181,208,188,208,181,209,129,209,130,208,184,32,208,189,208,176,208,179,208,190,209,128,208,181,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,208,159,209,128,208,181,208,188,208,181,209,
+129,209,130,208,184,32,208,189,208,176,208,180,208,190,208,187,209,131,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,208,159,209,128,208,181,208,188,208,176,209,133,208,189,208,184,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,
+105,99,101,62,34,32,61,32,34,208,159,209,128,208,181,209,129,208,181,209,130,32,208,183,208,176,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,208,163,209,129,208,184,208,187,208,178,208,176,208,
+189,208,181,32,208,189,208,176,32,208,187,208,181,208,189,209,130,208,176,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,208,167,208,181,209,129,209,130,208,190,209,130,208,176,32,208,189,208,
+176,32,208,187,208,181,208,189,209,130,208,176,32,60,110,62,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,208,166,208,181,208,189,209,130,209,138,209,128,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,208,159,208,
+190,208,186,208,176,208,182,208,184,32,208,181,208,186,208,178,208,176,208,187,208,176,208,185,208,183,208,181,209,128,208,176,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,208,159,208,190,208,186,208,176,208,182,208,184,32,
+208,181,209,132,208,181,208,186,209,130,208,184,209,130,208,181,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,208,152,208,183,208,177,209,128,208,176,208,189,208,190,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,208,
+157,208,181,32,208,181,32,208,184,208,183,208,177,209,128,208,176,208,189,208,190,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,208,191,208,190,208,183,208,184,209,134,208,184,209,143,32,
+60,110,62,32,208,190,209,130,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,208,146,208,181,209,135,
+208,181,32,209,129,209,138,209,137,208,181,209,129,209,130,208,178,209,131,208,178,208,176,32,208,191,209,128,208,181,209,129,208,181,209,130,32,209,129,32,209,130,208,190,208,178,208,176,32,208,184,208,188,208,181,34,13,10,0,0 };
 
-const char* FxSound_bg_txt = (const char*) temp_binary_data_74;
+const char* FxSound_bg_txt = (const char*) temp_binary_data_75;
 
 //================== FxSound.cs.txt ==================
-static const unsigned char temp_binary_data_75[] =
+static const unsigned char temp_binary_data_76[] =
 "language: \xc4\x8c""esky\r\n"
 "countries: cz\r\n"
 "\r\n"
@@ -5130,12 +5200,37 @@ static const unsigned char temp_binary_data_75[] =
 "\"Use hardware-accelerated graphics\" = \"Pou\xc5\xbe\xc3\xadt hardwarovou akceleraci grafiky\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound se mus\xc3\xad restartovat, aby se zm\xc4\x9bna projevila. Restartovat nyn\xc3\xad?\"\r\n"
 "\"Restart now\" = \"Restartovat nyn\xc3\xad\"\r\n"
-"\"Later\" = \"Pozd\xc4\x9bji\"";
+"\"Later\" = \"Pozd\xc4\x9bji\"\r\n"
+"\"Close\" = \"Zav\xc5\x99\xc3\xadt\"\r\n"
+"\"Menu\" = \"Nab\xc3\xad""dka\"\r\n"
+"\"Minimize\" = \"Minimalizovat\"\r\n"
+"\"Power\" = \"Nap\xc3\xa1jen\xc3\xad\"\r\n"
+"\"Switch to compact view\" = \"P\xc5\x99""epnout na kompaktn\xc3\xad zobrazen\xc3\xad\"\r\n"
+"\"Switch to full view\" = \"P\xc5\x99""epnout na \xc3\xbapln\xc3\xa9 zobrazen\xc3\xad\"\r\n"
+"\"Preset\" = \"P\xc5\x99""edvolba\"\r\n"
+"\"Playback device\" = \"P\xc5\x99""ehr\xc3\xa1vac\xc3\xad za\xc5\x99\xc3\xadzen\xc3\xad\"\r\n"
+"\"Folders\" = \"Slo\xc5\xbeky\"\r\n"
+"\"Current folder\" = \"Aktu\xc3\xa1ln\xc3\xad slo\xc5\xbeka\"\r\n"
+"\"Folder\" = \"Slo\xc5\xbeka\"\r\n"
+"\"Go to parent folder\" = \"P\xc5\x99""ej\xc3\xadt do nad\xc5\x99""azen\xc3\xa9 slo\xc5\xbeky\"\r\n"
+"\"Move up\" = \"Posunout nahoru\"\r\n"
+"\"Move down\" = \"Posunout dol\xc5\xaf\"\r\n"
+"\"Remove\" = \"Odebrat\"\r\n"
+"\"Preset for <device>\" = \"P\xc5\x99""edvolba pro <device>\"\r\n"
+"\"Band <n> gain\" = \"Zes\xc3\xadlen\xc3\xad p\xc3\xa1sma <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvence p\xc3\xa1sma <n>\"\r\n"
+"\"Center\" = \"St\xc5\x99""ed\"\r\n"
+"\"Show equalizer\" = \"Zobrazit ekvaliz\xc3\xa9r\"\r\n"
+"\"Show effects\" = \"Zobrazit efekty\"\r\n"
+"\"Selected\" = \"Vybr\xc3\xa1no\"\r\n"
+"\"Not selected\" = \"Nevybr\xc3\xa1no\"\r\n"
+"\"position <n> of <count>\" = \"pozice <n> z <count>\"\r\n"
+"\"A preset with this name already exists\" = \"P\xc5\x99""edvolba s t\xc3\xadmto n\xc3\xa1zvem ji\xc5\xbe existuje\"\r\n";
 
-const char* FxSound_cs_txt = (const char*) temp_binary_data_75;
+const char* FxSound_cs_txt = (const char*) temp_binary_data_76;
 
 //================== FxSound.de.txt ==================
-static const unsigned char temp_binary_data_76[] =
+static const unsigned char temp_binary_data_77[] =
 "language: German\r\n"
 "countries: de at ch\r\n"
 "\r\n"
@@ -5260,7 +5355,7 @@ static const unsigned char temp_binary_data_76[] =
 "\"Click here to save new presets, overwrite old ones, or reset your settings.\" = \"Klicken Sie hier, um neue Voreinstellungen zu speichern, alte zu \xc3\xbc""berschreiben oder Ihre Einstellungen zur\xc3\xbc""ckzusetzen.\"\r\n"
 "\"Settings file not found!\" = \"Einstellungsdatei nicht gefunden!\"\r\n"
 "\"FxSound is now open-source\" = \"FxSound ist jetzt Open Source\"\r\n"
-"\"Press Ctrl + Alt/Shift + 0-9/A-Z to change the hotkey\" = \"Dr\xc3\xbc""cken Sie Strg + Alt/Umschalt + 0-9/A-Z, um den Hotkey zu \xc3\xa4ndern\xe2\x80\x9c\r\n"
+"\"Press Ctrl + Alt/Shift + 0-9/A-Z to change the hotkey\" = \"Dr\xc3\xbc""cken Sie Strg + Alt/Umschalt + 0-9/A-Z, um den Hotkey zu \xc3\xa4ndern\"\r\n"
 "\"FxSound does not support mono devices, so FxSound processing had been disabled for this device.\" = \"FxSound unterst\xc3\xbctzt keine Mono-Ger\xc3\xa4te, daher wurde die FxSound-Verarbeitung f\xc3\xbcr dieses Ger\xc3\xa4t deaktiviert.\"\r\n"
 "\"Minimize Button\" = \"Minimieren-Schaltfl\xc3\xa4""che\"\r\n"
 "\"Output device\" = \"Ausgabeger\xc3\xa4t\"\r\n"
@@ -5300,12 +5395,327 @@ static const unsigned char temp_binary_data_76[] =
 "\"Use hardware-accelerated graphics\" = \"Hardwarebeschleunigte Grafik verwenden\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound muss neu gestartet werden, um diese \xc3\x84nderung zu \xc3\xbc""bernehmen. Jetzt neu starten?\"\r\n"
 "\"Restart now\" = \"Jetzt neu starten\"\r\n"
-"\"Later\" = \"Sp\xc3\xa4ter\"";
+"\"Later\" = \"Sp\xc3\xa4ter\"\r\n"
+"\"Close\" = \"Schlie\xc3\x9f""en\"\r\n"
+"\"Menu\" = \"Men\xc3\xbc\"\r\n"
+"\"Minimize\" = \"Minimieren\"\r\n"
+"\"Power\" = \"Ein/Aus\"\r\n"
+"\"Switch to compact view\" = \"Zur kompakten Ansicht wechseln\"\r\n"
+"\"Switch to full view\" = \"Zur vollst\xc3\xa4ndigen Ansicht wechseln\"\r\n"
+"\"Preset\" = \"Voreinstellung\"\r\n"
+"\"Playback device\" = \"Wiedergabeger\xc3\xa4t\"\r\n"
+"\"Folders\" = \"Ordner\"\r\n"
+"\"Current folder\" = \"Aktueller Ordner\"\r\n"
+"\"Folder\" = \"Ordner\"\r\n"
+"\"Go to parent folder\" = \"Zum \xc3\xbc""bergeordneten Ordner wechseln\"\r\n"
+"\"Move up\" = \"Nach oben\"\r\n"
+"\"Move down\" = \"Nach unten\"\r\n"
+"\"Remove\" = \"Entfernen\"\r\n"
+"\"Preset for <device>\" = \"Voreinstellung f\xc3\xbcr <device>\"\r\n"
+"\"Band <n> gain\" = \"Verst\xc3\xa4rkung Band <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequenz Band <n>\"\r\n"
+"\"Center\" = \"Mitte\"\r\n"
+"\"Show equalizer\" = \"Equalizer anzeigen\"\r\n"
+"\"Show effects\" = \"Effekte anzeigen\"\r\n"
+"\"Selected\" = \"Ausgew\xc3\xa4hlt\"\r\n"
+"\"Not selected\" = \"Nicht ausgew\xc3\xa4hlt\"\r\n"
+"\"position <n> of <count>\" = \"Position <n> von <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Eine Voreinstellung mit diesem Namen ist bereits vorhanden\"\r\n";
 
-const char* FxSound_de_txt = (const char*) temp_binary_data_76;
+const char* FxSound_de_txt = (const char*) temp_binary_data_77;
+
+//================== FxSound.el.txt ==================
+static const unsigned char temp_binary_data_78[] =
+{ 108,97,110,103,117,97,103,101,58,32,71,114,101,101,107,13,10,99,111,117,110,116,114,105,101,115,58,32,103,114,32,99,121,13,10,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,32,105,115,115,117,101,32,119,105,116,104,32,121,111,117,
+114,32,112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,116,
+104,114,111,117,103,104,32,116,104,101,32,34,32,61,32,34,206,169,207,135,33,32,206,165,207,128,206,172,207,129,207,135,206,181,206,185,32,207,128,207,129,207,140,206,178,206,187,206,183,206,188,206,177,32,206,188,206,181,32,207,132,206,185,207,130,32,
+207,129,207,133,206,184,206,188,206,175,207,131,206,181,206,185,207,130,32,207,132,206,183,207,130,32,207,131,207,133,207,131,206,186,206,181,207,133,206,174,207,130,32,206,177,206,189,206,177,207,128,206,177,207,129,206,177,206,179,207,137,206,179,206,
+174,207,130,46,92,114,92,110,206,160,207,129,206,185,206,189,32,206,190,206,181,206,186,206,185,206,189,206,174,207,131,206,191,207,133,206,188,206,181,44,32,206,177,206,186,206,191,206,187,206,191,207,133,206,184,206,174,207,131,207,132,206,181,32,207,
+132,206,177,32,34,13,10,34,116,114,111,117,98,108,101,115,104,111,111,116,105,110,103,32,115,116,101,112,115,32,104,101,114,101,46,34,32,61,32,34,206,178,206,174,206,188,206,177,207,132,206,177,32,206,177,206,189,207,132,206,185,206,188,206,181,207,132,
+207,142,207,128,206,185,207,131,206,183,207,130,32,207,128,207,129,206,191,206,178,206,187,206,183,206,188,206,172,207,132,207,137,206,189,32,206,181,206,180,207,142,46,34,13,10,34,32,105,102,32,121,111,117,92,39,114,101,32,115,116,105,108,108,32,104,
+97,118,105,110,103,32,112,114,111,98,108,101,109,115,46,34,32,61,32,34,32,206,177,206,189,32,206,181,206,190,206,177,206,186,206,191,206,187,206,191,207,133,206,184,206,181,206,175,207,132,206,181,32,206,189,206,177,32,206,173,207,135,206,181,207,132,
+206,181,32,207,128,207,129,206,191,206,178,206,187,206,174,206,188,206,177,207,132,206,177,46,34,13,10,34,67,111,110,116,97,99,116,32,117,115,34,32,61,32,34,206,149,207,128,206,185,206,186,206,191,206,185,206,189,207,137,206,189,206,174,207,131,207,132,
+206,181,32,206,188,206,177,206,182,206,175,32,206,188,206,177,207,130,34,13,10,34,69,114,114,111,114,32,105,110,32,115,121,115,116,101,109,32,97,117,100,105,111,32,99,111,110,102,105,103,117,114,97,116,105,111,110,46,32,85,110,97,98,108,101,32,116,111,
+32,114,117,110,32,70,120,83,111,117,110,100,34,32,61,32,34,206,163,207,134,206,172,206,187,206,188,206,177,32,207,131,207,132,206,183,32,206,180,206,185,206,177,206,188,207,140,207,129,207,134,207,137,207,131,206,183,32,206,174,207,135,206,191,207,133,
+32,207,132,206,191,207,133,32,207,131,207,133,207,131,207,132,206,174,206,188,206,177,207,132,206,191,207,130,46,32,206,148,206,181,206,189,32,206,181,206,175,206,189,206,177,206,185,32,206,180,207,133,206,189,206,177,207,132,206,174,32,206,183,32,206,
+181,206,186,207,132,206,173,206,187,206,181,207,131,206,183,32,207,132,206,191,207,133,32,70,120,83,111,117,110,100,34,13,10,34,79,75,34,32,61,32,34,79,75,34,13,10,34,67,108,105,99,107,32,104,101,114,101,32,116,111,32,115,101,101,32,119,104,97,116,92,
+39,115,32,110,101,119,32,111,110,32,116,104,105,115,32,118,101,114,115,105,111,110,33,34,32,61,32,34,206,154,206,172,206,189,207,132,206,181,32,206,186,206,187,206,185,206,186,32,206,181,206,180,207,142,32,206,179,206,185,206,177,32,206,189,206,177,32,
+206,180,206,181,206,175,207,132,206,181,32,207,132,206,185,32,206,189,206,173,206,191,32,207,133,207,128,206,172,207,129,207,135,206,181,206,185,32,207,131,206,181,32,206,177,207,133,207,132,206,174,32,207,132,206,183,206,189,32,206,173,206,186,206,180,
+206,191,207,131,206,183,33,34,13,10,34,70,120,83,111,117,110,100,32,105,110,32,115,121,115,116,101,109,32,116,114,97,121,92,114,92,110,67,108,105,99,107,32,70,120,83,111,117,110,100,32,105,99,111,110,32,116,111,32,114,101,111,112,101,110,34,32,61,32,
+34,206,164,206,191,32,70,120,83,111,117,110,100,32,206,178,207,129,206,175,207,131,206,186,206,181,207,132,206,177,206,185,32,207,131,207,132,206,183,206,189,32,207,128,206,181,207,129,206,185,206,191,207,135,206,174,32,206,181,206,185,206,180,206,191,
+207,128,206,191,206,185,206,174,207,131,206,181,207,137,206,189,92,114,92,110,206,154,206,172,206,189,207,132,206,181,32,206,186,206,187,206,185,206,186,32,207,131,207,132,206,191,32,206,181,206,185,206,186,206,191,206,189,206,175,206,180,206,185,206,
+191,32,207,132,206,191,207,133,32,70,120,83,111,117,110,100,32,206,179,206,185,206,177,32,206,189,206,177,32,207,132,206,191,32,206,177,206,189,206,191,206,175,206,190,206,181,207,132,206,181,32,206,190,206,177,206,189,206,172,34,13,10,34,84,104,97,110,
+107,115,32,102,111,114,32,117,115,105,110,103,32,70,120,83,111,117,110,100,33,32,87,111,117,108,100,32,121,111,117,32,98,101,92,114,92,110,105,110,116,101,114,101,115,116,101,100,32,105,110,32,104,101,108,112,105,110,103,32,117,115,32,98,121,32,116,97,
+107,105,110,103,32,97,32,113,117,105,99,107,32,52,32,109,105,110,117,116,101,92,114,92,110,115,117,114,118,101,121,32,115,111,32,119,101,32,99,97,110,32,109,97,107,101,32,70,120,83,111,117,110,100,32,98,101,116,116,101,114,63,34,32,61,32,34,206,149,207,
+133,207,135,206,177,207,129,206,185,207,131,207,132,206,191,207,141,206,188,206,181,32,207,128,206,191,207,133,32,207,135,207,129,206,183,207,131,206,185,206,188,206,191,207,128,206,191,206,185,206,181,206,175,207,132,206,181,32,207,132,206,191,32,70,
+120,83,111,117,110,100,33,32,206,152,206,177,32,206,184,206,173,206,187,206,177,207,132,206,181,92,114,92,110,206,189,206,177,32,206,188,206,177,207,130,32,206,178,206,191,206,183,206,184,206,174,207,131,206,181,207,132,206,181,32,207,131,207,133,206,
+188,207,128,206,187,206,183,207,129,207,142,206,189,206,191,206,189,207,132,206,177,207,130,32,206,188,206,185,206,177,32,207,131,207,141,206,189,207,132,206,191,206,188,206,183,32,206,173,207,129,206,181,207,133,206,189,206,177,32,52,32,206,187,206,
+181,207,128,207,132,207,142,206,189,44,92,114,92,110,207,142,207,131,207,132,206,181,32,206,189,206,177,32,206,186,206,172,206,189,206,191,207,133,206,188,206,181,32,207,132,206,191,32,70,120,83,111,117,110,100,32,206,186,206,177,206,187,207,141,207,
+132,206,181,207,129,206,191,59,34,13,10,34,84,97,107,101,32,116,104,101,32,115,117,114,118,101,121,46,34,32,61,32,34,206,163,207,133,206,188,206,188,206,181,207,132,206,191,207,135,206,174,32,207,131,207,132,206,183,206,189,32,206,173,207,129,206,181,
+207,133,206,189,206,177,46,34,13,10,34,67,104,97,110,103,101,115,32,116,111,32,121,111,117,114,32,112,114,101,115,101,116,32,97,114,101,32,110,111,116,32,115,97,118,101,100,46,92,114,92,110,68,111,32,121,111,117,32,119,97,110,116,32,116,111,32,101,120,
+105,116,63,34,32,61,32,34,206,159,206,185,32,206,177,206,187,206,187,206,177,206,179,206,173,207,130,32,207,131,207,132,206,183,206,189,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,32,206,180,206,181,206,189,32,206,
+173,207,135,206,191,207,133,206,189,32,206,177,207,128,206,191,206,184,206,183,206,186,206,181,207,133,207,132,206,181,206,175,46,92,114,92,110,206,152,206,173,206,187,206,181,207,132,206,181,32,206,189,206,177,32,206,179,206,175,206,189,206,181,206,
+185,32,206,173,206,190,206,191,206,180,206,191,207,130,59,34,13,10,34,67,104,97,110,103,101,115,32,116,111,32,121,111,117,114,32,112,114,101,115,101,116,32,97,114,101,32,110,111,116,32,115,97,118,101,100,46,92,114,92,110,68,111,32,121,111,117,32,119,
+97,110,116,32,116,111,32,105,103,110,111,114,101,32,116,104,101,32,99,104,97,110,103,101,115,63,34,32,61,32,34,206,159,206,185,32,206,177,206,187,206,187,206,177,206,179,206,173,207,130,32,207,131,207,132,206,183,206,189,32,207,128,207,129,206,191,206,
+181,207,128,206,185,206,187,206,191,206,179,206,174,32,206,180,206,181,206,189,32,206,173,207,135,206,191,207,133,206,189,32,206,177,207,128,206,191,206,184,206,183,206,186,206,181,207,133,207,132,206,181,206,175,46,92,114,92,110,206,152,206,173,206,
+187,206,181,207,132,206,181,32,206,189,206,177,32,206,177,206,179,206,189,206,191,206,183,206,184,206,191,207,141,206,189,32,206,191,206,185,32,206,177,206,187,206,187,206,177,206,179,206,173,207,130,59,34,13,10,34,79,117,116,112,117,116,32,68,105,115,
+99,111,110,110,101,99,116,101,100,34,32,61,32,34,206,151,32,206,173,206,190,206,191,206,180,206,191,207,130,32,206,177,207,128,206,191,207,131,207,133,206,189,206,180,206,173,206,184,206,183,206,186,206,181,34,13,10,34,79,117,116,112,117,116,58,32,34,
+32,61,32,34,206,136,206,190,206,191,206,180,206,191,207,130,58,32,34,13,10,34,67,104,97,110,103,101,115,32,116,111,32,112,114,101,115,101,116,32,37,115,32,97,114,101,32,115,97,118,101,100,46,34,32,61,32,34,206,159,206,185,32,206,177,206,187,206,187,206,
+177,206,179,206,173,207,130,32,207,131,207,132,206,183,206,189,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,32,37,115,32,206,177,207,128,206,191,206,184,206,183,206,186,206,181,207,141,207,132,206,183,206,186,206,
+177,206,189,46,34,13,10,34,78,101,119,32,112,114,101,115,101,116,32,37,115,32,105,115,32,115,97,118,101,100,46,34,32,61,32,34,206,151,32,206,189,206,173,206,177,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,32,37,
+115,32,206,177,207,128,206,191,206,184,206,183,206,186,206,181,207,141,207,132,206,183,206,186,206,181,46,34,13,10,34,82,101,97,99,104,101,100,32,116,104,101,32,108,105,109,105,116,32,111,110,32,110,101,119,32,112,114,101,115,101,116,115,46,34,32,61,
+32,34,206,163,207,133,206,188,207,128,206,187,206,183,207,129,207,142,206,184,206,183,206,186,206,181,32,207,132,206,191,32,207,140,207,129,206,185,206,191,32,206,189,206,173,207,137,206,189,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,
+206,191,206,179,207,142,206,189,46,34,13,10,34,80,114,101,115,101,116,32,37,115,32,105,115,32,100,101,108,101,116,101,100,46,34,32,61,32,34,206,151,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,32,37,115,32,206,180,
+206,185,206,177,206,179,207,129,206,172,207,134,206,183,206,186,206,181,46,34,13,10,34,80,114,101,115,101,116,115,32,97,114,101,32,114,101,115,116,111,114,101,100,32,116,111,32,102,97,99,116,111,114,121,32,100,101,102,97,117,108,116,115,34,32,61,32,34,
+206,136,206,179,206,185,206,189,206,181,32,206,181,207,128,206,177,206,189,206,177,207,134,206,191,207,129,206,172,32,207,132,207,137,206,189,32,206,181,207,129,206,179,206,191,207,131,207,132,206,177,207,131,206,185,206,177,206,186,207,142,206,189,32,
+207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,207,142,206,189,34,13,10,34,80,114,101,115,101,116,32,102,105,108,101,32,37,115,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,32,105,110,32,116,104,101,32,101,120,112,111,
+114,116,32,112,97,116,104,44,32,100,111,32,121,111,117,32,119,97,110,116,32,116,111,32,111,118,101,114,119,114,105,116,101,32,116,104,101,32,112,114,101,115,101,116,32,102,105,108,101,63,34,32,61,32,34,206,164,206,191,32,206,177,207,129,207,135,206,181,
+206,175,206,191,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,32,37,115,32,207,133,207,128,206,172,207,129,207,135,206,181,206,185,32,206,174,206,180,206,183,32,207,131,207,132,206,183,32,206,180,206,185,206,
+177,206,180,207,129,206,191,206,188,206,174,32,206,181,206,190,206,177,206,179,207,137,206,179,206,174,207,130,46,32,206,152,206,173,206,187,206,181,207,132,206,181,32,206,189,206,177,32,206,177,206,189,207,132,206,185,206,186,206,177,207,132,206,177,
+207,131,207,132,206,177,206,184,206,181,206,175,59,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,37,115,46,34,32,61,32,34,206,164,206,191,32,70,120,83,111,117,110,100,32,206,181,206,175,206,189,206,177,206,185,32,37,115,46,34,13,10,34,111,110,34,
+32,61,32,34,206,181,206,189,206,181,207,129,206,179,207,140,34,13,10,34,111,102,102,34,32,61,32,34,206,177,206,189,206,181,206,189,206,181,207,129,206,179,207,140,34,13,10,34,80,114,101,115,101,116,58,32,34,32,61,32,34,206,160,207,129,206,191,206,181,
+207,128,206,185,206,187,206,191,206,179,206,174,58,32,34,13,10,34,67,108,97,114,105,116,121,34,32,61,32,34,206,154,206,177,206,184,206,177,207,129,207,140,207,132,206,183,207,132,206,177,34,13,10,34,65,109,98,105,101,110,99,101,34,32,61,32,34,206,145,
+207,132,206,188,207,140,207,131,207,134,206,177,206,185,207,129,206,177,34,13,10,34,83,117,114,114,111,117,110,100,32,83,111,117,110,100,34,32,61,32,34,206,137,207,135,206,191,207,130,32,83,117,114,114,111,117,110,100,34,13,10,34,68,121,110,97,109,105,
+99,32,66,111,111,115,116,34,32,61,32,34,206,148,207,133,206,189,206,177,206,188,206,185,206,186,206,174,32,206,181,206,189,206,175,207,131,207,135,207,133,207,131,206,183,34,13,10,34,66,97,115,115,32,66,111,111,115,116,34,32,61,32,34,206,149,206,189,
+206,175,207,131,207,135,207,133,207,131,206,183,32,206,188,207,128,206,172,207,131,207,137,206,189,34,13,10,34,69,110,104,97,110,99,101,115,32,97,110,100,32,101,108,101,118,97,116,101,115,32,104,105,103,104,32,101,110,100,92,114,92,110,102,105,100,101,
+108,105,116,121,32,97,110,100,32,112,114,101,115,101,110,99,101,34,32,61,32,34,206,146,206,181,206,187,207,132,206,185,207,142,206,189,206,181,206,185,32,206,186,206,177,206,185,32,206,177,206,189,206,177,206,180,206,181,206,185,206,186,206,189,207,141,
+206,181,206,185,32,207,132,206,183,206,189,32,207,128,206,185,207,131,207,132,207,140,207,132,206,183,207,132,206,177,32,206,186,206,177,206,185,32,207,132,206,183,206,189,32,207,128,206,177,207,129,206,191,207,133,207,131,206,175,206,177,32,207,132,
+207,137,206,189,32,207,133,207,136,206,183,206,187,207,142,206,189,32,207,131,207,133,207,135,206,189,206,191,207,132,206,174,207,132,207,137,206,189,34,13,10,34,84,104,105,99,107,101,110,115,32,97,110,100,32,115,109,111,111,116,104,115,32,97,117,100,
+105,111,92,114,92,110,119,105,116,104,32,99,111,110,116,114,111,108,108,101,100,32,114,101,118,101,114,98,101,114,97,116,105,111,110,34,32,61,32,34,206,148,206,175,206,189,206,181,206,185,32,207,140,206,179,206,186,206,191,32,206,186,206,177,206,185,
+32,206,177,207,128,206,177,206,187,207,140,207,132,206,183,207,132,206,177,32,207,131,207,132,206,191,206,189,32,206,174,207,135,206,191,32,206,188,206,181,32,206,181,206,187,206,181,206,179,207,135,207,140,206,188,206,181,206,189,206,183,32,206,177,
+206,189,207,132,206,174,207,135,206,183,207,131,206,183,34,13,10,34,87,105,100,101,110,115,32,116,104,101,32,108,101,102,116,45,114,105,103,104,116,32,98,97,108,97,110,99,101,92,114,92,110,102,111,114,32,101,120,112,97,110,115,105,118,101,44,32,119,105,
+100,101,32,115,111,117,110,100,34,32,61,32,34,206,148,206,185,206,181,207,133,207,129,207,141,206,189,206,181,206,185,32,207,132,206,183,206,189,32,206,185,207,131,206,191,207,129,207,129,206,191,207,128,206,175,206,177,32,206,177,207,129,206,185,207,
+131,207,132,206,181,207,129,206,172,45,206,180,206,181,206,190,206,185,206,172,32,206,179,206,185,206,177,32,206,174,207,135,206,191,32,206,188,206,181,32,206,173,206,186,207,132,206,177,207,131,206,183,32,206,186,206,177,206,185,32,206,181,207,141,207,
+129,206,191,207,130,34,13,10,34,73,110,99,114,101,97,115,101,115,32,111,118,101,114,97,108,108,32,118,111,108,117,109,101,32,97,110,100,32,98,97,108,97,110,99,101,92,114,92,110,119,105,116,104,32,114,101,115,112,111,110,115,105,118,101,32,112,114,111,
+99,101,115,115,105,110,103,34,32,61,32,34,206,145,207,133,206,190,206,172,206,189,206,181,206,185,32,207,132,206,183,32,207,131,207,133,206,189,206,191,206,187,206,185,206,186,206,174,32,206,173,206,189,207,132,206,177,207,131,206,183,32,206,186,206,
+177,206,185,32,206,185,207,131,206,191,207,129,207,129,206,191,207,128,206,175,206,177,32,206,188,206,181,32,206,180,207,133,206,189,206,177,206,188,206,185,206,186,206,174,32,206,181,207,128,206,181,206,190,206,181,207,129,206,179,206,177,207,131,206,
+175,206,177,34,13,10,34,66,111,111,115,116,115,32,108,111,119,32,101,110,100,32,102,111,114,32,102,117,108,108,44,92,114,92,110,105,109,112,97,99,116,102,117,108,32,114,101,115,112,111,110,115,101,34,32,61,32,34,206,149,206,189,206,185,207,131,207,135,
+207,141,206,181,206,185,32,207,132,206,185,207,130,32,207,135,206,177,206,188,206,183,206,187,206,173,207,130,32,207,131,207,133,207,135,206,189,207,140,207,132,206,183,207,132,206,181,207,130,32,206,179,206,185,206,177,32,206,179,206,181,206,188,206,
+172,207,132,206,191,44,32,206,180,207,133,206,189,206,177,207,132,207,140,32,206,174,207,135,206,191,34,13,10,34,72,121,112,101,114,45,108,111,119,32,66,97,115,115,32,45,32,70,105,114,115,116,32,98,97,110,100,32,102,111,114,32,118,101,114,121,32,108,
+111,119,32,102,114,101,113,117,101,110,99,105,101,115,32,100,111,119,110,32,116,111,32,50,48,32,72,122,46,34,32,61,32,34,206,149,206,190,206,177,206,185,207,129,206,181,207,132,206,185,206,186,206,172,32,207,135,206,177,206,188,206,183,206,187,206,172,
+32,206,188,207,128,206,172,207,131,206,177,32,45,32,206,160,207,129,207,142,207,132,206,183,32,206,182,207,142,206,189,206,183,32,206,179,206,185,206,177,32,207,128,206,191,206,187,207,141,32,207,135,206,177,206,188,206,183,206,187,206,173,207,130,32,
+207,131,207,133,207,135,206,189,207,140,207,132,206,183,207,132,206,181,207,130,32,206,173,207,137,207,130,32,207,132,206,177,32,50,48,32,72,122,46,34,13,10,34,83,117,112,101,114,45,108,111,119,32,66,97,115,115,46,32,73,110,99,114,101,97,115,101,32,116,
+104,105,115,32,102,111,114,32,109,111,114,101,32,114,117,109,98,108,101,32,97,110,100,32,92,34,116,104,117,109,112,92,34,44,32,100,101,99,114,101,97,115,101,32,105,102,32,116,104,101,114,101,92,39,115,32,116,111,111,32,109,117,99,104,32,98,111,111,109,
+105,110,101,115,115,46,34,32,61,32,34,206,160,206,191,206,187,207,141,32,207,135,206,177,206,188,206,183,206,187,206,172,32,206,188,207,128,206,172,207,131,206,177,46,32,206,145,207,133,206,190,206,174,207,131,207,132,206,181,32,206,179,206,185,206,177,
+32,207,128,206,181,207,129,206,185,207,131,207,131,207,140,207,132,206,181,207,129,206,191,32,206,178,206,172,206,184,206,191,207,130,32,206,186,206,177,206,185,32,194,171,207,135,207,132,207,141,207,128,206,183,206,188,206,177,194,187,44,32,206,188,
+206,181,206,185,207,142,207,131,207,132,206,181,32,206,177,206,189,32,206,191,32,206,174,207,135,206,191,207,130,32,206,178,206,191,207,133,206,175,206,182,206,181,206,185,32,207,133,207,128,206,181,207,129,206,178,206,191,206,187,206,185,206,186,206,
+172,46,34,13,10,34,67,101,110,116,101,114,32,111,102,32,121,111,117,114,32,66,97,115,115,32,115,111,117,110,100,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,102,111,114,32,97,32,102,117,108,108,101,114,32,108,111,119,32,101,110,100,44,32,
+100,101,99,114,101,97,115,101,32,105,102,32,116,104,101,32,98,97,115,115,32,115,111,117,110,100,115,32,111,118,101,114,119,104,101,108,109,105,110,103,46,34,32,61,32,34,206,164,206,191,32,206,186,206,173,206,189,207,132,207,129,206,191,32,207,132,207,
+137,206,189,32,206,188,207,128,206,172,207,131,207,137,206,189,46,32,206,145,207,133,206,190,206,174,207,131,207,132,206,181,32,206,179,206,185,206,177,32,207,128,206,185,206,191,32,206,179,206,181,206,188,206,172,207,132,206,181,207,130,32,207,135,206,
+177,206,188,206,183,206,187,206,173,207,130,32,207,131,207,133,207,135,206,189,207,140,207,132,206,183,207,132,206,181,207,130,44,32,206,188,206,181,206,185,207,142,207,131,207,132,206,181,32,206,177,206,189,32,207,132,206,177,32,206,188,207,128,206,
+172,207,131,206,177,32,206,177,206,186,206,191,207,141,206,179,206,191,206,189,207,132,206,177,206,185,32,207,133,207,128,206,181,207,129,206,178,206,191,206,187,206,185,206,186,206,172,46,34,13,10,34,84,104,101,32,108,111,119,32,101,110,100,32,111,102,
+32,121,111,117,114,32,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,109,97,107,101,32,118,111,99,97,108,115,32,115,111,117,110,100,32,114,105,99,104,32,97,110,100,32,119,97,114,109,44,32,100,101,
+99,114,101,97,115,101,32,105,116,32,116,111,32,104,101,108,112,32,99,111,110,116,114,111,108,32,105,110,115,116,114,117,109,101,110,116,115,32,116,104,97,116,32,115,111,117,110,100,32,108,111,117,100,32,97,110,100,32,109,117,102,102,108,101,100,46,34,
+32,61,32,34,206,164,206,191,32,207,135,206,177,206,188,206,183,206,187,207,140,32,206,172,206,186,207,129,206,191,32,207,132,207,137,206,189,32,206,188,206,181,207,131,206,177,206,175,207,137,206,189,32,207,131,207,133,207,135,206,189,206,191,207,132,
+206,174,207,132,207,137,206,189,46,32,206,145,207,133,206,190,206,174,207,131,207,132,206,181,32,206,179,206,185,206,177,32,207,128,206,187,206,191,207,141,207,131,206,185,206,177,32,206,186,206,177,206,185,32,206,182,206,181,207,131,207,132,206,172,
+32,207,134,207,137,206,189,206,183,207,132,206,185,206,186,206,172,44,32,206,188,206,181,206,185,207,142,207,131,207,132,206,181,32,206,179,206,185,206,177,32,206,189,206,177,32,206,181,206,187,206,173,206,179,206,190,206,181,207,132,206,181,32,207,140,
+207,129,206,179,206,177,206,189,206,177,32,207,128,206,191,207,133,32,206,177,206,186,206,191,207,141,206,179,206,191,206,189,207,132,206,177,206,185,32,206,180,207,133,206,189,206,177,207,132,206,172,32,206,186,206,177,206,185,32,206,184,206,177,206,
+188,207,128,206,172,46,34,13,10,34,65,32,102,111,99,97,108,32,112,111,105,110,116,32,111,102,32,116,104,101,32,108,111,119,45,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,98,114,105,110,103,32,
+111,117,116,32,101,108,101,99,116,114,105,99,32,103,117,105,116,97,114,115,32,97,110,100,32,118,111,99,97,108,32,118,111,108,117,109,101,44,32,100,101,99,114,101,97,115,101,32,105,116,32,116,111,32,114,101,100,117,99,101,32,97,110,121,32,92,34,98,111,
+120,121,92,34,32,116,111,110,101,115,46,34,32,61,32,34,206,154,206,191,206,188,206,178,206,185,206,186,207,140,32,207,131,206,183,206,188,206,181,206,175,206,191,32,207,132,207,137,206,189,32,207,135,206,177,206,188,206,183,206,187,206,191,206,188,206,
+181,207,131,206,177,206,175,207,137,206,189,32,207,131,207,133,207,135,206,189,206,191,207,132,206,174,207,132,207,137,206,189,46,32,206,145,207,133,206,190,206,174,207,131,207,132,206,181,32,206,179,206,185,206,177,32,206,189,206,177,32,206,177,206,
+189,206,177,206,180,206,181,206,175,206,190,206,181,207,132,206,181,32,207,132,206,185,207,130,32,206,183,206,187,206,181,206,186,207,132,207,129,206,185,206,186,206,173,207,130,32,206,186,206,185,206,184,206,172,207,129,206,181,207,130,32,206,186,206,
+177,206,185,32,207,132,206,183,206,189,32,206,173,206,189,207,132,206,177,207,131,206,183,32,207,132,207,137,206,189,32,207,134,207,137,206,189,206,183,207,132,206,185,206,186,207,142,206,189,44,32,206,188,206,181,206,185,207,142,207,131,207,132,206,
+181,32,206,179,206,185,206,177,32,206,189,206,177,32,207,128,206,181,207,129,206,185,206,191,207,129,206,175,207,131,206,181,207,132,206,181,32,207,132,206,191,207,133,207,130,32,194,171,206,186,206,191,207,141,207,134,206,185,206,191,207,133,207,130,
+194,187,32,207,132,207,140,206,189,206,191,207,133,207,130,46,34,13,10,34,84,104,101,32,99,101,110,116,101,114,32,109,105,100,45,114,97,110,103,101,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,100,114,97,115,116,
+105,99,97,108,108,121,32,98,111,111,115,116,32,114,104,121,116,104,109,32,105,110,115,116,114,117,109,101,110,116,115,32,97,110,100,32,115,110,97,114,101,32,104,105,116,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,99,117,116,32,111,117,116,
+32,92,34,110,97,115,97,108,92,34,32,116,111,110,101,115,46,34,32,61,32,34,206,151,32,206,186,206,181,206,189,207,132,207,129,206,185,206,186,206,174,32,206,182,207,142,206,189,206,183,32,207,132,207,137,206,189,32,206,188,206,181,207,131,206,177,206,
+175,207,137,206,189,32,207,131,207,133,207,135,206,189,206,191,207,132,206,174,207,132,207,137,206,189,46,32,206,145,207,133,206,190,206,174,207,131,207,132,206,181,32,206,179,206,185,206,177,32,206,189,206,177,32,206,181,206,189,206,185,207,131,207,
+135,207,141,207,131,206,181,207,132,206,181,32,206,173,206,189,207,132,206,191,206,189,206,177,32,207,132,206,177,32,207,129,207,133,206,184,206,188,206,185,206,186,206,172,32,207,140,207,129,206,179,206,177,206,189,206,177,32,206,186,206,177,206,185,
+32,207,132,206,177,32,207,135,207,132,207,133,207,128,206,174,206,188,206,177,207,132,206,177,32,207,132,206,191,207,133,32,207,132,206,177,206,188,207,128,206,191,207,141,207,129,206,191,207,133,44,32,206,188,206,181,206,185,207,142,207,131,207,132,
+206,181,32,206,179,206,185,206,177,32,206,189,206,177,32,207,128,206,181,207,129,206,185,206,191,207,129,206,175,207,131,206,181,207,132,206,181,32,207,132,206,191,207,133,207,130,32,194,171,206,173,206,189,207,129,206,185,206,189,206,191,207,133,207,
+130,194,187,32,207,132,207,140,206,189,206,191,207,133,207,130,46,34,13,10,34,84,104,101,32,104,105,103,104,45,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,103,101,116,32,109,111,114,101,32,105,
+110,115,116,114,117,109,101,110,116,97,108,32,104,97,114,109,111,110,105,99,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,105,109,112,114,111,118,101,32,100,114,117,109,115,32,116,104,97,116,32,104,97,118,101,32,116,111,111,32,109,117,99,
+104,32,92,34,99,108,105,99,107,105,110,101,115,115,92,34,32,111,114,32,111,114,99,104,101,115,116,114,97,108,32,105,110,115,116,114,117,109,101,110,116,115,32,116,104,97,116,32,97,114,101,32,112,105,101,114,99,105,110,103,46,34,32,61,32,34,206,159,206,
+185,32,207,133,207,136,206,183,206,187,206,173,207,130,32,206,188,206,181,207,131,206,177,206,175,206,181,207,130,32,207,131,207,133,207,135,206,189,207,140,207,132,206,183,207,132,206,181,207,130,46,32,206,145,207,133,206,190,206,174,207,131,207,132,
+206,181,32,206,179,206,185,206,177,32,207,128,206,181,207,129,206,185,207,131,207,131,207,140,207,132,206,181,207,129,206,181,207,130,32,206,177,207,129,206,188,206,191,206,189,206,185,206,186,206,173,207,130,32,207,132,207,137,206,189,32,206,191,207,
+129,206,179,206,172,206,189,207,137,206,189,44,32,206,188,206,181,206,185,207,142,207,131,207,132,206,181,32,206,179,206,185,206,177,32,206,189,206,177,32,206,178,206,181,206,187,207,132,206,185,207,142,207,131,206,181,207,132,206,181,32,207,132,207,
+141,206,188,207,128,206,177,206,189,206,177,32,206,188,206,181,32,207,133,207,128,206,181,207,129,206,178,206,191,206,187,206,185,206,186,207,140,32,194,171,206,186,206,187,206,185,206,186,194,187,32,206,174,32,206,180,206,185,206,177,207,128,206,181,
+207,129,206,177,207,131,207,132,206,185,206,186,206,172,32,206,191,207,129,207,135,206,183,207,131,207,132,207,129,206,185,206,186,206,172,32,207,140,207,129,206,179,206,177,206,189,206,177,46,34,13,10,34,84,104,101,32,108,111,119,101,114,32,101,110,
+100,32,111,102,32,116,104,101,32,104,105,103,104,45,101,110,100,32,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,102,111,114,32,109,111,114,101,32,118,111,99,97,108,32,99,108,97,114,105,116,121,32,97,110,100,32,97,114,116,
+105,99,117,108,97,116,105,111,110,44,32,114,101,100,117,99,101,32,105,116,32,97,110,100,32,109,111,118,101,32,116,104,101,32,102,114,101,113,117,101,110,99,121,32,119,104,101,101,108,32,117,112,32,97,110,100,32,100,111,119,110,32,116,111,32,102,105,110,
+100,32,97,110,100,32,99,117,116,32,111,117,116,32,111,118,101,114,108,121,32,108,111,117,100,32,92,34,83,92,34,32,97,110,100,32,92,34,84,92,34,32,115,111,117,110,100,115,46,34,32,61,32,34,206,164,206,191,32,207,135,206,177,206,188,206,183,206,187,207,
+140,207,132,206,181,207,129,206,191,32,206,172,206,186,207,129,206,191,32,207,132,207,137,206,189,32,207,133,207,136,206,183,206,187,207,142,206,189,32,207,131,207,133,207,135,206,189,206,191,207,132,206,174,207,132,207,137,206,189,46,32,206,145,207,
+133,206,190,206,174,207,131,207,132,206,181,32,206,179,206,185,206,177,32,207,128,206,185,206,191,32,206,186,206,177,206,184,206,177,207,129,206,172,32,206,186,206,177,206,185,32,206,181,207,133,206,186,207,129,206,185,206,189,206,174,32,207,134,207,
+137,206,189,206,183,207,132,206,185,206,186,206,172,44,32,206,188,206,181,206,185,207,142,207,131,207,132,206,181,32,206,186,206,177,206,185,32,206,188,206,181,207,132,206,177,206,186,206,185,206,189,206,174,207,131,207,132,206,181,32,207,132,206,191,
+206,189,32,207,132,207,129,206,191,207,135,207,140,32,207,131,207,133,207,135,206,189,207,140,207,132,206,183,207,132,206,177,207,130,32,207,128,206,172,206,189,207,137,32,206,186,206,177,206,185,32,206,186,206,172,207,132,207,137,32,206,179,206,185,
+206,177,32,206,189,206,177,32,206,181,206,189,207,132,206,191,207,128,206,175,207,131,206,181,207,132,206,181,32,206,186,206,177,206,185,32,206,189,206,177,32,207,128,206,181,207,129,206,185,206,191,207,129,206,175,207,131,206,181,207,132,206,181,32,
+207,132,206,191,207,133,207,130,32,207,133,207,128,206,181,207,129,206,178,206,191,206,187,206,185,206,186,206,172,32,206,180,207,133,206,189,206,177,207,132,206,191,207,141,207,130,32,206,174,207,135,206,191,207,133,207,130,32,194,171,83,194,187,32,
+206,186,206,177,206,185,32,194,171,84,194,187,46,34,13,10,34,84,104,101,32,99,111,114,101,32,104,105,103,104,45,101,110,100,32,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,109,97,107,101,32,121,111,117,114,32,
+97,117,100,105,111,32,115,111,117,110,100,32,109,111,114,101,32,108,105,107,101,32,105,116,92,39,115,32,105,110,32,97,110,32,97,105,114,121,44,32,108,97,114,103,101,32,115,112,97,99,101,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,104,101,108,
+112,32,119,105,116,104,32,114,111,111,109,32,110,111,105,115,101,115,32,97,110,100,32,117,110,119,97,110,116,101,100,32,101,99,104,111,105,110,103,46,34,32,61,32,34,206,164,206,191,32,206,186,207,141,207,129,206,185,206,191,32,206,181,207,141,207,129,
+206,191,207,130,32,207,132,207,137,206,189,32,207,133,207,136,206,183,206,187,207,142,206,189,32,207,131,207,133,207,135,206,189,206,191,207,132,206,174,207,132,207,137,206,189,46,32,206,145,207,133,206,190,206,174,207,131,207,132,206,181,32,206,179,
+206,185,206,177,32,206,189,206,177,32,206,177,206,186,206,191,207,141,206,179,206,181,207,132,206,177,206,185,32,206,191,32,206,174,207,135,206,191,207,130,32,207,131,206,177,206,189,32,206,189,206,177,32,206,178,207,129,206,175,207,131,206,186,206,181,
+207,132,206,177,206,185,32,207,131,206,181,32,206,173,206,189,206,177,206,189,32,206,188,206,181,206,179,206,172,206,187,206,191,44,32,206,177,206,189,206,191,206,185,207,135,207,132,207,140,32,207,135,207,142,207,129,206,191,44,32,206,188,206,181,206,
+185,207,142,207,131,207,132,206,181,32,206,179,206,185,206,177,32,206,189,206,177,32,207,128,206,181,207,129,206,185,206,191,207,129,206,175,207,131,206,181,207,132,206,181,32,207,132,206,191,207,133,207,130,32,206,184,206,191,207,129,207,141,206,178,
+206,191,207,133,207,130,32,207,132,206,191,207,133,32,207,135,207,142,207,129,206,191,207,133,32,206,186,206,177,206,185,32,207,132,206,183,206,189,32,206,177,206,189,206,181,207,128,206,185,206,184,207,141,206,188,206,183,207,132,206,183,32,206,183,
+207,135,207,142,46,34,13,10,34,84,104,101,32,104,105,103,104,101,115,116,32,114,97,110,103,101,32,111,102,32,97,118,101,114,97,103,101,32,104,117,109,97,110,32,104,101,97,114,105,110,103,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,
+32,103,105,118,101,32,121,111,117,114,32,115,111,117,110,100,32,109,111,114,101,32,111,102,32,97,32,99,114,105,115,112,32,116,111,110,101,44,32,119,105,116,104,32,108,111,116,115,32,111,102,32,111,118,101,114,116,111,110,101,115,46,32,82,101,100,117,
+99,101,32,105,116,32,116,111,32,114,101,109,111,118,101,32,104,105,115,115,32,111,114,32,112,97,105,110,102,117,108,108,121,32,104,105,103,104,32,115,111,117,110,100,115,46,34,32,61,32,34,206,164,206,191,32,207,133,207,136,206,183,206,187,207,140,207,
+132,206,181,207,129,206,191,32,206,181,207,141,207,129,206,191,207,130,32,207,132,206,183,207,130,32,206,188,206,173,207,131,206,183,207,130,32,206,177,206,189,206,184,207,129,207,142,207,128,206,185,206,189,206,183,207,130,32,206,177,206,186,206,191,
+206,174,207,130,46,32,206,145,207,133,206,190,206,174,207,131,207,132,206,181,32,206,179,206,185,206,177,32,207,128,206,185,206,191,32,206,186,207,129,207,133,207,131,207,132,206,172,206,187,206,187,206,185,206,189,206,191,32,206,174,207,135,206,191,
+32,206,188,206,181,32,207,128,206,191,206,187,206,187,206,173,207,130,32,206,177,207,129,206,188,206,191,206,189,206,185,206,186,206,173,207,130,46,32,206,156,206,181,206,185,207,142,207,131,207,132,206,181,32,206,179,206,185,206,177,32,206,189,206,177,
+32,206,177,207,134,206,177,206,185,207,129,206,173,207,131,206,181,207,132,206,181,32,207,132,206,191,32,207,131,207,134,207,141,207,129,206,185,206,179,206,188,206,177,32,206,174,32,207,132,206,191,207,133,207,130,32,206,181,206,189,206,191,207,135,
+206,187,206,183,207,132,206,185,206,186,206,172,32,207,133,207,136,206,183,206,187,206,191,207,141,207,130,32,206,174,207,135,206,191,207,133,207,130,46,34,13,10,34,84,104,105,115,32,119,104,101,101,108,32,97,108,108,111,119,115,32,121,111,117,32,116,
+111,32,97,100,106,117,115,116,32,119,104,105,99,104,32,102,114,101,113,117,101,110,99,105,101,115,32,116,104,105,115,32,69,81,32,98,97,110,100,32,105,115,32,97,102,102,101,99,116,105,110,103,92,114,92,110,117,112,32,111,114,32,100,111,119,110,32,116,
+111,32,116,97,114,103,101,116,32,100,105,102,102,101,114,101,110,116,32,102,114,101,113,117,101,110,99,105,101,115,47,112,105,116,99,104,101,115,46,32,84,104,101,32,69,81,32,115,108,105,100,101,114,32,97,98,111,118,101,92,114,92,110,99,111,110,116,114,
+111,108,115,32,116,104,101,32,118,111,108,117,109,101,32,111,102,32,116,104,105,115,32,69,81,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,111,114,32,100,101,99,114,101,97,115,101,32,116,111,32,98,111,111,115,116,32,111,114,32,99,117,116,92,
+114,92,110,97,32,112,111,114,116,105,111,110,32,111,102,32,121,111,117,114,32,97,117,100,105,111,92,39,115,32,102,114,101,113,117,101,110,99,105,101,115,44,32,119,105,116,104,111,117,116,32,109,111,100,105,102,121,105,110,103,32,116,104,101,32,114,101,
+115,116,32,111,102,32,121,111,117,114,32,115,111,117,110,100,46,34,32,61,32,34,206,156,206,181,32,206,177,207,133,207,132,207,140,206,189,32,207,132,206,191,206,189,32,207,132,207,129,206,191,207,135,207,140,32,207,129,207,133,206,184,206,188,206,175,
+206,182,206,181,207,132,206,181,32,207,128,206,191,206,185,206,181,207,130,32,207,131,207,133,207,135,206,189,207,140,207,132,206,183,207,132,206,181,207,130,32,206,181,207,128,206,183,207,129,206,181,206,172,206,182,206,181,206,185,32,206,177,207,133,
+207,132,206,174,32,206,183,32,206,182,207,142,206,189,206,183,32,207,132,206,191,207,133,32,101,113,117,97,108,105,122,101,114,44,32,207,128,206,172,206,189,207,137,32,206,174,32,206,186,206,172,207,132,207,137,44,32,207,142,207,131,207,132,206,181,32,
+206,189,206,177,32,207,131,207,132,206,191,207,135,206,181,207,141,207,131,206,181,207,132,206,181,32,206,180,206,185,206,177,207,134,206,191,207,129,206,181,207,132,206,185,206,186,206,173,207,130,32,207,131,207,133,207,135,206,189,207,140,207,132,206,
+183,207,132,206,181,207,130,47,207,132,207,140,206,189,206,191,207,133,207,130,46,32,206,164,206,191,32,207,129,207,133,206,184,206,188,206,185,207,131,207,132,206,185,206,186,207,140,32,206,177,207,128,207,140,32,207,128,206,172,206,189,207,137,32,206,
+181,206,187,206,173,206,179,207,135,206,181,206,185,32,207,132,206,183,206,189,32,206,173,206,189,207,132,206,177,207,131,206,183,32,206,177,207,133,207,132,206,174,207,130,32,207,132,206,183,207,130,32,206,182,207,142,206,189,206,183,207,130,46,32,206,
+145,207,133,206,190,206,174,207,131,207,132,206,181,32,206,174,32,206,188,206,181,206,185,207,142,207,131,207,132,206,181,32,206,179,206,185,206,177,32,206,189,206,177,32,206,181,206,189,206,185,207,131,207,135,207,141,207,131,206,181,207,132,206,181,
+32,206,174,32,206,189,206,177,32,207,128,206,181,207,129,206,185,206,191,207,129,206,175,207,131,206,181,207,132,206,181,32,206,173,206,189,206,177,32,207,132,206,188,206,174,206,188,206,177,32,207,132,207,137,206,189,32,207,131,207,133,207,135,206,189,
+206,191,207,132,206,174,207,132,207,137,206,189,44,32,207,135,207,137,207,129,206,175,207,130,32,206,189,206,177,32,206,177,206,187,206,187,206,172,206,190,206,181,206,185,32,206,191,32,207,133,207,128,207,140,206,187,206,191,206,185,207,128,206,191,
+207,130,32,206,174,207,135,206,191,207,130,46,34,13,10,34,83,85,66,83,67,82,73,66,69,32,78,79,87,34,32,61,32,34,206,149,206,147,206,147,206,161,206,145,206,166,206,149,206,153,206,164,206,149,32,206,164,206,169,206,161,206,145,34,13,10,34,89,101,115,
+34,32,61,32,34,206,157,206,177,206,185,34,13,10,34,78,111,34,32,61,32,34,206,140,207,135,206,185,34,13,10,34,69,120,112,111,114,116,32,80,114,101,115,101,116,115,34,32,61,32,34,206,149,206,190,206,177,206,179,207,137,206,179,206,174,32,207,128,207,129,
+206,191,206,181,207,128,206,185,206,187,206,191,206,179,207,142,206,189,34,13,10,34,69,120,112,111,114,116,34,32,61,32,34,206,149,206,190,206,177,206,179,207,137,206,179,206,174,34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,112,114,101,115,101,
+116,115,32,116,111,32,101,120,112,111,114,116,46,46,46,34,32,61,32,34,206,149,207,128,206,185,206,187,206,173,206,190,207,132,206,181,32,207,132,206,185,207,130,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,173,207,130,
+32,206,179,206,185,206,177,32,206,181,206,190,206,177,206,179,207,137,206,179,206,174,46,46,46,34,13,10,34,80,114,101,115,101,116,115,32,97,114,101,32,101,120,112,111,114,116,101,100,32,115,117,99,99,101,115,115,102,117,108,108,121,33,34,32,61,32,34,
+206,151,32,206,181,206,190,206,177,206,179,207,137,206,179,206,174,32,207,132,207,137,206,189,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,207,142,206,189,32,206,191,206,187,206,191,206,186,206,187,206,183,207,129,207,142,
+206,184,206,183,206,186,206,181,32,206,188,206,181,32,206,181,207,128,206,185,207,132,207,133,207,135,206,175,206,177,33,34,13,10,34,80,114,101,115,101,116,115,32,115,117,99,99,101,115,115,102,117,108,108,121,32,105,109,112,111,114,116,101,100,34,32,
+61,32,34,206,151,32,206,181,206,185,207,131,206,177,206,179,207,137,206,179,206,174,32,207,132,207,137,206,189,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,207,142,206,189,32,206,191,206,187,206,191,206,186,206,187,206,183,
+207,129,207,142,206,184,206,183,206,186,206,181,32,206,188,206,181,32,206,181,207,128,206,185,207,132,207,133,207,135,206,175,206,177,34,13,10,34,68,117,112,108,105,99,97,116,101,32,112,114,101,115,101,116,115,32,110,111,116,32,105,109,112,111,114,116,
+101,100,34,32,61,32,34,206,159,206,185,32,206,180,206,185,207,128,206,187,207,140,207,132,207,133,207,128,206,181,207,130,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,173,207,130,32,206,180,206,181,206,189,32,206,181,
+206,185,207,131,206,174,207,135,206,184,206,183,207,131,206,177,206,189,34,13,10,34,73,109,112,111,114,116,32,80,114,101,115,101,116,115,34,32,61,32,34,206,149,206,185,207,131,206,177,206,179,207,137,206,179,206,174,32,207,128,207,129,206,191,206,181,
+207,128,206,185,206,187,206,191,206,179,207,142,206,189,34,13,10,34,73,109,112,111,114,116,34,32,61,32,34,206,149,206,185,207,131,206,177,206,179,207,137,206,179,206,174,34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,102,111,108,100,101,114,32,119,
+104,105,99,104,32,99,111,110,116,97,105,110,115,32,116,104,101,32,112,114,101,115,101,116,115,46,46,46,34,32,61,32,34,206,149,207,128,206,185,206,187,206,173,206,190,207,132,206,181,32,207,132,206,191,206,189,32,207,134,206,172,206,186,206,181,206,187,
+206,191,32,207,128,206,191,207,133,32,207,128,206,181,207,129,206,185,206,173,207,135,206,181,206,185,32,207,132,206,185,207,130,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,173,207,130,46,46,46,34,13,10,34,70,111,108,
+100,101,114,58,34,32,61,32,34,206,166,206,172,206,186,206,181,206,187,206,191,207,130,58,34,13,10,34,80,114,101,115,101,116,32,102,105,108,101,115,32,110,111,116,32,102,111,117,110,100,32,105,110,32,116,104,101,32,115,101,108,101,99,116,101,100,32,102,
+111,108,100,101,114,46,34,32,61,32,34,206,148,206,181,206,189,32,206,178,207,129,206,173,206,184,206,183,206,186,206,177,206,189,32,206,177,207,129,207,135,206,181,206,175,206,177,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,
+179,207,142,206,189,32,207,131,207,132,206,191,206,189,32,206,181,207,128,206,185,206,187,206,181,206,179,206,188,206,173,206,189,206,191,32,207,134,206,172,206,186,206,181,206,187,206,191,46,34,13,10,34,83,101,116,116,105,110,103,115,34,32,61,32,34,
+206,161,207,133,206,184,206,188,206,175,207,131,206,181,206,185,207,130,34,13,10,34,68,111,110,97,116,101,34,32,61,32,34,206,149,206,185,207,131,207,134,206,191,207,129,206,172,34,13,10,34,71,101,110,101,114,97,108,34,32,61,32,34,206,147,206,181,206,
+189,206,185,206,186,206,172,34,13,10,34,72,101,108,112,34,32,61,32,34,206,146,206,191,206,174,206,184,206,181,206,185,206,177,34,13,10,34,71,101,110,101,114,97,108,32,80,114,101,102,101,114,101,110,99,101,115,34,32,61,32,34,206,147,206,181,206,189,206,
+185,206,186,206,173,207,130,32,207,128,207,129,206,191,207,132,206,185,206,188,206,174,207,131,206,181,206,185,207,130,34,13,10,34,76,97,117,110,99,104,32,111,110,32,115,121,115,116,101,109,32,115,116,97,114,116,117,112,34,32,61,32,34,206,149,206,186,
+206,186,206,175,206,189,206,183,207,131,206,183,32,206,188,206,181,32,207,132,206,183,206,189,32,206,173,206,189,206,177,207,129,206,190,206,183,32,207,132,206,191,207,133,32,207,131,207,133,207,131,207,132,206,174,206,188,206,177,207,132,206,191,207,
+130,34,13,10,34,65,117,116,111,109,97,116,105,99,97,108,108,121,32,115,119,105,116,99,104,32,116,111,32,110,101,119,108,121,32,99,111,110,110,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,206,145,207,133,207,132,
+207,140,206,188,206,177,207,132,206,183,32,206,181,206,189,206,177,206,187,206,187,206,177,206,179,206,174,32,207,131,206,181,32,206,189,206,173,206,177,32,207,131,207,133,206,189,206,180,206,181,206,180,206,181,206,188,206,173,206,189,206,183,32,207,
+131,207,133,207,131,206,186,206,181,207,133,206,174,32,206,181,206,190,207,140,206,180,206,191,207,133,34,13,10,34,72,105,100,101,32,104,101,108,112,32,116,105,112,115,32,102,111,114,32,97,117,100,105,111,32,99,111,110,116,114,111,108,115,34,32,61,32,
+34,206,145,207,128,207,140,206,186,207,129,207,133,207,136,206,183,32,207,131,207,133,206,188,206,178,206,191,207,133,206,187,207,142,206,189,32,206,179,206,185,206,177,32,207,132,206,177,32,207,131,207,132,206,191,206,185,207,135,206,181,206,175,206,
+177,32,206,181,206,187,206,173,206,179,207,135,206,191,207,133,32,206,174,207,135,206,191,207,133,34,13,10,34,68,105,115,97,98,108,101,32,107,101,121,98,111,97,114,100,32,115,104,111,114,116,99,117,116,115,34,32,61,32,34,206,145,207,128,206,181,206,189,
+206,181,207,129,206,179,206,191,207,128,206,191,206,175,206,183,207,131,206,183,32,207,131,207,133,206,189,207,132,206,191,206,188,206,181,207,141,207,131,206,181,207,137,206,189,32,207,128,206,187,206,183,206,186,207,132,207,129,206,191,206,187,206,
+191,206,179,206,175,206,191,207,133,34,13,10,34,82,101,115,101,116,32,112,114,101,115,101,116,115,32,116,111,32,102,97,99,116,111,114,121,32,100,101,102,97,117,108,116,115,34,32,61,32,34,206,149,207,128,206,177,206,189,206,177,207,134,206,191,207,129,
+206,172,32,206,181,207,129,206,179,206,191,207,131,207,132,206,177,207,131,206,185,206,177,206,186,207,142,206,189,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,207,142,206,189,34,13,10,34,84,117,114,110,32,70,120,83,111,
+117,110,100,32,79,110,47,79,102,102,34,32,61,32,34,206,149,206,189,206,181,207,129,206,179,206,191,207,128,206,191,206,175,206,183,207,131,206,183,47,206,145,207,128,206,181,206,189,206,181,207,129,206,179,206,191,207,128,206,191,206,175,206,183,207,
+131,206,183,32,70,120,83,111,117,110,100,34,13,10,34,79,112,101,110,47,67,108,111,115,101,32,70,120,83,111,117,110,100,34,32,61,32,34,206,134,206,189,206,191,206,185,206,179,206,188,206,177,47,206,154,206,187,206,181,206,175,207,131,206,185,206,188,206,
+191,32,70,120,83,111,117,110,100,34,13,10,34,85,115,101,32,78,101,120,116,32,80,114,101,115,101,116,34,32,61,32,34,206,149,207,128,207,140,206,188,206,181,206,189,206,183,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,
+174,34,13,10,34,85,115,101,32,80,114,101,118,105,111,117,115,32,80,114,101,115,101,116,34,32,61,32,34,206,160,207,129,206,191,206,183,206,179,206,191,207,141,206,188,206,181,206,189,206,183,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,
+191,206,179,206,174,34,13,10,34,67,104,97,110,103,101,32,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,34,32,61,32,34,206,145,206,187,206,187,206,177,206,179,206,174,32,207,131,207,133,207,131,206,186,206,181,207,133,206,174,207,130,32,206,177,
+206,189,206,177,207,128,206,177,207,129,206,177,206,179,207,137,206,179,206,174,207,130,34,13,10,34,76,97,110,103,117,97,103,101,34,32,61,32,34,206,147,206,187,207,142,207,131,207,131,206,177,34,13,10,34,68,105,115,97,98,108,101,32,100,101,98,117,103,
+32,108,111,103,103,105,110,103,34,32,61,32,34,206,145,207,128,206,181,206,189,206,181,207,129,206,179,206,191,207,128,206,191,206,175,206,183,207,131,206,183,32,206,186,206,177,207,132,206,177,206,179,207,129,206,177,207,134,206,174,207,130,32,207,131,
+207,134,206,177,206,187,206,188,206,172,207,132,207,137,206,189,34,13,10,34,86,101,114,115,105,111,110,34,32,61,32,34,206,136,206,186,206,180,206,191,207,131,206,183,34,13,10,34,83,117,112,112,111,114,116,34,32,61,32,34,206,165,207,128,206,191,207,131,
+207,132,206,174,207,129,206,185,206,190,206,183,34,13,10,34,77,97,105,110,116,101,110,97,110,99,101,34,32,61,32,34,206,163,207,133,206,189,207,132,206,174,207,129,206,183,207,131,206,183,34,13,10,34,67,104,97,110,103,101,108,111,103,34,32,61,32,34,206,
+145,207,129,207,135,206,181,206,175,206,191,32,206,177,206,187,206,187,206,177,206,179,207,142,206,189,34,13,10,34,81,117,105,99,107,32,116,111,117,114,34,32,61,32,34,206,163,207,141,206,189,207,132,206,191,206,188,206,183,32,206,190,206,181,206,189,
+206,172,206,179,206,183,207,131,206,183,34,13,10,34,83,117,98,109,105,116,32,100,101,98,117,103,32,108,111,103,115,34,32,61,32,34,206,165,207,128,206,191,206,178,206,191,206,187,206,174,32,206,177,207,129,207,135,206,181,206,175,207,137,206,189,32,206,
+186,206,177,207,132,206,177,206,179,207,129,206,177,207,134,206,174,207,130,32,207,131,207,134,206,177,206,187,206,188,206,172,207,132,207,137,206,189,34,13,10,34,72,101,108,112,32,99,101,110,116,101,114,34,32,61,32,34,206,154,206,173,206,189,207,132,
+207,129,206,191,32,206,178,206,191,206,174,206,184,206,181,206,185,206,177,207,130,34,13,10,34,70,101,101,100,98,97,99,107,34,32,61,32,34,206,163,207,135,207,140,206,187,206,185,206,177,34,13,10,34,67,104,101,99,107,32,102,111,114,32,117,112,100,97,116,
+101,115,34,32,61,32,34,206,136,206,187,206,181,206,179,207,135,206,191,207,130,32,206,179,206,185,206,177,32,206,181,206,189,206,183,206,188,206,181,207,129,207,142,207,131,206,181,206,185,207,130,34,13,10,34,79,112,101,110,34,32,61,32,34,206,134,206,
+189,206,191,206,185,206,179,206,188,206,177,34,13,10,34,69,120,105,116,34,32,61,32,34,206,136,206,190,206,191,206,180,206,191,207,130,34,13,10,34,84,117,114,110,32,79,102,102,34,32,61,32,34,206,145,207,128,206,181,206,189,206,181,207,129,206,179,206,
+191,207,128,206,191,206,175,206,183,207,131,206,183,34,13,10,34,84,117,114,110,32,79,110,34,32,61,32,34,206,149,206,189,206,181,207,129,206,179,206,191,207,128,206,191,206,175,206,183,207,131,206,183,34,13,10,34,80,114,101,115,101,116,32,83,101,108,101,
+99,116,34,32,61,32,34,206,145,206,187,206,187,206,177,206,179,206,174,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,34,13,10,34,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,32,83,101,108,101,99,116,
+34,32,61,32,34,206,149,207,128,206,185,206,187,206,191,206,179,206,174,32,207,131,207,133,207,131,206,186,206,181,207,133,206,174,207,130,32,206,177,206,189,206,177,207,128,206,177,207,129,206,177,206,179,207,137,206,179,206,174,207,130,34,13,10,34,69,
+110,116,101,114,32,121,111,117,114,32,112,114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,206,149,206,185,207,131,206,177,206,179,206,172,206,179,206,181,207,132,206,181,32,207,132,206,191,32,207,140,206,189,206,191,206,188,206,177,32,207,132,206,
+183,207,130,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,34,13,10,34,69,110,116,101,114,32,110,101,119,32,112,114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,206,149,206,185,207,131,206,177,206,179,206,
+172,206,179,206,181,207,132,206,181,32,206,189,206,173,206,191,32,207,140,206,189,206,191,206,188,206,177,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,34,13,10,34,79,118,101,114,119,114,105,116,101,32,69,
+120,105,115,116,105,110,103,32,80,114,101,115,101,116,34,32,61,32,34,206,145,206,189,207,132,206,185,206,186,206,177,207,132,206,172,207,131,207,132,206,177,207,131,206,183,32,207,133,207,128,206,172,207,129,207,135,206,191,207,133,207,131,206,177,207,
+130,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,34,13,10,34,83,97,118,101,32,78,101,119,32,80,114,101,115,101,116,34,32,61,32,34,206,145,207,128,206,191,206,184,206,174,206,186,206,181,207,133,207,131,206,
+183,32,206,189,206,173,206,177,207,130,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,34,13,10,34,85,110,100,111,32,80,114,101,115,101,116,32,67,104,97,110,103,101,115,34,32,61,32,34,206,145,206,189,206,177,
+206,175,207,129,206,181,207,131,206,183,32,206,177,206,187,206,187,206,177,206,179,207,142,206,189,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,34,13,10,34,82,101,110,97,109,101,32,80,114,101,115,101,116,
+34,32,61,32,34,206,156,206,181,207,132,206,191,206,189,206,191,206,188,206,177,207,131,206,175,206,177,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,34,13,10,34,68,101,108,101,116,101,32,80,114,101,115,101,
+116,34,32,61,32,34,206,148,206,185,206,177,206,179,207,129,206,177,207,134,206,174,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,34,13,10,34,68,111,119,110,108,111,97,100,32,66,111,110,117,115,32,80,114,101,
+115,101,116,115,34,32,61,32,34,206,155,206,174,207,136,206,183,32,206,181,207,128,206,185,207,128,206,187,206,173,206,191,206,189,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,207,142,206,189,34,13,10,34,70,120,83,111,117,
+110,100,32,105,115,32,117,110,97,98,108,101,32,116,111,32,112,108,97,121,32,112,114,111,99,101,115,115,101,100,32,97,117,100,105,111,32,116,104,114,111,117,103,104,32,116,104,101,32,115,101,108,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,
+118,105,99,101,46,92,114,92,110,65,110,111,116,104,101,114,32,97,112,112,108,105,99,97,116,105,111,110,32,99,111,117,108,100,32,98,101,32,117,115,105,110,103,32,105,116,32,105,110,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,111,114,32,
+116,104,101,32,100,101,118,105,99,101,32,99,111,117,108,100,32,98,101,92,114,92,110,100,105,115,99,111,110,110,101,99,116,101,100,46,32,84,111,32,100,105,115,97,98,108,101,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,102,111,108,108,111,
+119,32,116,104,101,115,101,32,34,32,61,32,34,206,164,206,191,32,70,120,83,111,117,110,100,32,206,180,206,181,206,189,32,206,188,207,128,206,191,207,129,206,181,206,175,32,206,189,206,177,32,206,177,206,189,206,177,207,128,206,177,207,129,206,177,206,
+179,206,172,206,179,206,181,206,185,32,206,181,207,128,206,181,206,190,206,181,207,129,206,179,206,177,207,131,206,188,206,173,206,189,206,191,32,206,174,207,135,206,191,32,206,188,206,173,207,131,207,137,32,207,132,206,183,207,130,32,206,181,207,128,
+206,185,206,187,206,181,206,179,206,188,206,173,206,189,206,183,207,130,32,207,131,207,133,207,131,206,186,206,181,207,133,206,174,207,130,32,206,181,206,190,207,140,206,180,206,191,207,133,46,32,206,138,207,131,207,137,207,130,32,207,132,206,183,32,
+207,135,207,129,206,183,207,131,206,185,206,188,206,191,207,128,206,191,206,185,206,181,206,175,32,206,172,206,187,206,187,206,183,32,206,181,207,134,206,177,207,129,206,188,206,191,206,179,206,174,32,207,131,206,181,32,206,177,207,128,206,191,206,186,
+206,187,206,181,206,185,207,131,207,132,206,185,206,186,206,174,32,206,187,206,181,206,185,207,132,206,191,207,133,207,129,206,179,206,175,206,177,32,206,174,32,206,183,32,207,131,207,133,207,131,206,186,206,181,207,133,206,174,32,206,173,207,135,206,
+181,206,185,32,206,177,207,128,206,191,207,131,207,133,206,189,206,180,206,181,206,184,206,181,206,175,46,32,206,147,206,185,206,177,32,206,189,206,177,32,206,177,207,128,206,181,206,189,206,181,207,129,206,179,206,191,207,128,206,191,206,185,206,174,
+207,131,206,181,207,132,206,181,32,207,132,206,183,206,189,32,206,177,207,128,206,191,206,186,206,187,206,181,206,185,207,131,207,132,206,185,206,186,206,174,32,206,187,206,181,206,185,207,132,206,191,207,133,207,129,206,179,206,175,206,177,44,32,206,
+177,206,186,206,191,206,187,206,191,207,133,206,184,206,174,207,131,207,132,206,181,32,206,177,207,133,207,132,206,172,32,207,132,206,177,32,34,13,10,34,115,116,101,112,115,46,34,32,61,32,34,206,178,206,174,206,188,206,177,207,132,206,177,46,34,13,10,
+34,67,108,105,99,107,32,104,101,114,101,32,116,111,32,115,97,118,101,32,110,101,119,32,112,114,101,115,101,116,115,44,32,111,118,101,114,119,114,105,116,101,32,111,108,100,32,111,110,101,115,44,32,111,114,32,114,101,115,101,116,32,121,111,117,114,32,
+115,101,116,116,105,110,103,115,46,34,32,61,32,34,206,154,206,172,206,189,207,132,206,181,32,206,186,206,187,206,185,206,186,32,206,181,206,180,207,142,32,206,179,206,185,206,177,32,206,189,206,177,32,206,177,207,128,206,191,206,184,206,183,206,186,206,
+181,207,141,207,131,206,181,207,132,206,181,32,206,189,206,173,206,181,207,130,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,173,207,130,44,32,206,189,206,177,32,206,177,206,189,207,132,206,185,206,186,206,177,207,132,
+206,177,207,131,207,132,206,174,207,131,206,181,207,132,206,181,32,207,128,206,177,206,187,206,185,206,173,207,130,32,206,174,32,206,189,206,177,32,206,181,207,128,206,177,206,189,206,177,207,134,206,173,207,129,206,181,207,132,206,181,32,207,132,206,
+185,207,130,32,207,129,207,133,206,184,206,188,206,175,207,131,206,181,206,185,207,130,32,207,131,206,177,207,130,46,34,13,10,34,83,101,116,116,105,110,103,115,32,102,105,108,101,32,110,111,116,32,102,111,117,110,100,33,34,32,61,32,34,206,164,206,191,
+32,206,177,207,129,207,135,206,181,206,175,206,191,32,207,129,207,133,206,184,206,188,206,175,207,131,206,181,207,137,206,189,32,206,180,206,181,206,189,32,206,178,207,129,206,173,206,184,206,183,206,186,206,181,33,34,13,10,34,70,120,83,111,117,110,100,
+32,105,115,32,110,111,119,32,111,112,101,110,45,115,111,117,114,99,101,34,32,61,32,34,206,164,206,191,32,70,120,83,111,117,110,100,32,206,181,206,175,206,189,206,177,206,185,32,207,128,206,187,206,173,206,191,206,189,32,206,177,206,189,206,191,206,185,
+207,135,207,132,206,191,207,141,32,206,186,207,142,206,180,206,185,206,186,206,177,34,13,10,34,80,114,101,115,115,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,102,116,32,43,32,48,45,57,47,65,45,90,32,116,111,32,99,104,97,110,103,101,32,116,104,
+101,32,104,111,116,107,101,121,34,32,61,32,34,206,160,206,177,207,132,206,174,207,131,207,132,206,181,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,102,116,32,43,32,48,45,57,47,65,45,90,32,206,179,206,185,206,177,32,206,189,206,177,32,206,177,206,
+187,206,187,206,172,206,190,206,181,207,132,206,181,32,207,132,206,183,32,207,131,207,133,206,189,207,132,207,140,206,188,206,181,207,133,207,131,206,183,34,13,10,34,70,120,83,111,117,110,100,32,100,111,101,115,32,110,111,116,32,115,117,112,112,111,114,
+116,32,109,111,110,111,32,100,101,118,105,99,101,115,44,32,115,111,32,70,120,83,111,117,110,100,32,112,114,111,99,101,115,115,105,110,103,32,104,97,100,32,98,101,101,110,32,100,105,115,97,98,108,101,100,32,102,111,114,32,116,104,105,115,32,100,101,118,
+105,99,101,46,34,32,61,32,34,206,164,206,191,32,70,120,83,111,117,110,100,32,206,180,206,181,206,189,32,207,133,207,128,206,191,207,131,207,132,206,183,207,129,206,175,206,182,206,181,206,185,32,206,188,206,191,206,189,206,191,207,134,207,137,206,189,
+206,185,206,186,206,173,207,130,32,207,131,207,133,207,131,206,186,206,181,207,133,206,173,207,130,44,32,206,181,207,128,206,191,206,188,206,173,206,189,207,137,207,130,32,206,183,32,206,181,207,128,206,181,206,190,206,181,207,129,206,179,206,177,207,
+131,206,175,206,177,32,207,132,206,191,207,133,32,70,120,83,111,117,110,100,32,206,177,207,128,206,181,206,189,206,181,207,129,206,179,206,191,207,128,206,191,206,185,206,174,206,184,206,183,206,186,206,181,32,206,179,206,185,206,177,32,206,177,207,133,
+207,132,206,174,32,207,132,206,183,32,207,131,207,133,207,131,206,186,206,181,207,133,206,174,46,34,13,10,34,77,105,110,105,109,105,122,101,32,66,117,116,116,111,110,34,32,61,32,34,206,154,206,191,207,133,206,188,207,128,206,175,32,206,181,206,187,206,
+177,207,135,206,185,207,131,207,132,206,191,207,128,206,191,206,175,206,183,207,131,206,183,207,130,34,13,10,34,79,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,206,163,207,133,207,131,206,186,206,181,207,133,206,174,32,206,181,206,190,
+207,140,206,180,206,191,207,133,34,13,10,34,83,101,108,101,99,116,32,112,114,101,102,101,114,114,101,100,32,111,117,116,112,117,116,34,32,61,32,34,206,149,207,128,206,185,206,187,206,173,206,190,207,132,206,181,32,207,128,207,129,206,191,207,132,206,
+185,206,188,207,142,206,188,206,181,206,189,206,183,32,206,173,206,190,206,191,206,180,206,191,34,13,10,34,80,114,101,102,101,114,114,101,100,32,111,117,116,112,117,116,58,34,32,61,32,34,206,160,207,129,206,191,207,132,206,185,206,188,207,142,206,188,
+206,181,206,189,206,183,32,206,173,206,190,206,191,206,180,206,191,207,130,58,34,13,10,34,78,111,110,101,34,32,61,32,34,206,154,206,177,206,188,206,175,206,177,34,13,10,34,78,101,119,108,121,32,99,111,110,110,101,99,116,101,100,32,111,117,116,112,117,
+116,32,100,101,118,105,99,101,34,32,61,32,34,206,157,206,173,206,177,32,207,131,207,133,206,189,206,180,206,181,206,180,206,181,206,188,206,173,206,189,206,183,32,207,131,207,133,207,131,206,186,206,181,207,133,206,174,32,206,181,206,190,207,140,206,
+180,206,191,207,133,34,13,10,34,72,105,100,101,32,110,111,116,105,102,105,99,97,116,105,111,110,115,34,32,61,32,34,206,145,207,128,207,140,206,186,207,129,207,133,207,136,206,183,32,206,181,206,185,206,180,206,191,207,128,206,191,206,185,206,174,207,
+131,206,181,207,137,206,189,34,13,10,34,65,117,100,105,111,34,32,61,32,34,206,137,207,135,206,191,207,130,34,13,10,34,78,111,114,109,97,108,105,122,101,32,86,111,108,117,109,101,34,32,61,32,34,206,154,206,177,206,189,206,191,206,189,206,185,206,186,206,
+191,207,128,206,191,206,175,206,183,207,131,206,183,32,206,173,206,189,207,132,206,177,207,131,206,183,207,130,34,13,10,34,67,104,97,110,103,101,115,32,116,111,32,121,111,117,114,32,112,114,101,115,101,116,32,97,114,101,32,110,111,116,32,115,97,118,101,
+100,46,92,114,92,110,68,111,32,121,111,117,32,119,97,110,116,32,116,111,32,115,97,118,101,63,34,32,61,32,34,206,159,206,185,32,206,177,206,187,206,187,206,177,206,179,206,173,207,130,32,207,131,207,132,206,183,206,189,32,207,128,207,129,206,191,206,181,
+207,128,206,185,206,187,206,191,206,179,206,174,32,206,180,206,181,206,189,32,206,173,207,135,206,191,207,133,206,189,32,206,177,207,128,206,191,206,184,206,183,206,186,206,181,207,133,207,132,206,181,206,175,46,92,114,92,110,206,152,206,173,206,187,
+206,181,207,132,206,181,32,206,189,206,177,32,206,177,207,128,206,191,206,184,206,183,206,186,206,181,207,133,207,132,206,191,207,141,206,189,59,34,13,10,34,83,97,118,101,32,80,114,101,115,101,116,34,32,61,32,34,206,145,207,128,206,191,206,184,206,174,
+206,186,206,181,207,133,207,131,206,183,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,207,130,34,13,10,34,83,97,118,101,34,32,61,32,34,206,145,207,128,206,191,206,184,206,174,206,186,206,181,207,133,207,131,206,183,
+34,13,10,34,67,97,110,99,101,108,34,32,61,32,34,206,145,206,186,207,141,207,129,207,137,207,131,206,183,34,13,10,34,69,113,117,97,108,105,122,101,114,58,34,32,61,32,34,69,113,117,97,108,105,122,101,114,58,34,13,10,34,77,97,115,116,101,114,32,71,97,105,
+110,34,32,61,32,34,206,154,207,141,207,129,206,185,206,191,32,71,97,105,110,34,13,10,34,78,111,114,109,97,108,105,122,97,116,105,111,110,34,32,61,32,34,206,154,206,177,206,189,206,191,206,189,206,185,206,186,206,191,207,128,206,191,206,175,206,183,207,
+131,206,183,34,13,10,34,70,105,108,116,101,114,32,81,34,32,61,32,34,81,32,207,134,206,175,206,187,207,132,207,129,206,191,207,133,34,13,10,34,66,97,108,97,110,99,101,34,32,61,32,34,206,153,207,131,206,191,207,129,207,129,206,191,207,128,206,175,206,177,
+34,13,10,34,76,101,102,116,34,32,61,32,34,206,145,207,129,206,185,207,131,207,132,206,181,207,129,206,172,34,13,10,34,82,105,103,104,116,34,32,61,32,34,206,148,206,181,206,190,206,185,206,172,34,13,10,34,32,66,97,110,100,115,34,32,61,32,34,32,206,182,
+207,142,206,189,206,181,207,130,34,13,10,34,82,101,115,116,111,114,101,32,68,101,102,97,117,108,116,115,34,32,61,32,34,206,149,207,128,206,177,206,189,206,177,207,134,206,191,207,129,206,172,32,206,177,207,129,207,135,206,185,206,186,207,142,206,189,
+32,207,129,207,133,206,184,206,188,206,175,207,131,206,181,207,137,206,189,34,13,10,34,65,117,116,111,109,97,116,105,99,32,117,112,100,97,116,101,115,34,32,61,32,34,206,145,207,133,207,132,207,140,206,188,206,177,207,132,206,181,207,130,32,206,181,206,
+189,206,183,206,188,206,181,207,129,207,142,207,131,206,181,206,185,207,130,34,13,10,34,65,108,119,97,121,115,32,79,110,32,84,111,112,34,32,61,32,34,206,160,206,172,206,189,207,132,206,177,32,207,131,207,132,206,191,32,207,128,207,129,206,191,207,131,
+206,186,206,174,206,189,206,185,206,191,34,13,10,34,84,104,101,109,101,34,32,61,32,34,206,152,206,173,206,188,206,177,34,13,10,34,68,97,114,107,34,32,61,32,34,206,163,206,186,206,191,207,141,207,129,206,191,34,13,10,34,76,105,103,104,116,34,32,61,32,
+34,206,145,206,189,206,191,206,185,207,135,207,132,207,140,34,13,10,34,79,117,116,112,117,116,32,68,101,118,105,99,101,32,80,114,101,102,101,114,101,110,99,101,34,32,61,32,34,206,160,207,129,206,191,207,132,206,175,206,188,206,183,207,131,206,183,32,
+207,131,207,133,207,131,206,186,206,181,207,133,206,174,207,130,32,206,181,206,190,207,140,206,180,206,191,207,133,34,13,10,34,83,101,108,101,99,116,32,112,114,101,115,101,116,34,32,61,32,34,206,149,207,128,206,185,206,187,206,173,206,190,207,132,206,
+181,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,34,13,10,34,69,113,117,97,108,105,122,101,114,34,32,61,32,34,69,113,117,97,108,105,122,101,114,34,13,10,34,80,114,105,111,114,105,116,105,122,101,32,110,101,119,32,
+111,117,116,112,117,116,32,100,101,118,105,99,101,115,34,32,61,32,34,206,160,207,129,206,191,207,132,206,181,207,129,206,177,206,185,207,140,207,132,206,183,207,132,206,177,32,207,131,206,181,32,206,189,206,173,206,181,207,130,32,207,131,207,133,207,
+131,206,186,206,181,207,133,206,173,207,130,32,206,181,206,190,207,140,206,180,206,191,207,133,34,13,10,34,85,115,101,32,83,104,105,102,116,43,85,112,32,111,114,32,83,104,105,102,116,43,68,111,119,110,32,116,111,32,99,104,97,110,103,101,32,116,104,101,
+32,100,101,118,105,99,101,32,112,114,105,111,114,105,116,121,34,32,61,32,34,206,167,207,129,206,183,207,131,206,185,206,188,206,191,207,128,206,191,206,185,206,174,207,131,207,132,206,181,32,83,104,105,102,116,43,206,160,206,172,206,189,207,137,32,206,
+174,32,83,104,105,102,116,43,206,154,206,172,207,132,207,137,32,206,179,206,185,206,177,32,206,189,206,177,32,206,177,206,187,206,187,206,172,206,190,206,181,207,132,206,181,32,207,132,206,183,206,189,32,207,128,207,129,206,191,207,132,206,181,207,129,
+206,177,206,185,207,140,207,132,206,183,207,132,206,177,32,207,132,206,183,207,130,32,207,131,207,133,207,131,206,186,206,181,207,133,206,174,207,130,34,13,10,34,65,117,100,105,111,32,112,114,111,99,101,115,115,105,110,103,32,105,115,32,110,111,116,32,
+97,118,97,105,108,97,98,108,101,32,111,118,101,114,32,82,101,109,111,116,101,32,68,101,115,107,116,111,112,34,32,61,32,34,206,151,32,206,181,207,128,206,181,206,190,206,181,207,129,206,179,206,177,207,131,206,175,206,177,32,206,174,207,135,206,191,207,
+133,32,206,180,206,181,206,189,32,206,181,206,175,206,189,206,177,206,185,32,206,180,206,185,206,177,206,184,206,173,207,131,206,185,206,188,206,183,32,206,188,206,173,207,131,207,137,32,206,145,207,128,206,191,206,188,206,177,206,186,207,129,207,133,
+207,131,206,188,206,173,206,189,206,183,207,130,32,206,181,207,128,206,185,207,134,206,172,206,189,206,181,206,185,206,177,207,130,32,206,181,207,129,206,179,206,177,207,131,206,175,206,177,207,130,34,13,10,34,86,111,108,117,109,101,32,76,101,118,101,
+108,105,110,103,34,32,61,32,34,206,149,206,190,206,185,207,131,206,191,207,129,207,129,207,140,207,128,206,183,207,131,206,183,32,206,173,206,189,207,132,206,177,207,131,206,183,207,130,34,13,10,34,78,111,116,32,99,111,110,102,105,103,117,114,101,100,
+34,32,61,32,34,206,148,206,181,206,189,32,206,173,207,135,206,181,206,185,32,207,129,207,133,206,184,206,188,206,185,207,131,207,132,206,181,206,175,34,13,10,34,85,115,101,32,104,97,114,100,119,97,114,101,45,97,99,99,101,108,101,114,97,116,101,100,32,
+103,114,97,112,104,105,99,115,34,32,61,32,34,206,167,207,129,206,174,207,131,206,183,32,206,179,207,129,206,177,207,134,206,185,206,186,207,142,206,189,32,206,188,206,181,32,206,181,207,128,206,185,207,132,206,172,207,135,207,133,206,189,207,131,206,
+183,32,207,133,206,187,206,185,206,186,206,191,207,141,34,13,10,34,70,120,83,111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,
+116,97,114,116,32,110,111,119,63,34,32,61,32,34,206,164,206,191,32,70,120,83,111,117,110,100,32,207,128,207,129,206,173,207,128,206,181,206,185,32,206,189,206,177,32,206,181,207,128,206,177,206,189,206,181,206,186,206,186,206,185,206,189,206,183,206,
+184,206,181,206,175,32,206,179,206,185,206,177,32,206,189,206,177,32,206,181,207,134,206,177,207,129,206,188,206,191,207,131,207,132,206,181,206,175,32,206,177,207,133,207,132,206,174,32,206,183,32,206,177,206,187,206,187,206,177,206,179,206,174,46,32,
+206,149,207,128,206,177,206,189,206,181,206,186,206,186,206,175,206,189,206,183,207,131,206,183,32,207,132,207,142,207,129,206,177,59,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,206,149,207,128,206,177,206,189,206,181,206,186,
+206,186,206,175,206,189,206,183,207,131,206,183,32,207,132,207,142,207,129,206,177,34,13,10,34,76,97,116,101,114,34,32,61,32,34,206,145,207,129,206,179,207,140,207,132,206,181,207,129,206,177,34,13,10,34,67,108,111,115,101,34,32,61,32,34,206,154,206,
+187,206,181,206,175,207,131,206,185,206,188,206,191,34,13,10,34,77,101,110,117,34,32,61,32,34,206,156,206,181,206,189,206,191,207,141,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,206,149,206,187,206,177,207,135,206,185,207,131,207,132,206,
+191,207,128,206,191,206,175,206,183,207,131,206,183,34,13,10,34,80,111,119,101,114,34,32,61,32,34,206,155,206,181,206,185,207,132,206,191,207,133,207,129,206,179,206,175,206,177,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,
+32,118,105,101,119,34,32,61,32,34,206,149,206,189,206,177,206,187,206,187,206,177,206,179,206,174,32,207,131,206,181,32,207,131,207,133,206,188,207,128,206,177,206,179,206,174,32,207,128,207,129,206,191,206,178,206,191,206,187,206,174,34,13,10,34,83,
+119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,206,149,206,189,206,177,206,187,206,187,206,177,206,179,206,174,32,207,131,206,181,32,207,128,206,187,206,174,207,129,206,183,32,207,128,207,129,206,191,206,178,206,191,
+206,187,206,174,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,206,160,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,206,163,207,133,207,131,
+206,186,206,181,207,133,206,174,32,206,177,206,189,206,177,207,128,206,177,207,129,206,177,206,179,207,137,206,179,206,174,207,130,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,206,166,206,172,206,186,206,181,206,187,206,191,206,185,34,13,10,
+34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,206,164,207,129,206,173,207,135,207,137,206,189,32,207,134,206,172,206,186,206,181,206,187,206,191,207,130,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,206,166,206,172,206,186,
+206,181,206,187,206,191,207,130,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,206,156,206,181,207,132,206,172,206,178,206,177,207,131,206,183,32,207,131,207,132,206,191,206,189,32,206,179,206,191,206,
+189,206,185,206,186,207,140,32,207,134,206,172,206,186,206,181,206,187,206,191,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,206,156,206,181,207,132,206,177,206,186,206,175,206,189,206,183,207,131,206,183,32,207,128,206,172,206,189,207,137,34,
+13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,206,156,206,181,207,132,206,177,206,186,206,175,206,189,206,183,207,131,206,183,32,206,186,206,172,207,132,207,137,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,206,154,206,177,207,132,206,
+172,207,129,206,179,206,183,207,131,206,183,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,206,160,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,32,206,179,206,185,206,177,32,
+60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,71,97,105,110,32,206,182,207,142,206,189,206,183,207,130,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,
+32,61,32,34,206,163,207,133,207,135,206,189,207,140,207,132,206,183,207,132,206,177,32,206,182,207,142,206,189,206,183,207,130,32,60,110,62,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,206,154,206,173,206,189,207,132,207,129,206,191,34,13,10,34,
+83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,206,149,206,188,207,134,206,172,206,189,206,185,207,131,206,183,32,206,185,207,131,206,191,207,131,207,132,206,177,206,184,206,188,206,185,207,131,207,132,206,174,34,13,10,34,83,104,
+111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,206,149,206,188,207,134,206,172,206,189,206,185,207,131,206,183,32,206,181,207,134,206,173,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,206,149,207,128,206,185,206,187,206,181,206,179,206,
+188,206,173,206,189,206,191,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,206,156,206,183,32,206,181,207,128,206,185,206,187,206,181,206,179,206,188,206,173,206,189,206,191,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,
+62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,206,184,206,173,207,131,206,183,32,60,110,62,32,206,177,207,128,207,140,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,
+101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,206,165,207,128,206,172,207,129,207,135,206,181,206,185,32,206,174,206,180,206,183,32,207,128,207,129,206,191,206,181,207,128,206,185,206,187,206,191,206,179,206,174,32,206,188,
+206,181,32,206,177,207,133,207,132,207,140,32,207,132,206,191,32,207,140,206,189,206,191,206,188,206,177,34,13,10,0,0 };
+
+const char* FxSound_el_txt = (const char*) temp_binary_data_78;
 
 //================== FxSound.es.txt ==================
-static const unsigned char temp_binary_data_77[] =
+static const unsigned char temp_binary_data_79[] =
 "language: Spanish\r\n"
 "countries: ar co es mx\r\n"
 "\r\n"
@@ -5466,12 +5876,37 @@ static const unsigned char temp_binary_data_77[] =
 "\"Use hardware-accelerated graphics\" = \"Usar gr\xc3\xa1""ficos acelerados por hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound necesita reiniciarse para aplicar este cambio. \xc2\xbfReiniciar ahora?\"\r\n"
 "\"Restart now\" = \"Reiniciar ahora\"\r\n"
-"\"Later\" = \"M\xc3\xa1s tarde\"";
+"\"Later\" = \"M\xc3\xa1s tarde\"\r\n"
+"\"Close\" = \"Cerrar\"\r\n"
+"\"Menu\" = \"Men\xc3\xba\"\r\n"
+"\"Minimize\" = \"Minimizar\"\r\n"
+"\"Power\" = \"Encendido\"\r\n"
+"\"Switch to compact view\" = \"Cambiar a vista compacta\"\r\n"
+"\"Switch to full view\" = \"Cambiar a vista completa\"\r\n"
+"\"Preset\" = \"Preajuste\"\r\n"
+"\"Playback device\" = \"Dispositivo de reproducci\xc3\xb3n\"\r\n"
+"\"Folders\" = \"Carpetas\"\r\n"
+"\"Current folder\" = \"Carpeta actual\"\r\n"
+"\"Folder\" = \"Carpeta\"\r\n"
+"\"Go to parent folder\" = \"Ir a la carpeta superior\"\r\n"
+"\"Move up\" = \"Subir\"\r\n"
+"\"Move down\" = \"Bajar\"\r\n"
+"\"Remove\" = \"Quitar\"\r\n"
+"\"Preset for <device>\" = \"Preajuste para <device>\"\r\n"
+"\"Band <n> gain\" = \"Ganancia de la banda <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frecuencia de la banda <n>\"\r\n"
+"\"Center\" = \"Centro\"\r\n"
+"\"Show equalizer\" = \"Mostrar ecualizador\"\r\n"
+"\"Show effects\" = \"Mostrar efectos\"\r\n"
+"\"Selected\" = \"Seleccionado\"\r\n"
+"\"Not selected\" = \"No seleccionado\"\r\n"
+"\"position <n> of <count>\" = \"posici\xc3\xb3n <n> de <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Ya existe un preajuste con este nombre\"\r\n";
 
-const char* FxSound_es_txt = (const char*) temp_binary_data_77;
+const char* FxSound_es_txt = (const char*) temp_binary_data_79;
 
 //================== FxSound.fa.txt ==================
-static const unsigned char temp_binary_data_78[] =
+static const unsigned char temp_binary_data_80[] =
 { 108,97,110,103,117,97,103,101,58,32,80,101,114,115,105,97,110,13,10,99,111,117,110,116,114,105,101,115,58,32,105,114,13,10,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,32,105,115,115,117,101,32,119,105,116,104,32,121,111,117,114,
 32,112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,116,104,
 114,111,117,103,104,32,116,104,101,32,34,32,61,32,34,216,167,217,136,217,135,33,32,217,133,216,180,218,169,217,132,219,140,32,216,175,216,177,32,216,170,217,134,216,184,219,140,217,133,216,167,216,170,32,216,175,216,179,216,170,218,175,216,167,217,135,
@@ -5554,175 +5989,191 @@ static const unsigned char temp_binary_data_78[] =
 135,32,217,129,216,177,218,169,216,167,217,134,216,179,226,128,140,217,135,216,167,219,140,32,217,190,216,167,219,140,219,140,217,134,32,216,170,216,167,32,217,133,216,170,217,136,216,179,216,183,46,32,216,168,216,177,216,167,219,140,32,216,170,217,130,
 217,136,219,140,216,170,32,216,181,216,175,216,167,219,140,32,218,175,219,140,216,170,216,167,216,177,32,216,167,217,132,218,169,216,170,216,177,219,140,218,169,32,217,136,32,217,136,217,132,217,136,217,133,32,216,181,216,175,216,167,216,140,32,216,167,
 219,140,217,134,32,217,133,217,130,216,175,216,167,216,177,32,216,177,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,32,217,136,32,216,168,216,177,216,167,219,140,32,218,169,216,167,217,135,216,180,32,217,
-135,216,177,218,175,217,136,217,134,217,135,32,216,170,217,143,217,134,32,34,216,172,216,185,216,168,217,135,226,128,140,216,167,219,140,34,32,216,162,217,134,32,216,177,216,167,32,218,169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,175,46,
-34,13,10,34,84,104,101,32,99,101,110,116,101,114,32,109,105,100,45,114,97,110,103,101,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,100,114,97,115,116,105,99,97,108,108,121,32,98,111,111,115,116,32,114,104,121,116,
-104,109,32,105,110,115,116,114,117,109,101,110,116,115,32,97,110,100,32,115,110,97,114,101,32,104,105,116,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,99,117,116,32,111,117,116,32,92,34,110,97,115,97,108,92,34,32,116,111,110,101,115,46,34,
-32,61,32,34,216,168,216,167,217,134,216,175,32,217,133,219,140,216,167,217,134,219,140,32,217,133,216,177,218,169,216,178,219,140,46,32,216,168,216,177,216,167,219,140,32,216,170,217,130,217,136,219,140,216,170,32,218,134,216,180,217,133,218,175,219,
-140,216,177,32,216,181,216,175,216,167,219,140,32,216,179,216,167,216,178,217,135,216,167,219,140,32,216,177,219,140,216,170,217,133,219,140,218,169,32,217,136,32,216,182,216,177,216,168,217,135,226,128,140,217,135,216,167,219,140,32,216,167,216,179,
-217,134,219,140,216,177,216,140,32,216,167,219,140,217,134,32,217,133,217,130,216,175,216,167,216,177,32,216,177,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,32,217,136,32,216,168,216,177,216,167,219,140,
-32,216,173,216,176,217,129,32,216,170,217,143,217,134,226,128,140,217,135,216,167,219,140,32,194,171,216,168,219,140,217,134,219,140,194,187,32,216,162,217,134,32,216,177,216,167,32,218,169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,175,46,
-34,13,10,34,84,104,101,32,104,105,103,104,45,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,103,101,116,32,109,111,114,101,32,105,110,115,116,114,117,109,101,110,116,97,108,32,104,97,114,109,111,
-110,105,99,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,105,109,112,114,111,118,101,32,100,114,117,109,115,32,116,104,97,116,32,104,97,118,101,32,116,111,111,32,109,117,99,104,32,92,34,99,108,105,99,107,105,110,101,115,115,92,34,32,111,114,
-32,111,114,99,104,101,115,116,114,97,108,32,105,110,115,116,114,117,109,101,110,116,115,32,116,104,97,116,32,97,114,101,32,112,105,101,114,99,105,110,103,46,34,32,61,32,34,217,133,216,173,216,175,217,136,216,175,217,135,32,217,129,216,177,218,169,216,
-167,217,134,216,179,219,140,32,216,168,216,167,217,132,216,167,45,217,133,219,140,216,167,217,134,219,140,46,32,216,168,216,177,216,167,219,140,32,216,175,216,177,219,140,216,167,217,129,216,170,32,217,135,216,167,216,177,217,133,217,136,217,134,219,
-140,218,169,226,128,140,217,135,216,167,219,140,32,216,179,216,167,216,178,219,140,32,216,168,219,140,216,180,216,170,216,177,216,140,32,216,167,219,140,217,134,32,217,133,217,130,216,175,216,167,216,177,32,216,177,216,167,32,216,167,217,129,216,178,
-216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,216,140,32,216,168,216,177,216,167,219,140,32,216,168,217,135,216,168,217,136,216,175,32,216,175,216,177,216,167,217,133,226,128,140,217,135,216,167,219,140,219,140,32,218,169,217,135,32,216,
-181,216,175,216,167,219,140,32,194,171,218,169,217,132,219,140,218,169,194,187,32,216,168,219,140,216,180,32,216,167,216,178,32,216,173,216,175,32,216,175,216,167,216,177,217,134,216,175,32,219,140,216,167,32,216,179,216,167,216,178,217,135,216,167,219,
-140,32,216,167,216,177,218,169,216,179,216,170,216,177,32,218,169,217,135,32,218,175,217,136,216,180,226,128,140,217,134,217,136,216,167,216,178,32,217,135,216,179,216,170,217,134,216,175,216,140,32,216,162,217,134,32,216,177,216,167,32,218,169,216,167,
-217,135,216,180,32,216,175,217,135,219,140,216,175,46,34,13,10,34,84,104,101,32,108,111,119,101,114,32,101,110,100,32,111,102,32,116,104,101,32,104,105,103,104,45,101,110,100,32,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,
-32,102,111,114,32,109,111,114,101,32,118,111,99,97,108,32,99,108,97,114,105,116,121,32,97,110,100,32,97,114,116,105,99,117,108,97,116,105,111,110,44,32,114,101,100,117,99,101,32,105,116,32,97,110,100,32,109,111,118,101,32,116,104,101,32,102,114,101,113,
-117,101,110,99,121,32,119,104,101,101,108,32,117,112,32,97,110,100,32,100,111,119,110,32,116,111,32,102,105,110,100,32,97,110,100,32,99,117,116,32,111,117,116,32,111,118,101,114,108,121,32,108,111,117,100,32,92,34,83,92,34,32,97,110,100,32,92,34,84,92,
-34,32,115,111,117,110,100,115,46,34,32,61,32,34,216,167,217,134,216,170,217,135,216,167,219,140,32,217,190,216,167,219,140,219,140,217,134,32,216,168,216,167,216,178,217,135,32,217,129,216,177,218,169,216,167,217,134,216,179,32,216,168,216,167,217,132,
-216,167,46,32,216,167,219,140,217,134,32,217,133,217,130,216,175,216,167,216,177,32,216,177,216,167,32,216,168,216,177,216,167,219,140,32,217,136,216,182,217,136,216,173,32,217,136,32,216,180,217,129,216,167,217,129,219,140,216,170,32,216,168,219,140,
-216,180,216,170,216,177,32,216,181,216,175,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,32,217,136,32,216,168,216,177,216,167,219,140,32,216,173,216,176,217,129,32,216,181,216,175,216,167,219,140,32,216,
-178,219,140,216,167,216,175,32,92,34,216,179,92,34,32,217,136,32,216,167,217,134,216,170,217,135,216,167,219,140,32,217,190,216,167,219,140,219,140,217,134,219,140,32,217,133,216,173,216,175,217,136,216,175,217,135,32,217,129,216,177,218,169,216,167,
-217,134,216,179,226,128,140,217,135,216,167,219,140,32,216,168,216,167,217,132,216,167,46,32,216,168,216,177,216,167,219,140,32,217,136,216,182,217,136,216,173,32,217,136,32,216,168,219,140,216,167,217,134,32,216,168,217,135,216,170,216,177,32,216,181,
-216,175,216,167,216,140,32,216,167,219,140,217,134,32,217,133,217,130,216,175,216,167,216,177,32,216,177,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,216,140,32,216,162,217,134,32,216,177,216,167,32,218,
-169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,175,32,217,136,32,218,134,216,177,216,174,32,217,129,216,177,218,169,216,167,217,134,216,179,32,216,177,216,167,32,216,168,217,135,32,216,168,216,167,217,132,216,167,32,217,136,32,217,190,216,
-167,219,140,219,140,217,134,32,216,173,216,177,218,169,216,170,32,216,175,217,135,219,140,216,175,32,216,170,216,167,32,216,181,216,175,216,167,217,135,216,167,219,140,32,194,171,216,179,194,187,32,217,136,32,194,171,216,170,194,187,32,216,168,219,140,
-216,180,32,216,167,216,178,32,216,173,216,175,32,216,168,217,132,217,134,216,175,32,216,177,216,167,32,217,190,219,140,216,175,216,167,32,218,169,216,177,216,175,217,135,32,217,136,32,216,173,216,176,217,129,32,218,169,217,134,219,140,216,175,46,34,13,
-10,34,84,104,101,32,99,111,114,101,32,104,105,103,104,45,101,110,100,32,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,109,97,107,101,32,121,111,117,114,32,97,117,100,105,111,32,115,111,117,110,100,32,109,111,114,
-101,32,108,105,107,101,32,105,116,92,39,115,32,105,110,32,97,110,32,97,105,114,121,44,32,108,97,114,103,101,32,115,112,97,99,101,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,104,101,108,112,32,119,105,116,104,32,114,111,111,109,32,110,111,105,
-115,101,115,32,97,110,100,32,117,110,119,97,110,116,101,100,32,101,99,104,111,105,110,103,46,34,32,61,32,34,217,133,216,173,216,175,217,136,216,175,217,135,32,217,129,216,177,218,169,216,167,217,134,216,179,226,128,140,217,135,216,167,219,140,32,216,
-168,216,167,217,132,216,167,219,140,32,216,167,216,181,217,132,219,140,46,32,216,168,216,177,216,167,219,140,32,216,167,219,140,217,134,218,169,217,135,32,216,181,216,175,216,167,219,140,32,216,180,217,133,216,167,32,216,168,219,140,216,180,216,170,216,
-177,32,216,180,216,168,219,140,217,135,32,216,181,216,175,216,167,219,140,32,219,140,218,169,32,217,129,216,182,216,167,219,140,32,216,168,216,178,216,177,218,175,32,217,136,32,216,175,217,132,216,168,216,167,216,178,32,216,168,216,167,216,180,216,175,
-216,140,32,216,162,217,134,32,216,177,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,32,217,136,32,216,168,216,177,216,167,219,140,32,218,169,217,133,218,169,32,216,168,217,135,32,218,169,216,167,217,135,
-216,180,32,217,134,217,136,219,140,216,178,217,135,216,167,219,140,32,216,167,216,170,216,167,217,130,32,217,136,32,217,190,218,152,217,136,216,167,218,169,226,128,140,217,135,216,167,219,140,32,217,134,216,167,216,174,217,136,216,167,216,179,216,170,
-217,135,216,140,32,216,162,217,134,32,216,177,216,167,32,218,169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,175,46,34,13,10,34,84,104,101,32,104,105,103,104,101,115,116,32,114,97,110,103,101,32,111,102,32,97,118,101,114,97,103,101,32,104,
-117,109,97,110,32,104,101,97,114,105,110,103,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,103,105,118,101,32,121,111,117,114,32,115,111,117,110,100,32,109,111,114,101,32,111,102,32,97,32,99,114,105,115,112,32,116,111,110,101,44,
-32,119,105,116,104,32,108,111,116,115,32,111,102,32,111,118,101,114,116,111,110,101,115,46,32,82,101,100,117,99,101,32,105,116,32,116,111,32,114,101,109,111,118,101,32,104,105,115,115,32,111,114,32,112,97,105,110,102,117,108,108,121,32,104,105,103,104,
-32,115,111,117,110,100,115,46,34,32,61,32,34,216,168,216,167,217,132,216,167,216,170,216,177,219,140,217,134,32,217,133,216,173,216,175,217,136,216,175,217,135,32,216,180,217,134,217,136,216,167,219,140,219,140,32,217,133,216,170,217,136,216,179,216,
-183,32,226,128,139,226,128,139,216,167,217,134,216,179,216,167,217,134,46,32,216,168,216,177,216,167,219,140,32,216,167,219,140,217,134,218,169,217,135,32,216,181,216,175,216,167,219,140,32,216,180,217,133,216,167,32,216,170,217,143,217,134,32,217,136,
-216,167,216,182,216,173,226,128,140,216,170,216,177,219,140,32,216,175,216,167,216,180,216,170,217,135,32,216,168,216,167,216,180,216,175,32,217,136,32,216,181,216,175,216,167,217,135,216,167,219,140,32,217,129,216,177,216,185,219,140,32,216,178,219,
-140,216,167,216,175,219,140,32,216,175,216,167,216,180,216,170,217,135,32,216,168,216,167,216,180,216,175,216,140,32,216,167,219,140,217,134,32,217,133,216,173,216,175,217,136,216,175,217,135,32,216,177,216,167,32,216,167,217,129,216,178,216,167,219,
-140,216,180,32,216,175,217,135,219,140,216,175,46,32,216,168,216,177,216,167,219,140,32,216,173,216,176,217,129,32,216,181,216,175,216,167,217,135,216,167,219,140,32,216,174,216,180,226,128,140,216,174,216,180,32,219,140,216,167,32,216,181,216,175,216,
-167,217,135,216,167,219,140,32,216,168,216,167,217,132,216,167,32,216,175,216,177,216,175,217,134,216,167,218,169,216,140,32,216,162,217,134,32,216,177,216,167,32,218,169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,175,46,34,13,10,34,84,104,
-105,115,32,119,104,101,101,108,32,97,108,108,111,119,115,32,121,111,117,32,116,111,32,97,100,106,117,115,116,32,119,104,105,99,104,32,102,114,101,113,117,101,110,99,105,101,115,32,116,104,105,115,32,69,81,32,98,97,110,100,32,105,115,32,97,102,102,101,
-99,116,105,110,103,92,114,92,110,117,112,32,111,114,32,100,111,119,110,32,116,111,32,116,97,114,103,101,116,32,100,105,102,102,101,114,101,110,116,32,102,114,101,113,117,101,110,99,105,101,115,47,112,105,116,99,104,101,115,46,32,84,104,101,32,69,81,32,
-115,108,105,100,101,114,32,97,98,111,118,101,92,114,92,110,99,111,110,116,114,111,108,115,32,116,104,101,32,118,111,108,117,109,101,32,111,102,32,116,104,105,115,32,69,81,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,111,114,32,100,101,99,114,
-101,97,115,101,32,116,111,32,98,111,111,115,116,32,111,114,32,99,117,116,92,114,92,110,97,32,112,111,114,116,105,111,110,32,111,102,32,121,111,117,114,32,97,117,100,105,111,92,39,115,32,102,114,101,113,117,101,110,99,105,101,115,44,32,119,105,116,104,
-111,117,116,32,109,111,100,105,102,121,105,110,103,32,116,104,101,32,114,101,115,116,32,111,102,32,121,111,117,114,32,115,111,117,110,100,46,34,32,61,32,34,216,167,219,140,217,134,32,218,134,216,177,216,174,32,216,168,217,135,32,216,180,217,133,216,167,
-32,216,167,217,133,218,169,216,167,217,134,32,217,133,219,140,226,128,140,216,175,217,135,216,175,32,217,129,216,177,218,169,216,167,217,134,216,179,226,128,140,217,135,216,167,219,140,219,140,32,216,177,216,167,32,218,169,217,135,32,216,167,219,140,
-217,134,32,216,168,216,167,217,134,216,175,32,69,81,32,216,177,217,136,219,140,32,216,162,217,134,217,135,216,167,32,216,170,216,163,216,171,219,140,216,177,32,217,133,219,140,226,128,140,218,175,216,176,216,167,216,177,216,175,216,140,32,216,168,216,
-167,217,132,216,167,32,219,140,216,167,32,217,190,216,167,219,140,219,140,217,134,32,216,170,217,134,216,184,219,140,217,133,32,218,169,217,134,219,140,216,175,32,216,170,216,167,32,217,129,216,177,218,169,216,167,217,134,216,179,226,128,140,217,135,
-216,167,47,217,134,217,136,216,167,216,173,219,140,32,217,133,216,174,216,170,217,132,217,129,32,216,177,216,167,32,217,135,216,175,217,129,32,217,130,216,177,216,167,216,177,32,216,175,217,135,219,140,216,175,46,32,217,134,217,136,216,167,216,177,32,
-217,132,216,186,216,178,217,134,216,175,217,135,32,69,81,32,216,175,216,177,32,216,168,216,167,217,132,216,167,216,140,32,217,133,219,140,216,178,216,167,217,134,32,216,181,216,175,216,167,219,140,32,216,167,219,140,217,134,32,216,168,216,167,217,134,
-216,175,32,69,81,32,216,177,216,167,32,218,169,217,134,216,170,216,177,217,132,32,217,133,219,140,226,128,140,218,169,217,134,216,175,46,32,216,168,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,219,140,216,167,32,218,169,216,167,217,135,
-216,180,32,216,162,217,134,216,140,32,217,133,219,140,226,128,140,216,170,217,136,216,167,217,134,219,140,216,175,32,216,168,216,174,216,180,219,140,32,216,167,216,178,32,217,129,216,177,218,169,216,167,217,134,216,179,226,128,140,217,135,216,167,219,
-140,32,216,181,216,175,216,167,219,140,32,216,174,217,136,216,175,32,216,177,216,167,32,216,170,217,130,217,136,219,140,216,170,32,219,140,216,167,32,217,130,216,183,216,185,32,218,169,217,134,219,140,216,175,216,140,32,216,168,216,175,217,136,217,134,
-32,216,167,219,140,217,134,218,169,217,135,32,216,168,217,130,219,140,217,135,32,216,181,216,175,216,167,219,140,32,216,180,217,133,216,167,32,216,170,216,186,219,140,219,140,216,177,32,218,169,217,134,216,175,46,34,13,10,34,83,85,66,83,67,82,73,66,69,
-32,78,79,87,34,32,61,32,34,217,133,216,180,216,170,216,177,218,169,32,216,180,217,136,219,140,216,175,34,13,10,34,89,101,115,34,32,61,32,34,216,168,217,132,217,135,34,13,10,34,78,111,34,32,61,32,34,216,174,219,140,216,177,34,13,10,34,69,120,112,111,114,
-116,32,80,114,101,115,101,116,115,34,32,61,32,34,216,181,216,167,216,175,216,177,216,167,216,170,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,69,120,112,111,114,116,34,32,61,32,34,216,181,216,167,216,175,
-216,177,226,128,140,218,169,216,177,216,175,217,134,34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,112,114,101,115,101,116,115,32,116,111,32,101,120,112,111,114,116,46,46,46,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,217,134,216,
-184,219,140,217,133,32,216,177,216,167,32,216,168,216,177,216,167,219,140,32,216,174,216,177,217,136,216,172,219,140,32,218,175,216,177,217,129,216,170,217,134,32,216,167,217,134,216,170,216,174,216,167,216,168,32,218,169,217,134,219,140,216,175,46,46,
-46,34,13,10,34,80,114,101,115,101,116,115,32,97,114,101,32,101,120,112,111,114,116,101,100,32,115,117,99,99,101,115,115,102,117,108,108,121,33,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,217,135,216,167,
-32,216,168,216,167,32,217,133,217,136,217,129,217,130,219,140,216,170,32,216,181,216,167,216,175,216,177,32,216,180,216,175,217,134,216,175,33,34,13,10,34,80,114,101,115,101,116,115,32,115,117,99,99,101,115,115,102,117,108,108,121,32,105,109,112,111,
-114,116,101,100,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,217,135,216,167,32,217,136,216,167,216,177,216,175,32,216,180,216,175,217,134,216,175,34,13,10,34,68,117,112,108,105,99,97,116,101,32,112,114,
-101,115,101,116,115,32,110,111,116,32,105,109,112,111,114,116,101,100,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,226,128,140,217,135,216,167,219,140,32,216,170,218,169,216,177,216,167,216,177,219,140,32,
-217,136,216,167,216,177,216,175,32,217,134,216,180,216,175,217,135,226,128,140,216,167,217,134,216,175,34,13,10,34,73,109,112,111,114,116,32,80,114,101,115,101,116,115,34,32,61,32,34,217,136,216,167,216,177,216,175,216,167,216,170,32,217,190,219,140,
-216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,73,109,112,111,114,116,34,32,61,32,34,217,136,216,167,216,177,216,175,226,128,140,218,169,216,177,216,175,217,134,34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,102,111,108,
-100,101,114,32,119,104,105,99,104,32,99,111,110,116,97,105,110,115,32,116,104,101,32,112,114,101,115,101,116,115,46,46,46,34,32,61,32,34,216,167,217,190,217,136,216,180,217,135,226,128,140,32,216,173,216,167,217,136,219,140,32,217,190,219,140,216,180,
-226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,177,216,167,32,216,167,217,134,216,170,216,174,216,167,216,168,32,218,169,217,134,219,140,216,175,46,46,46,34,13,10,34,70,111,108,100,101,114,58,34,32,61,32,34,217,190,217,136,216,180,217,135,
-58,34,13,10,34,80,114,101,115,101,116,32,102,105,108,101,115,32,110,111,116,32,102,111,117,110,100,32,105,110,32,116,104,101,32,115,101,108,101,99,116,101,100,32,102,111,108,100,101,114,46,34,32,61,32,34,217,129,216,167,219,140,217,132,226,128,140,217,
-135,216,167,219,140,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,175,216,177,32,217,190,217,136,216,180,217,135,32,216,167,217,134,216,170,216,174,216,167,216,168,226,128,140,216,180,216,175,217,135,32,219,140,
-216,167,217,129,216,170,32,217,134,216,180,216,175,217,134,216,175,46,34,13,10,34,83,101,116,116,105,110,103,115,34,32,61,32,34,216,170,217,134,216,184,219,140,217,133,216,167,216,170,34,13,10,34,68,111,110,97,116,101,34,32,61,32,34,218,169,217,133,218,
-169,226,128,140,217,133,216,167,217,132,219,140,34,13,10,34,71,101,110,101,114,97,108,34,32,61,32,34,218,169,217,132,219,140,34,13,10,34,72,101,108,112,34,32,61,32,34,218,169,217,133,218,169,34,13,10,34,71,101,110,101,114,97,108,32,80,114,101,102,101,
-114,101,110,99,101,115,34,32,61,32,34,216,170,216,177,216,172,219,140,216,173,216,167,216,170,32,218,169,217,132,219,140,34,13,10,34,76,97,117,110,99,104,32,111,110,32,115,121,115,116,101,109,32,115,116,97,114,116,117,112,34,32,61,32,34,216,167,216,172,
-216,177,216,167,32,217,135,217,133,216,177,216,167,217,135,32,216,168,216,167,32,216,179,219,140,216,179,216,170,217,133,34,13,10,34,65,117,116,111,109,97,116,105,99,97,108,108,121,32,115,119,105,116,99,104,32,116,111,32,110,101,119,108,121,32,99,111,
-110,110,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,216,170,216,186,219,140,219,140,216,177,32,216,174,217,136,216,175,218,169,216,167,216,177,32,216,168,217,135,32,216,175,216,179,216,170,218,175,216,167,217,
-135,32,217,133,216,170,216,181,217,132,32,216,180,216,175,217,135,32,216,172,216,175,219,140,216,175,34,13,10,34,72,105,100,101,32,104,101,108,112,32,116,105,112,115,32,102,111,114,32,97,117,100,105,111,32,99,111,110,116,114,111,108,115,34,32,61,32,34,
-217,133,216,174,217,129,219,140,32,218,169,216,177,216,175,217,134,32,217,134,218,169,216,167,216,170,32,216,177,216,167,217,135,217,134,217,133,216,167,32,216,168,216,177,216,167,219,140,32,218,169,217,134,216,170,216,177,217,132,226,128,140,217,135,
-216,167,219,140,32,216,181,217,136,216,170,219,140,34,13,10,34,68,105,115,97,98,108,101,32,107,101,121,98,111,97,114,100,32,115,104,111,114,116,99,117,116,115,34,32,61,32,34,216,186,219,140,216,177,217,129,216,185,216,167,217,132,32,218,169,216,177,216,
-175,217,134,32,217,133,219,140,216,167,217,134,216,168,216,177,217,135,216,167,219,140,32,216,181,217,129,216,173,217,135,32,218,169,217,132,219,140,216,175,34,13,10,34,82,101,115,101,116,32,112,114,101,115,101,116,115,32,116,111,32,102,97,99,116,111,
-114,121,32,100,101,102,97,117,108,116,115,34,32,61,32,34,216,168,216,167,216,178,217,134,216,180,216,167,217,134,219,140,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,226,128,140,217,135,216,167,32,216,168,217,135,32,
-217,190,219,140,216,180,226,128,140,217,129,216,177,216,182,32,218,169,216,167,216,177,216,174,216,167,217,134,217,135,34,13,10,34,84,117,114,110,32,70,120,83,111,117,110,100,32,79,110,47,79,102,102,34,32,61,32,34,216,177,217,136,216,180,217,134,47,216,
-174,216,167,217,133,217,136,216,180,32,218,169,216,177,216,175,217,134,32,216,168,216,177,217,134,216,167,217,133,217,135,34,13,10,34,79,112,101,110,47,67,108,111,115,101,32,70,120,83,111,117,110,100,34,32,61,32,34,216,168,216,167,216,178,47,216,168,
-216,179,216,170,217,134,32,216,168,216,177,217,134,216,167,217,133,217,135,34,13,10,34,85,115,101,32,78,101,120,116,32,80,114,101,115,101,116,34,32,61,32,34,216,167,216,179,216,170,217,129,216,167,216,175,217,135,32,216,167,216,178,32,217,190,219,140,
-216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,168,216,185,216,175,219,140,34,13,10,34,85,115,101,32,80,114,101,118,105,111,117,115,32,80,114,101,115,101,116,34,32,61,32,34,216,167,216,179,216,170,217,129,216,167,216,175,217,135,32,
-216,167,216,178,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,217,130,216,168,217,132,219,140,34,13,10,34,67,104,97,110,103,101,32,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,34,32,61,32,34,216,170,216,186,
-219,140,219,140,216,177,32,216,175,216,179,216,170,218,175,216,167,217,135,32,217,190,216,174,216,180,34,13,10,34,76,97,110,103,117,97,103,101,34,32,61,32,34,216,178,216,168,216,167,217,134,34,13,10,34,68,105,115,97,98,108,101,32,100,101,98,117,103,32,
-108,111,103,103,105,110,103,34,32,61,32,34,216,186,219,140,216,177,217,129,216,185,216,167,217,132,32,218,169,216,177,216,175,217,134,32,216,171,216,168,216,170,32,218,175,216,178,216,167,216,177,216,180,32,216,167,216,180,218,169,216,167,217,132,226,
-128,140,216,178,216,175,216,167,219,140,219,140,34,13,10,34,86,101,114,115,105,111,110,34,32,61,32,34,217,134,216,179,216,174,217,135,34,13,10,34,83,117,112,112,111,114,116,34,32,61,32,34,217,190,216,180,216,170,219,140,216,168,216,167,217,134,219,140,
-34,13,10,34,77,97,105,110,116,101,110,97,110,99,101,34,32,61,32,34,216,170,216,185,217,133,219,140,216,177,32,217,136,32,217,134,218,175,217,135,216,175,216,167,216,177,219,140,34,13,10,34,67,104,97,110,103,101,108,111,103,34,32,61,32,34,218,175,216,
-178,216,167,216,177,216,180,32,216,170,216,186,219,140,219,140,216,177,216,167,216,170,34,13,10,34,81,117,105,99,107,32,116,111,117,114,34,32,61,32,34,216,168,216,177,216,177,216,179,219,140,32,216,179,216,177,219,140,216,185,34,13,10,34,83,117,98,109,
-105,116,32,100,101,98,117,103,32,108,111,103,115,34,32,61,32,34,216,167,216,177,216,179,216,167,217,132,32,218,175,216,178,216,167,216,177,216,180,226,128,140,217,135,216,167,219,140,32,216,167,216,180,218,169,216,167,217,132,226,128,140,216,178,216,
-175,216,167,219,140,219,140,34,13,10,34,72,101,108,112,32,99,101,110,116,101,114,34,32,61,32,34,217,133,216,177,218,169,216,178,32,218,169,217,133,218,169,34,13,10,34,70,101,101,100,98,97,99,107,34,32,61,32,34,216,168,216,167,216,178,216,174,217,136,
-216,177,216,175,34,13,10,34,67,104,101,99,107,32,102,111,114,32,117,112,100,97,116,101,115,34,32,61,32,34,216,168,216,177,216,177,216,179,219,140,32,216,168,217,135,226,128,140,216,177,217,136,216,178,216,177,216,179,216,167,217,134,219,140,34,13,10,
-34,79,112,101,110,34,32,61,32,34,216,168,216,167,216,178,218,169,216,177,216,175,217,134,34,13,10,34,69,120,105,116,34,32,61,32,34,216,174,216,177,217,136,216,172,34,13,10,34,84,117,114,110,32,79,102,102,34,32,61,32,34,216,174,216,167,217,133,217,136,
-216,180,226,128,140,218,169,216,177,216,175,217,134,34,13,10,34,84,117,114,110,32,79,110,34,32,61,32,34,216,177,217,136,216,180,217,134,226,128,140,218,169,216,177,216,175,217,134,34,13,10,34,80,114,101,115,101,116,32,83,101,108,101,99,116,34,32,61,32,
-34,216,167,217,134,216,170,216,174,216,167,216,168,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,32,83,101,108,101,99,116,34,32,61,32,34,216,167,217,134,
-216,170,216,174,216,167,216,168,32,216,175,216,179,216,170,218,175,216,167,217,135,32,217,190,216,174,216,180,34,13,10,34,69,110,116,101,114,32,121,111,117,114,32,112,114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,217,136,216,167,216,177,216,175,
-32,218,169,216,177,216,175,217,134,32,216,167,216,179,217,133,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,69,110,116,101,114,32,110,101,119,32,112,114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,217,
-136,216,167,216,177,216,175,32,218,169,216,177,216,175,217,134,32,216,167,216,179,217,133,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,172,216,175,219,140,216,175,34,13,10,34,79,118,101,114,119,114,105,116,101,
-32,69,120,105,115,116,105,110,103,32,80,114,101,115,101,116,34,32,61,32,34,216,168,216,167,216,178,217,134,217,136,219,140,216,179,219,140,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,217,133,217,136,216,172,217,136,
-216,175,34,13,10,34,83,97,118,101,32,78,101,119,32,80,114,101,115,101,116,34,32,61,32,34,216,176,216,174,219,140,216,177,217,135,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,172,216,175,219,140,216,175,34,13,10,
-34,85,110,100,111,32,80,114,101,115,101,116,32,67,104,97,110,103,101,115,34,32,61,32,34,217,132,216,186,217,136,32,216,170,216,186,219,140,219,140,216,177,216,167,216,170,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,
-34,13,10,34,82,101,110,97,109,101,32,80,114,101,115,101,116,34,32,61,32,34,216,170,216,186,219,140,219,140,216,177,226,128,140,217,134,216,167,217,133,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,68,101,108,
-101,116,101,32,80,114,101,115,101,116,34,32,61,32,34,216,173,216,176,217,129,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,68,111,119,110,108,111,97,100,32,66,111,110,117,115,32,80,114,101,115,101,116,115,
-34,32,61,32,34,216,175,216,167,217,134,217,132,217,136,216,175,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,226,128,140,217,135,216,167,219,140,32,216,172,216,167,219,140,216,178,217,135,34,13,10,34,70,120,83,111,117,
-110,100,32,105,115,32,117,110,97,98,108,101,32,116,111,32,112,108,97,121,32,112,114,111,99,101,115,115,101,100,32,97,117,100,105,111,32,116,104,114,111,117,103,104,32,116,104,101,32,115,101,108,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,
-118,105,99,101,46,92,114,92,110,65,110,111,116,104,101,114,32,97,112,112,108,105,99,97,116,105,111,110,32,99,111,117,108,100,32,98,101,32,117,115,105,110,103,32,105,116,32,105,110,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,111,114,32,
-116,104,101,32,100,101,118,105,99,101,32,99,111,117,108,100,32,98,101,92,114,92,110,100,105,115,99,111,110,110,101,99,116,101,100,46,32,84,111,32,100,105,115,97,98,108,101,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,102,111,108,108,111,
-119,32,116,104,101,115,101,32,34,32,61,32,34,70,120,83,111,117,110,100,32,217,130,216,167,216,175,216,177,32,216,168,217,135,32,217,190,216,174,216,180,32,216,181,216,175,216,167,219,140,32,217,190,216,177,216,175,216,167,216,178,216,180,226,128,140,
-216,180,216,175,217,135,32,216,167,216,178,32,216,183,216,177,219,140,217,130,32,216,175,216,179,216,170,218,175,216,167,217,135,32,216,174,216,177,217,136,216,172,219,140,32,216,167,217,134,216,170,216,174,216,167,216,168,226,128,140,216,180,216,175,
-217,135,32,217,134,219,140,216,179,216,170,46,92,114,92,110,217,133,217,133,218,169,217,134,32,216,167,216,179,216,170,32,216,168,216,177,217,134,216,167,217,133,217,135,226,128,140,219,140,32,216,175,219,140,218,175,216,177,219,140,32,216,167,216,178,
-32,216,162,217,134,32,216,175,216,177,32,216,173,216,167,217,132,216,170,32,216,167,217,134,216,173,216,181,216,167,216,177,219,140,32,216,167,216,179,216,170,217,129,216,167,216,175,217,135,32,218,169,217,134,216,175,32,219,140,216,167,32,216,175,216,
-179,216,170,218,175,216,167,217,135,32,217,133,219,140,226,128,140,216,170,217,136,216,167,217,134,216,175,32,217,130,216,183,216,185,32,216,180,217,136,216,175,46,32,216,168,216,177,216,167,219,140,32,216,186,219,140,216,177,217,129,216,185,216,167,
-217,132,32,218,169,216,177,216,175,217,134,32,216,173,216,167,217,132,216,170,32,216,167,217,134,216,173,216,181,216,167,216,177,219,140,216,140,32,216,167,219,140,217,134,32,217,133,216,177,216,167,216,173,217,132,32,216,177,216,167,32,216,175,217,134,
-216,168,216,167,217,132,32,218,169,217,134,219,140,216,175,46,34,13,10,34,115,116,101,112,115,46,34,32,61,32,34,217,133,216,177,216,167,216,173,217,132,46,34,13,10,34,67,108,105,99,107,32,104,101,114,101,32,116,111,32,115,97,118,101,32,110,101,119,32,
-112,114,101,115,101,116,115,44,32,111,118,101,114,119,114,105,116,101,32,111,108,100,32,111,110,101,115,44,32,111,114,32,114,101,115,101,116,32,121,111,117,114,32,115,101,116,116,105,110,103,115,46,34,32,61,32,34,216,168,216,177,216,167,219,140,32,216,
-176,216,174,219,140,216,177,217,135,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,216,140,32,216,168,216,167,216,178,217,134,217,136,219,140,216,179,219,140,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,
-219,140,217,133,32,217,130,216,175,219,140,217,133,219,140,32,219,140,216,167,32,216,170,217,134,216,184,219,140,217,133,32,217,133,216,172,216,175,216,175,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,216,140,32,216,
-167,219,140,217,134,216,172,216,167,32,218,169,217,132,219,140,218,169,32,218,169,217,134,219,140,216,175,46,34,13,10,34,83,101,116,116,105,110,103,115,32,102,105,108,101,32,110,111,116,32,102,111,117,110,100,33,34,32,61,32,34,217,129,216,167,219,140,
-217,132,32,216,170,217,134,216,184,219,140,217,133,216,167,216,170,32,217,190,219,140,216,175,216,167,32,217,134,216,180,216,175,33,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,110,111,119,32,111,112,101,110,45,115,111,117,114,99,101,34,32,61,
-32,34,70,120,83,111,117,110,100,32,216,167,218,169,217,134,217,136,217,134,32,217,133,216,170,217,134,226,128,140,216,168,216,167,216,178,32,216,167,216,179,216,170,34,13,10,34,80,114,101,115,115,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,102,
-116,32,43,32,48,45,57,47,65,45,90,32,116,111,32,99,104,97,110,103,101,32,116,104,101,32,104,111,116,107,101,121,34,32,61,32,34,216,168,216,177,216,167,219,140,32,216,170,216,186,219,140,219,140,216,177,32,218,169,217,132,219,140,216,175,32,217,133,219,
-140,216,167,217,134,216,168,216,177,216,140,32,218,169,217,132,219,140,216,175,217,135,216,167,219,140,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,102,116,32,43,32,48,45,57,47,65,45,90,32,216,177,216,167,32,217,129,216,180,216,167,216,177,32,
-216,175,217,135,219,140,216,175,46,34,13,10,34,70,120,83,111,117,110,100,32,100,111,101,115,32,110,111,116,32,115,117,112,112,111,114,116,32,109,111,110,111,32,100,101,118,105,99,101,115,44,32,115,111,32,70,120,83,111,117,110,100,32,112,114,111,99,101,
-115,115,105,110,103,32,104,97,100,32,98,101,101,110,32,100,105,115,97,98,108,101,100,32,102,111,114,32,116,104,105,115,32,100,101,118,105,99,101,46,34,32,61,32,34,70,120,83,111,117,110,100,32,216,167,216,178,32,216,175,216,179,216,170,218,175,216,167,
-217,135,226,128,140,217,135,216,167,219,140,32,217,133,217,136,217,134,217,136,32,217,190,216,180,216,170,219,140,216,168,216,167,217,134,219,140,32,217,134,217,133,219,140,226,128,140,218,169,217,134,216,175,216,140,32,216,168,217,134,216,167,216,168,
-216,177,216,167,219,140,217,134,32,217,190,216,177,216,175,216,167,216,178,216,180,32,70,120,83,111,117,110,100,32,216,168,216,177,216,167,219,140,32,216,167,219,140,217,134,32,216,175,216,179,216,170,218,175,216,167,217,135,32,216,186,219,140,216,177,
-217,129,216,185,216,167,217,132,32,216,180,216,175,217,135,32,216,167,216,179,216,170,46,34,13,10,34,77,105,110,105,109,105,122,101,32,66,117,116,116,111,110,34,32,61,32,34,216,175,218,169,217,133,217,135,32,218,169,217,136,218,134,218,169,32,218,169,
-216,177,216,175,217,134,34,13,10,34,79,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,216,175,216,179,216,170,218,175,216,167,217,135,32,216,174,216,177,217,136,216,172,219,140,34,13,10,34,83,101,108,101,99,116,32,112,114,101,102,101,114,
-114,101,100,32,111,117,116,112,117,116,34,32,61,32,34,216,167,217,134,216,170,216,174,216,167,216,168,32,216,174,216,177,217,136,216,172,219,140,32,216,175,217,132,216,174,217,136,216,167,217,135,34,13,10,34,80,114,101,102,101,114,114,101,100,32,111,
-117,116,112,117,116,58,34,32,61,32,34,216,174,216,177,217,136,216,172,219,140,32,216,175,217,132,216,174,217,136,216,167,217,135,58,34,13,10,34,78,111,110,101,34,32,61,32,34,217,135,219,140,218,134,34,13,10,34,78,101,119,108,121,32,99,111,110,110,101,
-99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,216,174,216,177,217,136,216,172,219,140,32,216,170,216,167,216,178,217,135,32,217,133,216,170,216,181,217,132,32,216,180,216,175,217,135,34,13,10,34,72,105,100,101,32,
-110,111,116,105,102,105,99,97,116,105,111,110,115,34,32,61,32,34,217,133,216,174,217,129,219,140,32,218,169,216,177,216,175,217,134,32,216,167,216,185,217,132,216,167,217,134,226,128,140,217,135,216,167,34,13,10,34,65,117,100,105,111,34,32,61,32,34,216,
-181,216,175,216,167,34,13,10,34,78,111,114,109,97,108,105,122,101,32,86,111,108,117,109,101,34,32,61,32,34,216,185,216,167,216,175,219,140,32,216,179,216,167,216,178,219,140,32,216,173,216,172,217,133,32,216,181,216,175,216,167,34,13,10,34,67,104,97,
-110,103,101,115,32,116,111,32,121,111,117,114,32,112,114,101,115,101,116,32,97,114,101,32,110,111,116,32,115,97,118,101,100,46,92,114,92,110,68,111,32,121,111,117,32,119,97,110,116,32,116,111,32,115,97,118,101,63,34,32,61,32,34,216,170,216,186,219,140,
-219,140,216,177,216,167,216,170,32,216,167,216,185,217,133,216,167,217,132,32,216,180,216,175,217,135,32,216,175,216,177,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,180,216,175,217,135,32,216,180,217,133,216,
-167,32,216,176,216,174,219,140,216,177,217,135,32,217,134,217,133,219,140,226,128,140,216,180,217,136,217,134,216,175,46,92,114,92,110,216,162,219,140,216,167,32,217,133,219,140,226,128,140,216,174,217,136,216,167,217,135,219,140,216,175,32,216,176,216,
-174,219,140,216,177,217,135,32,218,169,217,134,219,140,216,175,216,159,34,13,10,34,83,97,118,101,32,80,114,101,115,101,116,34,32,61,32,34,216,176,216,174,219,140,216,177,217,135,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,
-133,34,13,10,34,83,97,118,101,34,32,61,32,34,216,176,216,174,219,140,216,177,217,135,34,13,10,34,67,97,110,99,101,108,34,32,61,32,34,217,132,216,186,217,136,34,13,10,34,69,113,117,97,108,105,122,101,114,58,34,32,61,32,34,216,167,218,169,217,136,217,132,
-216,167,219,140,216,178,216,177,58,34,13,10,34,77,97,115,116,101,114,32,71,97,105,110,34,32,61,32,34,216,168,217,135,216,168,217,136,216,175,32,216,167,216,181,217,132,219,140,34,13,10,34,78,111,114,109,97,108,105,122,97,116,105,111,110,34,32,61,32,34,
-217,134,216,177,217,133,216,167,217,132,226,128,140,216,179,216,167,216,178,219,140,34,13,10,34,70,105,108,116,101,114,32,81,34,32,61,32,34,217,129,219,140,217,132,216,170,216,177,32,218,169,219,140,217,129,219,140,216,170,34,13,10,34,66,97,108,97,110,
-99,101,34,32,61,32,34,216,170,216,185,216,167,216,175,217,132,34,13,10,34,76,101,102,116,34,32,61,32,34,218,134,217,190,34,13,10,34,82,105,103,104,116,34,32,61,32,34,216,177,216,167,216,179,216,170,34,13,10,34,32,66,97,110,100,115,34,32,61,32,34,32,216,
-168,216,167,217,134,216,175,34,13,10,34,82,101,115,116,111,114,101,32,68,101,102,97,117,108,116,115,34,32,61,32,34,216,168,216,167,216,178,219,140,216,167,216,168,219,140,32,217,190,219,140,216,180,226,128,140,217,129,216,177,216,182,226,128,140,217,
-135,216,167,34,13,10,34,65,117,116,111,109,97,116,105,99,32,117,112,100,97,116,101,115,34,32,61,32,34,216,168,217,135,226,128,140,216,177,217,136,216,178,216,177,216,179,216,167,217,134,219,140,226,128,140,217,135,216,167,219,140,32,216,174,217,136,216,
-175,218,169,216,167,216,177,34,13,10,34,65,108,119,97,121,115,32,79,110,32,84,111,112,34,32,61,32,34,217,135,217,133,219,140,216,180,217,135,32,216,175,216,177,32,216,168,216,167,217,132,216,167,34,13,10,34,84,104,101,109,101,34,32,61,32,34,217,190,217,
-136,216,179,216,170,217,135,34,13,10,34,68,97,114,107,34,32,61,32,34,216,170,216,167,216,177,219,140,218,169,34,13,10,34,76,105,103,104,116,34,32,61,32,34,216,177,217,136,216,180,217,134,34,13,10,34,79,117,116,112,117,116,32,68,101,118,105,99,101,32,
-80,114,101,102,101,114,101,110,99,101,34,32,61,32,34,216,170,216,177,216,172,219,140,216,173,32,216,175,216,179,216,170,218,175,216,167,217,135,32,216,174,216,177,217,136,216,172,219,140,34,13,10,34,83,101,108,101,99,116,32,112,114,101,115,101,116,34,
-32,61,32,34,216,167,217,134,216,170,216,174,216,167,216,168,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,69,113,117,97,108,105,122,101,114,34,32,61,32,34,216,167,218,169,217,136,217,132,216,167,219,140,216,
-178,216,177,34,13,10,34,80,114,105,111,114,105,116,105,122,101,32,110,101,119,32,111,117,116,112,117,116,32,100,101,118,105,99,101,115,34,32,61,32,34,216,167,217,136,217,132,217,136,219,140,216,170,226,128,140,216,168,217,134,216,175,219,140,32,216,175,
-216,179,216,170,218,175,216,167,217,135,226,128,140,217,135,216,167,219,140,32,216,174,216,177,217,136,216,172,219,140,32,216,172,216,175,219,140,216,175,34,13,10,34,85,115,101,32,83,104,105,102,116,43,85,112,32,111,114,32,83,104,105,102,116,43,68,111,
-119,110,32,116,111,32,99,104,97,110,103,101,32,116,104,101,32,100,101,118,105,99,101,32,112,114,105,111,114,105,116,121,34,32,61,32,34,216,168,216,177,216,167,219,140,32,216,170,216,186,219,140,219,140,216,177,32,216,167,217,136,217,132,217,136,219,140,
-216,170,32,216,175,216,179,216,170,218,175,216,167,217,135,32,216,167,216,178,32,83,104,105,102,116,43,85,112,32,219,140,216,167,32,83,104,105,102,116,43,68,111,119,110,32,216,167,216,179,216,170,217,129,216,167,216,175,217,135,32,218,169,217,134,219,
-140,216,175,46,34,13,10,34,65,117,100,105,111,32,112,114,111,99,101,115,115,105,110,103,32,105,115,32,110,111,116,32,97,118,97,105,108,97,98,108,101,32,111,118,101,114,32,82,101,109,111,116,101,32,68,101,115,107,116,111,112,34,32,61,32,34,217,190,216,
-177,216,175,216,167,216,178,216,180,32,216,181,216,175,216,167,32,216,167,216,178,32,216,183,216,177,219,140,217,130,32,216,175,216,179,218,169,216,170,216,167,217,190,32,216,167,216,178,32,216,177,216,167,217,135,32,216,175,217,136,216,177,32,216,175,
-216,177,32,216,175,216,179,216,170,216,177,216,179,32,217,134,219,140,216,179,216,170,34,13,10,34,86,111,108,117,109,101,32,76,101,118,101,108,105,110,103,34,32,61,32,34,216,170,216,177,216,167,216,178,32,218,169,216,177,216,175,217,134,32,216,181,216,
-175,216,167,34,13,10,34,78,111,116,32,99,111,110,102,105,103,117,114,101,100,34,32,61,32,34,217,190,219,140,218,169,216,177,216,168,217,134,216,175,219,140,32,217,134,216,180,216,175,217,135,34,13,10,34,85,115,101,32,104,97,114,100,119,97,114,101,45,
-97,99,99,101,108,101,114,97,116,101,100,32,103,114,97,112,104,105,99,115,34,32,61,32,34,216,167,216,179,216,170,217,129,216,167,216,175,217,135,32,216,167,216,178,32,218,175,216,177,216,167,217,129,219,140,218,169,32,216,180,216,170,216,167,216,168,226,
-128,140,219,140,216,167,217,129,216,170,217,135,32,216,168,216,167,32,216,179,216,174,216,170,226,128,140,216,167,217,129,216,178,216,167,216,177,34,13,10,34,70,120,83,111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,
-116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,216,168,216,177,216,167,219,140,32,216,167,216,185,217,133,216,167,217,132,32,216,167,219,140,217,134,32,216,170,
-216,186,219,140,219,140,216,177,216,140,32,70,120,83,111,117,110,100,32,216,168,216,167,219,140,216,175,32,216,175,217,136,216,168,216,167,216,177,217,135,32,216,177,216,167,217,135,226,128,140,216,167,217,134,216,175,216,167,216,178,219,140,32,216,180,
-217,136,216,175,46,32,216,167,218,169,217,134,217,136,217,134,32,216,175,217,136,216,168,216,167,216,177,217,135,32,216,177,216,167,217,135,226,128,140,216,167,217,134,216,175,216,167,216,178,219,140,32,216,180,217,136,216,175,216,159,34,13,10,34,82,
-101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,216,177,216,167,217,135,226,128,140,216,167,217,134,216,175,216,167,216,178,219,140,32,217,133,216,172,216,175,216,175,32,216,167,218,169,217,134,217,136,217,134,34,13,10,34,76,97,116,101,114,34,32,
-61,32,34,216,168,216,185,216,175,216,167,217,139,34,0,0 };
+135,216,177,218,175,217,136,217,134,217,135,32,216,170,217,143,217,134,32,92,34,216,172,216,185,216,168,217,135,226,128,140,216,167,219,140,92,34,32,216,162,217,134,32,216,177,216,167,32,218,169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,
+175,46,34,13,10,34,84,104,101,32,99,101,110,116,101,114,32,109,105,100,45,114,97,110,103,101,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,100,114,97,115,116,105,99,97,108,108,121,32,98,111,111,115,116,32,114,104,
+121,116,104,109,32,105,110,115,116,114,117,109,101,110,116,115,32,97,110,100,32,115,110,97,114,101,32,104,105,116,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,99,117,116,32,111,117,116,32,92,34,110,97,115,97,108,92,34,32,116,111,110,101,
+115,46,34,32,61,32,34,216,168,216,167,217,134,216,175,32,217,133,219,140,216,167,217,134,219,140,32,217,133,216,177,218,169,216,178,219,140,46,32,216,168,216,177,216,167,219,140,32,216,170,217,130,217,136,219,140,216,170,32,218,134,216,180,217,133,218,
+175,219,140,216,177,32,216,181,216,175,216,167,219,140,32,216,179,216,167,216,178,217,135,216,167,219,140,32,216,177,219,140,216,170,217,133,219,140,218,169,32,217,136,32,216,182,216,177,216,168,217,135,226,128,140,217,135,216,167,219,140,32,216,167,
+216,179,217,134,219,140,216,177,216,140,32,216,167,219,140,217,134,32,217,133,217,130,216,175,216,167,216,177,32,216,177,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,32,217,136,32,216,168,216,177,216,167,
+219,140,32,216,173,216,176,217,129,32,216,170,217,143,217,134,226,128,140,217,135,216,167,219,140,32,194,171,216,168,219,140,217,134,219,140,194,187,32,216,162,217,134,32,216,177,216,167,32,218,169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,
+175,46,34,13,10,34,84,104,101,32,104,105,103,104,45,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,103,101,116,32,109,111,114,101,32,105,110,115,116,114,117,109,101,110,116,97,108,32,104,97,114,109,
+111,110,105,99,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,105,109,112,114,111,118,101,32,100,114,117,109,115,32,116,104,97,116,32,104,97,118,101,32,116,111,111,32,109,117,99,104,32,92,34,99,108,105,99,107,105,110,101,115,115,92,34,32,111,
+114,32,111,114,99,104,101,115,116,114,97,108,32,105,110,115,116,114,117,109,101,110,116,115,32,116,104,97,116,32,97,114,101,32,112,105,101,114,99,105,110,103,46,34,32,61,32,34,217,133,216,173,216,175,217,136,216,175,217,135,32,217,129,216,177,218,169,
+216,167,217,134,216,179,219,140,32,216,168,216,167,217,132,216,167,45,217,133,219,140,216,167,217,134,219,140,46,32,216,168,216,177,216,167,219,140,32,216,175,216,177,219,140,216,167,217,129,216,170,32,217,135,216,167,216,177,217,133,217,136,217,134,
+219,140,218,169,226,128,140,217,135,216,167,219,140,32,216,179,216,167,216,178,219,140,32,216,168,219,140,216,180,216,170,216,177,216,140,32,216,167,219,140,217,134,32,217,133,217,130,216,175,216,167,216,177,32,216,177,216,167,32,216,167,217,129,216,
+178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,216,140,32,216,168,216,177,216,167,219,140,32,216,168,217,135,216,168,217,136,216,175,32,216,175,216,177,216,167,217,133,226,128,140,217,135,216,167,219,140,219,140,32,218,169,217,135,32,
+216,181,216,175,216,167,219,140,32,194,171,218,169,217,132,219,140,218,169,194,187,32,216,168,219,140,216,180,32,216,167,216,178,32,216,173,216,175,32,216,175,216,167,216,177,217,134,216,175,32,219,140,216,167,32,216,179,216,167,216,178,217,135,216,167,
+219,140,32,216,167,216,177,218,169,216,179,216,170,216,177,32,218,169,217,135,32,218,175,217,136,216,180,226,128,140,217,134,217,136,216,167,216,178,32,217,135,216,179,216,170,217,134,216,175,216,140,32,216,162,217,134,32,216,177,216,167,32,218,169,216,
+167,217,135,216,180,32,216,175,217,135,219,140,216,175,46,34,13,10,34,84,104,101,32,108,111,119,101,114,32,101,110,100,32,111,102,32,116,104,101,32,104,105,103,104,45,101,110,100,32,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,
+115,32,102,111,114,32,109,111,114,101,32,118,111,99,97,108,32,99,108,97,114,105,116,121,32,97,110,100,32,97,114,116,105,99,117,108,97,116,105,111,110,44,32,114,101,100,117,99,101,32,105,116,32,97,110,100,32,109,111,118,101,32,116,104,101,32,102,114,101,
+113,117,101,110,99,121,32,119,104,101,101,108,32,117,112,32,97,110,100,32,100,111,119,110,32,116,111,32,102,105,110,100,32,97,110,100,32,99,117,116,32,111,117,116,32,111,118,101,114,108,121,32,108,111,117,100,32,92,34,83,92,34,32,97,110,100,32,92,34,
+84,92,34,32,115,111,117,110,100,115,46,34,32,61,32,34,216,167,217,134,216,170,217,135,216,167,219,140,32,217,190,216,167,219,140,219,140,217,134,32,216,168,216,167,216,178,217,135,32,217,129,216,177,218,169,216,167,217,134,216,179,32,216,168,216,167,
+217,132,216,167,46,32,216,167,219,140,217,134,32,217,133,217,130,216,175,216,167,216,177,32,216,177,216,167,32,216,168,216,177,216,167,219,140,32,217,136,216,182,217,136,216,173,32,217,136,32,216,180,217,129,216,167,217,129,219,140,216,170,32,216,168,
+219,140,216,180,216,170,216,177,32,216,181,216,175,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,32,217,136,32,216,168,216,177,216,167,219,140,32,216,173,216,176,217,129,32,216,181,216,175,216,167,219,140,
+32,216,178,219,140,216,167,216,175,32,92,34,216,179,92,34,32,217,136,32,216,167,217,134,216,170,217,135,216,167,219,140,32,217,190,216,167,219,140,219,140,217,134,219,140,32,217,133,216,173,216,175,217,136,216,175,217,135,32,217,129,216,177,218,169,216,
+167,217,134,216,179,226,128,140,217,135,216,167,219,140,32,216,168,216,167,217,132,216,167,46,32,216,168,216,177,216,167,219,140,32,217,136,216,182,217,136,216,173,32,217,136,32,216,168,219,140,216,167,217,134,32,216,168,217,135,216,170,216,177,32,216,
+181,216,175,216,167,216,140,32,216,167,219,140,217,134,32,217,133,217,130,216,175,216,167,216,177,32,216,177,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,216,140,32,216,162,217,134,32,216,177,216,167,32,
+218,169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,175,32,217,136,32,218,134,216,177,216,174,32,217,129,216,177,218,169,216,167,217,134,216,179,32,216,177,216,167,32,216,168,217,135,32,216,168,216,167,217,132,216,167,32,217,136,32,217,190,
+216,167,219,140,219,140,217,134,32,216,173,216,177,218,169,216,170,32,216,175,217,135,219,140,216,175,32,216,170,216,167,32,216,181,216,175,216,167,217,135,216,167,219,140,32,194,171,216,179,194,187,32,217,136,32,194,171,216,170,194,187,32,216,168,219,
+140,216,180,32,216,167,216,178,32,216,173,216,175,32,216,168,217,132,217,134,216,175,32,216,177,216,167,32,217,190,219,140,216,175,216,167,32,218,169,216,177,216,175,217,135,32,217,136,32,216,173,216,176,217,129,32,218,169,217,134,219,140,216,175,46,
+34,13,10,34,84,104,101,32,99,111,114,101,32,104,105,103,104,45,101,110,100,32,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,109,97,107,101,32,121,111,117,114,32,97,117,100,105,111,32,115,111,117,110,100,32,109,
+111,114,101,32,108,105,107,101,32,105,116,92,39,115,32,105,110,32,97,110,32,97,105,114,121,44,32,108,97,114,103,101,32,115,112,97,99,101,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,104,101,108,112,32,119,105,116,104,32,114,111,111,109,32,110,
+111,105,115,101,115,32,97,110,100,32,117,110,119,97,110,116,101,100,32,101,99,104,111,105,110,103,46,34,32,61,32,34,217,133,216,173,216,175,217,136,216,175,217,135,32,217,129,216,177,218,169,216,167,217,134,216,179,226,128,140,217,135,216,167,219,140,
+32,216,168,216,167,217,132,216,167,219,140,32,216,167,216,181,217,132,219,140,46,32,216,168,216,177,216,167,219,140,32,216,167,219,140,217,134,218,169,217,135,32,216,181,216,175,216,167,219,140,32,216,180,217,133,216,167,32,216,168,219,140,216,180,216,
+170,216,177,32,216,180,216,168,219,140,217,135,32,216,181,216,175,216,167,219,140,32,219,140,218,169,32,217,129,216,182,216,167,219,140,32,216,168,216,178,216,177,218,175,32,217,136,32,216,175,217,132,216,168,216,167,216,178,32,216,168,216,167,216,180,
+216,175,216,140,32,216,162,217,134,32,216,177,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,216,175,217,135,219,140,216,175,32,217,136,32,216,168,216,177,216,167,219,140,32,218,169,217,133,218,169,32,216,168,217,135,32,218,169,216,167,
+217,135,216,180,32,217,134,217,136,219,140,216,178,217,135,216,167,219,140,32,216,167,216,170,216,167,217,130,32,217,136,32,217,190,218,152,217,136,216,167,218,169,226,128,140,217,135,216,167,219,140,32,217,134,216,167,216,174,217,136,216,167,216,179,
+216,170,217,135,216,140,32,216,162,217,134,32,216,177,216,167,32,218,169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,175,46,34,13,10,34,84,104,101,32,104,105,103,104,101,115,116,32,114,97,110,103,101,32,111,102,32,97,118,101,114,97,103,101,
+32,104,117,109,97,110,32,104,101,97,114,105,110,103,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,103,105,118,101,32,121,111,117,114,32,115,111,117,110,100,32,109,111,114,101,32,111,102,32,97,32,99,114,105,115,112,32,116,111,110,
+101,44,32,119,105,116,104,32,108,111,116,115,32,111,102,32,111,118,101,114,116,111,110,101,115,46,32,82,101,100,117,99,101,32,105,116,32,116,111,32,114,101,109,111,118,101,32,104,105,115,115,32,111,114,32,112,97,105,110,102,117,108,108,121,32,104,105,
+103,104,32,115,111,117,110,100,115,46,34,32,61,32,34,216,168,216,167,217,132,216,167,216,170,216,177,219,140,217,134,32,217,133,216,173,216,175,217,136,216,175,217,135,32,216,180,217,134,217,136,216,167,219,140,219,140,32,217,133,216,170,217,136,216,
+179,216,183,32,226,128,139,226,128,139,216,167,217,134,216,179,216,167,217,134,46,32,216,168,216,177,216,167,219,140,32,216,167,219,140,217,134,218,169,217,135,32,216,181,216,175,216,167,219,140,32,216,180,217,133,216,167,32,216,170,217,143,217,134,32,
+217,136,216,167,216,182,216,173,226,128,140,216,170,216,177,219,140,32,216,175,216,167,216,180,216,170,217,135,32,216,168,216,167,216,180,216,175,32,217,136,32,216,181,216,175,216,167,217,135,216,167,219,140,32,217,129,216,177,216,185,219,140,32,216,
+178,219,140,216,167,216,175,219,140,32,216,175,216,167,216,180,216,170,217,135,32,216,168,216,167,216,180,216,175,216,140,32,216,167,219,140,217,134,32,217,133,216,173,216,175,217,136,216,175,217,135,32,216,177,216,167,32,216,167,217,129,216,178,216,
+167,219,140,216,180,32,216,175,217,135,219,140,216,175,46,32,216,168,216,177,216,167,219,140,32,216,173,216,176,217,129,32,216,181,216,175,216,167,217,135,216,167,219,140,32,216,174,216,180,226,128,140,216,174,216,180,32,219,140,216,167,32,216,181,216,
+175,216,167,217,135,216,167,219,140,32,216,168,216,167,217,132,216,167,32,216,175,216,177,216,175,217,134,216,167,218,169,216,140,32,216,162,217,134,32,216,177,216,167,32,218,169,216,167,217,135,216,180,32,216,175,217,135,219,140,216,175,46,34,13,10,
+34,84,104,105,115,32,119,104,101,101,108,32,97,108,108,111,119,115,32,121,111,117,32,116,111,32,97,100,106,117,115,116,32,119,104,105,99,104,32,102,114,101,113,117,101,110,99,105,101,115,32,116,104,105,115,32,69,81,32,98,97,110,100,32,105,115,32,97,102,
+102,101,99,116,105,110,103,92,114,92,110,117,112,32,111,114,32,100,111,119,110,32,116,111,32,116,97,114,103,101,116,32,100,105,102,102,101,114,101,110,116,32,102,114,101,113,117,101,110,99,105,101,115,47,112,105,116,99,104,101,115,46,32,84,104,101,32,
+69,81,32,115,108,105,100,101,114,32,97,98,111,118,101,92,114,92,110,99,111,110,116,114,111,108,115,32,116,104,101,32,118,111,108,117,109,101,32,111,102,32,116,104,105,115,32,69,81,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,111,114,32,100,
+101,99,114,101,97,115,101,32,116,111,32,98,111,111,115,116,32,111,114,32,99,117,116,92,114,92,110,97,32,112,111,114,116,105,111,110,32,111,102,32,121,111,117,114,32,97,117,100,105,111,92,39,115,32,102,114,101,113,117,101,110,99,105,101,115,44,32,119,
+105,116,104,111,117,116,32,109,111,100,105,102,121,105,110,103,32,116,104,101,32,114,101,115,116,32,111,102,32,121,111,117,114,32,115,111,117,110,100,46,34,32,61,32,34,216,167,219,140,217,134,32,218,134,216,177,216,174,32,216,168,217,135,32,216,180,217,
+133,216,167,32,216,167,217,133,218,169,216,167,217,134,32,217,133,219,140,226,128,140,216,175,217,135,216,175,32,217,129,216,177,218,169,216,167,217,134,216,179,226,128,140,217,135,216,167,219,140,219,140,32,216,177,216,167,32,218,169,217,135,32,216,
+167,219,140,217,134,32,216,168,216,167,217,134,216,175,32,69,81,32,216,177,217,136,219,140,32,216,162,217,134,217,135,216,167,32,216,170,216,163,216,171,219,140,216,177,32,217,133,219,140,226,128,140,218,175,216,176,216,167,216,177,216,175,216,140,32,
+216,168,216,167,217,132,216,167,32,219,140,216,167,32,217,190,216,167,219,140,219,140,217,134,32,216,170,217,134,216,184,219,140,217,133,32,218,169,217,134,219,140,216,175,32,216,170,216,167,32,217,129,216,177,218,169,216,167,217,134,216,179,226,128,
+140,217,135,216,167,47,217,134,217,136,216,167,216,173,219,140,32,217,133,216,174,216,170,217,132,217,129,32,216,177,216,167,32,217,135,216,175,217,129,32,217,130,216,177,216,167,216,177,32,216,175,217,135,219,140,216,175,46,32,217,134,217,136,216,167,
+216,177,32,217,132,216,186,216,178,217,134,216,175,217,135,32,69,81,32,216,175,216,177,32,216,168,216,167,217,132,216,167,216,140,32,217,133,219,140,216,178,216,167,217,134,32,216,181,216,175,216,167,219,140,32,216,167,219,140,217,134,32,216,168,216,
+167,217,134,216,175,32,69,81,32,216,177,216,167,32,218,169,217,134,216,170,216,177,217,132,32,217,133,219,140,226,128,140,218,169,217,134,216,175,46,32,216,168,216,167,32,216,167,217,129,216,178,216,167,219,140,216,180,32,219,140,216,167,32,218,169,216,
+167,217,135,216,180,32,216,162,217,134,216,140,32,217,133,219,140,226,128,140,216,170,217,136,216,167,217,134,219,140,216,175,32,216,168,216,174,216,180,219,140,32,216,167,216,178,32,217,129,216,177,218,169,216,167,217,134,216,179,226,128,140,217,135,
+216,167,219,140,32,216,181,216,175,216,167,219,140,32,216,174,217,136,216,175,32,216,177,216,167,32,216,170,217,130,217,136,219,140,216,170,32,219,140,216,167,32,217,130,216,183,216,185,32,218,169,217,134,219,140,216,175,216,140,32,216,168,216,175,217,
+136,217,134,32,216,167,219,140,217,134,218,169,217,135,32,216,168,217,130,219,140,217,135,32,216,181,216,175,216,167,219,140,32,216,180,217,133,216,167,32,216,170,216,186,219,140,219,140,216,177,32,218,169,217,134,216,175,46,34,13,10,34,83,85,66,83,67,
+82,73,66,69,32,78,79,87,34,32,61,32,34,217,133,216,180,216,170,216,177,218,169,32,216,180,217,136,219,140,216,175,34,13,10,34,89,101,115,34,32,61,32,34,216,168,217,132,217,135,34,13,10,34,78,111,34,32,61,32,34,216,174,219,140,216,177,34,13,10,34,69,120,
+112,111,114,116,32,80,114,101,115,101,116,115,34,32,61,32,34,216,181,216,167,216,175,216,177,216,167,216,170,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,69,120,112,111,114,116,34,32,61,32,34,216,181,216,
+167,216,175,216,177,226,128,140,218,169,216,177,216,175,217,134,34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,112,114,101,115,101,116,115,32,116,111,32,101,120,112,111,114,116,46,46,46,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,
+217,134,216,184,219,140,217,133,32,216,177,216,167,32,216,168,216,177,216,167,219,140,32,216,174,216,177,217,136,216,172,219,140,32,218,175,216,177,217,129,216,170,217,134,32,216,167,217,134,216,170,216,174,216,167,216,168,32,218,169,217,134,219,140,
+216,175,46,46,46,34,13,10,34,80,114,101,115,101,116,115,32,97,114,101,32,101,120,112,111,114,116,101,100,32,115,117,99,99,101,115,115,102,117,108,108,121,33,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,
+217,135,216,167,32,216,168,216,167,32,217,133,217,136,217,129,217,130,219,140,216,170,32,216,181,216,167,216,175,216,177,32,216,180,216,175,217,134,216,175,33,34,13,10,34,80,114,101,115,101,116,115,32,115,117,99,99,101,115,115,102,117,108,108,121,32,
+105,109,112,111,114,116,101,100,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,217,135,216,167,32,217,136,216,167,216,177,216,175,32,216,180,216,175,217,134,216,175,34,13,10,34,68,117,112,108,105,99,97,116,
+101,32,112,114,101,115,101,116,115,32,110,111,116,32,105,109,112,111,114,116,101,100,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,226,128,140,217,135,216,167,219,140,32,216,170,218,169,216,177,216,167,216,
+177,219,140,32,217,136,216,167,216,177,216,175,32,217,134,216,180,216,175,217,135,226,128,140,216,167,217,134,216,175,34,13,10,34,73,109,112,111,114,116,32,80,114,101,115,101,116,115,34,32,61,32,34,217,136,216,167,216,177,216,175,216,167,216,170,32,217,
+190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,73,109,112,111,114,116,34,32,61,32,34,217,136,216,167,216,177,216,175,226,128,140,218,169,216,177,216,175,217,134,34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,
+102,111,108,100,101,114,32,119,104,105,99,104,32,99,111,110,116,97,105,110,115,32,116,104,101,32,112,114,101,115,101,116,115,46,46,46,34,32,61,32,34,216,167,217,190,217,136,216,180,217,135,226,128,140,32,216,173,216,167,217,136,219,140,32,217,190,219,
+140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,177,216,167,32,216,167,217,134,216,170,216,174,216,167,216,168,32,218,169,217,134,219,140,216,175,46,46,46,34,13,10,34,70,111,108,100,101,114,58,34,32,61,32,34,217,190,217,136,216,
+180,217,135,58,34,13,10,34,80,114,101,115,101,116,32,102,105,108,101,115,32,110,111,116,32,102,111,117,110,100,32,105,110,32,116,104,101,32,115,101,108,101,99,116,101,100,32,102,111,108,100,101,114,46,34,32,61,32,34,217,129,216,167,219,140,217,132,226,
+128,140,217,135,216,167,219,140,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,175,216,177,32,217,190,217,136,216,180,217,135,32,216,167,217,134,216,170,216,174,216,167,216,168,226,128,140,216,180,216,175,217,135,
+32,219,140,216,167,217,129,216,170,32,217,134,216,180,216,175,217,134,216,175,46,34,13,10,34,83,101,116,116,105,110,103,115,34,32,61,32,34,216,170,217,134,216,184,219,140,217,133,216,167,216,170,34,13,10,34,68,111,110,97,116,101,34,32,61,32,34,218,169,
+217,133,218,169,226,128,140,217,133,216,167,217,132,219,140,34,13,10,34,71,101,110,101,114,97,108,34,32,61,32,34,218,169,217,132,219,140,34,13,10,34,72,101,108,112,34,32,61,32,34,218,169,217,133,218,169,34,13,10,34,71,101,110,101,114,97,108,32,80,114,
+101,102,101,114,101,110,99,101,115,34,32,61,32,34,216,170,216,177,216,172,219,140,216,173,216,167,216,170,32,218,169,217,132,219,140,34,13,10,34,76,97,117,110,99,104,32,111,110,32,115,121,115,116,101,109,32,115,116,97,114,116,117,112,34,32,61,32,34,216,
+167,216,172,216,177,216,167,32,217,135,217,133,216,177,216,167,217,135,32,216,168,216,167,32,216,179,219,140,216,179,216,170,217,133,34,13,10,34,65,117,116,111,109,97,116,105,99,97,108,108,121,32,115,119,105,116,99,104,32,116,111,32,110,101,119,108,121,
+32,99,111,110,110,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,216,170,216,186,219,140,219,140,216,177,32,216,174,217,136,216,175,218,169,216,167,216,177,32,216,168,217,135,32,216,175,216,179,216,170,218,175,
+216,167,217,135,32,217,133,216,170,216,181,217,132,32,216,180,216,175,217,135,32,216,172,216,175,219,140,216,175,34,13,10,34,72,105,100,101,32,104,101,108,112,32,116,105,112,115,32,102,111,114,32,97,117,100,105,111,32,99,111,110,116,114,111,108,115,34,
+32,61,32,34,217,133,216,174,217,129,219,140,32,218,169,216,177,216,175,217,134,32,217,134,218,169,216,167,216,170,32,216,177,216,167,217,135,217,134,217,133,216,167,32,216,168,216,177,216,167,219,140,32,218,169,217,134,216,170,216,177,217,132,226,128,
+140,217,135,216,167,219,140,32,216,181,217,136,216,170,219,140,34,13,10,34,68,105,115,97,98,108,101,32,107,101,121,98,111,97,114,100,32,115,104,111,114,116,99,117,116,115,34,32,61,32,34,216,186,219,140,216,177,217,129,216,185,216,167,217,132,32,218,169,
+216,177,216,175,217,134,32,217,133,219,140,216,167,217,134,216,168,216,177,217,135,216,167,219,140,32,216,181,217,129,216,173,217,135,32,218,169,217,132,219,140,216,175,34,13,10,34,82,101,115,101,116,32,112,114,101,115,101,116,115,32,116,111,32,102,97,
+99,116,111,114,121,32,100,101,102,97,117,108,116,115,34,32,61,32,34,216,168,216,167,216,178,217,134,216,180,216,167,217,134,219,140,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,226,128,140,217,135,216,167,32,216,168,
+217,135,32,217,190,219,140,216,180,226,128,140,217,129,216,177,216,182,32,218,169,216,167,216,177,216,174,216,167,217,134,217,135,34,13,10,34,84,117,114,110,32,70,120,83,111,117,110,100,32,79,110,47,79,102,102,34,32,61,32,34,216,177,217,136,216,180,217,
+134,47,216,174,216,167,217,133,217,136,216,180,32,218,169,216,177,216,175,217,134,32,216,168,216,177,217,134,216,167,217,133,217,135,34,13,10,34,79,112,101,110,47,67,108,111,115,101,32,70,120,83,111,117,110,100,34,32,61,32,34,216,168,216,167,216,178,
+47,216,168,216,179,216,170,217,134,32,216,168,216,177,217,134,216,167,217,133,217,135,34,13,10,34,85,115,101,32,78,101,120,116,32,80,114,101,115,101,116,34,32,61,32,34,216,167,216,179,216,170,217,129,216,167,216,175,217,135,32,216,167,216,178,32,217,
+190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,168,216,185,216,175,219,140,34,13,10,34,85,115,101,32,80,114,101,118,105,111,117,115,32,80,114,101,115,101,116,34,32,61,32,34,216,167,216,179,216,170,217,129,216,167,216,175,
+217,135,32,216,167,216,178,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,217,130,216,168,217,132,219,140,34,13,10,34,67,104,97,110,103,101,32,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,34,32,61,32,34,216,170,
+216,186,219,140,219,140,216,177,32,216,175,216,179,216,170,218,175,216,167,217,135,32,217,190,216,174,216,180,34,13,10,34,76,97,110,103,117,97,103,101,34,32,61,32,34,216,178,216,168,216,167,217,134,34,13,10,34,68,105,115,97,98,108,101,32,100,101,98,117,
+103,32,108,111,103,103,105,110,103,34,32,61,32,34,216,186,219,140,216,177,217,129,216,185,216,167,217,132,32,218,169,216,177,216,175,217,134,32,216,171,216,168,216,170,32,218,175,216,178,216,167,216,177,216,180,32,216,167,216,180,218,169,216,167,217,
+132,226,128,140,216,178,216,175,216,167,219,140,219,140,34,13,10,34,86,101,114,115,105,111,110,34,32,61,32,34,217,134,216,179,216,174,217,135,34,13,10,34,83,117,112,112,111,114,116,34,32,61,32,34,217,190,216,180,216,170,219,140,216,168,216,167,217,134,
+219,140,34,13,10,34,77,97,105,110,116,101,110,97,110,99,101,34,32,61,32,34,216,170,216,185,217,133,219,140,216,177,32,217,136,32,217,134,218,175,217,135,216,175,216,167,216,177,219,140,34,13,10,34,67,104,97,110,103,101,108,111,103,34,32,61,32,34,218,
+175,216,178,216,167,216,177,216,180,32,216,170,216,186,219,140,219,140,216,177,216,167,216,170,34,13,10,34,81,117,105,99,107,32,116,111,117,114,34,32,61,32,34,216,168,216,177,216,177,216,179,219,140,32,216,179,216,177,219,140,216,185,34,13,10,34,83,117,
+98,109,105,116,32,100,101,98,117,103,32,108,111,103,115,34,32,61,32,34,216,167,216,177,216,179,216,167,217,132,32,218,175,216,178,216,167,216,177,216,180,226,128,140,217,135,216,167,219,140,32,216,167,216,180,218,169,216,167,217,132,226,128,140,216,178,
+216,175,216,167,219,140,219,140,34,13,10,34,72,101,108,112,32,99,101,110,116,101,114,34,32,61,32,34,217,133,216,177,218,169,216,178,32,218,169,217,133,218,169,34,13,10,34,70,101,101,100,98,97,99,107,34,32,61,32,34,216,168,216,167,216,178,216,174,217,
+136,216,177,216,175,34,13,10,34,67,104,101,99,107,32,102,111,114,32,117,112,100,97,116,101,115,34,32,61,32,34,216,168,216,177,216,177,216,179,219,140,32,216,168,217,135,226,128,140,216,177,217,136,216,178,216,177,216,179,216,167,217,134,219,140,34,13,
+10,34,79,112,101,110,34,32,61,32,34,216,168,216,167,216,178,218,169,216,177,216,175,217,134,34,13,10,34,69,120,105,116,34,32,61,32,34,216,174,216,177,217,136,216,172,34,13,10,34,84,117,114,110,32,79,102,102,34,32,61,32,34,216,174,216,167,217,133,217,
+136,216,180,226,128,140,218,169,216,177,216,175,217,134,34,13,10,34,84,117,114,110,32,79,110,34,32,61,32,34,216,177,217,136,216,180,217,134,226,128,140,218,169,216,177,216,175,217,134,34,13,10,34,80,114,101,115,101,116,32,83,101,108,101,99,116,34,32,
+61,32,34,216,167,217,134,216,170,216,174,216,167,216,168,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,32,83,101,108,101,99,116,34,32,61,32,34,216,167,217,
+134,216,170,216,174,216,167,216,168,32,216,175,216,179,216,170,218,175,216,167,217,135,32,217,190,216,174,216,180,34,13,10,34,69,110,116,101,114,32,121,111,117,114,32,112,114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,217,136,216,167,216,177,216,
+175,32,218,169,216,177,216,175,217,134,32,216,167,216,179,217,133,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,69,110,116,101,114,32,110,101,119,32,112,114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,
+217,136,216,167,216,177,216,175,32,218,169,216,177,216,175,217,134,32,216,167,216,179,217,133,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,172,216,175,219,140,216,175,34,13,10,34,79,118,101,114,119,114,105,116,
+101,32,69,120,105,115,116,105,110,103,32,80,114,101,115,101,116,34,32,61,32,34,216,168,216,167,216,178,217,134,217,136,219,140,216,179,219,140,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,217,133,217,136,216,172,217,
+136,216,175,34,13,10,34,83,97,118,101,32,78,101,119,32,80,114,101,115,101,116,34,32,61,32,34,216,176,216,174,219,140,216,177,217,135,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,172,216,175,219,140,216,175,34,
+13,10,34,85,110,100,111,32,80,114,101,115,101,116,32,67,104,97,110,103,101,115,34,32,61,32,34,217,132,216,186,217,136,32,216,170,216,186,219,140,219,140,216,177,216,167,216,170,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,
+133,34,13,10,34,82,101,110,97,109,101,32,80,114,101,115,101,116,34,32,61,32,34,216,170,216,186,219,140,219,140,216,177,226,128,140,217,134,216,167,217,133,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,68,101,
+108,101,116,101,32,80,114,101,115,101,116,34,32,61,32,34,216,173,216,176,217,129,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,68,111,119,110,108,111,97,100,32,66,111,110,117,115,32,80,114,101,115,101,116,
+115,34,32,61,32,34,216,175,216,167,217,134,217,132,217,136,216,175,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,226,128,140,217,135,216,167,219,140,32,216,172,216,167,219,140,216,178,217,135,34,13,10,34,70,120,83,111,
+117,110,100,32,105,115,32,117,110,97,98,108,101,32,116,111,32,112,108,97,121,32,112,114,111,99,101,115,115,101,100,32,97,117,100,105,111,32,116,104,114,111,117,103,104,32,116,104,101,32,115,101,108,101,99,116,101,100,32,111,117,116,112,117,116,32,100,
+101,118,105,99,101,46,92,114,92,110,65,110,111,116,104,101,114,32,97,112,112,108,105,99,97,116,105,111,110,32,99,111,117,108,100,32,98,101,32,117,115,105,110,103,32,105,116,32,105,110,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,111,114,
+32,116,104,101,32,100,101,118,105,99,101,32,99,111,117,108,100,32,98,101,92,114,92,110,100,105,115,99,111,110,110,101,99,116,101,100,46,32,84,111,32,100,105,115,97,98,108,101,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,102,111,108,108,
+111,119,32,116,104,101,115,101,32,34,32,61,32,34,70,120,83,111,117,110,100,32,217,130,216,167,216,175,216,177,32,216,168,217,135,32,217,190,216,174,216,180,32,216,181,216,175,216,167,219,140,32,217,190,216,177,216,175,216,167,216,178,216,180,226,128,
+140,216,180,216,175,217,135,32,216,167,216,178,32,216,183,216,177,219,140,217,130,32,216,175,216,179,216,170,218,175,216,167,217,135,32,216,174,216,177,217,136,216,172,219,140,32,216,167,217,134,216,170,216,174,216,167,216,168,226,128,140,216,180,216,
+175,217,135,32,217,134,219,140,216,179,216,170,46,92,114,92,110,217,133,217,133,218,169,217,134,32,216,167,216,179,216,170,32,216,168,216,177,217,134,216,167,217,133,217,135,226,128,140,219,140,32,216,175,219,140,218,175,216,177,219,140,32,216,167,216,
+178,32,216,162,217,134,32,216,175,216,177,32,216,173,216,167,217,132,216,170,32,216,167,217,134,216,173,216,181,216,167,216,177,219,140,32,216,167,216,179,216,170,217,129,216,167,216,175,217,135,32,218,169,217,134,216,175,32,219,140,216,167,32,216,175,
+216,179,216,170,218,175,216,167,217,135,32,217,133,219,140,226,128,140,216,170,217,136,216,167,217,134,216,175,32,217,130,216,183,216,185,32,216,180,217,136,216,175,46,32,216,168,216,177,216,167,219,140,32,216,186,219,140,216,177,217,129,216,185,216,
+167,217,132,32,218,169,216,177,216,175,217,134,32,216,173,216,167,217,132,216,170,32,216,167,217,134,216,173,216,181,216,167,216,177,219,140,216,140,32,216,167,219,140,217,134,32,217,133,216,177,216,167,216,173,217,132,32,216,177,216,167,32,216,175,217,
+134,216,168,216,167,217,132,32,218,169,217,134,219,140,216,175,46,34,13,10,34,115,116,101,112,115,46,34,32,61,32,34,217,133,216,177,216,167,216,173,217,132,46,34,13,10,34,67,108,105,99,107,32,104,101,114,101,32,116,111,32,115,97,118,101,32,110,101,119,
+32,112,114,101,115,101,116,115,44,32,111,118,101,114,119,114,105,116,101,32,111,108,100,32,111,110,101,115,44,32,111,114,32,114,101,115,101,116,32,121,111,117,114,32,115,101,116,116,105,110,103,115,46,34,32,61,32,34,216,168,216,177,216,167,219,140,32,
+216,176,216,174,219,140,216,177,217,135,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,216,140,32,216,168,216,167,216,178,217,134,217,136,219,140,216,179,219,140,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,
+184,219,140,217,133,32,217,130,216,175,219,140,217,133,219,140,32,219,140,216,167,32,216,170,217,134,216,184,219,140,217,133,32,217,133,216,172,216,175,216,175,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,216,140,32,
+216,167,219,140,217,134,216,172,216,167,32,218,169,217,132,219,140,218,169,32,218,169,217,134,219,140,216,175,46,34,13,10,34,83,101,116,116,105,110,103,115,32,102,105,108,101,32,110,111,116,32,102,111,117,110,100,33,34,32,61,32,34,217,129,216,167,219,
+140,217,132,32,216,170,217,134,216,184,219,140,217,133,216,167,216,170,32,217,190,219,140,216,175,216,167,32,217,134,216,180,216,175,33,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,110,111,119,32,111,112,101,110,45,115,111,117,114,99,101,34,32,
+61,32,34,70,120,83,111,117,110,100,32,216,167,218,169,217,134,217,136,217,134,32,217,133,216,170,217,134,226,128,140,216,168,216,167,216,178,32,216,167,216,179,216,170,34,13,10,34,80,114,101,115,115,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,
+102,116,32,43,32,48,45,57,47,65,45,90,32,116,111,32,99,104,97,110,103,101,32,116,104,101,32,104,111,116,107,101,121,34,32,61,32,34,216,168,216,177,216,167,219,140,32,216,170,216,186,219,140,219,140,216,177,32,218,169,217,132,219,140,216,175,32,217,133,
+219,140,216,167,217,134,216,168,216,177,216,140,32,218,169,217,132,219,140,216,175,217,135,216,167,219,140,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,102,116,32,43,32,48,45,57,47,65,45,90,32,216,177,216,167,32,217,129,216,180,216,167,216,177,
+32,216,175,217,135,219,140,216,175,46,34,13,10,34,70,120,83,111,117,110,100,32,100,111,101,115,32,110,111,116,32,115,117,112,112,111,114,116,32,109,111,110,111,32,100,101,118,105,99,101,115,44,32,115,111,32,70,120,83,111,117,110,100,32,112,114,111,99,
+101,115,115,105,110,103,32,104,97,100,32,98,101,101,110,32,100,105,115,97,98,108,101,100,32,102,111,114,32,116,104,105,115,32,100,101,118,105,99,101,46,34,32,61,32,34,70,120,83,111,117,110,100,32,216,167,216,178,32,216,175,216,179,216,170,218,175,216,
+167,217,135,226,128,140,217,135,216,167,219,140,32,217,133,217,136,217,134,217,136,32,217,190,216,180,216,170,219,140,216,168,216,167,217,134,219,140,32,217,134,217,133,219,140,226,128,140,218,169,217,134,216,175,216,140,32,216,168,217,134,216,167,216,
+168,216,177,216,167,219,140,217,134,32,217,190,216,177,216,175,216,167,216,178,216,180,32,70,120,83,111,117,110,100,32,216,168,216,177,216,167,219,140,32,216,167,219,140,217,134,32,216,175,216,179,216,170,218,175,216,167,217,135,32,216,186,219,140,216,
+177,217,129,216,185,216,167,217,132,32,216,180,216,175,217,135,32,216,167,216,179,216,170,46,34,13,10,34,77,105,110,105,109,105,122,101,32,66,117,116,116,111,110,34,32,61,32,34,216,175,218,169,217,133,217,135,32,218,169,217,136,218,134,218,169,32,218,
+169,216,177,216,175,217,134,34,13,10,34,79,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,216,175,216,179,216,170,218,175,216,167,217,135,32,216,174,216,177,217,136,216,172,219,140,34,13,10,34,83,101,108,101,99,116,32,112,114,101,102,101,
+114,114,101,100,32,111,117,116,112,117,116,34,32,61,32,34,216,167,217,134,216,170,216,174,216,167,216,168,32,216,174,216,177,217,136,216,172,219,140,32,216,175,217,132,216,174,217,136,216,167,217,135,34,13,10,34,80,114,101,102,101,114,114,101,100,32,
+111,117,116,112,117,116,58,34,32,61,32,34,216,174,216,177,217,136,216,172,219,140,32,216,175,217,132,216,174,217,136,216,167,217,135,58,34,13,10,34,78,111,110,101,34,32,61,32,34,217,135,219,140,218,134,34,13,10,34,78,101,119,108,121,32,99,111,110,110,
+101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,216,174,216,177,217,136,216,172,219,140,32,216,170,216,167,216,178,217,135,32,217,133,216,170,216,181,217,132,32,216,180,216,175,217,135,34,13,10,34,72,105,100,101,
+32,110,111,116,105,102,105,99,97,116,105,111,110,115,34,32,61,32,34,217,133,216,174,217,129,219,140,32,218,169,216,177,216,175,217,134,32,216,167,216,185,217,132,216,167,217,134,226,128,140,217,135,216,167,34,13,10,34,65,117,100,105,111,34,32,61,32,34,
+216,181,216,175,216,167,34,13,10,34,78,111,114,109,97,108,105,122,101,32,86,111,108,117,109,101,34,32,61,32,34,216,185,216,167,216,175,219,140,32,216,179,216,167,216,178,219,140,32,216,173,216,172,217,133,32,216,181,216,175,216,167,34,13,10,34,67,104,
+97,110,103,101,115,32,116,111,32,121,111,117,114,32,112,114,101,115,101,116,32,97,114,101,32,110,111,116,32,115,97,118,101,100,46,92,114,92,110,68,111,32,121,111,117,32,119,97,110,116,32,116,111,32,115,97,118,101,63,34,32,61,32,34,216,170,216,186,219,
+140,219,140,216,177,216,167,216,170,32,216,167,216,185,217,133,216,167,217,132,32,216,180,216,175,217,135,32,216,175,216,177,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,180,216,175,217,135,32,216,180,217,133,
+216,167,32,216,176,216,174,219,140,216,177,217,135,32,217,134,217,133,219,140,226,128,140,216,180,217,136,217,134,216,175,46,92,114,92,110,216,162,219,140,216,167,32,217,133,219,140,226,128,140,216,174,217,136,216,167,217,135,219,140,216,175,32,216,176,
+216,174,219,140,216,177,217,135,32,218,169,217,134,219,140,216,175,216,159,34,13,10,34,83,97,118,101,32,80,114,101,115,101,116,34,32,61,32,34,216,176,216,174,219,140,216,177,217,135,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,
+217,133,34,13,10,34,83,97,118,101,34,32,61,32,34,216,176,216,174,219,140,216,177,217,135,34,13,10,34,67,97,110,99,101,108,34,32,61,32,34,217,132,216,186,217,136,34,13,10,34,69,113,117,97,108,105,122,101,114,58,34,32,61,32,34,216,167,218,169,217,136,217,
+132,216,167,219,140,216,178,216,177,58,34,13,10,34,77,97,115,116,101,114,32,71,97,105,110,34,32,61,32,34,216,168,217,135,216,168,217,136,216,175,32,216,167,216,181,217,132,219,140,34,13,10,34,78,111,114,109,97,108,105,122,97,116,105,111,110,34,32,61,
+32,34,217,134,216,177,217,133,216,167,217,132,226,128,140,216,179,216,167,216,178,219,140,34,13,10,34,70,105,108,116,101,114,32,81,34,32,61,32,34,217,129,219,140,217,132,216,170,216,177,32,218,169,219,140,217,129,219,140,216,170,34,13,10,34,66,97,108,
+97,110,99,101,34,32,61,32,34,216,170,216,185,216,167,216,175,217,132,34,13,10,34,76,101,102,116,34,32,61,32,34,218,134,217,190,34,13,10,34,82,105,103,104,116,34,32,61,32,34,216,177,216,167,216,179,216,170,34,13,10,34,32,66,97,110,100,115,34,32,61,32,
+34,32,216,168,216,167,217,134,216,175,34,13,10,34,82,101,115,116,111,114,101,32,68,101,102,97,117,108,116,115,34,32,61,32,34,216,168,216,167,216,178,219,140,216,167,216,168,219,140,32,217,190,219,140,216,180,226,128,140,217,129,216,177,216,182,226,128,
+140,217,135,216,167,34,13,10,34,65,117,116,111,109,97,116,105,99,32,117,112,100,97,116,101,115,34,32,61,32,34,216,168,217,135,226,128,140,216,177,217,136,216,178,216,177,216,179,216,167,217,134,219,140,226,128,140,217,135,216,167,219,140,32,216,174,217,
+136,216,175,218,169,216,167,216,177,34,13,10,34,65,108,119,97,121,115,32,79,110,32,84,111,112,34,32,61,32,34,217,135,217,133,219,140,216,180,217,135,32,216,175,216,177,32,216,168,216,167,217,132,216,167,34,13,10,34,84,104,101,109,101,34,32,61,32,34,217,
+190,217,136,216,179,216,170,217,135,34,13,10,34,68,97,114,107,34,32,61,32,34,216,170,216,167,216,177,219,140,218,169,34,13,10,34,76,105,103,104,116,34,32,61,32,34,216,177,217,136,216,180,217,134,34,13,10,34,79,117,116,112,117,116,32,68,101,118,105,99,
+101,32,80,114,101,102,101,114,101,110,99,101,34,32,61,32,34,216,170,216,177,216,172,219,140,216,173,32,216,175,216,179,216,170,218,175,216,167,217,135,32,216,174,216,177,217,136,216,172,219,140,34,13,10,34,83,101,108,101,99,116,32,112,114,101,115,101,
+116,34,32,61,32,34,216,167,217,134,216,170,216,174,216,167,216,168,32,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,34,13,10,34,69,113,117,97,108,105,122,101,114,34,32,61,32,34,216,167,218,169,217,136,217,132,216,167,219,
+140,216,178,216,177,34,13,10,34,80,114,105,111,114,105,116,105,122,101,32,110,101,119,32,111,117,116,112,117,116,32,100,101,118,105,99,101,115,34,32,61,32,34,216,167,217,136,217,132,217,136,219,140,216,170,226,128,140,216,168,217,134,216,175,219,140,
+32,216,175,216,179,216,170,218,175,216,167,217,135,226,128,140,217,135,216,167,219,140,32,216,174,216,177,217,136,216,172,219,140,32,216,172,216,175,219,140,216,175,34,13,10,34,85,115,101,32,83,104,105,102,116,43,85,112,32,111,114,32,83,104,105,102,116,
+43,68,111,119,110,32,116,111,32,99,104,97,110,103,101,32,116,104,101,32,100,101,118,105,99,101,32,112,114,105,111,114,105,116,121,34,32,61,32,34,216,168,216,177,216,167,219,140,32,216,170,216,186,219,140,219,140,216,177,32,216,167,217,136,217,132,217,
+136,219,140,216,170,32,216,175,216,179,216,170,218,175,216,167,217,135,32,216,167,216,178,32,83,104,105,102,116,43,85,112,32,219,140,216,167,32,83,104,105,102,116,43,68,111,119,110,32,216,167,216,179,216,170,217,129,216,167,216,175,217,135,32,218,169,
+217,134,219,140,216,175,46,34,13,10,34,65,117,100,105,111,32,112,114,111,99,101,115,115,105,110,103,32,105,115,32,110,111,116,32,97,118,97,105,108,97,98,108,101,32,111,118,101,114,32,82,101,109,111,116,101,32,68,101,115,107,116,111,112,34,32,61,32,34,
+217,190,216,177,216,175,216,167,216,178,216,180,32,216,181,216,175,216,167,32,216,167,216,178,32,216,183,216,177,219,140,217,130,32,216,175,216,179,218,169,216,170,216,167,217,190,32,216,167,216,178,32,216,177,216,167,217,135,32,216,175,217,136,216,177,
+32,216,175,216,177,32,216,175,216,179,216,170,216,177,216,179,32,217,134,219,140,216,179,216,170,34,13,10,34,86,111,108,117,109,101,32,76,101,118,101,108,105,110,103,34,32,61,32,34,216,170,216,177,216,167,216,178,32,218,169,216,177,216,175,217,134,32,
+216,181,216,175,216,167,34,13,10,34,78,111,116,32,99,111,110,102,105,103,117,114,101,100,34,32,61,32,34,217,190,219,140,218,169,216,177,216,168,217,134,216,175,219,140,32,217,134,216,180,216,175,217,135,34,13,10,34,85,115,101,32,104,97,114,100,119,97,
+114,101,45,97,99,99,101,108,101,114,97,116,101,100,32,103,114,97,112,104,105,99,115,34,32,61,32,34,216,167,216,179,216,170,217,129,216,167,216,175,217,135,32,216,167,216,178,32,218,175,216,177,216,167,217,129,219,140,218,169,32,216,180,216,170,216,167,
+216,168,226,128,140,219,140,216,167,217,129,216,170,217,135,32,216,168,216,167,32,216,179,216,174,216,170,226,128,140,216,167,217,129,216,178,216,167,216,177,34,13,10,34,70,120,83,111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,
+114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,216,168,216,177,216,167,219,140,32,216,167,216,185,217,133,216,167,217,132,32,216,167,219,140,217,134,
+32,216,170,216,186,219,140,219,140,216,177,216,140,32,70,120,83,111,117,110,100,32,216,168,216,167,219,140,216,175,32,216,175,217,136,216,168,216,167,216,177,217,135,32,216,177,216,167,217,135,226,128,140,216,167,217,134,216,175,216,167,216,178,219,140,
+32,216,180,217,136,216,175,46,32,216,167,218,169,217,134,217,136,217,134,32,216,175,217,136,216,168,216,167,216,177,217,135,32,216,177,216,167,217,135,226,128,140,216,167,217,134,216,175,216,167,216,178,219,140,32,216,180,217,136,216,175,216,159,34,13,
+10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,216,177,216,167,217,135,226,128,140,216,167,217,134,216,175,216,167,216,178,219,140,32,217,133,216,172,216,175,216,175,32,216,167,218,169,217,134,217,136,217,134,34,13,10,34,76,97,116,101,
+114,34,32,61,32,34,216,168,216,185,216,175,216,167,217,139,34,13,10,34,67,108,111,115,101,34,32,61,32,34,216,168,216,179,216,170,217,134,34,13,10,34,77,101,110,117,34,32,61,32,34,217,133,217,134,217,136,34,13,10,34,77,105,110,105,109,105,122,101,34,32,
+61,32,34,218,169,217,136,218,134,218,169,32,218,169,216,177,216,175,217,134,34,13,10,34,80,111,119,101,114,34,32,61,32,34,216,177,217,136,216,180,217,134,47,216,174,216,167,217,133,217,136,216,180,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,
+109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,216,170,216,186,219,140,219,140,216,177,32,216,168,217,135,32,217,134,217,133,216,167,219,140,32,217,129,216,180,216,177,216,175,217,135,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,
+32,118,105,101,119,34,32,61,32,34,216,170,216,186,219,140,219,140,216,177,32,216,168,217,135,32,217,134,217,133,216,167,219,140,32,218,169,216,167,217,133,217,132,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,
+170,217,134,216,184,219,140,217,133,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,216,175,216,179,216,170,218,175,216,167,217,135,32,217,190,216,174,216,180,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,217,190,
+217,136,216,180,217,135,226,128,140,217,135,216,167,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,217,190,217,136,216,180,217,135,32,217,129,216,185,217,132,219,140,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,
+217,190,217,136,216,180,217,135,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,216,177,217,129,216,170,217,134,32,216,168,217,135,32,217,190,217,136,216,180,217,135,32,217,136,216,167,217,132,216,175,
+34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,216,167,217,134,216,170,217,130,216,167,217,132,32,216,168,217,135,32,216,168,216,167,217,132,216,167,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,216,167,217,134,216,170,217,130,216,
+167,217,132,32,216,168,217,135,32,217,190,216,167,219,140,219,140,217,134,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,216,173,216,176,217,129,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,217,190,
+219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,32,216,168,216,177,216,167,219,140,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,216,168,217,135,216,177,217,135,32,216,168,
+216,167,217,134,216,175,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,217,129,216,177,218,169,216,167,217,134,216,179,32,216,168,216,167,217,134,216,175,32,60,110,62,34,13,10,34,67,101,110,116,
+101,114,34,32,61,32,34,217,136,216,179,216,183,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,217,134,217,133,216,167,219,140,216,180,32,216,167,218,169,217,136,217,132,216,167,219,140,216,178,216,177,34,13,10,34,83,104,
+111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,217,134,217,133,216,167,219,140,216,180,32,216,167,217,129,218,169,216,170,226,128,140,217,135,216,167,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,216,167,217,134,216,170,216,174,216,167,
+216,168,32,216,180,216,175,217,135,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,216,167,217,134,216,170,216,174,216,167,216,168,32,217,134,216,180,216,175,217,135,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,
+111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,217,133,217,136,217,130,216,185,219,140,216,170,32,60,110,62,32,216,167,216,178,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,
+101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,217,190,219,140,216,180,226,128,140,216,170,217,134,216,184,219,140,217,133,219,140,32,216,168,216,167,32,216,167,219,140,217,134,32,217,134,216,167,217,133,32,216,167,216,178,
+32,217,130,216,168,217,132,32,217,136,216,172,217,136,216,175,32,216,175,216,167,216,177,216,175,34,13,10,0,0 };
 
-const char* FxSound_fa_txt = (const char*) temp_binary_data_78;
+const char* FxSound_fa_txt = (const char*) temp_binary_data_80;
 
 //================== FxSound.fi.txt ==================
-static const unsigned char temp_binary_data_79[] =
+static const unsigned char temp_binary_data_81[] =
 "language: Finnish\r\n"
 "countries: fi\r\n"
 "\r\n"
@@ -5886,12 +6337,37 @@ static const unsigned char temp_binary_data_79[] =
 "\"Use hardware-accelerated graphics\" = \"K\xc3\xa4yt\xc3\xa4 laitteistokiihdytetty\xc3\xa4 grafiikkaa\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound on k\xc3\xa4ynnistett\xc3\xa4v\xc3\xa4 uudelleen, jotta muutos tulee voimaan. K\xc3\xa4ynnistet\xc3\xa4\xc3\xa4nk\xc3\xb6 uudelleen nyt?\"\r\n"
 "\"Restart now\" = \"K\xc3\xa4ynnist\xc3\xa4 uudelleen nyt\"\r\n"
-"\"Later\" = \"My\xc3\xb6hemmin\"";
+"\"Later\" = \"My\xc3\xb6hemmin\"\r\n"
+"\"Close\" = \"Sulje\"\r\n"
+"\"Menu\" = \"Valikko\"\r\n"
+"\"Minimize\" = \"Pienenn\xc3\xa4\"\r\n"
+"\"Power\" = \"Virta\"\r\n"
+"\"Switch to compact view\" = \"Vaihda kompaktiin n\xc3\xa4kym\xc3\xa4\xc3\xa4n\"\r\n"
+"\"Switch to full view\" = \"Vaihda t\xc3\xa4yteen n\xc3\xa4kym\xc3\xa4\xc3\xa4n\"\r\n"
+"\"Preset\" = \"Esiasetus\"\r\n"
+"\"Playback device\" = \"Toistolaite\"\r\n"
+"\"Folders\" = \"Kansiot\"\r\n"
+"\"Current folder\" = \"Nykyinen kansio\"\r\n"
+"\"Folder\" = \"Kansio\"\r\n"
+"\"Go to parent folder\" = \"Siirry yl\xc3\xa4kansioon\"\r\n"
+"\"Move up\" = \"Siirr\xc3\xa4 yl\xc3\xb6s\"\r\n"
+"\"Move down\" = \"Siirr\xc3\xa4 alas\"\r\n"
+"\"Remove\" = \"Poista\"\r\n"
+"\"Preset for <device>\" = \"Esiasetus laitteelle <device>\"\r\n"
+"\"Band <n> gain\" = \"Kaistan <n> vahvistus\"\r\n"
+"\"Band <n> frequency\" = \"Kaistan <n> taajuus\"\r\n"
+"\"Center\" = \"Keskell\xc3\xa4\"\r\n"
+"\"Show equalizer\" = \"N\xc3\xa4yt\xc3\xa4 taajuuskorjain\"\r\n"
+"\"Show effects\" = \"N\xc3\xa4yt\xc3\xa4 efektit\"\r\n"
+"\"Selected\" = \"Valittu\"\r\n"
+"\"Not selected\" = \"Ei valittu\"\r\n"
+"\"position <n> of <count>\" = \"sijainti <n>/<count>\"\r\n"
+"\"A preset with this name already exists\" = \"T\xc3\xa4m\xc3\xa4nniminen esiasetus on jo olemassa\"\r\n";
 
-const char* FxSound_fi_txt = (const char*) temp_binary_data_79;
+const char* FxSound_fi_txt = (const char*) temp_binary_data_81;
 
 //================== FxSound.fr.txt ==================
-static const unsigned char temp_binary_data_80[] =
+static const unsigned char temp_binary_data_82[] =
 "language: French\r\n"
 "countries: fr\r\n"
 "\r\n"
@@ -5932,7 +6408,7 @@ static const unsigned char temp_binary_data_80[] =
 "\"Widens the left-right balance\\r\\nfor expansive, wide sound\" = \"\xc3\x89largit la balance gauche-droite\\r\\npour un son expansif et large\"\r\n"
 "\"Increases overall volume and balance\\r\\nwith responsive processing\" = \"Augmente le volume global et l\xe2\x80\x99\xc3\xa9quilibre\\r\\navec un traitement r\xc3\xa9""actif\"\r\n"
 "\"Boosts low end for full,\\r\\nimpactful response\" = \"Amplifie le bas de gamme pour le plein,\\r\\nr\xc3\xa9ponse percutante\"\r\n"
-"\"Hyper-low Bass - First band for very basses fr\xc3\xa9quences down to 20 Hz.\" = \"Ultra-basses - Premi\xc3\xa8re bande pour les tr\xc3\xa8s basses fr\xc3\xa9quences jusqu\xe2\x80\x99\xc3\xa0 20 Hz.\"\r\n"
+"\"Hyper-low Bass - First band for very low frequencies down to 20 Hz.\" = \"Ultra-basses - Premi\xc3\xa8re bande pour les tr\xc3\xa8s basses fr\xc3\xa9quences jusqu\xe2\x80\x99\xc3\xa0 20 Hz.\"\r\n"
 "\"Super-low Bass. Increase this for more rumble and \\\"thump\\\", decrease if there\\'s too much boominess.\" = \"Basses ultra-basses. Augmentez-le pour plus de bruit et de \xe2\x80\x9c""coup\xe2\x80\x9d, diminuez-le s\xe2\x80\x99il y a trop de boum"
 ".\"\r\n"
 "\"Center of your Bass sound. Increase this for a fuller low end, decrease if the bass sounds overwhelming.\" = \"Centre de votre son de basse. Augmentez-le pour des basses plus pleines, baissez-le si cela semble \xc3\xa9""crasant.\"\r\n"
@@ -6057,12 +6533,37 @@ static const unsigned char temp_binary_data_80[] =
 "\"Use hardware-accelerated graphics\" = \"Utiliser l\\'acc\xc3\xa9l\xc3\xa9ration mat\xc3\xa9rielle graphique\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound doit red\xc3\xa9marrer pour appliquer cette modification. Red\xc3\xa9marrer maintenant ?\"\r\n"
 "\"Restart now\" = \"Red\xc3\xa9marrer maintenant\"\r\n"
-"\"Later\" = \"Plus tard\"";
+"\"Later\" = \"Plus tard\"\r\n"
+"\"Close\" = \"Fermer\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"R\xc3\xa9""duire\"\r\n"
+"\"Power\" = \"Marche/Arr\xc3\xaat\"\r\n"
+"\"Switch to compact view\" = \"Passer en vue compacte\"\r\n"
+"\"Switch to full view\" = \"Passer en vue compl\xc3\xa8te\"\r\n"
+"\"Preset\" = \"Pr\xc3\xa9r\xc3\xa9glage\"\r\n"
+"\"Playback device\" = \"P\xc3\xa9riph\xc3\xa9rique de lecture\"\r\n"
+"\"Folders\" = \"Dossiers\"\r\n"
+"\"Current folder\" = \"Dossier actuel\"\r\n"
+"\"Folder\" = \"Dossier\"\r\n"
+"\"Go to parent folder\" = \"Aller au dossier parent\"\r\n"
+"\"Move up\" = \"Monter\"\r\n"
+"\"Move down\" = \"Descendre\"\r\n"
+"\"Remove\" = \"Supprimer\"\r\n"
+"\"Preset for <device>\" = \"Pr\xc3\xa9r\xc3\xa9glage pour <device>\"\r\n"
+"\"Band <n> gain\" = \"Gain de la bande <n>\"\r\n"
+"\"Band <n> frequency\" = \"Fr\xc3\xa9quence de la bande <n>\"\r\n"
+"\"Center\" = \"Centre\"\r\n"
+"\"Show equalizer\" = \"Afficher l\xe2\x80\x99\xc3\xa9galiseur\"\r\n"
+"\"Show effects\" = \"Afficher les effets\"\r\n"
+"\"Selected\" = \"S\xc3\xa9lectionn\xc3\xa9\"\r\n"
+"\"Not selected\" = \"Non s\xc3\xa9lectionn\xc3\xa9\"\r\n"
+"\"position <n> of <count>\" = \"position <n> sur <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Un pr\xc3\xa9r\xc3\xa9glage portant ce nom existe d\xc3\xa9j\xc3\xa0\"\r\n";
 
-const char* FxSound_fr_txt = (const char*) temp_binary_data_80;
+const char* FxSound_fr_txt = (const char*) temp_binary_data_82;
 
 //================== FxSound.hr.txt ==================
-static const unsigned char temp_binary_data_81[] =
+static const unsigned char temp_binary_data_83[] =
 "language: Croatian\r\n"
 "countries: HR\r\n"
 "\r\n"
@@ -6111,7 +6612,7 @@ static const unsigned char temp_binary_data_81[] =
 "knete elektri\xc4\x8dne gitare i volumen glasa, smanjite da reducirate \\\"kockaste\\\" tonove.\"\r\n"
 "\"The center mid-range band. Increase this to drastically boost rhythm instruments and snare hits, reduce it to cut out \\\"nasal\\\" tones.\" = \"Sredi\xc5\xa1nji srednji-raspon pojas. Poja\xc4\x8d""ajte da drasti\xc4\x8dno poja\xc4\x8d""ate ritam i"
 "nstrumente i dobo\xc5\xa1 udarce, smanjite da izre\xc5\xbe""ete \\\"nazalne\\\" tonove.\"\r\n"
-"\"The high-mid-range. Increase this to get more instrumental harmonics, reduce it to improve drums that have too much \\\"clickiness\\\" or orchestral instruments that are piercing.\" = Visoki-srednji-raspon. Poja\xc4\x8d""ajte da dobijete vi\xc5\xa1"
+"\"The high-mid-range. Increase this to get more instrumental harmonics, reduce it to improve drums that have too much \\\"clickiness\\\" or orchestral instruments that are piercing.\" = \"Visoki-srednji-raspon. Poja\xc4\x8d""ajte da dobijete vi\xc5\xa1"
 "e instrumentalne harmonije, smanjite da pobolj\xc5\xa1""ate bubnjeve koji imaju previ\xc5\xa1""e \\\"klikavosti\\\" ili orkestralne instrumente koji su probadaju\xc4\x87i.\"\r\n"
 "\"The lower end of the high-end range. Increase this for more vocal clarity and articulation, reduce it and move the frequency wheel up and down to find and cut out overly loud \\\"S\\\" and \\\"T\\\" sounds.\" = \"Ni\xc5\xbei kraj visoki-kraj raspon"
 "a. Poja\xc4\x8d""ajte za vi\xc5\xa1""e glasovne jasno\xc4\x87""e i artikulacije, smanjite i pomaknite kota\xc4\x8d frekvencije gore ili dolje da prona\xc4\x91""ete i izre\xc5\xbe""ete preglasne \\\"S\\\" i \\\"T\\\" zvukove.\"\r\n"
@@ -6222,12 +6723,37 @@ static const unsigned char temp_binary_data_81[] =
 "\"Use hardware-accelerated graphics\" = \"Koristi hardverski ubrzanu grafiku\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound se mora ponovno pokrenuti kako bi se primijenila ova promjena. Ponovno pokrenuti sada?\"\r\n"
 "\"Restart now\" = \"Ponovno pokreni sada\"\r\n"
-"\"Later\" = \"Kasnije\"";
+"\"Later\" = \"Kasnije\"\r\n"
+"\"Close\" = \"Zatvori\"\r\n"
+"\"Menu\" = \"Izbornik\"\r\n"
+"\"Minimize\" = \"Minimiziraj\"\r\n"
+"\"Power\" = \"Napajanje\"\r\n"
+"\"Switch to compact view\" = \"Prebaci na kompaktni prikaz\"\r\n"
+"\"Switch to full view\" = \"Prebaci na puni prikaz\"\r\n"
+"\"Preset\" = \"Unaprijed postavljena postavka\"\r\n"
+"\"Playback device\" = \"Ure\xc4\x91""aj za reprodukciju\"\r\n"
+"\"Folders\" = \"Mape\"\r\n"
+"\"Current folder\" = \"Trenutna mapa\"\r\n"
+"\"Folder\" = \"Mapa\"\r\n"
+"\"Go to parent folder\" = \"Idi u nadre\xc4\x91""enu mapu\"\r\n"
+"\"Move up\" = \"Pomakni gore\"\r\n"
+"\"Move down\" = \"Pomakni dolje\"\r\n"
+"\"Remove\" = \"Ukloni\"\r\n"
+"\"Preset for <device>\" = \"Unaprijed postavljena postavka za <device>\"\r\n"
+"\"Band <n> gain\" = \"Poja\xc4\x8d""anje pojasa <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvencija pojasa <n>\"\r\n"
+"\"Center\" = \"Sredina\"\r\n"
+"\"Show equalizer\" = \"Prika\xc5\xbei ekvilajzer\"\r\n"
+"\"Show effects\" = \"Prika\xc5\xbei efekte\"\r\n"
+"\"Selected\" = \"Odabrano\"\r\n"
+"\"Not selected\" = \"Nije odabrano\"\r\n"
+"\"position <n> of <count>\" = \"polo\xc5\xbe""aj <n> od <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Unaprijed postavljena postavka s ovim nazivom ve\xc4\x87 postoji\"\r\n";
 
-const char* FxSound_hr_txt = (const char*) temp_binary_data_81;
+const char* FxSound_hr_txt = (const char*) temp_binary_data_83;
 
 //================== fxsound.hu.txt ==================
-static const unsigned char temp_binary_data_82[] =
+static const unsigned char temp_binary_data_84[] =
 "language: Hungarian\r\n"
 "countries: hu\r\n"
 "\r\n"
@@ -6258,7 +6784,7 @@ static const unsigned char temp_binary_data_82[] =
 "\"FxSound is %s.\" = \"Az FxSound a %s.\"\r\n"
 "\"on\" = \"be\"\r\n"
 "\"off\" = \"ki\"\r\n"
-"\"Preset: \" = \"El\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s: %S\"\r\n"
+"\"Preset: \" = \"El\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s: \"\r\n"
 "\"Clarity\" = \"Tisztas\xc3\xa1g\"\r\n"
 "\"Ambience\" = \"K\xc3\xb6rnyezet\"\r\n"
 "\"Surround Sound\" = \"T\xc3\xa9rhangz\xc3\xa1s\"\r\n"
@@ -6270,8 +6796,8 @@ static const unsigned char temp_binary_data_82[] =
 "\"Increases overall volume and balance\\r\\nwith responsive processing\" = \"N\xc3\xb6veli az \xc3\xa1ltal\xc3\xa1nos hanger\xc5\x91t \xc3\xa9s az egyens\xc3\xbalyt\\r\\naz \xc3\xa9rz\xc3\xa9keny feldolgoz\xc3\xa1s r\xc3\xa9v\xc3\xa9n\"\r\n"
 "\"Boosts low end for full,\\r\\nimpactful response\" = \"Megn\xc3\xb6veli a m\xc3\xa9lyhangokat a teljes,\\r\\ner\xc5\x91teljes hangz\xc3\xa1s \xc3\xa9rdek\xc3\xa9""ben.\"\r\n"
 "\"Hyper-low Bass - First band for very low frequencies down to 20 Hz.\" = \"Hiperszint\xc5\xb1 m\xc3\xa9lybasszus \xe2\x80\x93 Az els\xc5\x91 s\xc3\xa1v a nagyon alacsony frekvenci\xc3\xa1khoz, eg\xc3\xa9szen 20 Hz-ig.\"\r\n"
-"\"Super-low Bass. Increase this for more rumble and \\\"thump\\\", decrease if there\\'s too much boominess.\" = \"Szuper alacsony basszus. N\xc3\xb6velje ezt a hanger\xc5\x91t, ha t\xc3\xb6""bb d\xc3\xbc""b\xc3\xb6rg\xc3\xa9st \xc3\xa9s \"puffog\xc3"
-"\xa1s\"-t szeretne, cs\xc3\xb6kkentse, ha t\xc3\xbal sok a d\xc3\xbc""b\xc3\xb6rg\xc3\xa9s..\"\r\n"
+"\"Super-low Bass. Increase this for more rumble and \\\"thump\\\", decrease if there\\'s too much boominess.\" = \"Szuper alacsony basszus. N\xc3\xb6velje ezt a hanger\xc5\x91t, ha t\xc3\xb6""bb d\xc3\xbc""b\xc3\xb6rg\xc3\xa9st \xc3\xa9s \\\"puffog\xc3"
+"\xa1s\\\"-t szeretne, cs\xc3\xb6kkentse, ha t\xc3\xbal sok a d\xc3\xbc""b\xc3\xb6rg\xc3\xa9s..\"\r\n"
 "\"Center of your Bass sound. Increase this for a fuller low end, decrease if the bass sounds overwhelming.\" = \"A basszus hangz\xc3\xa1s k\xc3\xb6zpontja. N\xc3\xb6velje ezt az \xc3\xa9rt\xc3\xa9ket a teltebb m\xc3\xa9lyhangok \xc3\xa9rdek\xc3\xa9""b"
 "en, cs\xc3\xb6kkentse, ha a basszus t\xc3\xbals\xc3\xa1gosan nyomaszt\xc3\xb3""an hangzik.\"\r\n"
 "\"The low end of your mid-range. Increase this to make vocals sound rich and warm, decrease it to help control instruments that sound loud and muffled.\" = \"A k\xc3\xb6z\xc3\xa9ptartom\xc3\xa1ny als\xc3\xb3 hat\xc3\xa1ra. N\xc3\xb6velje ezt, hogy a "
@@ -6279,7 +6805,7 @@ static const unsigned char temp_binary_data_82[] =
 "\"A focal point of the low-mid-range. Increase this to bring out electric guitars and vocal volume, decrease it to reduce any \\\"boxy\\\" tones.\" = \"Az alacsony-k\xc3\xb6z\xc3\xa9p tartom\xc3\xa1ny f\xc3\xb3kuszpontja. N\xc3\xb6velje az elektromos"
 " git\xc3\xa1rok \xc3\xa9s az \xc3\xa9nek hangerej\xc3\xa9nek kiemel\xc3\xa9s\xc3\xa9hez, cs\xc3\xb6kkentse a \\\"doboz\\\" hangok cs\xc3\xb6kkent\xc3\xa9s\xc3\xa9hez.\"\r\n"
 "\"The center mid-range band. Increase this to drastically boost rhythm instruments and snare hits, reduce it to cut out \\\"nasal\\\" tones.\" = \"A k\xc3\xb6z\xc3\xa9ps\xc5\x91 k\xc3\xb6z\xc3\xa9ptartom\xc3\xa1ny. N\xc3\xb6velje ezt a ritmushangszer"
-"ek \xc3\xa9s a halk git\xc3\xa1rhangok drasztikus er\xc5\x91s\xc3\xadt\xc3\xa9s\xc3\xa9hez, cs\xc3\xb6kkentse a \"naz\xc3\xa1lis\" hangok kiv\xc3\xa1g\xc3\xa1s\xc3\xa1hoz.\"\r\n"
+"ek \xc3\xa9s a halk git\xc3\xa1rhangok drasztikus er\xc5\x91s\xc3\xadt\xc3\xa9s\xc3\xa9hez, cs\xc3\xb6kkentse a \\\"naz\xc3\xa1lis\\\" hangok kiv\xc3\xa1g\xc3\xa1s\xc3\xa1hoz.\"\r\n"
 "\"The high-mid-range. Increase this to get more instrumental harmonics, reduce it to improve drums that have too much \\\"clickiness\\\" or orchestral instruments that are piercing.\" = \"A magas k\xc3\xb6z\xc3\xa9ptartom\xc3\xa1nya. N\xc3\xb6velje, "
 "hogy t\xc3\xb6""bb hangszer felharmonikus legyen, cs\xc3\xb6kkentse, hogy jav\xc3\xadtsa a dobokat, amelyekben t\xc3\xbal sok \\\"kattan\xc3\xa1s\\\" van, vagy olyan zenekari hangszereket, amelyek \xc3\xa1t\xc3\xbct\xc5\x91""ek.\"\r\n"
 "\"The lower end of the high-end range. Increase this for more vocal clarity and articulation, reduce it and move the frequency wheel up and down to find and cut out overly loud \\\"S\\\" and \\\"T\\\" sounds.\" = \"A cs\xc3\xba""cstartom\xc3\xa1ny al"
@@ -6348,9 +6874,9 @@ static const unsigned char temp_binary_data_82[] =
 "\"Rename Preset\" = \"El\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s \xc3\xa1tnevez\xc3\xa9se\"\r\n"
 "\"Delete Preset\" = \"El\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s t\xc3\xb6rl\xc3\xa9se\"\r\n"
 "\"Download Bonus Presets\" = \"B\xc3\xb3nusz el\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1sok let\xc3\xb6lt\xc3\xa9se\"\r\n"
-"\"FxSound cannot play the processed sound through the selected output device.\\r\\nAnother application is using it in exclusive mode, or the device may\\r\\nbe disconnected. Follow these to disable exclusive mode \" = \"Az FxSound nem tudja lej\xc3\xa1"
-"tszani a feldolgozott hangot a kiv\xc3\xa1lasztott kimeneti eszk\xc3\xb6z\xc3\xb6n kereszt\xc3\xbcl.\\r\\nLehet, hogy egy m\xc3\xa1sik alkalmaz\xc3\xa1s kiz\xc3\xa1r\xc3\xb3lagos m\xc3\xb3""dban haszn\xc3\xa1lja, vagy az eszk\xc3\xb6z lehet, hogy\\r\\"
-"nlekapcsol\xc3\xb3""dott. A kiz\xc3\xa1r\xc3\xb3lagos \xc3\xbczemm\xc3\xb3""d letilt\xc3\xa1s\xc3\xa1hoz k\xc3\xb6vesse a k\xc3\xb6vetkez\xc5\x91 \"\r\n"
+"\"FxSound is unable to play processed audio through the selected output device.\\r\\nAnother application could be using it in exclusive mode or the device could be\\r\\ndisconnected. To disable exclusive mode follow these \" = \"Az FxSound nem tudja "
+"lej\xc3\xa1tszani a feldolgozott hangot a kiv\xc3\xa1lasztott kimeneti eszk\xc3\xb6z\xc3\xb6n kereszt\xc3\xbcl.\\r\\nLehet, hogy egy m\xc3\xa1sik alkalmaz\xc3\xa1s kiz\xc3\xa1r\xc3\xb3lagos m\xc3\xb3""dban haszn\xc3\xa1lja, vagy az eszk\xc3\xb6z lehe"
+"t, hogy\\r\\nlekapcsol\xc3\xb3""dott. A kiz\xc3\xa1r\xc3\xb3lagos \xc3\xbczemm\xc3\xb3""d letilt\xc3\xa1s\xc3\xa1hoz k\xc3\xb6vesse a k\xc3\xb6vetkez\xc5\x91 \"\r\n"
 "\"steps.\" = \"l\xc3\xa9p\xc3\xa9seket:\"\r\n"
 "\"Click here to save new presets, overwrite old ones, or reset your settings.\" = \"Kattintson ide az \xc3\xbaj be\xc3\xa1ll\xc3\xadt\xc3\xa1sok ment\xc3\xa9s\xc3\xa9hez, a r\xc3\xa9giek fel\xc3\xbcl\xc3\xadr\xc3\xa1s\xc3\xa1hoz vagy a be\xc3\xa1ll\xc3"
 "\xadt\xc3\xa1sok vissza\xc3\xa1ll\xc3\xadt\xc3\xa1s\xc3\xa1hoz.\"\r\n"
@@ -6397,12 +6923,37 @@ static const unsigned char temp_binary_data_82[] =
 "\"Use hardware-accelerated graphics\" = \"Hardveresen gyors\xc3\xadtott grafika haszn\xc3\xa1lata\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"A m\xc3\xb3""dos\xc3\xadt\xc3\xa1s alkalmaz\xc3\xa1s\xc3\xa1hoz az FxSound \xc3\xbajraind\xc3\xadt\xc3\xa1sa sz\xc3\xbcks\xc3\xa9ges. \xc3\x9ajraind\xc3\xadtja most?\"\r\n"
 "\"Restart now\" = \"\xc3\x9ajraind\xc3\xadt\xc3\xa1s most\"\r\n"
-"\"Later\" = \"K\xc3\xa9s\xc5\x91""bb\"";
+"\"Later\" = \"K\xc3\xa9s\xc5\x91""bb\"\r\n"
+"\"Close\" = \"Bez\xc3\xa1r\xc3\xa1s\"\r\n"
+"\"Menu\" = \"Men\xc3\xbc\"\r\n"
+"\"Minimize\" = \"Kis m\xc3\xa9ret\"\r\n"
+"\"Power\" = \"Be/ki\"\r\n"
+"\"Switch to compact view\" = \"V\xc3\xa1lt\xc3\xa1s kompakt n\xc3\xa9zetre\"\r\n"
+"\"Switch to full view\" = \"V\xc3\xa1lt\xc3\xa1s teljes n\xc3\xa9zetre\"\r\n"
+"\"Preset\" = \"El\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s\"\r\n"
+"\"Playback device\" = \"Lej\xc3\xa1tsz\xc3\xb3 eszk\xc3\xb6z\"\r\n"
+"\"Folders\" = \"Mapp\xc3\xa1k\"\r\n"
+"\"Current folder\" = \"Aktu\xc3\xa1lis mappa\"\r\n"
+"\"Folder\" = \"Mappa\"\r\n"
+"\"Go to parent folder\" = \"Ugr\xc3\xa1s a sz\xc3\xbcl\xc5\x91mapp\xc3\xa1""ba\"\r\n"
+"\"Move up\" = \"Mozgat\xc3\xa1s fel\"\r\n"
+"\"Move down\" = \"Mozgat\xc3\xa1s le\"\r\n"
+"\"Remove\" = \"Elt\xc3\xa1vol\xc3\xadt\xc3\xa1s\"\r\n"
+"\"Preset for <device>\" = \"El\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s ehhez: <device>\"\r\n"
+"\"Band <n> gain\" = \"<n>. s\xc3\xa1v er\xc5\x91s\xc3\xadt\xc3\xa9se\"\r\n"
+"\"Band <n> frequency\" = \"<n>. s\xc3\xa1v frekvenci\xc3\xa1ja\"\r\n"
+"\"Center\" = \"K\xc3\xb6z\xc3\xa9p\"\r\n"
+"\"Show equalizer\" = \"Hangsz\xc3\xadnszab\xc3\xa1lyz\xc3\xb3 megjelen\xc3\xadt\xc3\xa9se\"\r\n"
+"\"Show effects\" = \"Effektek megjelen\xc3\xadt\xc3\xa9se\"\r\n"
+"\"Selected\" = \"Kijel\xc3\xb6lve\"\r\n"
+"\"Not selected\" = \"Nincs kijel\xc3\xb6lve\"\r\n"
+"\"position <n> of <count>\" = \"<n>. poz\xc3\xad""ci\xc3\xb3 a(z) <count> k\xc3\xb6z\xc3\xbcl\"\r\n"
+"\"A preset with this name already exists\" = \"M\xc3\xa1r l\xc3\xa9tezik ilyen nev\xc5\xb1 el\xc5\x91""be\xc3\xa1ll\xc3\xadt\xc3\xa1s\"\r\n";
 
-const char* fxsound_hu_txt = (const char*) temp_binary_data_82;
+const char* fxsound_hu_txt = (const char*) temp_binary_data_84;
 
 //================== FxSound.id.txt ==================
-static const unsigned char temp_binary_data_83[] =
+static const unsigned char temp_binary_data_85[] =
 "language: Indonesian\r\n"
 "countries: id\r\n"
 "\r\n"
@@ -6562,12 +7113,37 @@ static const unsigned char temp_binary_data_83[] =
 "\"Use hardware-accelerated graphics\" = \"Gunakan grafis dengan akselerasi perangkat keras\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound perlu dimulai ulang untuk menerapkan perubahan ini. Mulai ulang sekarang?\"\r\n"
 "\"Restart now\" = \"Mulai ulang sekarang\"\r\n"
-"\"Later\" = \"Nanti\"";
+"\"Later\" = \"Nanti\"\r\n"
+"\"Close\" = \"Tutup\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimalkan\"\r\n"
+"\"Power\" = \"Daya\"\r\n"
+"\"Switch to compact view\" = \"Beralih ke tampilan ringkas\"\r\n"
+"\"Switch to full view\" = \"Beralih ke tampilan penuh\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Perangkat pemutaran\"\r\n"
+"\"Folders\" = \"Daftar folder\"\r\n"
+"\"Current folder\" = \"Folder saat ini\"\r\n"
+"\"Folder\" = \"Folder\"\r\n"
+"\"Go to parent folder\" = \"Buka folder induk\"\r\n"
+"\"Move up\" = \"Pindahkan ke atas\"\r\n"
+"\"Move down\" = \"Pindahkan ke bawah\"\r\n"
+"\"Remove\" = \"Hapus\"\r\n"
+"\"Preset for <device>\" = \"Preset untuk <device>\"\r\n"
+"\"Band <n> gain\" = \"Penguatan band <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekuensi band <n>\"\r\n"
+"\"Center\" = \"Tengah\"\r\n"
+"\"Show equalizer\" = \"Tampilkan equalizer\"\r\n"
+"\"Show effects\" = \"Tampilkan efek\"\r\n"
+"\"Selected\" = \"Dipilih\"\r\n"
+"\"Not selected\" = \"Tidak dipilih\"\r\n"
+"\"position <n> of <count>\" = \"posisi <n> dari <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Preset dengan nama ini sudah ada\"\r\n";
 
-const char* FxSound_id_txt = (const char*) temp_binary_data_83;
+const char* FxSound_id_txt = (const char*) temp_binary_data_85;
 
 //================== FxSound.it.txt ==================
-static const unsigned char temp_binary_data_84[] =
+static const unsigned char temp_binary_data_86[] =
 "language: Italiano\r\n"
 "countries: it\r\n"
 "\r\n"
@@ -6730,12 +7306,37 @@ static const unsigned char temp_binary_data_84[] =
 "\"Use hardware-accelerated graphics\" = \"Usa la grafica con accelerazione hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound deve essere riavviato per applicare questa modifica. Riavviare ora?\"\r\n"
 "\"Restart now\" = \"Riavvia ora\"\r\n"
-"\"Later\" = \"Pi\xc3\xb9 tardi\"";
+"\"Later\" = \"Pi\xc3\xb9 tardi\"\r\n"
+"\"Close\" = \"Chiudi\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Riduci a icona\"\r\n"
+"\"Power\" = \"Accensione\"\r\n"
+"\"Switch to compact view\" = \"Passa alla visualizzazione compatta\"\r\n"
+"\"Switch to full view\" = \"Passa alla visualizzazione completa\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Dispositivo di riproduzione\"\r\n"
+"\"Folders\" = \"Cartelle\"\r\n"
+"\"Current folder\" = \"Cartella corrente\"\r\n"
+"\"Folder\" = \"Cartella\"\r\n"
+"\"Go to parent folder\" = \"Vai alla cartella superiore\"\r\n"
+"\"Move up\" = \"Sposta su\"\r\n"
+"\"Move down\" = \"Sposta gi\xc3\xb9\"\r\n"
+"\"Remove\" = \"Rimuovi\"\r\n"
+"\"Preset for <device>\" = \"Preset per <device>\"\r\n"
+"\"Band <n> gain\" = \"Guadagno banda <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequenza banda <n>\"\r\n"
+"\"Center\" = \"Centro\"\r\n"
+"\"Show equalizer\" = \"Mostra equalizzatore\"\r\n"
+"\"Show effects\" = \"Mostra effetti\"\r\n"
+"\"Selected\" = \"Selezionato\"\r\n"
+"\"Not selected\" = \"Non selezionato\"\r\n"
+"\"position <n> of <count>\" = \"posizione <n> di <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Esiste gi\xc3\xa0 un preset con questo nome\"\r\n";
 
-const char* FxSound_it_txt = (const char*) temp_binary_data_84;
+const char* FxSound_it_txt = (const char*) temp_binary_data_86;
 
 //================== FxSound.ja.txt ==================
-static const unsigned char temp_binary_data_85[] =
+static const unsigned char temp_binary_data_87[] =
 { 108,97,110,103,117,97,103,101,58,32,74,97,112,97,110,101,115,101,13,10,99,111,117,110,116,114,105,101,115,58,32,106,97,13,10,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,32,105,115,115,117,101,32,119,105,116,104,32,121,111,117,
 114,32,112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,116,
 104,114,111,117,103,104,32,116,104,101,32,34,32,61,32,34,227,129,138,227,129,163,227,129,168,239,188,129,229,134,141,231,148,159,227,131,135,227,131,144,227,130,164,227,130,185,227,129,174,232,168,173,229,174,154,227,129,171,229,149,143,233,161,140,227,
@@ -6948,12 +7549,27 @@ static const unsigned char temp_binary_data_85[] =
 111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,227,129,147,227,129,174,229,
 164,137,230,155,180,227,130,146,233,129,169,231,148,168,227,129,153,227,130,139,227,129,171,227,129,175,32,70,120,83,111,117,110,100,32,227,130,146,229,134,141,232,181,183,229,139,149,227,129,153,227,130,139,229,191,133,232,166,129,227,129,140,227,129,
 130,227,130,138,227,129,190,227,129,153,227,128,130,228,187,138,227,129,153,227,129,144,229,134,141,232,181,183,229,139,149,227,129,151,227,129,190,227,129,153,227,129,139,239,188,159,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,
-228,187,138,227,129,153,227,129,144,229,134,141,232,181,183,229,139,149,34,13,10,34,76,97,116,101,114,34,32,61,32,34,229,190,140,227,129,167,34,0,0 };
+228,187,138,227,129,153,227,129,144,229,134,141,232,181,183,229,139,149,34,13,10,34,76,97,116,101,114,34,32,61,32,34,229,190,140,227,129,167,34,13,10,34,67,108,111,115,101,34,32,61,32,34,233,150,137,227,129,152,227,130,139,34,13,10,34,77,101,110,117,
+34,32,61,32,34,227,131,161,227,131,139,227,131,165,227,131,188,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,230,156,128,229,176,143,229,140,150,34,13,10,34,80,111,119,101,114,34,32,61,32,34,233,155,187,230,186,144,34,13,10,34,83,119,105,
+116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,227,130,179,227,131,179,227,131,145,227,130,175,227,131,136,232,161,168,231,164,186,227,129,171,229,136,135,227,130,138,230,155,191,227,129,136,34,13,10,34,83,119,105,
+116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,227,131,149,227,131,171,232,161,168,231,164,186,227,129,171,229,136,135,227,130,138,230,155,191,227,129,136,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,227,131,151,227,131,
+170,227,130,187,227,131,131,227,131,136,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,229,134,141,231,148,159,227,131,135,227,131,144,227,130,164,227,130,185,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,227,
+131,149,227,130,169,227,131,171,227,131,128,228,184,128,232,166,167,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,231,143,190,229,156,168,227,129,174,227,131,149,227,130,169,227,131,171,227,131,128,34,13,10,34,70,111,
+108,100,101,114,34,32,61,32,34,227,131,149,227,130,169,227,131,171,227,131,128,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,232,166,170,227,131,149,227,130,169,227,131,171,227,131,128,227,129,184,231,
+167,187,229,139,149,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,228,184,138,227,129,184,231,167,187,229,139,149,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,228,184,139,227,129,184,231,167,187,229,139,149,34,13,10,34,82,101,109,
+111,118,101,34,32,61,32,34,229,137,138,233,153,164,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,60,100,101,118,105,99,101,62,32,227,129,174,227,131,151,227,131,170,227,130,187,227,131,131,227,131,136,
+34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,227,131,144,227,131,179,227,131,137,32,60,110,62,32,227,129,174,227,130,178,227,130,164,227,131,179,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,
+32,61,32,34,227,131,144,227,131,179,227,131,137,32,60,110,62,32,227,129,174,229,145,168,230,179,162,230,149,176,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,228,184,173,229,164,174,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,
+34,32,61,32,34,227,130,164,227,130,179,227,131,169,227,130,164,227,130,182,227,131,188,227,130,146,232,161,168,231,164,186,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,227,130,168,227,131,149,227,130,167,227,130,175,227,131,
+136,227,130,146,232,161,168,231,164,186,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,233,129,184,230,138,158,230,184,136,227,129,191,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,230,156,170,233,129,184,230,138,158,
+34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,60,99,111,117,110,116,62,32,228,184,173,32,60,110,62,32,231,149,170,231,155,174,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,
+32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,227,129,147,227,129,174,229,144,141,229,137,141,227,129,174,227,131,151,227,131,170,227,130,187,227,131,131,227,131,136,227,129,175,230,151,162,
+227,129,171,229,173,152,229,156,168,227,129,151,227,129,190,227,129,153,34,13,10,0,0 };
 
-const char* FxSound_ja_txt = (const char*) temp_binary_data_85;
+const char* FxSound_ja_txt = (const char*) temp_binary_data_87;
 
 //================== FxSound.ko.txt ==================
-static const unsigned char temp_binary_data_86[] =
+static const unsigned char temp_binary_data_88[] =
 { 108,97,110,103,117,97,103,101,58,32,75,111,114,101,97,110,13,10,99,111,117,110,116,114,105,101,115,58,32,107,114,13,10,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,32,105,115,115,117,101,32,119,105,116,104,32,121,111,117,114,32,
 112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,116,104,114,
 111,117,103,104,32,116,104,101,32,34,32,61,32,34,236,157,180,235,159,176,33,32,236,158,172,236,131,157,32,236,158,165,236,185,152,32,236,132,164,236,160,149,236,151,144,32,235,172,184,236,160,156,234,176,128,32,236,158,136,236,138,181,235,139,136,235,
@@ -6989,7 +7605,7 @@ static const unsigned char temp_binary_data_86[] =
 101,120,112,111,114,116,32,112,97,116,104,44,32,100,111,32,121,111,117,32,119,97,110,116,32,116,111,32,111,118,101,114,119,114,105,116,101,32,116,104,101,32,112,114,101,115,101,116,32,102,105,108,101,63,34,32,61,32,34,235,130,180,235,179,180,235,130,
 180,234,184,176,32,234,178,189,235,161,156,236,151,144,32,237,148,132,235,166,172,236,133,139,32,237,140,140,236,157,188,32,37,115,236,157,180,40,234,176,128,41,32,236,157,180,235,175,184,32,236,158,136,236,138,181,235,139,136,235,139,164,46,32,237,148,
 132,235,166,172,236,133,139,32,237,140,140,236,157,188,236,157,132,32,235,141,174,236,150,180,236,147,176,236,139,156,234,178,160,236,138,181,235,139,136,234,185,140,63,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,37,115,46,34,32,61,32,34,70,120,
-83,111,117,110,100,234,176,128,32,37,115,32,236,158,136,236,138,181,235,139,136,235,139,164,46,34,13,10,34,111,110,34,32,61,32,34,236,188,156,236,167,144,34,13,10,34,111,102,102,34,32,61,32,34,234,186,188,236,167,144,34,13,10,34,80,114,101,115,101,116,
+83,111,117,110,100,234,176,128,32,37,115,32,236,158,136,236,138,181,235,139,136,235,139,164,46,34,13,10,34,111,110,34,32,61,32,34,236,188,156,236,160,184,34,13,10,34,111,102,102,34,32,61,32,34,234,186,188,236,160,184,34,13,10,34,80,114,101,115,101,116,
 58,32,34,32,61,32,34,237,148,132,235,166,172,236,133,139,58,32,34,13,10,34,67,108,97,114,105,116,121,34,32,61,32,34,236,132,160,235,170,133,235,143,132,34,13,10,34,65,109,98,105,101,110,99,101,34,32,61,32,34,234,179,181,234,176,132,234,176,144,34,13,
 10,34,83,117,114,114,111,117,110,100,32,83,111,117,110,100,34,32,61,32,34,236,132,156,235,157,188,236,154,180,235,147,156,32,236,130,172,236,154,180,235,147,156,34,13,10,34,68,121,110,97,109,105,99,32,66,111,111,115,116,34,32,61,32,34,235,139,164,236,
 157,180,235,130,152,235,175,185,32,235,182,128,236,138,164,237,138,184,34,13,10,34,66,97,115,115,32,66,111,111,115,116,34,32,61,32,34,235,178,160,236,157,180,236,138,164,32,235,182,128,236,138,164,237,138,184,34,13,10,34,69,110,104,97,110,99,101,115,
@@ -7146,12 +7762,25 @@ static const unsigned char temp_binary_data_86[] =
 32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,236,157,180,32,235,179,128,234,178,189,32,236,130,172,237,149,173,236,157,132,
 32,236,160,129,236,154,169,237,149,152,235,160,164,235,169,180,32,70,120,83,111,117,110,100,235,165,188,32,235,139,164,236,139,156,32,236,139,156,236,158,145,237,149,180,236,149,188,32,237,149,169,235,139,136,235,139,164,46,32,236,167,128,234,184,136,
 32,235,139,164,236,139,156,32,236,139,156,236,158,145,237,149,152,236,139,156,234,178,160,236,138,181,235,139,136,234,185,140,63,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,236,167,128,234,184,136,32,235,139,164,236,139,156,32,
-236,139,156,236,158,145,34,13,10,34,76,97,116,101,114,34,32,61,32,34,235,130,152,236,164,145,236,151,144,34,0,0 };
+236,139,156,236,158,145,34,13,10,34,76,97,116,101,114,34,32,61,32,34,235,130,152,236,164,145,236,151,144,34,13,10,34,67,108,111,115,101,34,32,61,32,34,235,139,171,234,184,176,34,13,10,34,77,101,110,117,34,32,61,32,34,235,169,148,235,137,180,34,13,10,
+34,77,105,110,105,109,105,122,101,34,32,61,32,34,236,181,156,236,134,140,237,153,148,34,13,10,34,80,111,119,101,114,34,32,61,32,34,236,160,132,236,155,144,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,
+32,61,32,34,236,187,180,237,140,169,237,138,184,32,235,179,180,234,184,176,235,161,156,32,236,160,132,237,153,152,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,236,160,132,236,178,180,32,235,179,180,
+234,184,176,235,161,156,32,236,160,132,237,153,152,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,237,148,132,235,166,172,236,133,139,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,236,158,172,236,131,157,32,236,158,
+165,236,185,152,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,237,143,180,235,141,148,32,235,170,169,235,161,157,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,237,152,132,236,158,172,32,237,143,180,235,141,148,
+34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,237,143,180,235,141,148,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,236,131,129,236,156,132,32,237,143,180,235,141,148,235,161,156,32,236,157,180,
+235,143,153,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,236,156,132,235,161,156,32,236,157,180,235,143,153,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,236,149,132,235,158,152,235,161,156,32,236,157,180,235,143,153,34,13,10,34,
+82,101,109,111,118,101,34,32,61,32,34,236,160,156,234,177,176,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,60,100,101,118,105,99,101,62,236,157,152,32,237,148,132,235,166,172,236,133,139,34,13,10,34,
+66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,235,176,180,235,147,156,32,60,110,62,32,234,178,140,236,157,184,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,235,176,180,235,147,156,32,60,110,
+62,32,236,163,188,237,140,140,236,136,152,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,236,164,145,236,149,153,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,236,157,180,237,128,132,235,157,188,236,157,180,236,160,
+128,32,237,145,156,236,139,156,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,237,154,168,234,179,188,32,237,145,156,236,139,156,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,236,132,160,237,131,157,235,144,168,34,
+13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,236,132,160,237,131,157,32,236,149,136,32,235,144,168,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,60,99,111,117,110,
+116,62,234,176,156,32,236,164,145,32,60,110,62,235,178,136,236,167,184,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,236,157,180,
+32,236,157,180,235,166,132,236,157,152,32,237,148,132,235,166,172,236,133,139,236,157,180,32,236,157,180,235,175,184,32,236,158,136,236,138,181,235,139,136,235,139,164,34,13,10,0,0 };
 
-const char* FxSound_ko_txt = (const char*) temp_binary_data_86;
+const char* FxSound_ko_txt = (const char*) temp_binary_data_88;
 
 //================== FxSound.nl.txt ==================
-static const unsigned char temp_binary_data_87[] =
+static const unsigned char temp_binary_data_89[] =
 "\"Oops! There\\'s an issue with your playback device settings.\\r\\nBefore we can get started, please go through the \" = \"Oeps! Er is een probleem met de instellingen van uw afspeelapparaat.\\r\\nVoordat we kunnen beginnen, doorloopt u eerst de \"\r"
 "\n"
 "\"troubleshooting steps here.\" = \"probleemoplossingsstappen hier.\"\r\n"
@@ -7309,23 +7938,48 @@ static const unsigned char temp_binary_data_87[] =
 "\"Use hardware-accelerated graphics\" = \"Hardwareversnelde graphics gebruiken\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound moet opnieuw worden gestart om deze wijziging toe te passen. Nu opnieuw starten?\"\r\n"
 "\"Restart now\" = \"Nu opnieuw starten\"\r\n"
-"\"Later\" = \"Later\"";
+"\"Later\" = \"Later\"\r\n"
+"\"Close\" = \"Sluiten\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimaliseren\"\r\n"
+"\"Power\" = \"Aan/uit\"\r\n"
+"\"Switch to compact view\" = \"Overschakelen naar compacte weergave\"\r\n"
+"\"Switch to full view\" = \"Overschakelen naar volledige weergave\"\r\n"
+"\"Preset\" = \"Voorinstelling\"\r\n"
+"\"Playback device\" = \"Afspeelapparaat\"\r\n"
+"\"Folders\" = \"Mappen\"\r\n"
+"\"Current folder\" = \"Huidige map\"\r\n"
+"\"Folder\" = \"Map\"\r\n"
+"\"Go to parent folder\" = \"Naar bovenliggende map\"\r\n"
+"\"Move up\" = \"Omhoog\"\r\n"
+"\"Move down\" = \"Omlaag\"\r\n"
+"\"Remove\" = \"Verwijderen\"\r\n"
+"\"Preset for <device>\" = \"Voorinstelling voor <device>\"\r\n"
+"\"Band <n> gain\" = \"Versterking band <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequentie band <n>\"\r\n"
+"\"Center\" = \"Midden\"\r\n"
+"\"Show equalizer\" = \"Equalizer weergeven\"\r\n"
+"\"Show effects\" = \"Effecten weergeven\"\r\n"
+"\"Selected\" = \"Geselecteerd\"\r\n"
+"\"Not selected\" = \"Niet geselecteerd\"\r\n"
+"\"position <n> of <count>\" = \"positie <n> van <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Er bestaat al een voorinstelling met deze naam\"\r\n";
 
-const char* FxSound_nl_txt = (const char*) temp_binary_data_87;
+const char* FxSound_nl_txt = (const char*) temp_binary_data_89;
 
 //================== FxSound.no.txt ==================
-static const unsigned char temp_binary_data_88[] =
+static const unsigned char temp_binary_data_90[] =
 "language: Norsk\r\n"
 "countries: no\r\n"
 "\r\n"
-"\"Oops! There\xe2\x80\x99s an issue with your playback device settings.\\r\\nBefore we can get started, please go through the \" = \"Oops! Det er et problem med innstillingene for avspillingsenheten din.\\r\\nF\xc3\xb8r vi kan kan komme igang, vennli"
-"gst g\xc3\xa5 igjennom \"\r\n"
+"\"Oops! There\\'s an issue with your playback device settings.\\r\\nBefore we can get started, please go through the \" = \"Oops! Det er et problem med innstillingene for avspillingsenheten din.\\r\\nF\xc3\xb8r vi kan komme igang, vennligst g\xc3\xa5"
+" igjennom \"\r\n"
 "\"troubleshooting steps here.\" = \"feils\xc3\xb8kingstrinnene her.\"\r\n"
-"\" if you\xe2\x80\x99re still having problems.\" = \" if you\xe2\x80\x99re still having problems.\"\r\n"
+"\" if you\\'re still having problems.\" = \" hvis du fortsatt har problemer.\"\r\n"
 "\"Contact us\" = \"Kontakt oss\"\r\n"
 "\"Error in system audio configuration. Unable to run FxSound\" = \"Feil i systemets lydkonfigurasjon. Kan ikke kj\xc3\xb8re FxSound\"\r\n"
 "\"OK\" = \"OK\"\r\n"
-"\"Click here to see what\xe2\x80\x99s new on this version!\" = \"Klikk her for \xc3\xa5 se hva som er nytt i denne versjonen!\"\r\n"
+"\"Click here to see what\\'s new on this version!\" = \"Klikk her for \xc3\xa5 se hva som er nytt i denne versjonen!\"\r\n"
 "\"FxSound in system tray\\r\\nClick FxSound icon to reopen\" = \"FxSound i systemskuffen\\r\\nKlikk p\xc3\xa5 FxSound -ikonet for \xc3\xa5 \xc3\xa5pne\"\r\n"
 "\"Thanks for using FxSound! Would you be\\r\\ninterested in helping us by taking a quick 4 minute\\r\\nsurvey so we can make FxSound better?\" = \"Takk for at du bruker FxSound! Ville du v\xc3\xa6rt\\r\\ninteressert i \xc3\xa5 hjelpe oss ved \xc3\xa5"
 " ta en rask unders\xc3\xb8kelse p\xc3\xa5 4 minutter, slik at vi kan gj\xc3\xb8re FxSound bedre?\"\r\n"
@@ -7355,37 +8009,37 @@ static const unsigned char temp_binary_data_88[] =
 "\"Increases overall volume and balance\\r\\nwith responsive processing\" = \"\xc3\x98ker det totale volumet og balansen\\r\\nmed responsiv prosessering\"\r\n"
 "\"Boosts low end for full,\\r\\nimpactful response\" = \"Forsterker bassfrekvenser for full\\r\\nog effektfull respons\"\r\n"
 "\"Hyper-low Bass - First band for very low frequencies down to 20 Hz.\" = \"Hyperlav bass \xe2\x80\x93 F\xc3\xb8rste b\xc3\xa5nd for sv\xc3\xa6rt lave frekvenser ned til 20 Hz.\"\r\n"
-"\"Super-low Bass. Increase this for more rumble and \"thump\", decrease if there\xe2\x80\x99s too much boominess.\" = \"Superlav bass. \xc3\x98k denne for mer rumling og \"dunk\", reduser hvis det er for mye dundrende bass.\"\r\n"
+"\"Super-low Bass. Increase this for more rumble and \\\"thump\\\", decrease if there\\'s too much boominess.\" = \"Superlav bass. \xc3\x98k denne for mer rumling og \\\"dunk\\\", reduser hvis det er for mye dundrende bass.\"\r\n"
 "\"Center of your Bass sound. Increase this for a fuller low end, decrease if the bass sounds overwhelming.\" = \"Sentrum av basslyden. \xc3\x98k denne for en fyldigere lav ende, reduser hvis bassen h\xc3\xb8res overveldende ut.\"\r\n"
 "\"The low end of your mid-range. Increase this to make vocals sound rich and warm, decrease it to help control instruments that sound loud and muffled.\" = \"Den lave enden av mellomregisteret. \xc3\x98k denne for \xc3\xa5 f\xc3\xa5 vokalen til \xc3\xa5"
 " h\xc3\xb8res rik og varm ut, reduser den for \xc3\xa5 kontrollere instrumenter som h\xc3\xb8res h\xc3\xb8ye og dempe ut.\"\r\n"
-"\"A focal point of the low-mid-range. Increase this to bring out electric guitars and vocal volume, decrease it to reduce any \"boxy\" tones.\" = \"Et fokuspunkt i det lave mellomregisteret. \xc3\x98k dette for \xc3\xa5 f\xc3\xa5 frem elektriske gita"
-"rer og vokalvolum, reduser det for \xc3\xa5 redusere eventuelle \"boksete\" toner.\"\r\n"
-"\"The center mid-range band. Increase this to drastically boost rhythm instruments and snare hits, reduce it to cut out \"nasal\" tones.\" = \"Midtre mellomregisterb\xc3\xa5nd. \xc3\x98k dette for \xc3\xa5 forsterke rytmeinstrumenter og skarptrommer "
-"drastisk, reduser det for \xc3\xa5 kutte ut \"nasale\" toner.\"\r\n"
-"\"The high-mid-range. Increase this to get more instrumental harmonics, reduce it to improve drums that have too much \"clickiness\" or orchestral instruments that are piercing.\" = \"Det h\xc3\xb8ye mellomregisteret. \xc3\x98k dette for \xc3\xa5 f\xc3"
-"\xa5 flere instrumentale harmonier, reduser det for \xc3\xa5 forbedre trommer som har for mye \"klikk\" eller orkesterinstrumenter som er gjennomtrengende.\"\r\n"
-"\"The lower end of the high-end range. Increase this for more vocal clarity and articulation, reduce it and move the frequency wheel up and down to find and cut out overly loud \"S\" and \"T\" sounds.\" = \"Den nedre enden av det h\xc3\xb8ye register"
-"et. \xc3\x98k denne for mer vokal klarhet og artikulasjon, reduser den og flytt frekvenshjulet opp og ned for \xc3\xa5 finne og kutte ut altfor h\xc3\xb8ye \"S\"- og \"T\"-lyder.\"\r\n"
-"\"The core high-end range. Increase this to make your audio sound more like it\xe2\x80\x99s in an airy, large space, reduce it to help with room noises and unwanted echoing.\" = \"Kjerneregisteret for high-end. \xc3\x98k dette for \xc3\xa5 f\xc3\xa5 "
-"lyden til \xc3\xa5 h\xc3\xb8res mer ut som om den er i et luftig, stort rom, reduser det for \xc3\xa5 redusere romst\xc3\xb8y og u\xc3\xb8nsket ekko.\"\r\n"
+"\"A focal point of the low-mid-range. Increase this to bring out electric guitars and vocal volume, decrease it to reduce any \\\"boxy\\\" tones.\" = \"Et fokuspunkt i det lave mellomregisteret. \xc3\x98k dette for \xc3\xa5 f\xc3\xa5 frem elektriske "
+"gitarer og vokalvolum, reduser det for \xc3\xa5 redusere eventuelle \\\"boksete\\\" toner.\"\r\n"
+"\"The center mid-range band. Increase this to drastically boost rhythm instruments and snare hits, reduce it to cut out \\\"nasal\\\" tones.\" = \"Midtre mellomregisterb\xc3\xa5nd. \xc3\x98k dette for \xc3\xa5 forsterke rytmeinstrumenter og skarptrom"
+"mer drastisk, reduser det for \xc3\xa5 kutte ut \\\"nasale\\\" toner.\"\r\n"
+"\"The high-mid-range. Increase this to get more instrumental harmonics, reduce it to improve drums that have too much \\\"clickiness\\\" or orchestral instruments that are piercing.\" = \"Det h\xc3\xb8ye mellomregisteret. \xc3\x98k dette for \xc3\xa5"
+" f\xc3\xa5 flere instrumentale harmonier, reduser det for \xc3\xa5 forbedre trommer som har for mye \\\"klikk\\\" eller orkesterinstrumenter som er gjennomtrengende.\"\r\n"
+"\"The lower end of the high-end range. Increase this for more vocal clarity and articulation, reduce it and move the frequency wheel up and down to find and cut out overly loud \\\"S\\\" and \\\"T\\\" sounds.\" = \"Den nedre enden av det h\xc3\xb8ye "
+"registeret. \xc3\x98k denne for mer vokal klarhet og artikulasjon, reduser den og flytt frekvenshjulet opp og ned for \xc3\xa5 finne og kutte ut altfor h\xc3\xb8ye \\\"S\\\"- og \\\"T\\\"-lyder.\"\r\n"
+"\"The core high-end range. Increase this to make your audio sound more like it\\'s in an airy, large space, reduce it to help with room noises and unwanted echoing.\" = \"Kjerneregisteret for high-end. \xc3\x98k dette for \xc3\xa5 f\xc3\xa5 lyden til"
+" \xc3\xa5 h\xc3\xb8res mer ut som om den er i et luftig, stort rom, reduser det for \xc3\xa5 redusere romst\xc3\xb8y og u\xc3\xb8nsket ekko.\"\r\n"
 "\"The highest range of average human hearing. Increase this to give your sound more of a crisp tone, with lots of overtones. Reduce it to remove hiss or painfully high sounds.\" = \"Det h\xc3\xb8yeste spekteret av gjennomsnittlig menneskelig h\xc3\xb8"
 "rsel. \xc3\x98k dette for \xc3\xa5 gi lyden en skarpere tone, med mange overtoner. Reduser det for \xc3\xa5 fjerne susing eller smertefullt h\xc3\xb8ye lyder.\"\r\n"
 "\"This wheel allows you to adjust which frequencies this EQ band is affecting\\r\\nup or down to target different frequencies/pitches. The EQ slider above\\r\\ncontrols the volume of this EQ band. Increase or decrease to boost or cut\\r\\na portion o"
-"f your audio\xe2\x80\x99s frequencies, without modifying the rest of your sound.\" = \"Dette hjulet lar deg justere hvilke frekvenser dette EQ-b\xc3\xa5ndet p\xc3\xa5virker\\r\\nopp eller ned for \xc3\xa5 m\xc3\xa5lrette mot forskjellige frekvenser/t"
-"oner. EQ-glidebryteren ovenfor\\r\\nkontrollerer volumet til dette EQ-b\xc3\xa5ndet. \xc3\x98k eller reduser for \xc3\xa5 forsterke eller kutte\\r\\nen del av lydens frekvenser, uten \xc3\xa5 endre resten av lyden.\"\r\n"
+"f your audio\\'s frequencies, without modifying the rest of your sound.\" = \"Dette hjulet lar deg justere hvilke frekvenser dette EQ-b\xc3\xa5ndet p\xc3\xa5virker\\r\\nopp eller ned for \xc3\xa5 m\xc3\xa5lrette mot forskjellige frekvenser/toner. EQ-"
+"glidebryteren ovenfor\\r\\nkontrollerer volumet til dette EQ-b\xc3\xa5ndet. \xc3\x98k eller reduser for \xc3\xa5 forsterke eller kutte\\r\\nen del av lydens frekvenser, uten \xc3\xa5 endre resten av lyden.\"\r\n"
 "\"SUBSCRIBE NOW\" = \"ABONNER N\xc3\x85\"\r\n"
 "\"Yes\" = \"Ja\"\r\n"
 "\"No\" = \"Nei\"\r\n"
 "\"Export Presets\" = \"Eksporter forh\xc3\xa5ndsinnstillinger\"\r\n"
 "\"Export\" = \"Eksporter\"\r\n"
-"\"Select the presets to export\xe2\x80\xa6\" = \"Velg forh\xc3\xa5ndsinnstillingene som skal eksporteres\xe2\x80\xa6\"\r\n"
+"\"Select the presets to export...\" = \"Velg forh\xc3\xa5ndsinnstillingene som skal eksporteres\xe2\x80\xa6\"\r\n"
 "\"Presets are exported successfully!\" = \"Forh\xc3\xa5ndsinnstillingene er eksportert!\"\r\n"
 "\"Presets successfully imported\" = \"Forh\xc3\xa5ndsinnstillingene er importert\"\r\n"
 "\"Duplicate presets not imported\" = \"Dupliserte forh\xc3\xa5ndsinnstillinger ble ikke importert\"\r\n"
 "\"Import Presets\" = \"Importer forh\xc3\xa5ndsinnstillinger\"\r\n"
 "\"Import\" = \"Importer\"\r\n"
-"\"Select the folder which contains the presets\xe2\x80\xa6\" = \"Velg mappen som inneholder forh\xc3\xa5ndsinnstillingene\xe2\x80\xa6\"\r\n"
+"\"Select the folder which contains the presets...\" = \"Velg mappen som inneholder forh\xc3\xa5ndsinnstillingene\xe2\x80\xa6\"\r\n"
 "\"Folder:\" = \"Mappe:\"\r\n"
 "\"Preset files not found in the selected folder.\" = \"Forh\xc3\xa5ndsinnstilte filer ble ikke funnet i den valgte mappen.\"\r\n"
 "\"Settings\" = \"Innstillinger\"\r\n"
@@ -7474,12 +8128,37 @@ static const unsigned char temp_binary_data_88[] =
 "\"Use hardware-accelerated graphics\" = \"Bruk maskinvareakselerert grafikk\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound m\xc3\xa5 startes p\xc3\xa5 nytt for at endringen skal tre i kraft. Vil du starte p\xc3\xa5 nytt n\xc3\xa5?\"\r\n"
 "\"Restart now\" = \"Start p\xc3\xa5 nytt n\xc3\xa5\"\r\n"
-"\"Later\" = \"Senere\"";
+"\"Later\" = \"Senere\"\r\n"
+"\"Close\" = \"Lukk\"\r\n"
+"\"Menu\" = \"Meny\"\r\n"
+"\"Minimize\" = \"Minimer\"\r\n"
+"\"Power\" = \"Av/p\xc3\xa5\"\r\n"
+"\"Switch to compact view\" = \"Bytt til kompakt visning\"\r\n"
+"\"Switch to full view\" = \"Bytt til full visning\"\r\n"
+"\"Preset\" = \"Forh\xc3\xa5ndsinnstilling\"\r\n"
+"\"Playback device\" = \"Avspillingsenhet\"\r\n"
+"\"Folders\" = \"Mapper\"\r\n"
+"\"Current folder\" = \"Gjeldende mappe\"\r\n"
+"\"Folder\" = \"Mappe\"\r\n"
+"\"Go to parent folder\" = \"G\xc3\xa5 til overordnet mappe\"\r\n"
+"\"Move up\" = \"Flytt opp\"\r\n"
+"\"Move down\" = \"Flytt ned\"\r\n"
+"\"Remove\" = \"Fjern\"\r\n"
+"\"Preset for <device>\" = \"Forh\xc3\xa5ndsinnstilling for <device>\"\r\n"
+"\"Band <n> gain\" = \"Forsterkning b\xc3\xa5nd <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvens b\xc3\xa5nd <n>\"\r\n"
+"\"Center\" = \"Midten\"\r\n"
+"\"Show equalizer\" = \"Vis equalizer\"\r\n"
+"\"Show effects\" = \"Vis effekter\"\r\n"
+"\"Selected\" = \"Valgt\"\r\n"
+"\"Not selected\" = \"Ikke valgt\"\r\n"
+"\"position <n> of <count>\" = \"posisjon <n> av <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Det finnes allerede en forh\xc3\xa5ndsinnstilling med dette navnet\"\r\n";
 
-const char* FxSound_no_txt = (const char*) temp_binary_data_88;
+const char* FxSound_no_txt = (const char*) temp_binary_data_90;
 
 //================== FxSound.pl.txt ==================
-static const unsigned char temp_binary_data_89[] =
+static const unsigned char temp_binary_data_91[] =
 "language: Polish\r\n"
 "countries: pl\r\n"
 "\r\n"
@@ -7648,12 +8327,37 @@ static const unsigned char temp_binary_data_89[] =
 "\"Use hardware-accelerated graphics\" = \"U\xc5\xbcyj sprz\xc4\x99towej akceleracji grafiki\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"Aby zastosowa\xc4\x87 t\xc4\x99 zmian\xc4\x99, nale\xc5\xbcy ponownie uruchomi\xc4\x87 FxSound. Uruchomi\xc4\x87 ponownie teraz?\"\r\n"
 "\"Restart now\" = \"Uruchom ponownie teraz\"\r\n"
-"\"Later\" = \"P\xc3\xb3\xc5\xbaniej\"";
+"\"Later\" = \"P\xc3\xb3\xc5\xbaniej\"\r\n"
+"\"Close\" = \"Zamknij\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimalizuj\"\r\n"
+"\"Power\" = \"Zasilanie\"\r\n"
+"\"Switch to compact view\" = \"Prze\xc5\x82\xc4\x85""cz na widok kompaktowy\"\r\n"
+"\"Switch to full view\" = \"Prze\xc5\x82\xc4\x85""cz na widok pe\xc5\x82ny\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Urz\xc4\x85""dzenie do odtwarzania\"\r\n"
+"\"Folders\" = \"Foldery\"\r\n"
+"\"Current folder\" = \"Bie\xc5\xbc\xc4\x85""cy folder\"\r\n"
+"\"Folder\" = \"Folder\"\r\n"
+"\"Go to parent folder\" = \"Przejd\xc5\xba do folderu nadrz\xc4\x99""dnego\"\r\n"
+"\"Move up\" = \"Przenie\xc5\x9b w g\xc3\xb3r\xc4\x99\"\r\n"
+"\"Move down\" = \"Przenie\xc5\x9b w d\xc3\xb3\xc5\x82\"\r\n"
+"\"Remove\" = \"Usu\xc5\x84\"\r\n"
+"\"Preset for <device>\" = \"Preset dla <device>\"\r\n"
+"\"Band <n> gain\" = \"Wzmocnienie pasma <n>\"\r\n"
+"\"Band <n> frequency\" = \"Cz\xc4\x99stotliwo\xc5\x9b\xc4\x87 pasma <n>\"\r\n"
+"\"Center\" = \"\xc5\x9arodek\"\r\n"
+"\"Show equalizer\" = \"Poka\xc5\xbc korektor\"\r\n"
+"\"Show effects\" = \"Poka\xc5\xbc efekty\"\r\n"
+"\"Selected\" = \"Zaznaczone\"\r\n"
+"\"Not selected\" = \"Niezaznaczone\"\r\n"
+"\"position <n> of <count>\" = \"pozycja <n> z <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Preset o tej nazwie ju\xc5\xbc istnieje\"\r\n";
 
-const char* FxSound_pl_txt = (const char*) temp_binary_data_89;
+const char* FxSound_pl_txt = (const char*) temp_binary_data_91;
 
 //================== FxSound.pt-br.txt ==================
-static const unsigned char temp_binary_data_90[] =
+static const unsigned char temp_binary_data_92[] =
 "language: Brazilian Portuguese \r\n"
 "countries: br\r\n"
 "\r\n"
@@ -7815,12 +8519,37 @@ static const unsigned char temp_binary_data_90[] =
 "\"Use hardware-accelerated graphics\" = \"Usar gr\xc3\xa1""ficos acelerados por hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"O FxSound precisa ser reiniciado para aplicar esta altera\xc3\xa7\xc3\xa3o. Reiniciar agora?\"\r\n"
 "\"Restart now\" = \"Reiniciar agora\"\r\n"
-"\"Later\" = \"Mais tarde\"";
+"\"Later\" = \"Mais tarde\"\r\n"
+"\"Close\" = \"Fechar\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimizar\"\r\n"
+"\"Power\" = \"Ligar/desligar\"\r\n"
+"\"Switch to compact view\" = \"Alternar para visualiza\xc3\xa7\xc3\xa3o compacta\"\r\n"
+"\"Switch to full view\" = \"Alternar para visualiza\xc3\xa7\xc3\xa3o completa\"\r\n"
+"\"Preset\" = \"Predefini\xc3\xa7\xc3\xa3o\"\r\n"
+"\"Playback device\" = \"Dispositivo de reprodu\xc3\xa7\xc3\xa3o\"\r\n"
+"\"Folders\" = \"Pastas\"\r\n"
+"\"Current folder\" = \"Pasta atual\"\r\n"
+"\"Folder\" = \"Pasta\"\r\n"
+"\"Go to parent folder\" = \"Ir para a pasta pai\"\r\n"
+"\"Move up\" = \"Mover para cima\"\r\n"
+"\"Move down\" = \"Mover para baixo\"\r\n"
+"\"Remove\" = \"Remover\"\r\n"
+"\"Preset for <device>\" = \"Predefini\xc3\xa7\xc3\xa3o para <device>\"\r\n"
+"\"Band <n> gain\" = \"Ganho da banda <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequ\xc3\xaancia da banda <n>\"\r\n"
+"\"Center\" = \"Centro\"\r\n"
+"\"Show equalizer\" = \"Mostrar equalizador\"\r\n"
+"\"Show effects\" = \"Mostrar efeitos\"\r\n"
+"\"Selected\" = \"Selecionado\"\r\n"
+"\"Not selected\" = \"N\xc3\xa3o selecionado\"\r\n"
+"\"position <n> of <count>\" = \"posi\xc3\xa7\xc3\xa3o <n> de <count>\"\r\n"
+"\"A preset with this name already exists\" = \"J\xc3\xa1 existe uma predefini\xc3\xa7\xc3\xa3o com este nome\"\r\n";
 
-const char* FxSound_ptbr_txt = (const char*) temp_binary_data_90;
+const char* FxSound_ptbr_txt = (const char*) temp_binary_data_92;
 
 //================== FxSound.pt.txt ==================
-static const unsigned char temp_binary_data_91[] =
+static const unsigned char temp_binary_data_93[] =
 "language: Portuguese\r\n"
 "countries: pt\r\n"
 "\r\n"
@@ -7981,12 +8710,37 @@ static const unsigned char temp_binary_data_91[] =
 "\"Use hardware-accelerated graphics\" = \"Usar gr\xc3\xa1""ficos acelerados por hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"O FxSound precisa de ser reiniciado para aplicar esta altera\xc3\xa7\xc3\xa3o. Reiniciar agora?\"\r\n"
 "\"Restart now\" = \"Reiniciar agora\"\r\n"
-"\"Later\" = \"Mais tarde\"";
+"\"Later\" = \"Mais tarde\"\r\n"
+"\"Close\" = \"Fechar\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimizar\"\r\n"
+"\"Power\" = \"Ligar/desligar\"\r\n"
+"\"Switch to compact view\" = \"Mudar para vista compacta\"\r\n"
+"\"Switch to full view\" = \"Mudar para vista completa\"\r\n"
+"\"Preset\" = \"Predefini\xc3\xa7\xc3\xa3o\"\r\n"
+"\"Playback device\" = \"Dispositivo de reprodu\xc3\xa7\xc3\xa3o\"\r\n"
+"\"Folders\" = \"Pastas\"\r\n"
+"\"Current folder\" = \"Pasta atual\"\r\n"
+"\"Folder\" = \"Pasta\"\r\n"
+"\"Go to parent folder\" = \"Ir para a pasta superior\"\r\n"
+"\"Move up\" = \"Mover para cima\"\r\n"
+"\"Move down\" = \"Mover para baixo\"\r\n"
+"\"Remove\" = \"Remover\"\r\n"
+"\"Preset for <device>\" = \"Predefini\xc3\xa7\xc3\xa3o para <device>\"\r\n"
+"\"Band <n> gain\" = \"Ganho da banda <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frequ\xc3\xaancia da banda <n>\"\r\n"
+"\"Center\" = \"Centro\"\r\n"
+"\"Show equalizer\" = \"Mostrar equalizador\"\r\n"
+"\"Show effects\" = \"Mostrar efeitos\"\r\n"
+"\"Selected\" = \"Selecionado\"\r\n"
+"\"Not selected\" = \"N\xc3\xa3o selecionado\"\r\n"
+"\"position <n> of <count>\" = \"posi\xc3\xa7\xc3\xa3o <n> de <count>\"\r\n"
+"\"A preset with this name already exists\" = \"J\xc3\xa1 existe uma predefini\xc3\xa7\xc3\xa3o com este nome\"\r\n";
 
-const char* FxSound_pt_txt = (const char*) temp_binary_data_91;
+const char* FxSound_pt_txt = (const char*) temp_binary_data_93;
 
 //================== FxSound.ro.txt ==================
-static const unsigned char temp_binary_data_92[] =
+static const unsigned char temp_binary_data_94[] =
 "language: Romanian\r\n"
 "countries: ro\r\n"
 "\r\n"
@@ -8152,12 +8906,37 @@ static const unsigned char temp_binary_data_92[] =
 "\"Use hardware-accelerated graphics\" = \"Utilizeaz\xc4\x83 grafica accelerat\xc4\x83 hardware\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound trebuie repornit pentru a aplica aceast\xc4\x83 modificare. Reporni\xc8\x9bi acum?\"\r\n"
 "\"Restart now\" = \"Reporne\xc8\x99te acum\"\r\n"
-"\"Later\" = \"Mai t\xc3\xa2rziu\"";
+"\"Later\" = \"Mai t\xc3\xa2rziu\"\r\n"
+"\"Close\" = \"\xc3\x8enchide\"\r\n"
+"\"Menu\" = \"Meniu\"\r\n"
+"\"Minimize\" = \"Minimizeaz\xc4\x83\"\r\n"
+"\"Power\" = \"Pornire/oprire\"\r\n"
+"\"Switch to compact view\" = \"Comut\xc4\x83 la vizualizarea compact\xc4\x83\"\r\n"
+"\"Switch to full view\" = \"Comut\xc4\x83 la vizualizarea complet\xc4\x83\"\r\n"
+"\"Preset\" = \"Presetare\"\r\n"
+"\"Playback device\" = \"Dispozitiv de redare\"\r\n"
+"\"Folders\" = \"Dosare\"\r\n"
+"\"Current folder\" = \"Dosarul curent\"\r\n"
+"\"Folder\" = \"Dosar\"\r\n"
+"\"Go to parent folder\" = \"Mergi la dosarul p\xc4\x83rinte\"\r\n"
+"\"Move up\" = \"Mut\xc4\x83 \xc3\xaen sus\"\r\n"
+"\"Move down\" = \"Mut\xc4\x83 \xc3\xaen jos\"\r\n"
+"\"Remove\" = \"Elimin\xc4\x83\"\r\n"
+"\"Preset for <device>\" = \"Presetare pentru <device>\"\r\n"
+"\"Band <n> gain\" = \"C\xc3\xa2\xc8\x99tigul benzii <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frecven\xc8\x9b""a benzii <n>\"\r\n"
+"\"Center\" = \"Centru\"\r\n"
+"\"Show equalizer\" = \"Afi\xc8\x99""eaz\xc4\x83 egalizatorul\"\r\n"
+"\"Show effects\" = \"Afi\xc8\x99""eaz\xc4\x83 efectele\"\r\n"
+"\"Selected\" = \"Selectat\"\r\n"
+"\"Not selected\" = \"Neselectat\"\r\n"
+"\"position <n> of <count>\" = \"pozi\xc8\x9bia <n> din <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Exist\xc4\x83 deja o presetare cu acest nume\"\r\n";
 
-const char* FxSound_ro_txt = (const char*) temp_binary_data_92;
+const char* FxSound_ro_txt = (const char*) temp_binary_data_94;
 
 //================== FxSound.ru.txt ==================
-static const unsigned char temp_binary_data_93[] =
+static const unsigned char temp_binary_data_95[] =
 { 108,97,110,103,117,97,103,101,58,32,82,117,115,115,105,97,110,13,10,99,111,117,110,116,114,105,101,115,58,32,114,117,13,10,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,32,105,115,115,117,101,32,119,105,116,104,32,121,111,117,114,
 32,112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,116,104,
 114,111,117,103,104,32,116,104,101,32,34,32,61,32,34,208,158,208,185,33,32,208,146,208,190,208,183,208,189,208,184,208,186,208,187,208,184,32,208,191,209,128,208,190,208,177,208,187,208,181,208,188,209,139,32,209,129,32,209,131,209,129,209,130,209,128,
@@ -8414,12 +9193,30 @@ static const unsigned char temp_binary_data_93[] =
 139,32,208,191,209,128,208,184,208,188,208,181,208,189,208,184,209,130,209,140,32,209,141,209,130,208,190,32,208,184,208,183,208,188,208,181,208,189,208,181,208,189,208,184,208,181,44,32,208,189,208,181,208,190,208,177,209,133,208,190,208,180,208,184,
 208,188,208,190,32,208,191,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,209,140,32,70,120,83,111,117,110,100,46,32,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,
 130,209,140,32,209,129,208,181,208,185,209,135,208,176,209,129,63,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,209,140,32,209,129,208,
-181,208,185,209,135,208,176,209,129,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,208,190,208,183,208,182,208,181,34,0,0 };
+181,208,185,209,135,208,176,209,129,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,208,190,208,183,208,182,208,181,34,13,10,34,67,108,111,115,101,34,32,61,32,34,208,151,208,176,208,186,209,128,209,139,209,130,209,140,34,13,10,34,77,101,110,117,
+34,32,61,32,34,208,156,208,181,208,189,209,142,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,208,161,208,178,208,181,209,128,208,189,209,131,209,130,209,140,34,13,10,34,80,111,119,101,114,34,32,61,32,34,208,159,208,184,209,130,208,176,208,
+189,208,184,208,181,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,186,208,187,209,142,209,135,208,184,209,130,209,140,32,208,178,32,208,186,208,190,208,188,
+208,191,208,176,208,186,209,130,208,189,209,139,208,185,32,208,178,208,184,208,180,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,186,208,187,209,142,209,135,208,184,
+209,130,209,140,32,208,178,32,208,191,208,190,208,187,208,189,209,139,208,185,32,208,178,208,184,208,180,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,208,168,208,176,208,177,208,187,208,190,208,189,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,
+118,105,99,101,34,32,61,32,34,208,163,209,129,209,130,209,128,208,190,208,185,209,129,209,130,208,178,208,190,32,208,178,208,190,209,129,208,191,209,128,208,190,208,184,208,183,208,178,208,181,208,180,208,181,208,189,208,184,209,143,34,13,10,34,70,111,
+108,100,101,114,115,34,32,61,32,34,208,159,208,176,208,191,208,186,208,184,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,208,162,208,181,208,186,209,131,209,137,208,176,209,143,32,208,191,208,176,208,191,208,186,208,
+176,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,208,159,208,176,208,191,208,186,208,176,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,208,159,208,181,209,128,208,181,208,185,209,130,208,184,32,
+208,178,32,209,128,208,190,208,180,208,184,209,130,208,181,208,187,209,140,209,129,208,186,209,131,209,142,32,208,191,208,176,208,191,208,186,209,131,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,208,181,
+209,129,209,130,208,184,209,130,209,140,32,208,178,208,178,208,181,209,128,209,133,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,208,181,209,129,209,130,208,184,209,130,209,140,32,208,178,208,189,
+208,184,208,183,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,208,163,208,180,208,176,208,187,208,184,209,130,209,140,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,208,168,208,176,208,177,208,187,
+208,190,208,189,32,208,180,208,187,209,143,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,208,163,209,129,208,184,208,187,208,181,208,189,208,184,208,181,32,208,191,208,190,208,187,208,190,209,
+129,209,139,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,208,167,208,176,209,129,209,130,208,190,209,130,208,176,32,208,191,208,190,208,187,208,190,209,129,209,139,32,60,110,62,34,13,10,34,67,
+101,110,116,101,114,34,32,61,32,34,208,166,208,181,208,189,209,130,209,128,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,208,159,208,190,208,186,208,176,208,183,208,176,209,130,209,140,32,209,141,208,186,208,178,208,
+176,208,187,208,176,208,185,208,183,208,181,209,128,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,208,159,208,190,208,186,208,176,208,183,208,176,209,130,209,140,32,209,141,209,132,209,132,208,181,208,186,209,130,209,139,34,
+13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,208,146,209,139,208,177,209,128,208,176,208,189,208,190,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,208,157,208,181,32,208,178,209,139,208,177,209,128,208,176,208,189,208,
+190,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,208,191,208,190,208,183,208,184,209,134,208,184,209,143,32,60,110,62,32,208,184,208,183,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,
+114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,208,168,208,176,208,177,208,187,208,190,208,189,32,209,129,32,209,130,208,176,208,186,208,184,208,188,32,
+208,184,208,188,208,181,208,189,208,181,208,188,32,209,131,208,182,208,181,32,209,129,209,131,209,137,208,181,209,129,209,130,208,178,209,131,208,181,209,130,34,13,10,0,0 };
 
-const char* FxSound_ru_txt = (const char*) temp_binary_data_93;
+const char* FxSound_ru_txt = (const char*) temp_binary_data_95;
 
 //================== FxSound.sl.txt ==================
-static const unsigned char temp_binary_data_94[] =
+static const unsigned char temp_binary_data_96[] =
 "language: Slovenian\r\n"
 "countries: sl\r\n"
 "\r\n"
@@ -8554,7 +9351,7 @@ static const unsigned char temp_binary_data_94[] =
 "\"Audio\" = \"Zvok\"\r\n"
 "\"Normalize Volume\" = \"Normaliziraj glasnost\"\r\n"
 "\"Changes to your preset are not saved.\\r\\nDo you want to save?\" = \"Spremembe prednastavitve niso shranjene.\\r\\n\xc5\xbd""elite shraniti?\"\r\n"
-"\"Save Preset\" = \"Save prednastavitev\r\n"
+"\"Save Preset\" = \"Shrani prednastavitev\"\r\n"
 "\"Save\" = \"Shrani\"\r\n"
 "\"Cancel\" = \"Prekli\xc4\x8di\"\r\n"
 "\"Equalizer:\" = \"Izena\xc4\x8d""evalnik:\"\r\n"
@@ -8580,12 +9377,39 @@ static const unsigned char temp_binary_data_94[] =
 "\"Use hardware-accelerated graphics\" = \"Uporabi strojno pospe\xc5\xa1""eno grafiko\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"Za uveljavitev te spremembe je treba FxSound znova zagnati. \xc5\xbd""elite znova zagnati zdaj?\"\r\n"
 "\"Restart now\" = \"Znova za\xc5\xbe""eni zdaj\"\r\n"
-"\"Later\" = \"Pozneje\"";
+"\"Later\" = \"Pozneje\"\r\n"
+"\"Close\" = \"Zapri\"\r\n"
+"\"Menu\" = \"Meni\"\r\n"
+"\"Minimize\" = \"Pomanj\xc5\xa1""aj\"\r\n"
+"\"Power\" = \"Vklop/izklop\"\r\n"
+"\"Switch to compact view\" = \"Preklopi na strnjen pogled\"\r\n"
+"\"Switch to full view\" = \"Preklopi na celoten pogled\"\r\n"
+"\"Preset\" = \"Prednastavitev\"\r\n"
+"\"Playback device\" = \"Naprava za predvajanje\"\r\n"
+"\"Folders\" = \"Mape\"\r\n"
+"\"Current folder\" = \"Trenutna mapa\"\r\n"
+"\"Folder\" = \"Mapa\"\r\n"
+"\"Go to parent folder\" = \"Pojdi v nadrejeno mapo\"\r\n"
+"\"Output Device Preference\" = \"Nastavitev izhodne naprave\"\r\n"
+"\"Select preset\" = \"Izberite prednastavitev\"\r\n"
+"\"Move up\" = \"Premakni gor\"\r\n"
+"\"Move down\" = \"Premakni dol\"\r\n"
+"\"Remove\" = \"Odstrani\"\r\n"
+"\"Preset for <device>\" = \"Prednastavitev za <device>\"\r\n"
+"\"Band <n> gain\" = \"Oja\xc4\x8d""anje pasu <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvenca pasu <n>\"\r\n"
+"\"Center\" = \"Sredina\"\r\n"
+"\"Show equalizer\" = \"Prika\xc5\xbei izena\xc4\x8d""evalnik\"\r\n"
+"\"Show effects\" = \"Prika\xc5\xbei u\xc4\x8dinke\"\r\n"
+"\"Selected\" = \"Izbrano\"\r\n"
+"\"Not selected\" = \"Ni izbrano\"\r\n"
+"\"position <n> of <count>\" = \"polo\xc5\xbe""aj <n> od <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Prednastavitev s tem imenom \xc5\xbe""e obstaja\"\r\n";
 
-const char* FxSound_sl_txt = (const char*) temp_binary_data_94;
+const char* FxSound_sl_txt = (const char*) temp_binary_data_96;
 
 //================== FxSound.sv.txt ==================
-static const unsigned char temp_binary_data_95[] =
+static const unsigned char temp_binary_data_97[] =
 "language: Swedish\r\n"
 "countries: se\r\n"
 "\r\n"
@@ -8748,12 +9572,37 @@ static const unsigned char temp_binary_data_95[] =
 "\"Use hardware-accelerated graphics\" = \"Anv\xc3\xa4nd maskinvaruaccelererad grafik\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound m\xc3\xa5ste startas om f\xc3\xb6r att \xc3\xa4ndringen ska b\xc3\xb6rja g\xc3\xa4lla. Starta om nu?\"\r\n"
 "\"Restart now\" = \"Starta om nu\"\r\n"
-"\"Later\" = \"Senare\"";
+"\"Later\" = \"Senare\"\r\n"
+"\"Close\" = \"St\xc3\xa4ng\"\r\n"
+"\"Menu\" = \"Meny\"\r\n"
+"\"Minimize\" = \"Minimera\"\r\n"
+"\"Power\" = \"Av/p\xc3\xa5\"\r\n"
+"\"Switch to compact view\" = \"V\xc3\xa4xla till kompakt vy\"\r\n"
+"\"Switch to full view\" = \"V\xc3\xa4xla till fullst\xc3\xa4ndig vy\"\r\n"
+"\"Preset\" = \"F\xc3\xb6rinst\xc3\xa4llning\"\r\n"
+"\"Playback device\" = \"Uppspelningsenhet\"\r\n"
+"\"Folders\" = \"Mappar\"\r\n"
+"\"Current folder\" = \"Aktuell mapp\"\r\n"
+"\"Folder\" = \"Mapp\"\r\n"
+"\"Go to parent folder\" = \"G\xc3\xa5 till \xc3\xb6verordnad mapp\"\r\n"
+"\"Move up\" = \"Flytta upp\"\r\n"
+"\"Move down\" = \"Flytta ned\"\r\n"
+"\"Remove\" = \"Ta bort\"\r\n"
+"\"Preset for <device>\" = \"F\xc3\xb6rinst\xc3\xa4llning f\xc3\xb6r <device>\"\r\n"
+"\"Band <n> gain\" = \"F\xc3\xb6rst\xc3\xa4rkning band <n>\"\r\n"
+"\"Band <n> frequency\" = \"Frekvens band <n>\"\r\n"
+"\"Center\" = \"Mitten\"\r\n"
+"\"Show equalizer\" = \"Visa equalizer\"\r\n"
+"\"Show effects\" = \"Visa effekter\"\r\n"
+"\"Selected\" = \"Markerad\"\r\n"
+"\"Not selected\" = \"Inte markerad\"\r\n"
+"\"position <n> of <count>\" = \"position <n> av <count>\"\r\n"
+"\"A preset with this name already exists\" = \"Det finns redan en f\xc3\xb6rinst\xc3\xa4llning med det h\xc3\xa4r namnet\"\r\n";
 
-const char* FxSound_sv_txt = (const char*) temp_binary_data_95;
+const char* FxSound_sv_txt = (const char*) temp_binary_data_97;
 
 //================== FxSound.th.txt ==================
-static const unsigned char temp_binary_data_96[] =
+static const unsigned char temp_binary_data_98[] =
 { 108,97,110,103,117,97,103,101,58,32,84,104,97,105,13,10,99,111,117,110,116,114,105,101,115,58,32,116,104,13,10,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,32,105,115,115,117,101,32,119,105,116,104,32,121,111,117,114,32,112,108,
 97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,116,104,114,111,117,
 103,104,32,116,104,101,32,34,32,61,32,34,224,184,173,224,185,138,224,184,176,33,32,224,184,161,224,184,181,224,184,155,224,184,177,224,184,141,224,184,171,224,184,178,224,185,128,224,184,129,224,184,181,224,185,136,224,184,162,224,184,167,224,184,129,
@@ -9067,12 +9916,34 @@ static const unsigned char temp_binary_data_96[] =
 178,224,184,163,224,185,140,224,184,151,32,70,120,83,111,117,110,100,32,224,185,128,224,184,158,224,184,183,224,185,136,224,184,173,224,185,131,224,184,138,224,185,137,224,184,129,224,184,178,224,184,163,224,185,128,224,184,155,224,184,165,224,184,181,
 224,185,136,224,184,162,224,184,153,224,185,129,224,184,155,224,184,165,224,184,135,224,184,153,224,184,181,224,185,137,32,224,184,163,224,184,181,224,184,170,224,184,149,224,184,178,224,184,163,224,185,140,224,184,151,224,184,149,224,184,173,224,184,
 153,224,184,153,224,184,181,224,185,137,224,184,171,224,184,163,224,184,183,224,184,173,224,185,132,224,184,161,224,185,136,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,224,184,163,224,184,181,224,184,170,224,184,149,224,184,178,
-224,184,163,224,185,140,224,184,151,224,184,149,224,184,173,224,184,153,224,184,153,224,184,181,224,185,137,34,13,10,34,76,97,116,101,114,34,32,61,32,34,224,184,160,224,184,178,224,184,162,224,184,171,224,184,165,224,184,177,224,184,135,34,0,0 };
+224,184,163,224,185,140,224,184,151,224,184,149,224,184,173,224,184,153,224,184,153,224,184,181,224,185,137,34,13,10,34,76,97,116,101,114,34,32,61,32,34,224,184,160,224,184,178,224,184,162,224,184,171,224,184,165,224,184,177,224,184,135,34,13,10,34,67,
+108,111,115,101,34,32,61,32,34,224,184,155,224,184,180,224,184,148,34,13,10,34,77,101,110,117,34,32,61,32,34,224,185,128,224,184,161,224,184,153,224,184,185,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,224,184,162,224,185,136,224,184,173,
+224,185,128,224,184,165,224,185,135,224,184,129,224,184,170,224,184,184,224,184,148,34,13,10,34,80,111,119,101,114,34,32,61,32,34,224,185,128,224,184,155,224,184,180,224,184,148,47,224,184,155,224,184,180,224,184,148,34,13,10,34,83,119,105,116,99,104,
+32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,224,184,170,224,184,165,224,184,177,224,184,154,224,185,128,224,184,155,224,185,135,224,184,153,224,184,161,224,184,184,224,184,161,224,184,161,224,184,173,224,184,135,224,185,129,
+224,184,154,224,184,154,224,184,162,224,185,136,224,184,173,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,224,184,170,224,184,165,224,184,177,224,184,154,224,185,128,224,184,155,224,185,135,224,184,
+153,224,184,161,224,184,184,224,184,161,224,184,161,224,184,173,224,184,135,224,185,129,224,184,154,224,184,154,224,185,128,224,184,149,224,185,135,224,184,161,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,224,184,158,224,184,163,224,184,181,224,
+185,128,224,184,139,224,185,135,224,184,149,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,224,184,173,224,184,184,224,184,155,224,184,129,224,184,163,224,184,147,224,185,140,224,185,128,224,184,165,224,185,136,224,184,
+153,224,185,128,224,184,170,224,184,181,224,184,162,224,184,135,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,224,184,163,224,184,178,224,184,162,224,184,129,224,184,178,224,184,163,224,185,130,224,184,159,224,184,165,224,185,128,224,184,148,
+224,184,173,224,184,163,224,185,140,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,224,185,130,224,184,159,224,184,165,224,185,128,224,184,148,224,184,173,224,184,163,224,185,140,224,184,155,224,184,177,224,184,136,224,
+184,136,224,184,184,224,184,154,224,184,177,224,184,153,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,224,185,130,224,184,159,224,184,165,224,185,128,224,184,148,224,184,173,224,184,163,224,185,140,34,13,10,34,71,111,32,116,111,32,112,97,114,101,
+110,116,32,102,111,108,100,101,114,34,32,61,32,34,224,185,132,224,184,155,224,184,162,224,184,177,224,184,135,224,185,130,224,184,159,224,184,165,224,185,128,224,184,148,224,184,173,224,184,163,224,185,140,224,184,171,224,184,165,224,184,177,224,184,
+129,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,224,184,162,224,185,137,224,184,178,224,184,162,224,184,130,224,184,182,224,185,137,224,184,153,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,224,184,162,224,185,137,224,184,178,
+224,184,162,224,184,165,224,184,135,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,224,184,165,224,184,154,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,224,184,158,224,184,163,224,184,181,224,185,
+128,224,184,139,224,185,135,224,184,149,224,184,170,224,184,179,224,184,171,224,184,163,224,184,177,224,184,154,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,224,185,128,224,184,129,224,184,153,
+224,184,130,224,184,173,224,184,135,224,185,129,224,184,154,224,184,153,224,184,148,224,185,140,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,224,184,132,224,184,167,224,184,178,224,184,161,224,
+184,150,224,184,181,224,185,136,224,184,130,224,184,173,224,184,135,224,185,129,224,184,154,224,184,153,224,184,148,224,185,140,32,60,110,62,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,224,184,149,224,184,163,224,184,135,224,184,129,224,184,165,
+224,184,178,224,184,135,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,224,185,129,224,184,170,224,184,148,224,184,135,224,184,173,224,184,181,224,184,132,224,184,167,224,184,173,224,185,132,224,184,165,224,185,128,224,
+184,139,224,184,173,224,184,163,224,185,140,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,224,185,129,224,184,170,224,184,148,224,184,135,224,185,128,224,184,173,224,184,159,224,185,128,224,184,159,224,184,129,224,184,149,224,
+185,140,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,224,185,128,224,184,165,224,184,183,224,184,173,224,184,129,224,185,129,224,184,165,224,185,137,224,184,167,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,224,185,
+132,224,184,161,224,185,136,224,185,132,224,184,148,224,185,137,224,185,128,224,184,165,224,184,183,224,184,173,224,184,129,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,224,184,149,224,
+184,179,224,185,129,224,184,171,224,184,153,224,185,136,224,184,135,32,60,110,62,32,224,184,136,224,184,178,224,184,129,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,
+108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,224,184,161,224,184,181,224,184,158,224,184,163,224,184,181,224,185,128,224,184,139,224,185,135,224,184,149,224,184,138,224,184,183,224,185,136,224,184,173,224,184,153,224,184,181,224,185,
+137,224,184,173,224,184,162,224,184,185,224,185,136,224,185,129,224,184,165,224,185,137,224,184,167,34,13,10,0,0 };
 
-const char* FxSound_th_txt = (const char*) temp_binary_data_96;
+const char* FxSound_th_txt = (const char*) temp_binary_data_98;
 
 //================== FxSound.tr.txt ==================
-static const unsigned char temp_binary_data_97[] =
+static const unsigned char temp_binary_data_99[] =
 "language: Turkish\r\n"
 "countries: tr\r\n"
 "\r\n"
@@ -9241,12 +10112,37 @@ static const unsigned char temp_binary_data_97[] =
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"Bu de\xc4\x9fi\xc5\x9fikli\xc4\x9fin uygulanmas\xc4\xb1 i\xc3\xa7in FxSound\\'un yeniden ba\xc5\x9flat\xc4\xb1lmas\xc4\xb1 gerekiyor. \xc5\x9eimdi yeniden ba\xc5\x9flat\xc4\xb1ls\xc4"
 "\xb1n m\xc4\xb1?\"\r\n"
 "\"Restart now\" = \"\xc5\x9eimdi yeniden ba\xc5\x9flat\"\r\n"
-"\"Later\" = \"Daha sonra\"";
+"\"Later\" = \"Daha sonra\"\r\n"
+"\"Close\" = \"Kapat\"\r\n"
+"\"Menu\" = \"Men\xc3\xbc\"\r\n"
+"\"Minimize\" = \"K\xc3\xbc\xc3\xa7\xc3\xbclt\"\r\n"
+"\"Power\" = \"G\xc3\xbc\xc3\xa7\"\r\n"
+"\"Switch to compact view\" = \"Kompakt g\xc3\xb6r\xc3\xbcn\xc3\xbcme ge\xc3\xa7\"\r\n"
+"\"Switch to full view\" = \"Tam g\xc3\xb6r\xc3\xbcn\xc3\xbcme ge\xc3\xa7\"\r\n"
+"\"Preset\" = \"\xc3\x96n ayar\"\r\n"
+"\"Playback device\" = \"Oynatma ayg\xc4\xb1t\xc4\xb1\"\r\n"
+"\"Folders\" = \"Klas\xc3\xb6rler\"\r\n"
+"\"Current folder\" = \"Ge\xc3\xa7""erli klas\xc3\xb6r\"\r\n"
+"\"Folder\" = \"Klas\xc3\xb6r\"\r\n"
+"\"Go to parent folder\" = \"\xc3\x9cst klas\xc3\xb6re git\"\r\n"
+"\"Move up\" = \"Yukar\xc4\xb1 ta\xc5\x9f\xc4\xb1\"\r\n"
+"\"Move down\" = \"A\xc5\x9f""a\xc4\x9f\xc4\xb1 ta\xc5\x9f\xc4\xb1\"\r\n"
+"\"Remove\" = \"Kald\xc4\xb1r\"\r\n"
+"\"Preset for <device>\" = \"<device> i\xc3\xa7in \xc3\xb6n ayar\"\r\n"
+"\"Band <n> gain\" = \"Bant <n> kazanc\xc4\xb1\"\r\n"
+"\"Band <n> frequency\" = \"Bant <n> frekans\xc4\xb1\"\r\n"
+"\"Center\" = \"Orta\"\r\n"
+"\"Show equalizer\" = \"Ekolayz\xc4\xb1r\xc4\xb1 g\xc3\xb6ster\"\r\n"
+"\"Show effects\" = \"Efektleri g\xc3\xb6ster\"\r\n"
+"\"Selected\" = \"Se\xc3\xa7ili\"\r\n"
+"\"Not selected\" = \"Se\xc3\xa7ili de\xc4\x9fil\"\r\n"
+"\"position <n> of <count>\" = \"konum <n>/<count>\"\r\n"
+"\"A preset with this name already exists\" = \"Bu ada sahip bir \xc3\xb6n ayar zaten var\"\r\n";
 
-const char* FxSound_tr_txt = (const char*) temp_binary_data_97;
+const char* FxSound_tr_txt = (const char*) temp_binary_data_99;
 
 //================== FxSound.txt ==================
-static const unsigned char temp_binary_data_98[] =
+static const unsigned char temp_binary_data_100[] =
 "language: [enter full name of the language here!]\r\n"
 "countries: [enter list of 2-character country codes here!]\r\n"
 "\r\n"
@@ -9405,12 +10301,37 @@ static const unsigned char temp_binary_data_98[] =
 "\"Use hardware-accelerated graphics\" = \"Use hardware-accelerated graphics\"\r\n"
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"FxSound needs to restart to apply this change. Restart now?\"\r\n"
 "\"Restart now\" = \"Restart now\"\r\n"
-"\"Later\" = \"Later\"\r\n";
+"\"Later\" = \"Later\"\r\n"
+"\"Close\" = \"Close\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Minimize\"\r\n"
+"\"Power\" = \"Power\"\r\n"
+"\"Switch to compact view\" = \"Switch to compact view\"\r\n"
+"\"Switch to full view\" = \"Switch to full view\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Playback device\"\r\n"
+"\"Folders\" = \"Folders\"\r\n"
+"\"Current folder\" = \"Current folder\"\r\n"
+"\"Folder\" = \"Folder\"\r\n"
+"\"Go to parent folder\" = \"Go to parent folder\"\r\n"
+"\"Move up\" = \"Move up\"\r\n"
+"\"Move down\" = \"Move down\"\r\n"
+"\"Remove\" = \"Remove\"\r\n"
+"\"Preset for <device>\" = \"Preset for <device>\"\r\n"
+"\"Band <n> gain\" = \"Band <n> gain\"\r\n"
+"\"Band <n> frequency\" = \"Band <n> frequency\"\r\n"
+"\"Center\" = \"Center\"\r\n"
+"\"Show equalizer\" = \"Show equalizer\"\r\n"
+"\"Show effects\" = \"Show effects\"\r\n"
+"\"Selected\" = \"Selected\"\r\n"
+"\"Not selected\" = \"Not selected\"\r\n"
+"\"position <n> of <count>\" = \"position <n> of <count>\"\r\n"
+"\"A preset with this name already exists\" = \"A preset with this name already exists\"\r\n";
 
-const char* FxSound_txt = (const char*) temp_binary_data_98;
+const char* FxSound_txt = (const char*) temp_binary_data_100;
 
 //================== FxSound.ua.txt ==================
-static const unsigned char temp_binary_data_99[] =
+static const unsigned char temp_binary_data_101[] =
 { 108,97,110,103,117,97,103,101,58,32,85,107,114,97,105,110,105,97,110,13,10,99,111,117,110,116,114,105,101,115,58,32,117,97,13,10,13,10,34,79,111,112,115,33,32,84,104,101,114,101,39,115,32,97,110,32,105,115,115,117,101,32,119,105,116,104,32,121,111,117,
 114,32,112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,116,
 104,114,111,117,103,104,32,116,104,101,32,34,32,61,32,34,208,158,208,185,33,32,208,146,208,184,208,189,208,184,208,186,208,187,208,184,32,208,191,209,128,208,190,208,177,208,187,208,181,208,188,208,184,32,208,183,32,208,189,208,176,208,187,208,176,209,
@@ -9475,198 +10396,216 @@ static const unsigned char temp_binary_data_99[] =
 102,114,101,113,117,101,110,99,105,101,115,32,100,111,119,110,32,116,111,32,50,48,32,72,122,46,34,32,61,32,34,208,147,209,150,208,191,208,181,209,128,45,208,189,208,184,208,183,209,140,208,186,209,150,32,208,177,208,176,209,129,208,184,32,226,128,147,
 32,208,159,208,181,209,128,209,136,208,176,32,209,129,208,188,209,131,208,179,208,176,32,208,180,208,187,209,143,32,208,180,209,131,208,182,208,181,32,208,189,208,184,208,183,209,140,208,186,208,184,209,133,32,209,135,208,176,209,129,209,130,208,190,
 209,130,32,208,180,208,190,32,50,48,32,208,147,209,134,46,34,13,10,34,83,117,112,101,114,45,108,111,119,32,66,97,115,115,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,102,111,114,32,109,111,114,101,32,114,117,109,98,108,101,32,97,110,100,32,
-34,116,104,117,109,112,34,44,32,100,101,99,114,101,97,115,101,32,105,102,32,116,104,101,114,101,39,115,32,116,111,111,32,109,117,99,104,32,98,111,111,109,105,110,101,115,115,46,34,32,61,32,34,208,157,208,176,208,180,208,189,208,184,208,183,209,140,208,
-186,208,184,208,185,32,208,177,208,176,209,129,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,191,208,190,209,129,208,184,208,187,208,184,209,130,208,184,32,208,179,209,131,209,128,208,186,209,
-150,209,130,32,209,150,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,143,32,208,177,208,176,209,129,208,190,208,178,208,190,208,179,208,190,32,208,177,208,176,209,128,208,176,208,177,208,176,208,189,208,176,44,32,208,176,208,177,208,
-190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,143,208,186,209,137,208,190,32,208,179,209,131,209,128,208,186,208,190,209,130,209,131,32,208,183,208,176,208,177,208,176,208,179,208,176,209,130,208,190,46,34,13,10,34,67,101,110,
-116,101,114,32,111,102,32,121,111,117,114,32,66,97,115,115,32,115,111,117,110,100,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,102,111,114,32,97,32,102,117,108,108,101,114,32,108,111,119,32,101,110,100,44,32,100,101,99,114,101,97,115,101,
-32,105,102,32,116,104,101,32,98,97,115,115,32,115,111,117,110,100,115,32,111,118,101,114,119,104,101,108,109,105,110,103,46,34,32,61,32,34,208,166,208,181,208,189,209,130,209,128,208,176,208,187,209,140,208,189,208,184,208,185,32,208,180,209,150,208,
-176,208,191,208,176,208,183,208,190,208,189,32,208,189,208,184,208,183,209,140,208,186,208,184,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,32,208,180,208,187,209,143,
-32,208,191,208,190,208,178,208,189,209,150,209,136,208,190,208,179,208,190,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,143,32,208,189,208,184,208,183,209,150,208,178,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,
-209,136,209,130,208,181,44,32,209,143,208,186,209,137,208,190,32,208,177,208,176,209,129,32,208,183,208,178,209,131,209,135,208,184,209,130,209,140,32,208,191,209,128,208,184,208,179,208,189,209,150,209,135,208,181,208,189,208,190,46,34,13,10,34,84,104,
-101,32,108,111,119,32,101,110,100,32,111,102,32,121,111,117,114,32,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,109,97,107,101,32,118,111,99,97,108,115,32,115,111,117,110,100,32,114,105,99,104,
-32,97,110,100,32,119,97,114,109,44,32,100,101,99,114,101,97,115,101,32,105,116,32,116,111,32,104,101,108,112,32,99,111,110,116,114,111,108,32,105,110,115,116,114,117,109,101,110,116,115,32,116,104,97,116,32,115,111,117,110,100,32,108,111,117,100,32,97,
-110,100,32,109,117,102,102,108,101,100,46,34,32,61,32,34,208,157,208,184,208,182,208,189,209,150,208,185,32,208,191,208,190,209,128,209,150,208,179,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,209,129,208,181,209,128,
-208,181,208,180,208,189,209,150,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,183,209,128,208,190,208,177,208,184,209,130,208,184,
-32,208,178,208,190,208,186,208,176,208,187,32,208,178,208,184,209,128,208,176,208,183,208,189,209,150,209,136,208,184,208,188,32,209,150,32,209,130,208,181,208,191,208,187,209,150,209,136,208,184,208,188,44,32,208,183,208,188,208,181,208,189,209,136,
-209,130,208,181,44,32,209,137,208,190,208,177,32,208,183,208,189,208,184,208,183,208,184,209,130,208,184,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,143,32,208,179,209,131,209,135,208,189,208,184,209,133,32,209,150,32,208,191,209,128,
-208,184,208,179,208,187,209,131,209,136,208,181,208,189,208,184,209,133,32,209,150,208,189,209,129,209,130,209,128,209,131,208,188,208,181,208,189,209,130,209,150,208,178,46,34,13,10,34,65,32,102,111,99,97,108,32,112,111,105,110,116,32,111,102,32,116,
-104,101,32,108,111,119,45,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,98,114,105,110,103,32,111,117,116,32,101,108,101,99,116,114,105,99,32,103,117,105,116,97,114,115,32,97,110,100,32,118,111,
-99,97,108,32,118,111,108,117,109,101,44,32,100,101,99,114,101,97,115,101,32,105,116,32,116,111,32,114,101,100,117,99,101,32,97,110,121,32,34,98,111,120,121,34,32,116,111,110,101,115,46,34,32,61,32,34,208,157,208,184,208,182,208,189,209,150,208,185,32,
-208,191,208,190,209,128,209,150,208,179,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,209,129,208,181,209,128,208,181,208,180,208,189,209,150,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,32,208,151,208,
-177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,191,209,150,208,180,209,129,208,184,208,187,208,184,209,130,208,184,32,208,179,209,131,209,135,208,189,209,150,209,129,209,130,209,140,32,208,181,208,187,208,181,
-208,186,209,130,209,128,208,190,208,179,209,150,209,130,208,176,209,128,32,209,150,32,208,178,208,190,208,186,208,176,208,187,209,131,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,137,208,190,208,177,
-32,208,183,208,188,208,181,208,189,209,136,208,184,209,130,208,184,32,34,208,186,208,190,209,128,208,190,208,177,208,186,208,190,208,178,209,150,34,32,209,130,208,190,208,189,208,184,46,34,13,10,34,84,104,101,32,99,101,110,116,101,114,32,109,105,100,
-45,114,97,110,103,101,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,100,114,97,115,116,105,99,97,108,108,121,32,98,111,111,115,116,32,114,104,121,116,104,109,32,105,110,115,116,114,117,109,101,110,116,115,32,97,
-110,100,32,115,110,97,114,101,32,104,105,116,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,99,117,116,32,111,117,116,32,34,110,97,115,97,108,34,32,116,111,110,101,115,46,34,32,61,32,34,208,166,208,181,208,189,209,130,209,128,208,176,208,187,
-209,140,208,189,208,176,32,209,129,208,188,209,131,208,179,208,176,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,209,129,208,181,209,128,208,181,208,180,208,189,209,150,209,133,32,209,135,208,176,209,129,209,130,208,190,
-209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,209,128,209,150,208,183,208,186,208,190,32,208,191,209,150,208,180,209,129,208,184,208,187,208,184,209,130,208,184,32,209,128,208,184,209,130,
-208,188,45,209,150,208,189,209,129,209,130,209,128,209,131,208,188,208,181,208,189,209,130,208,184,32,209,130,208,176,32,209,131,208,180,208,176,209,128,208,184,32,208,188,208,176,208,187,208,190,208,179,208,190,32,208,177,208,176,209,128,208,176,208,
-177,208,176,208,189,208,176,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,191,209,128,208,184,208,177,209,128,208,176,209,130,208,184,32,34,208,189,208,190,209,129,208,190,
-208,178,209,150,34,32,209,130,208,190,208,189,208,184,46,34,13,10,34,84,104,101,32,104,105,103,104,45,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,103,101,116,32,109,111,114,101,32,105,110,115,
-116,114,117,109,101,110,116,97,108,32,104,97,114,109,111,110,105,99,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,105,109,112,114,111,118,101,32,100,114,117,109,115,32,116,104,97,116,32,104,97,118,101,32,116,111,111,32,109,117,99,104,32,34,
-99,108,105,99,107,105,110,101,115,115,34,32,111,114,32,111,114,99,104,101,115,116,114,97,108,32,105,110,115,116,114,117,109,101,110,116,115,32,116,104,97,116,32,97,114,101,32,112,105,101,114,99,105,110,103,46,34,32,61,32,34,208,146,208,181,209,128,209,
-133,208,189,209,150,208,185,32,208,191,208,190,209,128,209,150,208,179,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,209,129,208,181,209,128,208,181,208,180,208,189,209,150,209,133,32,209,135,208,176,209,129,209,130,208,
-190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,191,209,150,208,180,208,178,208,184,209,137,208,184,209,130,208,184,32,209,150,208,189,209,129,209,130,209,128,209,131,208,188,208,
-181,208,189,209,130,208,176,208,187,209,140,208,189,209,150,32,208,179,208,176,209,128,208,188,208,190,208,189,209,150,208,186,208,184,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,137,208,190,208,
-177,32,208,191,208,190,208,186,209,128,208,176,209,137,208,184,209,130,208,184,32,209,131,208,180,208,176,209,128,208,189,209,150,44,32,209,131,32,209,143,208,186,208,184,209,133,32,208,183,208,176,208,177,208,176,208,179,208,176,209,130,208,190,32,34,
-208,186,208,187,208,176,209,134,208,176,208,189,208,189,209,143,34,44,32,208,176,208,177,208,190,32,208,190,209,128,208,186,208,181,209,129,209,130,209,128,208,190,208,178,209,150,32,209,150,208,189,209,129,209,130,209,128,209,131,208,188,208,181,208,
-189,209,130,208,184,44,32,209,143,208,186,209,150,32,208,191,209,128,208,190,208,189,208,184,208,183,208,187,208,184,208,178,209,150,46,34,13,10,34,84,104,101,32,108,111,119,101,114,32,101,110,100,32,111,102,32,116,104,101,32,104,105,103,104,45,101,110,
-100,32,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,102,111,114,32,109,111,114,101,32,118,111,99,97,108,32,99,108,97,114,105,116,121,32,97,110,100,32,97,114,116,105,99,117,108,97,116,105,111,110,44,32,114,101,100,117,99,
-101,32,105,116,32,97,110,100,32,109,111,118,101,32,116,104,101,32,102,114,101,113,117,101,110,99,121,32,119,104,101,101,108,32,117,112,32,97,110,100,32,100,111,119,110,32,116,111,32,102,105,110,100,32,97,110,100,32,99,117,116,32,111,117,116,32,111,118,
-101,114,108,121,32,108,111,117,100,32,34,83,34,32,97,110,100,32,34,84,34,32,115,111,117,110,100,115,46,34,32,61,32,34,208,157,208,184,208,182,208,189,209,150,208,185,32,208,191,208,190,209,128,209,150,208,179,32,208,180,209,150,208,176,208,191,208,176,
-208,183,208,190,208,189,209,131,32,208,178,208,184,209,129,208,190,208,186,208,184,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,180,
-208,190,208,180,208,176,209,130,208,184,32,208,178,208,190,208,186,208,176,208,187,209,131,32,208,177,209,150,208,187,209,140,209,136,208,181,32,209,135,209,150,209,130,208,186,208,190,209,129,209,130,209,150,32,209,130,208,176,32,208,176,209,128,209,
-130,208,184,208,186,209,131,208,187,209,143,209,134,209,150,209,151,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,208,191,208,181,209,128,208,181,208,188,209,150,209,129,209,130,208,184,208,178,209,136,
-208,184,32,209,128,208,181,208,179,209,131,208,187,209,143,209,130,208,190,209,128,32,209,135,208,176,209,129,209,130,208,190,209,130,32,208,178,208,179,208,190,209,128,209,131,32,209,135,208,184,32,208,178,208,189,208,184,208,183,44,32,209,137,208,190,
-208,177,32,208,183,208,189,208,176,208,185,209,130,208,184,32,209,130,208,176,32,208,191,209,128,208,184,208,179,208,187,209,131,209,136,208,184,209,130,208,184,32,208,183,208,176,208,189,208,176,208,180,209,130,208,190,32,208,179,209,131,209,135,208,
-189,209,150,32,208,183,208,178,209,131,208,186,208,184,32,34,208,161,34,32,209,150,32,34,208,162,34,46,34,13,10,34,84,104,101,32,99,111,114,101,32,104,105,103,104,45,101,110,100,32,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,
-115,32,116,111,32,109,97,107,101,32,121,111,117,114,32,97,117,100,105,111,32,115,111,117,110,100,32,109,111,114,101,32,108,105,107,101,32,105,116,39,115,32,105,110,32,97,110,32,97,105,114,121,44,32,108,97,114,103,101,32,115,112,97,99,101,44,32,114,101,
-100,117,99,101,32,105,116,32,116,111,32,104,101,108,112,32,119,105,116,104,32,114,111,111,109,32,110,111,105,115,101,115,32,97,110,100,32,117,110,119,97,110,116,101,100,32,101,99,104,111,105,110,103,46,34,32,61,32,34,208,146,208,181,209,128,209,133,208,
-189,209,150,208,185,32,208,191,208,190,209,128,209,150,208,179,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,208,178,208,184,209,129,208,190,208,186,208,184,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,
-32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,180,208,190,208,180,208,176,209,130,208,184,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,142,32,208,177,209,150,208,187,209,140,
-209,136,208,181,32,208,191,209,128,208,190,209,129,209,130,208,190,209,128,209,131,32,209,130,208,176,32,208,190,208,177,226,128,153,209,148,208,188,209,131,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,
-209,137,208,190,208,177,32,209,131,209,129,209,131,208,189,209,131,209,130,208,184,32,209,136,209,131,208,188,32,208,191,209,128,208,184,208,188,209,150,209,137,208,181,208,189,208,189,209,143,32,209,130,208,176,32,208,189,208,181,208,177,208,176,208,
-182,208,176,208,189,208,181,32,208,178,209,150,208,180,208,187,209,131,208,189,208,189,209,143,46,34,13,10,34,84,104,101,32,104,105,103,104,101,115,116,32,114,97,110,103,101,32,111,102,32,97,118,101,114,97,103,101,32,104,117,109,97,110,32,104,101,97,
-114,105,110,103,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,103,105,118,101,32,121,111,117,114,32,115,111,117,110,100,32,109,111,114,101,32,111,102,32,97,32,99,114,105,115,112,32,116,111,110,101,44,32,119,105,116,104,32,108,111,
-116,115,32,111,102,32,111,118,101,114,116,111,110,101,115,46,32,82,101,100,117,99,101,32,105,116,32,116,111,32,114,101,109,111,118,101,32,104,105,115,115,32,111,114,32,112,97,105,110,102,117,108,108,121,32,104,105,103,104,32,115,111,117,110,100,115,46,
-34,32,61,32,34,208,157,208,176,208,185,208,178,208,184,209,137,208,184,208,185,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,
-180,208,190,208,180,208,176,209,130,208,184,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,142,32,209,135,209,150,209,130,208,186,208,190,209,129,209,130,209,150,32,208,183,32,208,178,208,181,208,187,208,184,208,186,208,190,209,142,32,
-208,186,209,150,208,187,209,140,208,186,209,150,209,129,209,130,209,142,32,208,190,208,177,208,181,209,128,209,130,208,190,208,189,209,150,208,178,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,137,
-208,190,208,177,32,208,191,209,128,208,184,208,177,209,128,208,176,209,130,208,184,32,209,136,208,184,208,191,209,150,208,189,208,189,209,143,32,209,135,208,184,32,208,177,208,190,208,187,209,150,209,129,208,189,208,190,32,208,178,208,184,209,129,208,
-190,208,186,209,150,32,208,183,208,178,209,131,208,186,208,184,46,34,13,10,34,84,104,105,115,32,119,104,101,101,108,32,97,108,108,111,119,115,32,121,111,117,32,116,111,32,97,100,106,117,115,116,32,119,104,105,99,104,32,102,114,101,113,117,101,110,99,
-105,101,115,32,116,104,105,115,32,69,81,32,98,97,110,100,32,105,115,32,97,102,102,101,99,116,105,110,103,92,114,92,110,117,112,32,111,114,32,100,111,119,110,32,116,111,32,116,97,114,103,101,116,32,100,105,102,102,101,114,101,110,116,32,102,114,101,113,
-117,101,110,99,105,101,115,47,112,105,116,99,104,101,115,46,32,84,104,101,32,69,81,32,115,108,105,100,101,114,32,97,98,111,118,101,92,114,92,110,99,111,110,116,114,111,108,115,32,116,104,101,32,118,111,108,117,109,101,32,111,102,32,116,104,105,115,32,
-69,81,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,111,114,32,100,101,99,114,101,97,115,101,32,116,111,32,98,111,111,115,116,32,111,114,32,99,117,116,92,114,92,110,97,32,112,111,114,116,105,111,110,32,111,102,32,121,111,117,114,32,97,117,100,
-105,111,39,115,32,102,114,101,113,117,101,110,99,105,101,115,44,32,119,105,116,104,111,117,116,32,109,111,100,105,102,121,105,110,103,32,116,104,101,32,114,101,115,116,32,111,102,32,121,111,117,114,32,115,111,117,110,100,46,34,32,61,32,34,208,166,208,
-181,208,185,32,209,128,208,181,208,179,209,131,208,187,209,143,209,130,208,190,209,128,32,208,180,208,190,208,183,208,178,208,190,208,187,209,143,209,148,32,209,130,208,190,209,135,208,189,208,190,32,208,189,208,176,208,187,208,176,209,136,209,130,209,
-131,208,178,208,176,209,130,208,184,32,209,135,208,176,209,129,209,130,208,190,209,130,208,184,32,208,181,208,186,208,178,208,176,208,187,208,176,208,185,208,183,208,181,209,128,208,176,44,32,208,189,208,176,32,209,143,208,186,209,150,32,208,178,208,
-191,208,187,208,184,208,178,208,176,209,148,32,209,134,209,143,32,209,129,208,188,209,131,208,179,208,176,46,92,114,92,110,208,159,209,128,208,190,208,186,209,128,209,131,209,135,209,131,208,185,209,130,208,181,32,208,178,208,179,208,190,209,128,209,
-131,47,208,178,208,189,208,184,208,183,32,208,180,208,187,209,143,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,208,189,209,143,32,209,128,209,150,208,183,208,189,208,184,209,133,32,209,135,208,176,209,129,209,130,
-208,190,209,130,47,208,178,208,184,209,129,208,190,209,130,32,209,130,208,190,208,189,209,131,46,92,114,92,110,208,159,208,190,208,178,208,183,209,131,208,189,208,190,208,186,32,208,183,208,178,208,181,209,128,209,133,209,131,32,209,128,208,181,208,179,
-209,131,208,187,209,142,209,148,32,208,179,209,131,209,135,208,189,209,150,209,129,209,130,209,140,32,209,134,209,150,209,148,209,151,32,209,129,208,188,209,131,208,179,208,184,46,92,114,92,110,208,151,208,177,209,150,208,187,209,140,209,136,209,131,
-209,142,209,135,208,184,47,208,183,208,188,208,181,208,189,209,136,209,131,209,142,209,135,208,184,32,208,179,209,131,209,135,208,189,209,150,209,129,209,130,209,140,44,32,208,188,208,190,208,182,208,189,208,176,32,208,191,209,150,208,180,209,129,208,
-184,208,187,208,184,209,130,208,184,32,208,176,208,177,208,190,32,208,191,208,190,209,129,208,187,208,176,208,177,208,184,209,130,208,184,32,208,191,208,190,209,130,209,128,209,150,208,177,208,189,209,131,32,209,135,208,176,209,129,209,130,208,184,208,
-189,209,131,32,209,135,208,176,209,129,209,130,208,190,209,130,32,208,183,208,178,209,131,208,186,209,131,44,92,114,92,110,208,189,208,181,32,208,183,208,188,209,150,208,189,209,142,209,142,209,135,208,184,32,209,128,208,181,209,136,209,130,209,131,32,
-208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,143,46,34,13,10,34,83,85,66,83,67,82,73,66,69,32,78,79,87,34,32,61,32,34,208,159,208,134,208,148,208,159,208,152,208,161,208,144,208,162,208,152,208,161,208,175,32,208,151,208,144,208,160,208,
-144,208,151,34,13,10,34,89,101,115,34,32,61,32,34,208,162,208,176,208,186,34,13,10,34,78,111,34,32,61,32,34,208,157,209,150,34,13,10,34,69,120,112,111,114,116,32,80,114,101,115,101,116,115,34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,
-209,130,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,208,184,34,13,10,34,69,120,112,111,114,116,34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,209,130,208,184,34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,112,114,101,
-115,101,116,115,32,116,111,32,101,120,112,111,114,116,46,46,46,34,32,61,32,34,208,146,208,184,208,177,208,181,209,128,209,150,209,130,209,140,32,209,136,208,176,208,177,208,187,208,190,208,189,208,184,32,208,180,208,187,209,143,32,208,183,208,177,208,
-181,209,128,208,181,208,182,208,181,208,189,208,189,209,143,32,208,189,208,176,32,208,159,208,154,46,46,46,34,13,10,34,80,114,101,115,101,116,115,32,97,114,101,32,101,120,112,111,114,116,101,100,32,115,117,99,99,101,115,115,102,117,108,108,121,33,34,
-32,61,32,34,208,168,208,176,208,177,208,187,208,190,208,189,208,184,32,209,131,209,129,208,191,209,150,209,136,208,189,208,190,32,208,183,208,177,208,181,209,128,208,181,208,182,208,181,208,189,208,190,33,34,13,10,34,80,114,101,115,101,116,115,32,115,
-117,99,99,101,115,115,102,117,108,108,121,32,105,109,112,111,114,116,101,100,34,32,61,32,34,208,168,208,176,208,177,208,187,208,190,208,189,208,184,32,209,131,209,129,208,191,209,150,209,136,208,189,208,190,32,208,180,208,190,208,180,208,176,208,189,
-208,190,34,13,10,34,68,117,112,108,105,99,97,116,101,32,112,114,101,115,101,116,115,32,110,111,116,32,105,109,112,111,114,116,101,100,34,32,61,32,34,208,148,209,131,208,177,208,187,209,150,208,186,208,176,209,130,208,184,32,209,136,208,176,208,177,208,
-187,208,190,208,189,209,150,208,178,32,208,189,208,181,32,208,180,208,190,208,180,208,176,208,189,208,190,34,13,10,34,73,109,112,111,114,116,32,80,114,101,115,101,116,115,34,32,61,32,34,208,148,208,190,208,180,208,176,209,130,208,184,32,209,136,208,176,
-208,177,208,187,208,190,208,189,208,184,34,13,10,34,73,109,112,111,114,116,34,32,61,32,34,208,148,208,190,208,180,208,176,209,130,208,184,34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,102,111,108,100,101,114,32,119,104,105,99,104,32,99,111,110,
-116,97,105,110,115,32,116,104,101,32,112,114,101,115,101,116,115,46,46,46,34,32,61,32,34,208,146,208,184,208,177,208,181,209,128,209,150,209,130,209,140,32,208,191,208,176,208,191,208,186,209,131,32,208,183,32,209,136,208,176,208,177,208,187,208,190,
-208,189,208,176,208,188,208,184,46,46,46,34,13,10,34,70,111,108,100,101,114,58,34,32,61,32,34,208,159,208,176,208,191,208,186,208,176,58,34,13,10,34,80,114,101,115,101,116,32,102,105,108,101,115,32,110,111,116,32,102,111,117,110,100,32,105,110,32,116,
-104,101,32,115,101,108,101,99,116,101,100,32,102,111,108,100,101,114,46,34,32,61,32,34,208,164,208,176,208,185,208,187,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,209,150,208,178,32,208,189,208,181,32,208,183,208,189,208,176,208,185,208,
-180,208,181,208,189,208,190,32,209,131,32,208,178,208,184,208,177,209,128,208,176,208,189,209,150,208,185,32,208,191,208,176,208,191,209,134,209,150,46,34,13,10,34,83,101,116,116,105,110,103,115,34,32,61,32,34,208,157,208,176,208,187,208,176,209,136,
-209,130,209,131,208,178,208,176,208,189,208,189,209,143,34,13,10,34,68,111,110,97,116,101,34,32,61,32,34,208,159,208,190,208,182,208,181,209,128,209,130,208,178,209,131,208,178,208,176,209,130,208,184,34,13,10,34,71,101,110,101,114,97,108,34,32,61,32,
-34,208,151,208,176,208,179,208,176,208,187,209,140,208,189,209,150,34,13,10,34,72,101,108,112,34,32,61,32,34,208,148,208,190,208,178,209,150,208,180,208,186,208,176,34,13,10,34,71,101,110,101,114,97,108,32,80,114,101,102,101,114,101,110,99,101,115,34,
-32,61,32,34,208,151,208,176,208,179,208,176,208,187,209,140,208,189,209,150,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,208,189,209,143,34,13,10,34,76,97,117,110,99,104,32,111,110,32,115,121,115,116,101,109,32,115,
-116,97,114,116,117,112,34,32,61,32,34,208,144,208,178,209,130,208,190,208,188,208,176,209,130,208,184,209,135,208,189,208,190,32,208,183,208,176,208,191,209,131,209,129,208,186,208,176,209,130,208,184,32,209,128,208,176,208,183,208,190,208,188,32,209,
-150,208,183,32,87,105,110,100,111,119,115,34,13,10,34,65,117,116,111,109,97,116,105,99,97,108,108,121,32,115,119,105,116,99,104,32,116,111,32,110,101,119,108,121,32,99,111,110,110,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,
-34,32,61,32,34,208,144,208,178,209,130,208,190,208,188,208,176,209,130,208,184,209,135,208,189,208,190,32,208,191,208,181,209,128,208,181,208,188,208,184,208,186,208,176,209,130,208,184,32,208,189,208,176,32,208,189,208,190,208,178,208,181,32,208,191,
-209,150,208,180,208,186,208,187,209,142,209,135,208,181,208,189,208,181,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,34,13,10,34,72,105,100,101,32,104,101,
-108,112,32,116,105,112,115,32,102,111,114,32,97,117,100,105,111,32,99,111,110,116,114,111,108,115,34,32,61,32,34,208,159,209,128,208,184,209,133,208,190,208,178,208,176,209,130,208,184,32,209,129,208,191,208,187,208,184,208,178,208,189,209,150,32,208,
-191,209,150,208,180,208,186,208,176,208,183,208,186,208,184,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,209,140,32,208,183,208,178,209,131,208,186,209,131,34,13,10,34,68,105,115,97,98,108,101,32,107,101,121,98,111,
-97,114,100,32,115,104,111,114,116,99,117,116,115,34,32,61,32,34,208,146,208,184,208,188,208,186,208,189,209,131,209,130,208,184,32,208,179,208,176,209,128,209,143,209,135,209,150,32,208,186,208,187,208,176,208,178,209,150,209,136,209,150,34,13,10,34,
-82,101,115,101,116,32,112,114,101,115,101,116,115,32,116,111,32,102,97,99,116,111,114,121,32,100,101,102,97,117,108,116,115,34,32,61,32,34,208,161,208,186,208,184,208,189,209,131,209,130,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,208,
-184,32,208,180,208,190,32,208,183,208,176,208,178,208,190,208,180,209,129,209,140,208,186,208,184,209,133,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,209,140,34,13,10,34,84,117,114,110,32,70,120,83,111,117,110,100,
-32,79,110,47,79,102,102,34,32,61,32,34,208,163,208,178,209,150,208,188,208,186,208,189,209,131,209,130,208,184,47,208,146,208,184,208,188,208,186,208,189,209,131,209,130,208,184,32,70,120,83,111,117,110,100,34,13,10,34,79,112,101,110,47,67,108,111,115,
-101,32,70,120,83,111,117,110,100,34,32,61,32,34,208,146,209,150,208,180,208,186,209,128,208,184,209,130,208,184,47,208,151,208,176,208,186,209,128,208,184,209,130,208,184,32,70,120,83,111,117,110,100,34,13,10,34,85,115,101,32,78,101,120,116,32,80,114,
-101,115,101,116,34,32,61,32,34,208,146,208,184,208,186,208,190,209,128,208,184,209,129,209,130,208,176,209,130,208,184,32,208,189,208,176,209,129,209,130,209,131,208,191,208,189,208,184,208,185,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,
-10,34,85,115,101,32,80,114,101,118,105,111,117,115,32,80,114,101,115,101,116,34,32,61,32,34,208,146,208,184,208,186,208,190,209,128,208,184,209,129,209,130,208,176,209,130,208,184,32,208,191,208,190,208,191,208,181,209,128,208,181,208,180,208,189,209,
-150,208,185,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,67,104,97,110,103,101,32,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,208,186,208,189,209,131,209,130,208,184,32,
-208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,34,13,10,34,76,97,110,103,117,97,103,101,34,32,61,32,34,208,156,208,190,208,178,208,176,34,13,10,34,68,105,115,
-97,98,108,101,32,100,101,98,117,103,32,108,111,103,103,105,110,103,34,32,61,32,34,208,146,208,184,208,188,208,186,208,189,209,131,209,130,208,184,32,208,178,208,181,208,180,208,181,208,189,208,189,209,143,32,208,182,209,131,209,128,208,189,208,176,208,
-187,209,131,32,208,189,208,176,208,187,208,176,208,179,208,190,208,180,208,182,208,181,208,189,208,189,209,143,34,13,10,34,86,101,114,115,105,111,110,34,32,61,32,34,208,146,208,181,209,128,209,129,209,150,209,143,34,13,10,34,83,117,112,112,111,114,116,
-34,32,61,32,34,208,159,209,150,208,180,209,130,209,128,208,184,208,188,208,186,208,176,34,13,10,34,77,97,105,110,116,101,110,97,110,99,101,34,32,61,32,34,208,158,208,177,209,129,208,187,209,131,208,179,208,190,208,178,209,131,208,178,208,176,208,189,
-208,189,209,143,34,13,10,34,67,104,97,110,103,101,108,111,103,34,32,61,32,34,208,161,208,191,208,184,209,129,208,190,208,186,32,208,183,208,188,209,150,208,189,34,13,10,34,81,117,105,99,107,32,116,111,117,114,34,32,61,32,34,208,154,208,190,209,128,208,
-190,209,130,208,186,208,184,208,185,32,208,190,208,179,208,187,209,143,208,180,34,13,10,34,83,117,98,109,105,116,32,100,101,98,117,103,32,108,111,103,115,34,32,61,32,34,208,157,208,176,208,180,209,150,209,129,208,187,208,176,209,130,208,184,32,208,182,
-209,131,209,128,208,189,208,176,208,187,208,184,32,208,189,208,176,208,187,208,176,208,179,208,190,208,180,208,182,208,181,208,189,208,189,209,143,34,13,10,34,72,101,108,112,32,99,101,110,116,101,114,34,32,61,32,34,208,148,208,190,208,178,209,150,208,
-180,208,186,208,190,208,178,208,184,208,185,32,209,134,208,181,208,189,209,130,209,128,34,13,10,34,70,101,101,100,98,97,99,107,34,32,61,32,34,208,151,208,178,208,190,209,128,208,190,209,130,208,189,208,184,208,185,32,208,183,208,178,226,128,153,209,143,
-208,183,208,190,208,186,34,13,10,34,67,104,101,99,107,32,102,111,114,32,117,112,100,97,116,101,115,34,32,61,32,34,208,159,208,181,209,128,208,181,208,178,209,150,209,128,208,184,209,130,208,184,32,208,190,208,189,208,190,208,178,208,187,208,181,208,189,
-208,189,209,143,34,13,10,34,79,112,101,110,34,32,61,32,34,208,146,209,150,208,180,208,186,209,128,208,184,209,130,208,184,34,13,10,34,69,120,105,116,34,32,61,32,34,208,151,208,176,208,186,209,128,208,184,209,130,208,184,34,13,10,34,84,117,114,110,32,
-79,102,102,34,32,61,32,34,208,146,208,184,208,188,208,186,208,189,209,131,209,130,208,184,34,13,10,34,84,117,114,110,32,79,110,34,32,61,32,34,208,163,208,178,209,150,208,188,208,186,208,189,209,131,209,130,208,184,34,13,10,34,80,114,101,115,101,116,32,
-83,101,108,101,99,116,34,32,61,32,34,208,146,208,184,208,177,209,128,208,176,209,130,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,32,83,101,108,101,99,116,34,32,61,32,34,208,
-146,208,184,208,177,209,128,208,176,209,130,208,184,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,34,13,10,34,69,110,116,101,114,32,121,111,117,114,32,112,
-114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,208,146,208,178,208,181,208,180,209,150,209,130,209,140,32,209,150,208,188,226,128,153,209,143,32,209,136,208,176,208,177,208,187,208,190,208,189,209,131,34,13,10,34,69,110,116,101,114,32,110,101,119,
-32,112,114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,208,146,208,178,208,181,208,180,209,150,209,130,209,140,32,208,189,208,190,208,178,208,181,32,209,150,208,188,226,128,153,209,143,32,209,136,208,176,208,177,208,187,208,190,208,189,209,131,34,
-13,10,34,79,118,101,114,119,114,105,116,101,32,69,120,105,115,116,105,110,103,32,80,114,101,115,101,116,34,32,61,32,34,208,159,208,181,209,128,208,181,208,183,208,176,208,191,208,184,209,129,208,176,209,130,208,184,32,209,134,208,181,208,185,32,209,136,
-208,176,208,177,208,187,208,190,208,189,34,13,10,34,83,97,118,101,32,78,101,119,32,80,114,101,115,101,116,34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,209,130,208,184,32,208,189,208,190,208,178,208,184,208,185,32,209,136,208,176,208,
-177,208,187,208,190,208,189,32,209,143,208,186,34,13,10,34,85,110,100,111,32,80,114,101,115,101,116,32,67,104,97,110,103,101,115,34,32,61,32,34,208,161,208,186,208,176,209,129,209,131,208,178,208,176,209,130,208,184,32,208,183,208,188,209,150,208,189,
-208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,209,131,34,13,10,34,82,101,110,97,109,101,32,80,114,101,115,101,116,34,32,61,32,34,208,159,208,181,209,128,208,181,208,185,208,188,208,181,208,189,209,131,208,178,208,176,209,130,208,184,32,209,
-134,208,181,208,185,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,68,101,108,101,116,101,32,80,114,101,115,101,116,34,32,61,32,34,208,146,208,184,208,180,208,176,208,187,208,184,209,130,208,184,32,209,136,208,176,208,177,208,187,208,
-190,208,189,34,13,10,34,68,111,119,110,108,111,97,100,32,66,111,110,117,115,32,80,114,101,115,101,116,115,34,32,61,32,34,208,151,208,176,208,178,208,176,208,189,209,130,208,176,208,182,208,184,209,130,208,184,32,208,180,208,190,208,180,208,176,209,130,
-208,186,208,190,208,178,209,150,32,209,136,208,176,208,177,208,187,208,190,208,189,208,184,46,46,46,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,117,110,97,98,108,101,32,116,111,32,112,108,97,121,32,112,114,111,99,101,115,115,101,100,32,97,117,
-100,105,111,32,116,104,114,111,117,103,104,32,116,104,101,32,115,101,108,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,46,92,114,92,110,65,110,111,116,104,101,114,32,97,112,112,108,105,99,97,116,105,111,110,32,99,111,117,108,
-100,32,98,101,32,117,115,105,110,103,32,105,116,32,105,110,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,111,114,32,116,104,101,32,100,101,118,105,99,101,32,99,111,117,108,100,32,98,101,92,114,92,110,100,105,115,99,111,110,110,101,99,116,
-101,100,46,32,84,111,32,100,105,115,97,98,108,101,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,102,111,108,108,111,119,32,116,104,101,115,101,32,34,32,61,32,34,70,120,83,111,117,110,100,32,208,189,208,181,32,208,188,208,190,208,182,208,
-181,32,208,178,209,150,208,180,209,130,208,178,208,190,209,128,208,184,209,130,208,184,32,208,190,208,177,209,128,208,190,208,177,208,187,208,181,208,189,208,184,208,185,32,208,183,208,178,209,131,208,186,32,209,135,208,181,209,128,208,181,208,183,32,
-208,178,208,184,208,177,209,128,208,176,208,189,208,184,208,185,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,46,92,114,92,110,208,156,208,190,208,182,208,
-187,208,184,208,178,208,190,44,32,209,150,208,189,209,136,208,176,32,208,191,209,128,208,190,208,179,209,128,208,176,208,188,208,176,32,208,178,208,184,208,186,208,190,209,128,208,184,209,129,209,130,208,190,208,178,209,131,209,148,32,208,185,208,190,
-208,179,208,190,32,208,178,32,208,188,208,190,208,189,208,190,208,191,208,190,208,187,209,140,208,189,208,190,208,188,209,131,32,209,128,208,181,208,182,208,184,208,188,209,150,32,208,176,208,177,208,190,32,208,191,209,128,208,184,209,129,209,130,209,
-128,209,150,208,185,32,208,178,209,150,208,180,208,186,208,187,209,142,209,135,208,181,208,189,208,190,46,92,114,92,110,208,169,208,190,208,177,32,208,178,208,184,208,188,208,186,208,189,209,131,209,130,208,184,32,208,188,208,190,208,189,208,190,208,
-191,208,190,208,187,209,140,208,189,208,184,208,185,32,209,128,208,181,208,182,208,184,208,188,44,32,208,178,208,184,208,186,208,190,208,189,208,176,208,185,209,130,208,181,34,13,10,34,115,116,101,112,115,46,34,32,61,32,34,208,189,208,176,209,129,209,
-130,209,131,208,191,208,189,209,150,32,208,180,209,150,209,151,46,34,13,10,34,67,108,105,99,107,32,104,101,114,101,32,116,111,32,115,97,118,101,32,110,101,119,32,112,114,101,115,101,116,115,44,32,111,118,101,114,119,114,105,116,101,32,111,108,100,32,
-111,110,101,115,44,32,111,114,32,114,101,115,101,116,32,121,111,117,114,32,115,101,116,116,105,110,103,115,46,34,32,61,32,34,208,157,208,176,209,130,208,184,209,129,208,189,209,150,209,130,209,140,32,209,130,209,131,209,130,44,32,209,137,208,190,208,
-177,32,208,183,208,177,208,181,209,128,208,181,208,179,209,130,208,184,32,208,189,208,190,208,178,209,150,32,209,136,208,176,208,177,208,187,208,190,208,189,208,184,44,32,208,191,208,181,209,128,208,181,208,183,208,176,208,191,208,184,209,129,208,176,
-209,130,208,184,32,209,129,209,130,208,176,209,128,209,150,32,208,176,208,177,208,190,32,209,129,208,186,208,184,208,189,209,131,209,130,208,184,32,208,178,208,176,209,136,209,150,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,
-176,208,189,208,189,209,143,46,34,13,10,34,83,101,116,116,105,110,103,115,32,102,105,108,101,32,110,111,116,32,102,111,117,110,100,33,34,32,61,32,34,208,164,208,176,208,185,208,187,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,
-176,208,189,209,140,32,208,189,208,181,32,208,183,208,189,208,176,208,185,208,180,208,181,208,189,208,190,33,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,110,111,119,32,111,112,101,110,45,115,111,117,114,99,101,34,32,61,32,34,70,120,83,111,117,
-110,100,32,209,130,208,181,208,191,208,181,209,128,32,209,150,208,183,32,208,178,209,150,208,180,208,186,209,128,208,184,209,130,208,184,208,188,32,208,178,208,184,209,133,209,150,208,180,208,189,208,184,208,188,32,208,186,208,190,208,180,208,190,208,
-188,34,13,10,34,80,114,101,115,115,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,102,116,32,43,32,48,45,57,47,65,45,90,32,116,111,32,99,104,97,110,103,101,32,116,104,101,32,104,111,116,107,101,121,34,32,61,32,34,208,157,208,176,209,130,208,184,
-209,129,208,189,209,150,209,130,209,140,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,102,116,32,43,32,48,45,57,47,65,45,90,44,32,209,137,208,190,208,177,32,208,183,208,188,209,150,208,189,208,184,209,130,208,184,32,208,179,208,176,209,128,209,
-143,209,135,209,131,32,208,186,208,187,208,176,208,178,209,150,209,136,209,131,34,13,10,34,70,120,83,111,117,110,100,32,100,111,101,115,32,110,111,116,32,115,117,112,112,111,114,116,32,109,111,110,111,32,100,101,118,105,99,101,115,44,32,115,111,32,70,
-120,83,111,117,110,100,32,112,114,111,99,101,115,115,105,110,103,32,104,97,100,32,98,101,101,110,32,100,105,115,97,98,108,101,100,32,102,111,114,32,116,104,105,115,32,100,101,118,105,99,101,46,34,32,61,32,34,70,120,83,111,117,110,100,32,208,189,208,181,
-32,208,191,209,150,208,180,209,130,209,128,208,184,208,188,209,131,209,148,32,208,188,208,190,208,189,208,190,45,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,151,44,32,209,130,208,190,208,188,209,131,32,208,190,208,177,209,128,208,190,
-208,177,208,186,208,176,32,70,120,83,111,117,110,100,32,208,180,208,187,209,143,32,209,134,209,140,208,190,208,179,208,190,32,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,142,32,208,178,209,150,208,180,208,186,208,187,209,142,209,135,208,
-181,208,189,208,176,46,34,13,10,34,77,105,110,105,109,105,122,101,32,66,117,116,116,111,110,34,32,61,32,34,208,154,208,189,208,190,208,191,208,186,208,176,32,208,183,208,179,208,190,209,128,208,189,209,131,209,130,208,184,34,13,10,34,79,117,116,112,117,
-116,32,100,101,118,105,99,101,34,32,61,32,34,208,159,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,34,13,10,34,83,101,108,101,99,116,32,112,114,101,102,101,114,114,101,
-100,32,111,117,116,112,117,116,34,32,61,32,34,208,146,208,184,208,177,208,181,209,128,209,150,209,130,209,140,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,
-34,13,10,34,80,114,101,102,101,114,114,101,100,32,111,117,116,112,117,116,58,34,32,61,32,34,208,159,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,58,34,13,10,34,78,111,
-110,101,34,32,61,32,34,208,157,209,150,209,135,208,190,208,179,208,190,34,13,10,34,78,101,119,108,121,32,99,111,110,110,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,208,157,208,181,209,137,208,190,208,180,208,
-176,208,178,208,189,208,190,32,208,191,209,150,208,180,208,186,208,187,209,142,209,135,208,181,208,189,208,184,208,185,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,
-209,143,32,208,183,208,178,209,131,208,186,209,131,34,13,10,34,72,105,100,101,32,110,111,116,105,102,105,99,97,116,105,111,110,115,34,32,61,32,34,208,159,209,128,208,184,209,133,208,190,208,178,208,176,209,130,208,184,32,209,129,208,191,208,190,208,178,
-209,150,209,137,208,181,208,189,208,189,209,143,34,13,10,34,65,117,100,105,111,34,32,61,32,34,208,144,209,131,208,180,209,150,208,190,34,13,10,34,78,111,114,109,97,108,105,122,101,32,86,111,108,117,109,101,34,32,61,32,34,208,157,208,190,209,128,208,188,
-208,176,208,187,209,150,208,183,209,131,208,178,208,176,209,130,208,184,32,208,179,209,131,209,135,208,189,209,150,209,129,209,130,209,140,34,13,10,34,67,104,97,110,103,101,115,32,116,111,32,121,111,117,114,32,112,114,101,115,101,116,32,97,114,101,32,
-110,111,116,32,115,97,118,101,100,46,92,114,92,110,68,111,32,121,111,117,32,119,97,110,116,32,116,111,32,115,97,118,101,63,34,32,61,32,34,208,151,208,188,209,150,208,189,208,184,32,208,178,32,209,134,209,140,208,190,208,188,209,131,32,209,136,208,176,
-208,177,208,187,208,190,208,189,209,150,32,208,189,208,181,32,208,183,208,177,208,181,209,128,208,181,208,182,208,181,208,189,208,190,46,92,114,92,110,208,145,208,176,208,182,208,176,209,148,209,130,208,181,32,208,183,208,177,208,181,209,128,208,181,
-208,179,209,130,208,184,32,209,151,209,133,63,34,13,10,34,83,97,118,101,32,80,114,101,115,101,116,34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,209,130,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,83,97,118,
-101,34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,209,130,208,184,34,13,10,34,67,97,110,99,101,108,34,32,61,32,34,208,161,208,186,208,176,209,129,209,131,208,178,208,176,209,130,208,184,34,13,10,34,69,113,117,97,108,105,122,101,114,58,
-34,32,61,32,34,208,149,208,186,208,178,208,176,208,187,208,176,208,185,208,183,208,181,209,128,58,34,13,10,34,77,97,115,116,101,114,32,71,97,105,110,34,32,61,32,34,208,158,209,129,208,189,208,190,208,178,208,189,208,176,32,208,179,209,131,209,135,208,
-189,209,150,209,129,209,130,209,140,34,13,10,34,78,111,114,109,97,108,105,122,97,116,105,111,110,34,32,61,32,34,208,157,208,190,209,128,208,188,208,176,208,187,209,150,208,183,208,176,209,134,209,150,209,143,34,13,10,34,70,105,108,116,101,114,32,81,34,
-32,61,32,34,81,32,209,132,209,150,208,187,209,140,209,130,209,128,208,176,34,13,10,34,66,97,108,97,110,99,101,34,32,61,32,34,208,145,208,176,208,187,208,176,208,189,209,129,34,13,10,34,76,101,102,116,34,32,61,32,34,208,155,209,150,208,178,208,190,34,
-13,10,34,82,105,103,104,116,34,32,61,32,34,208,159,209,128,208,176,208,178,208,190,34,13,10,34,32,66,97,110,100,115,34,32,61,32,34,32,209,129,208,188,209,131,208,179,34,13,10,34,82,101,115,116,111,114,101,32,68,101,102,97,117,108,116,115,34,32,61,32,
-34,208,146,209,150,208,180,208,189,208,190,208,178,208,184,209,130,208,184,32,209,130,208,184,208,191,208,190,208,178,209,150,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,208,189,209,143,34,13,10,34,65,117,116,111,
-109,97,116,105,99,32,117,112,100,97,116,101,115,34,32,61,32,34,208,144,208,178,209,130,208,190,208,188,208,176,209,130,208,184,209,135,208,189,209,150,32,208,190,208,189,208,190,208,178,208,187,208,181,208,189,208,189,209,143,34,13,10,34,65,108,119,97,
-121,115,32,79,110,32,84,111,112,34,32,61,32,34,208,151,208,176,208,178,208,182,208,180,208,184,32,208,183,208,178,208,181,209,128,209,133,209,131,34,13,10,34,84,104,101,109,101,34,32,61,32,34,208,162,208,181,208,188,208,176,34,13,10,34,68,97,114,107,
-34,32,61,32,34,208,162,208,181,208,188,208,189,208,176,34,13,10,34,76,105,103,104,116,34,32,61,32,34,208,161,208,178,209,150,209,130,208,187,208,176,34,13,10,34,79,117,116,112,117,116,32,68,101,118,105,99,101,32,80,114,101,102,101,114,101,110,99,101,
-34,32,61,32,34,208,157,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,208,189,209,143,32,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,142,32,208,178,208,184,208,178,208,190,208,180,209,131,34,13,10,34,83,101,108,
-101,99,116,32,112,114,101,115,101,116,34,32,61,32,34,208,146,208,184,208,177,209,128,208,176,209,130,208,184,32,208,191,209,128,208,181,209,129,208,181,209,130,34,13,10,34,69,113,117,97,108,105,122,101,114,34,32,61,32,34,208,149,208,186,208,178,208,176,
-208,187,208,176,208,185,208,183,208,181,209,128,34,13,10,34,80,114,105,111,114,105,116,105,122,101,32,110,101,119,32,111,117,116,112,117,116,32,100,101,118,105,99,101,115,34,32,61,32,34,208,157,208,176,208,180,208,176,208,178,208,176,209,130,208,184,
-32,208,191,209,128,209,150,208,190,209,128,208,184,209,130,208,181,209,130,32,208,189,208,190,208,178,208,184,208,188,32,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,143,208,188,32,208,178,208,184,208,178,208,190,208,180,209,131,34,13,
-10,34,85,115,101,32,83,104,105,102,116,43,85,112,32,111,114,32,83,104,105,102,116,43,68,111,119,110,32,116,111,32,99,104,97,110,103,101,32,116,104,101,32,100,101,118,105,99,101,32,112,114,105,111,114,105,116,121,34,32,61,32,34,208,146,208,184,208,186,
-208,190,209,128,208,184,209,129,209,130,208,190,208,178,209,131,208,185,209,130,208,181,32,83,104,105,102,116,43,85,112,32,208,176,208,177,208,190,32,83,104,105,102,116,43,68,111,119,110,44,32,209,137,208,190,208,177,32,208,183,208,188,209,150,208,189,
-208,184,209,130,208,184,32,208,191,209,128,209,150,208,190,209,128,208,184,209,130,208,181,209,130,32,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,142,34,13,10,34,65,117,100,105,111,32,112,114,111,99,101,115,115,105,110,103,32,105,115,
-32,110,111,116,32,97,118,97,105,108,97,98,108,101,32,111,118,101,114,32,82,101,109,111,116,101,32,68,101,115,107,116,111,112,34,32,61,32,34,208,158,208,177,209,128,208,190,208,177,208,186,208,176,32,208,176,209,131,208,180,209,150,208,190,32,208,189,
-208,181,208,180,208,190,209,129,209,130,209,131,208,191,208,189,208,176,32,209,135,208,181,209,128,208,181,208,183,32,208,178,209,150,208,180,208,180,208,176,208,187,208,181,208,189,208,184,208,185,32,209,128,208,190,208,177,208,190,209,135,208,184,208,
-185,32,209,129,209,130,209,150,208,187,34,13,10,34,86,111,108,117,109,101,32,76,101,118,101,108,105,110,103,34,32,61,32,34,208,146,208,184,209,128,209,150,208,178,208,189,209,142,208,178,208,176,208,189,208,189,209,143,32,208,179,209,131,209,135,208,
-189,208,190,209,129,209,130,209,150,34,13,10,34,78,111,116,32,99,111,110,102,105,103,117,114,101,100,34,32,61,32,34,208,157,208,181,32,208,189,208,176,208,187,208,176,209,136,209,130,208,190,208,178,208,176,208,189,208,190,34,13,10,34,85,115,101,32,104,
-97,114,100,119,97,114,101,45,97,99,99,101,108,101,114,97,116,101,100,32,103,114,97,112,104,105,99,115,34,32,61,32,34,208,146,208,184,208,186,208,190,209,128,208,184,209,129,209,130,208,190,208,178,209,131,208,178,208,176,209,130,208,184,32,208,176,208,
-191,208,176,209,128,208,176,209,130,208,189,208,181,32,208,191,209,128,208,184,209,129,208,186,208,190,209,128,208,181,208,189,208,189,209,143,32,208,179,209,128,208,176,209,132,209,150,208,186,208,184,34,13,10,34,70,120,83,111,117,110,100,32,110,101,
-101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,208,169,208,190,208,177,32,208,183,208,176,209,129,209,
-130,208,190,209,129,209,131,208,178,208,176,209,130,208,184,32,209,134,209,142,32,208,183,208,188,209,150,208,189,209,131,44,32,208,191,208,190,209,130,209,128,209,150,208,177,208,189,208,190,32,208,191,208,181,209,128,208,181,208,183,208,176,208,191,
-209,131,209,129,209,130,208,184,209,130,208,184,32,70,120,83,111,117,110,100,46,32,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,208,184,32,208,183,208,176,209,128,208,176,208,183,63,34,13,10,34,82,101,
-115,116,97,114,116,32,110,111,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,208,184,32,208,183,208,176,209,128,208,176,208,183,34,13,10,34,76,97,116,101,114,34,32,61,32,34,208,159,209,
-150,208,183,208,189,209,150,209,136,208,181,34,0,0 };
+92,34,116,104,117,109,112,92,34,44,32,100,101,99,114,101,97,115,101,32,105,102,32,116,104,101,114,101,92,39,115,32,116,111,111,32,109,117,99,104,32,98,111,111,109,105,110,101,115,115,46,34,32,61,32,34,208,157,208,176,208,180,208,189,208,184,208,183,209,
+140,208,186,208,184,208,185,32,208,177,208,176,209,129,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,191,208,190,209,129,208,184,208,187,208,184,209,130,208,184,32,208,179,209,131,209,128,208,
+186,209,150,209,130,32,209,150,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,143,32,208,177,208,176,209,129,208,190,208,178,208,190,208,179,208,190,32,208,177,208,176,209,128,208,176,208,177,208,176,208,189,208,176,44,32,208,176,208,
+177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,143,208,186,209,137,208,190,32,208,179,209,131,209,128,208,186,208,190,209,130,209,131,32,208,183,208,176,208,177,208,176,208,179,208,176,209,130,208,190,46,34,13,10,34,
+67,101,110,116,101,114,32,111,102,32,121,111,117,114,32,66,97,115,115,32,115,111,117,110,100,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,102,111,114,32,97,32,102,117,108,108,101,114,32,108,111,119,32,101,110,100,44,32,100,101,99,114,101,
+97,115,101,32,105,102,32,116,104,101,32,98,97,115,115,32,115,111,117,110,100,115,32,111,118,101,114,119,104,101,108,109,105,110,103,46,34,32,61,32,34,208,166,208,181,208,189,209,130,209,128,208,176,208,187,209,140,208,189,208,184,208,185,32,208,180,209,
+150,208,176,208,191,208,176,208,183,208,190,208,189,32,208,189,208,184,208,183,209,140,208,186,208,184,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,32,208,180,208,187,
+209,143,32,208,191,208,190,208,178,208,189,209,150,209,136,208,190,208,179,208,190,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,143,32,208,189,208,184,208,183,209,150,208,178,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,
+208,189,209,136,209,130,208,181,44,32,209,143,208,186,209,137,208,190,32,208,177,208,176,209,129,32,208,183,208,178,209,131,209,135,208,184,209,130,209,140,32,208,191,209,128,208,184,208,179,208,189,209,150,209,135,208,181,208,189,208,190,46,34,13,10,
+34,84,104,101,32,108,111,119,32,101,110,100,32,111,102,32,121,111,117,114,32,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,109,97,107,101,32,118,111,99,97,108,115,32,115,111,117,110,100,32,114,105,
+99,104,32,97,110,100,32,119,97,114,109,44,32,100,101,99,114,101,97,115,101,32,105,116,32,116,111,32,104,101,108,112,32,99,111,110,116,114,111,108,32,105,110,115,116,114,117,109,101,110,116,115,32,116,104,97,116,32,115,111,117,110,100,32,108,111,117,100,
+32,97,110,100,32,109,117,102,102,108,101,100,46,34,32,61,32,34,208,157,208,184,208,182,208,189,209,150,208,185,32,208,191,208,190,209,128,209,150,208,179,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,209,129,208,181,209,
+128,208,181,208,180,208,189,209,150,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,183,209,128,208,190,208,177,208,184,209,130,208,
+184,32,208,178,208,190,208,186,208,176,208,187,32,208,178,208,184,209,128,208,176,208,183,208,189,209,150,209,136,208,184,208,188,32,209,150,32,209,130,208,181,208,191,208,187,209,150,209,136,208,184,208,188,44,32,208,183,208,188,208,181,208,189,209,
+136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,183,208,189,208,184,208,183,208,184,209,130,208,184,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,143,32,208,179,209,131,209,135,208,189,208,184,209,133,32,209,150,32,208,191,209,
+128,208,184,208,179,208,187,209,131,209,136,208,181,208,189,208,184,209,133,32,209,150,208,189,209,129,209,130,209,128,209,131,208,188,208,181,208,189,209,130,209,150,208,178,46,34,13,10,34,65,32,102,111,99,97,108,32,112,111,105,110,116,32,111,102,32,
+116,104,101,32,108,111,119,45,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,98,114,105,110,103,32,111,117,116,32,101,108,101,99,116,114,105,99,32,103,117,105,116,97,114,115,32,97,110,100,32,118,
+111,99,97,108,32,118,111,108,117,109,101,44,32,100,101,99,114,101,97,115,101,32,105,116,32,116,111,32,114,101,100,117,99,101,32,97,110,121,32,92,34,98,111,120,121,92,34,32,116,111,110,101,115,46,34,32,61,32,34,208,157,208,184,208,182,208,189,209,150,
+208,185,32,208,191,208,190,209,128,209,150,208,179,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,209,129,208,181,209,128,208,181,208,180,208,189,209,150,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,32,
+208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,191,209,150,208,180,209,129,208,184,208,187,208,184,209,130,208,184,32,208,179,209,131,209,135,208,189,209,150,209,129,209,130,209,140,32,208,181,208,
+187,208,181,208,186,209,130,209,128,208,190,208,179,209,150,209,130,208,176,209,128,32,209,150,32,208,178,208,190,208,186,208,176,208,187,209,131,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,137,208,
+190,208,177,32,208,183,208,188,208,181,208,189,209,136,208,184,209,130,208,184,32,92,34,208,186,208,190,209,128,208,190,208,177,208,186,208,190,208,178,209,150,92,34,32,209,130,208,190,208,189,208,184,46,34,13,10,34,84,104,101,32,99,101,110,116,101,114,
+32,109,105,100,45,114,97,110,103,101,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,100,114,97,115,116,105,99,97,108,108,121,32,98,111,111,115,116,32,114,104,121,116,104,109,32,105,110,115,116,114,117,109,101,110,
+116,115,32,97,110,100,32,115,110,97,114,101,32,104,105,116,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,99,117,116,32,111,117,116,32,92,34,110,97,115,97,108,92,34,32,116,111,110,101,115,46,34,32,61,32,34,208,166,208,181,208,189,209,130,209,
+128,208,176,208,187,209,140,208,189,208,176,32,209,129,208,188,209,131,208,179,208,176,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,209,129,208,181,209,128,208,181,208,180,208,189,209,150,209,133,32,209,135,208,176,209,
+129,209,130,208,190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,209,128,209,150,208,183,208,186,208,190,32,208,191,209,150,208,180,209,129,208,184,208,187,208,184,209,130,208,184,32,209,
+128,208,184,209,130,208,188,45,209,150,208,189,209,129,209,130,209,128,209,131,208,188,208,181,208,189,209,130,208,184,32,209,130,208,176,32,209,131,208,180,208,176,209,128,208,184,32,208,188,208,176,208,187,208,190,208,179,208,190,32,208,177,208,176,
+209,128,208,176,208,177,208,176,208,189,208,176,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,191,209,128,208,184,208,177,209,128,208,176,209,130,208,184,32,92,34,208,189,
+208,190,209,129,208,190,208,178,209,150,92,34,32,209,130,208,190,208,189,208,184,46,34,13,10,34,84,104,101,32,104,105,103,104,45,109,105,100,45,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,103,101,116,32,109,
+111,114,101,32,105,110,115,116,114,117,109,101,110,116,97,108,32,104,97,114,109,111,110,105,99,115,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,105,109,112,114,111,118,101,32,100,114,117,109,115,32,116,104,97,116,32,104,97,118,101,32,116,111,
+111,32,109,117,99,104,32,92,34,99,108,105,99,107,105,110,101,115,115,92,34,32,111,114,32,111,114,99,104,101,115,116,114,97,108,32,105,110,115,116,114,117,109,101,110,116,115,32,116,104,97,116,32,97,114,101,32,112,105,101,114,99,105,110,103,46,34,32,61,
+32,34,208,146,208,181,209,128,209,133,208,189,209,150,208,185,32,208,191,208,190,209,128,209,150,208,179,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,209,129,208,181,209,128,208,181,208,180,208,189,209,150,209,133,32,
+209,135,208,176,209,129,209,130,208,190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,191,209,150,208,180,208,178,208,184,209,137,208,184,209,130,208,184,32,209,150,208,189,209,129,
+209,130,209,128,209,131,208,188,208,181,208,189,209,130,208,176,208,187,209,140,208,189,209,150,32,208,179,208,176,209,128,208,188,208,190,208,189,209,150,208,186,208,184,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,
+208,181,44,32,209,137,208,190,208,177,32,208,191,208,190,208,186,209,128,208,176,209,137,208,184,209,130,208,184,32,209,131,208,180,208,176,209,128,208,189,209,150,44,32,209,131,32,209,143,208,186,208,184,209,133,32,208,183,208,176,208,177,208,176,208,
+179,208,176,209,130,208,190,32,92,34,208,186,208,187,208,176,209,134,208,176,208,189,208,189,209,143,92,34,44,32,208,176,208,177,208,190,32,208,190,209,128,208,186,208,181,209,129,209,130,209,128,208,190,208,178,209,150,32,209,150,208,189,209,129,209,
+130,209,128,209,131,208,188,208,181,208,189,209,130,208,184,44,32,209,143,208,186,209,150,32,208,191,209,128,208,190,208,189,208,184,208,183,208,187,208,184,208,178,209,150,46,34,13,10,34,84,104,101,32,108,111,119,101,114,32,101,110,100,32,111,102,32,
+116,104,101,32,104,105,103,104,45,101,110,100,32,114,97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,102,111,114,32,109,111,114,101,32,118,111,99,97,108,32,99,108,97,114,105,116,121,32,97,110,100,32,97,114,116,105,99,117,108,97,
+116,105,111,110,44,32,114,101,100,117,99,101,32,105,116,32,97,110,100,32,109,111,118,101,32,116,104,101,32,102,114,101,113,117,101,110,99,121,32,119,104,101,101,108,32,117,112,32,97,110,100,32,100,111,119,110,32,116,111,32,102,105,110,100,32,97,110,100,
+32,99,117,116,32,111,117,116,32,111,118,101,114,108,121,32,108,111,117,100,32,92,34,83,92,34,32,97,110,100,32,92,34,84,92,34,32,115,111,117,110,100,115,46,34,32,61,32,34,208,157,208,184,208,182,208,189,209,150,208,185,32,208,191,208,190,209,128,209,150,
+208,179,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,208,178,208,184,209,129,208,190,208,186,208,184,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,
+130,208,181,44,32,209,137,208,190,208,177,32,208,180,208,190,208,180,208,176,209,130,208,184,32,208,178,208,190,208,186,208,176,208,187,209,131,32,208,177,209,150,208,187,209,140,209,136,208,181,32,209,135,209,150,209,130,208,186,208,190,209,129,209,
+130,209,150,32,209,130,208,176,32,208,176,209,128,209,130,208,184,208,186,209,131,208,187,209,143,209,134,209,150,209,151,44,32,208,176,208,177,208,190,32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,208,191,208,181,209,128,208,181,208,
+188,209,150,209,129,209,130,208,184,208,178,209,136,208,184,32,209,128,208,181,208,179,209,131,208,187,209,143,209,130,208,190,209,128,32,209,135,208,176,209,129,209,130,208,190,209,130,32,208,178,208,179,208,190,209,128,209,131,32,209,135,208,184,32,
+208,178,208,189,208,184,208,183,44,32,209,137,208,190,208,177,32,208,183,208,189,208,176,208,185,209,130,208,184,32,209,130,208,176,32,208,191,209,128,208,184,208,179,208,187,209,131,209,136,208,184,209,130,208,184,32,208,183,208,176,208,189,208,176,
+208,180,209,130,208,190,32,208,179,209,131,209,135,208,189,209,150,32,208,183,208,178,209,131,208,186,208,184,32,92,34,208,161,92,34,32,209,150,32,92,34,208,162,92,34,46,34,13,10,34,84,104,101,32,99,111,114,101,32,104,105,103,104,45,101,110,100,32,114,
+97,110,103,101,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,109,97,107,101,32,121,111,117,114,32,97,117,100,105,111,32,115,111,117,110,100,32,109,111,114,101,32,108,105,107,101,32,105,116,39,115,32,105,110,32,97,110,32,97,105,114,
+121,44,32,108,97,114,103,101,32,115,112,97,99,101,44,32,114,101,100,117,99,101,32,105,116,32,116,111,32,104,101,108,112,32,119,105,116,104,32,114,111,111,109,32,110,111,105,115,101,115,32,97,110,100,32,117,110,119,97,110,116,101,100,32,101,99,104,111,
+105,110,103,46,34,32,61,32,34,208,146,208,181,209,128,209,133,208,189,209,150,208,185,32,208,191,208,190,209,128,209,150,208,179,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,209,131,32,208,178,208,184,209,129,208,190,208,186,208,
+184,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,46,32,208,151,208,177,209,150,208,187,209,140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,180,208,190,208,180,208,176,209,130,208,184,32,208,183,208,178,209,131,209,135,208,
+176,208,189,208,189,209,142,32,208,177,209,150,208,187,209,140,209,136,208,181,32,208,191,209,128,208,190,209,129,209,130,208,190,209,128,209,131,32,209,130,208,176,32,208,190,208,177,226,128,153,209,148,208,188,209,131,44,32,208,176,208,177,208,190,
+32,208,183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,209,131,209,129,209,131,208,189,209,131,209,130,208,184,32,209,136,209,131,208,188,32,208,191,209,128,208,184,208,188,209,150,209,137,208,181,208,189,208,189,
+209,143,32,209,130,208,176,32,208,189,208,181,208,177,208,176,208,182,208,176,208,189,208,181,32,208,178,209,150,208,180,208,187,209,131,208,189,208,189,209,143,46,34,13,10,34,84,104,101,32,104,105,103,104,101,115,116,32,114,97,110,103,101,32,111,102,
+32,97,118,101,114,97,103,101,32,104,117,109,97,110,32,104,101,97,114,105,110,103,46,32,73,110,99,114,101,97,115,101,32,116,104,105,115,32,116,111,32,103,105,118,101,32,121,111,117,114,32,115,111,117,110,100,32,109,111,114,101,32,111,102,32,97,32,99,114,
+105,115,112,32,116,111,110,101,44,32,119,105,116,104,32,108,111,116,115,32,111,102,32,111,118,101,114,116,111,110,101,115,46,32,82,101,100,117,99,101,32,105,116,32,116,111,32,114,101,109,111,118,101,32,104,105,115,115,32,111,114,32,112,97,105,110,102,
+117,108,108,121,32,104,105,103,104,32,115,111,117,110,100,115,46,34,32,61,32,34,208,157,208,176,208,185,208,178,208,184,209,137,208,184,208,185,32,208,180,209,150,208,176,208,191,208,176,208,183,208,190,208,189,46,32,208,151,208,177,209,150,208,187,209,
+140,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,180,208,190,208,180,208,176,209,130,208,184,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,142,32,209,135,209,150,209,130,208,186,208,190,209,129,209,130,209,150,32,208,
+183,32,208,178,208,181,208,187,208,184,208,186,208,190,209,142,32,208,186,209,150,208,187,209,140,208,186,209,150,209,129,209,130,209,142,32,208,190,208,177,208,181,209,128,209,130,208,190,208,189,209,150,208,178,44,32,208,176,208,177,208,190,32,208,
+183,208,188,208,181,208,189,209,136,209,130,208,181,44,32,209,137,208,190,208,177,32,208,191,209,128,208,184,208,177,209,128,208,176,209,130,208,184,32,209,136,208,184,208,191,209,150,208,189,208,189,209,143,32,209,135,208,184,32,208,177,208,190,208,
+187,209,150,209,129,208,189,208,190,32,208,178,208,184,209,129,208,190,208,186,209,150,32,208,183,208,178,209,131,208,186,208,184,46,34,13,10,34,84,104,105,115,32,119,104,101,101,108,32,97,108,108,111,119,115,32,121,111,117,32,116,111,32,97,100,106,117,
+115,116,32,119,104,105,99,104,32,102,114,101,113,117,101,110,99,105,101,115,32,116,104,105,115,32,69,81,32,98,97,110,100,32,105,115,32,97,102,102,101,99,116,105,110,103,92,114,92,110,117,112,32,111,114,32,100,111,119,110,32,116,111,32,116,97,114,103,
+101,116,32,100,105,102,102,101,114,101,110,116,32,102,114,101,113,117,101,110,99,105,101,115,47,112,105,116,99,104,101,115,46,32,84,104,101,32,69,81,32,115,108,105,100,101,114,32,97,98,111,118,101,92,114,92,110,99,111,110,116,114,111,108,115,32,116,104,
+101,32,118,111,108,117,109,101,32,111,102,32,116,104,105,115,32,69,81,32,98,97,110,100,46,32,73,110,99,114,101,97,115,101,32,111,114,32,100,101,99,114,101,97,115,101,32,116,111,32,98,111,111,115,116,32,111,114,32,99,117,116,92,114,92,110,97,32,112,111,
+114,116,105,111,110,32,111,102,32,121,111,117,114,32,97,117,100,105,111,39,115,32,102,114,101,113,117,101,110,99,105,101,115,44,32,119,105,116,104,111,117,116,32,109,111,100,105,102,121,105,110,103,32,116,104,101,32,114,101,115,116,32,111,102,32,121,
+111,117,114,32,115,111,117,110,100,46,34,32,61,32,34,208,166,208,181,208,185,32,209,128,208,181,208,179,209,131,208,187,209,143,209,130,208,190,209,128,32,208,180,208,190,208,183,208,178,208,190,208,187,209,143,209,148,32,209,130,208,190,209,135,208,
+189,208,190,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,209,130,208,184,32,209,135,208,176,209,129,209,130,208,190,209,130,208,184,32,208,181,208,186,208,178,208,176,208,187,208,176,208,185,208,183,208,181,209,128,208,176,
+44,32,208,189,208,176,32,209,143,208,186,209,150,32,208,178,208,191,208,187,208,184,208,178,208,176,209,148,32,209,134,209,143,32,209,129,208,188,209,131,208,179,208,176,46,92,114,92,110,208,159,209,128,208,190,208,186,209,128,209,131,209,135,209,131,
+208,185,209,130,208,181,32,208,178,208,179,208,190,209,128,209,131,47,208,178,208,189,208,184,208,183,32,208,180,208,187,209,143,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,208,189,209,143,32,209,128,209,150,208,
+183,208,189,208,184,209,133,32,209,135,208,176,209,129,209,130,208,190,209,130,47,208,178,208,184,209,129,208,190,209,130,32,209,130,208,190,208,189,209,131,46,92,114,92,110,208,159,208,190,208,178,208,183,209,131,208,189,208,190,208,186,32,208,183,208,
+178,208,181,209,128,209,133,209,131,32,209,128,208,181,208,179,209,131,208,187,209,142,209,148,32,208,179,209,131,209,135,208,189,209,150,209,129,209,130,209,140,32,209,134,209,150,209,148,209,151,32,209,129,208,188,209,131,208,179,208,184,46,92,114,
+92,110,208,151,208,177,209,150,208,187,209,140,209,136,209,131,209,142,209,135,208,184,47,208,183,208,188,208,181,208,189,209,136,209,131,209,142,209,135,208,184,32,208,179,209,131,209,135,208,189,209,150,209,129,209,130,209,140,44,32,208,188,208,190,
+208,182,208,189,208,176,32,208,191,209,150,208,180,209,129,208,184,208,187,208,184,209,130,208,184,32,208,176,208,177,208,190,32,208,191,208,190,209,129,208,187,208,176,208,177,208,184,209,130,208,184,32,208,191,208,190,209,130,209,128,209,150,208,177,
+208,189,209,131,32,209,135,208,176,209,129,209,130,208,184,208,189,209,131,32,209,135,208,176,209,129,209,130,208,190,209,130,32,208,183,208,178,209,131,208,186,209,131,44,92,114,92,110,208,189,208,181,32,208,183,208,188,209,150,208,189,209,142,209,142,
+209,135,208,184,32,209,128,208,181,209,136,209,130,209,131,32,208,183,208,178,209,131,209,135,208,176,208,189,208,189,209,143,46,34,13,10,34,83,85,66,83,67,82,73,66,69,32,78,79,87,34,32,61,32,34,208,159,208,134,208,148,208,159,208,152,208,161,208,144,
+208,162,208,152,208,161,208,175,32,208,151,208,144,208,160,208,144,208,151,34,13,10,34,89,101,115,34,32,61,32,34,208,162,208,176,208,186,34,13,10,34,78,111,34,32,61,32,34,208,157,209,150,34,13,10,34,69,120,112,111,114,116,32,80,114,101,115,101,116,115,
+34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,209,130,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,208,184,34,13,10,34,69,120,112,111,114,116,34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,209,130,208,184,
+34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,112,114,101,115,101,116,115,32,116,111,32,101,120,112,111,114,116,46,46,46,34,32,61,32,34,208,146,208,184,208,177,208,181,209,128,209,150,209,130,209,140,32,209,136,208,176,208,177,208,187,208,190,208,
+189,208,184,32,208,180,208,187,209,143,32,208,183,208,177,208,181,209,128,208,181,208,182,208,181,208,189,208,189,209,143,32,208,189,208,176,32,208,159,208,154,46,46,46,34,13,10,34,80,114,101,115,101,116,115,32,97,114,101,32,101,120,112,111,114,116,101,
+100,32,115,117,99,99,101,115,115,102,117,108,108,121,33,34,32,61,32,34,208,168,208,176,208,177,208,187,208,190,208,189,208,184,32,209,131,209,129,208,191,209,150,209,136,208,189,208,190,32,208,183,208,177,208,181,209,128,208,181,208,182,208,181,208,189,
+208,190,33,34,13,10,34,80,114,101,115,101,116,115,32,115,117,99,99,101,115,115,102,117,108,108,121,32,105,109,112,111,114,116,101,100,34,32,61,32,34,208,168,208,176,208,177,208,187,208,190,208,189,208,184,32,209,131,209,129,208,191,209,150,209,136,208,
+189,208,190,32,208,180,208,190,208,180,208,176,208,189,208,190,34,13,10,34,68,117,112,108,105,99,97,116,101,32,112,114,101,115,101,116,115,32,110,111,116,32,105,109,112,111,114,116,101,100,34,32,61,32,34,208,148,209,131,208,177,208,187,209,150,208,186,
+208,176,209,130,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,209,150,208,178,32,208,189,208,181,32,208,180,208,190,208,180,208,176,208,189,208,190,34,13,10,34,73,109,112,111,114,116,32,80,114,101,115,101,116,115,34,32,61,32,34,208,148,208,
+190,208,180,208,176,209,130,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,208,184,34,13,10,34,73,109,112,111,114,116,34,32,61,32,34,208,148,208,190,208,180,208,176,209,130,208,184,34,13,10,34,83,101,108,101,99,116,32,116,104,101,32,102,111,
+108,100,101,114,32,119,104,105,99,104,32,99,111,110,116,97,105,110,115,32,116,104,101,32,112,114,101,115,101,116,115,46,46,46,34,32,61,32,34,208,146,208,184,208,177,208,181,209,128,209,150,209,130,209,140,32,208,191,208,176,208,191,208,186,209,131,32,
+208,183,32,209,136,208,176,208,177,208,187,208,190,208,189,208,176,208,188,208,184,46,46,46,34,13,10,34,70,111,108,100,101,114,58,34,32,61,32,34,208,159,208,176,208,191,208,186,208,176,58,34,13,10,34,80,114,101,115,101,116,32,102,105,108,101,115,32,110,
+111,116,32,102,111,117,110,100,32,105,110,32,116,104,101,32,115,101,108,101,99,116,101,100,32,102,111,108,100,101,114,46,34,32,61,32,34,208,164,208,176,208,185,208,187,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,209,150,208,178,32,208,
+189,208,181,32,208,183,208,189,208,176,208,185,208,180,208,181,208,189,208,190,32,209,131,32,208,178,208,184,208,177,209,128,208,176,208,189,209,150,208,185,32,208,191,208,176,208,191,209,134,209,150,46,34,13,10,34,83,101,116,116,105,110,103,115,34,32,
+61,32,34,208,157,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,208,189,209,143,34,13,10,34,68,111,110,97,116,101,34,32,61,32,34,208,159,208,190,208,182,208,181,209,128,209,130,208,178,209,131,208,178,208,176,209,130,208,184,
+34,13,10,34,71,101,110,101,114,97,108,34,32,61,32,34,208,151,208,176,208,179,208,176,208,187,209,140,208,189,209,150,34,13,10,34,72,101,108,112,34,32,61,32,34,208,148,208,190,208,178,209,150,208,180,208,186,208,176,34,13,10,34,71,101,110,101,114,97,108,
+32,80,114,101,102,101,114,101,110,99,101,115,34,32,61,32,34,208,151,208,176,208,179,208,176,208,187,209,140,208,189,209,150,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,208,189,209,143,34,13,10,34,76,97,117,110,99,
+104,32,111,110,32,115,121,115,116,101,109,32,115,116,97,114,116,117,112,34,32,61,32,34,208,144,208,178,209,130,208,190,208,188,208,176,209,130,208,184,209,135,208,189,208,190,32,208,183,208,176,208,191,209,131,209,129,208,186,208,176,209,130,208,184,
+32,209,128,208,176,208,183,208,190,208,188,32,209,150,208,183,32,87,105,110,100,111,119,115,34,13,10,34,65,117,116,111,109,97,116,105,99,97,108,108,121,32,115,119,105,116,99,104,32,116,111,32,110,101,119,108,121,32,99,111,110,110,101,99,116,101,100,32,
+111,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,208,144,208,178,209,130,208,190,208,188,208,176,209,130,208,184,209,135,208,189,208,190,32,208,191,208,181,209,128,208,181,208,188,208,184,208,186,208,176,209,130,208,184,32,208,189,208,
+176,32,208,189,208,190,208,178,208,181,32,208,191,209,150,208,180,208,186,208,187,209,142,209,135,208,181,208,189,208,181,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,
+189,209,143,34,13,10,34,72,105,100,101,32,104,101,108,112,32,116,105,112,115,32,102,111,114,32,97,117,100,105,111,32,99,111,110,116,114,111,108,115,34,32,61,32,34,208,159,209,128,208,184,209,133,208,190,208,178,208,176,209,130,208,184,32,209,129,208,
+191,208,187,208,184,208,178,208,189,209,150,32,208,191,209,150,208,180,208,186,208,176,208,183,208,186,208,184,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,209,140,32,208,183,208,178,209,131,208,186,209,131,34,13,
+10,34,68,105,115,97,98,108,101,32,107,101,121,98,111,97,114,100,32,115,104,111,114,116,99,117,116,115,34,32,61,32,34,208,146,208,184,208,188,208,186,208,189,209,131,209,130,208,184,32,208,179,208,176,209,128,209,143,209,135,209,150,32,208,186,208,187,
+208,176,208,178,209,150,209,136,209,150,34,13,10,34,82,101,115,101,116,32,112,114,101,115,101,116,115,32,116,111,32,102,97,99,116,111,114,121,32,100,101,102,97,117,108,116,115,34,32,61,32,34,208,161,208,186,208,184,208,189,209,131,209,130,208,184,32,
+209,136,208,176,208,177,208,187,208,190,208,189,208,184,32,208,180,208,190,32,208,183,208,176,208,178,208,190,208,180,209,129,209,140,208,186,208,184,209,133,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,209,140,34,
+13,10,34,84,117,114,110,32,70,120,83,111,117,110,100,32,79,110,47,79,102,102,34,32,61,32,34,208,163,208,178,209,150,208,188,208,186,208,189,209,131,209,130,208,184,47,208,146,208,184,208,188,208,186,208,189,209,131,209,130,208,184,32,70,120,83,111,117,
+110,100,34,13,10,34,79,112,101,110,47,67,108,111,115,101,32,70,120,83,111,117,110,100,34,32,61,32,34,208,146,209,150,208,180,208,186,209,128,208,184,209,130,208,184,47,208,151,208,176,208,186,209,128,208,184,209,130,208,184,32,70,120,83,111,117,110,100,
+34,13,10,34,85,115,101,32,78,101,120,116,32,80,114,101,115,101,116,34,32,61,32,34,208,146,208,184,208,186,208,190,209,128,208,184,209,129,209,130,208,176,209,130,208,184,32,208,189,208,176,209,129,209,130,209,131,208,191,208,189,208,184,208,185,32,209,
+136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,85,115,101,32,80,114,101,118,105,111,117,115,32,80,114,101,115,101,116,34,32,61,32,34,208,146,208,184,208,186,208,190,209,128,208,184,209,129,209,130,208,176,209,130,208,184,32,208,191,208,190,208,
+191,208,181,209,128,208,181,208,180,208,189,209,150,208,185,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,67,104,97,110,103,101,32,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,34,32,61,32,34,208,159,208,181,209,128,208,181,208,
+188,208,186,208,189,209,131,209,130,208,184,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,34,13,10,34,76,97,110,103,117,97,103,101,34,32,61,32,34,208,156,
+208,190,208,178,208,176,34,13,10,34,68,105,115,97,98,108,101,32,100,101,98,117,103,32,108,111,103,103,105,110,103,34,32,61,32,34,208,146,208,184,208,188,208,186,208,189,209,131,209,130,208,184,32,208,178,208,181,208,180,208,181,208,189,208,189,209,143,
+32,208,182,209,131,209,128,208,189,208,176,208,187,209,131,32,208,189,208,176,208,187,208,176,208,179,208,190,208,180,208,182,208,181,208,189,208,189,209,143,34,13,10,34,86,101,114,115,105,111,110,34,32,61,32,34,208,146,208,181,209,128,209,129,209,150,
+209,143,34,13,10,34,83,117,112,112,111,114,116,34,32,61,32,34,208,159,209,150,208,180,209,130,209,128,208,184,208,188,208,186,208,176,34,13,10,34,77,97,105,110,116,101,110,97,110,99,101,34,32,61,32,34,208,158,208,177,209,129,208,187,209,131,208,179,208,
+190,208,178,209,131,208,178,208,176,208,189,208,189,209,143,34,13,10,34,67,104,97,110,103,101,108,111,103,34,32,61,32,34,208,161,208,191,208,184,209,129,208,190,208,186,32,208,183,208,188,209,150,208,189,34,13,10,34,81,117,105,99,107,32,116,111,117,114,
+34,32,61,32,34,208,154,208,190,209,128,208,190,209,130,208,186,208,184,208,185,32,208,190,208,179,208,187,209,143,208,180,34,13,10,34,83,117,98,109,105,116,32,100,101,98,117,103,32,108,111,103,115,34,32,61,32,34,208,157,208,176,208,180,209,150,209,129,
+208,187,208,176,209,130,208,184,32,208,182,209,131,209,128,208,189,208,176,208,187,208,184,32,208,189,208,176,208,187,208,176,208,179,208,190,208,180,208,182,208,181,208,189,208,189,209,143,34,13,10,34,72,101,108,112,32,99,101,110,116,101,114,34,32,61,
+32,34,208,148,208,190,208,178,209,150,208,180,208,186,208,190,208,178,208,184,208,185,32,209,134,208,181,208,189,209,130,209,128,34,13,10,34,70,101,101,100,98,97,99,107,34,32,61,32,34,208,151,208,178,208,190,209,128,208,190,209,130,208,189,208,184,208,
+185,32,208,183,208,178,226,128,153,209,143,208,183,208,190,208,186,34,13,10,34,67,104,101,99,107,32,102,111,114,32,117,112,100,97,116,101,115,34,32,61,32,34,208,159,208,181,209,128,208,181,208,178,209,150,209,128,208,184,209,130,208,184,32,208,190,208,
+189,208,190,208,178,208,187,208,181,208,189,208,189,209,143,34,13,10,34,79,112,101,110,34,32,61,32,34,208,146,209,150,208,180,208,186,209,128,208,184,209,130,208,184,34,13,10,34,69,120,105,116,34,32,61,32,34,208,151,208,176,208,186,209,128,208,184,209,
+130,208,184,34,13,10,34,84,117,114,110,32,79,102,102,34,32,61,32,34,208,146,208,184,208,188,208,186,208,189,209,131,209,130,208,184,34,13,10,34,84,117,114,110,32,79,110,34,32,61,32,34,208,163,208,178,209,150,208,188,208,186,208,189,209,131,209,130,208,
+184,34,13,10,34,80,114,101,115,101,116,32,83,101,108,101,99,116,34,32,61,32,34,208,146,208,184,208,177,209,128,208,176,209,130,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,80,108,97,121,98,97,99,107,32,68,101,118,105,99,101,
+32,83,101,108,101,99,116,34,32,61,32,34,208,146,208,184,208,177,209,128,208,176,209,130,208,184,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,34,13,10,34,
+69,110,116,101,114,32,121,111,117,114,32,112,114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,208,146,208,178,208,181,208,180,209,150,209,130,209,140,32,209,150,208,188,226,128,153,209,143,32,209,136,208,176,208,177,208,187,208,190,208,189,209,131,
+34,13,10,34,69,110,116,101,114,32,110,101,119,32,112,114,101,115,101,116,32,110,97,109,101,34,32,61,32,34,208,146,208,178,208,181,208,180,209,150,209,130,209,140,32,208,189,208,190,208,178,208,181,32,209,150,208,188,226,128,153,209,143,32,209,136,208,
+176,208,177,208,187,208,190,208,189,209,131,34,13,10,34,79,118,101,114,119,114,105,116,101,32,69,120,105,115,116,105,110,103,32,80,114,101,115,101,116,34,32,61,32,34,208,159,208,181,209,128,208,181,208,183,208,176,208,191,208,184,209,129,208,176,209,
+130,208,184,32,209,134,208,181,208,185,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,83,97,118,101,32,78,101,119,32,80,114,101,115,101,116,34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,209,130,208,184,32,208,189,208,
+190,208,178,208,184,208,185,32,209,136,208,176,208,177,208,187,208,190,208,189,32,209,143,208,186,34,13,10,34,85,110,100,111,32,80,114,101,115,101,116,32,67,104,97,110,103,101,115,34,32,61,32,34,208,161,208,186,208,176,209,129,209,131,208,178,208,176,
+209,130,208,184,32,208,183,208,188,209,150,208,189,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,209,131,34,13,10,34,82,101,110,97,109,101,32,80,114,101,115,101,116,34,32,61,32,34,208,159,208,181,209,128,208,181,208,185,208,188,208,181,208,
+189,209,131,208,178,208,176,209,130,208,184,32,209,134,208,181,208,185,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,68,101,108,101,116,101,32,80,114,101,115,101,116,34,32,61,32,34,208,146,208,184,208,180,208,176,208,187,208,184,209,
+130,208,184,32,209,136,208,176,208,177,208,187,208,190,208,189,34,13,10,34,68,111,119,110,108,111,97,100,32,66,111,110,117,115,32,80,114,101,115,101,116,115,34,32,61,32,34,208,151,208,176,208,178,208,176,208,189,209,130,208,176,208,182,208,184,209,130,
+208,184,32,208,180,208,190,208,180,208,176,209,130,208,186,208,190,208,178,209,150,32,209,136,208,176,208,177,208,187,208,190,208,189,208,184,46,46,46,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,117,110,97,98,108,101,32,116,111,32,112,108,97,
+121,32,112,114,111,99,101,115,115,101,100,32,97,117,100,105,111,32,116,104,114,111,117,103,104,32,116,104,101,32,115,101,108,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,46,92,114,92,110,65,110,111,116,104,101,114,32,97,112,
+112,108,105,99,97,116,105,111,110,32,99,111,117,108,100,32,98,101,32,117,115,105,110,103,32,105,116,32,105,110,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,111,114,32,116,104,101,32,100,101,118,105,99,101,32,99,111,117,108,100,32,98,101,
+92,114,92,110,100,105,115,99,111,110,110,101,99,116,101,100,46,32,84,111,32,100,105,115,97,98,108,101,32,101,120,99,108,117,115,105,118,101,32,109,111,100,101,32,102,111,108,108,111,119,32,116,104,101,115,101,32,34,32,61,32,34,70,120,83,111,117,110,100,
+32,208,189,208,181,32,208,188,208,190,208,182,208,181,32,208,178,209,150,208,180,209,130,208,178,208,190,209,128,208,184,209,130,208,184,32,208,190,208,177,209,128,208,190,208,177,208,187,208,181,208,189,208,184,208,185,32,208,183,208,178,209,131,208,
+186,32,209,135,208,181,209,128,208,181,208,183,32,208,178,208,184,208,177,209,128,208,176,208,189,208,184,208,185,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,
+143,46,92,114,92,110,208,156,208,190,208,182,208,187,208,184,208,178,208,190,44,32,209,150,208,189,209,136,208,176,32,208,191,209,128,208,190,208,179,209,128,208,176,208,188,208,176,32,208,178,208,184,208,186,208,190,209,128,208,184,209,129,209,130,208,
+190,208,178,209,131,209,148,32,208,185,208,190,208,179,208,190,32,208,178,32,208,188,208,190,208,189,208,190,208,191,208,190,208,187,209,140,208,189,208,190,208,188,209,131,32,209,128,208,181,208,182,208,184,208,188,209,150,32,208,176,208,177,208,190,
+32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,209,150,208,180,208,186,208,187,209,142,209,135,208,181,208,189,208,190,46,92,114,92,110,208,169,208,190,208,177,32,208,178,208,184,208,188,208,186,208,189,209,131,209,130,
+208,184,32,208,188,208,190,208,189,208,190,208,191,208,190,208,187,209,140,208,189,208,184,208,185,32,209,128,208,181,208,182,208,184,208,188,44,32,208,178,208,184,208,186,208,190,208,189,208,176,208,185,209,130,208,181,34,13,10,34,115,116,101,112,115,
+46,34,32,61,32,34,208,189,208,176,209,129,209,130,209,131,208,191,208,189,209,150,32,208,180,209,150,209,151,46,34,13,10,34,67,108,105,99,107,32,104,101,114,101,32,116,111,32,115,97,118,101,32,110,101,119,32,112,114,101,115,101,116,115,44,32,111,118,
+101,114,119,114,105,116,101,32,111,108,100,32,111,110,101,115,44,32,111,114,32,114,101,115,101,116,32,121,111,117,114,32,115,101,116,116,105,110,103,115,46,34,32,61,32,34,208,157,208,176,209,130,208,184,209,129,208,189,209,150,209,130,209,140,32,209,
+130,209,131,209,130,44,32,209,137,208,190,208,177,32,208,183,208,177,208,181,209,128,208,181,208,179,209,130,208,184,32,208,189,208,190,208,178,209,150,32,209,136,208,176,208,177,208,187,208,190,208,189,208,184,44,32,208,191,208,181,209,128,208,181,208,
+183,208,176,208,191,208,184,209,129,208,176,209,130,208,184,32,209,129,209,130,208,176,209,128,209,150,32,208,176,208,177,208,190,32,209,129,208,186,208,184,208,189,209,131,209,130,208,184,32,208,178,208,176,209,136,209,150,32,208,189,208,176,208,187,
+208,176,209,136,209,130,209,131,208,178,208,176,208,189,208,189,209,143,46,34,13,10,34,83,101,116,116,105,110,103,115,32,102,105,108,101,32,110,111,116,32,102,111,117,110,100,33,34,32,61,32,34,208,164,208,176,208,185,208,187,32,208,189,208,176,208,187,
+208,176,209,136,209,130,209,131,208,178,208,176,208,189,209,140,32,208,189,208,181,32,208,183,208,189,208,176,208,185,208,180,208,181,208,189,208,190,33,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,110,111,119,32,111,112,101,110,45,115,111,117,
+114,99,101,34,32,61,32,34,70,120,83,111,117,110,100,32,209,130,208,181,208,191,208,181,209,128,32,209,150,208,183,32,208,178,209,150,208,180,208,186,209,128,208,184,209,130,208,184,208,188,32,208,178,208,184,209,133,209,150,208,180,208,189,208,184,208,
+188,32,208,186,208,190,208,180,208,190,208,188,34,13,10,34,80,114,101,115,115,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,102,116,32,43,32,48,45,57,47,65,45,90,32,116,111,32,99,104,97,110,103,101,32,116,104,101,32,104,111,116,107,101,121,34,32,
+61,32,34,208,157,208,176,209,130,208,184,209,129,208,189,209,150,209,130,209,140,32,67,116,114,108,32,43,32,65,108,116,47,83,104,105,102,116,32,43,32,48,45,57,47,65,45,90,44,32,209,137,208,190,208,177,32,208,183,208,188,209,150,208,189,208,184,209,130,
+208,184,32,208,179,208,176,209,128,209,143,209,135,209,131,32,208,186,208,187,208,176,208,178,209,150,209,136,209,131,34,13,10,34,70,120,83,111,117,110,100,32,100,111,101,115,32,110,111,116,32,115,117,112,112,111,114,116,32,109,111,110,111,32,100,101,
+118,105,99,101,115,44,32,115,111,32,70,120,83,111,117,110,100,32,112,114,111,99,101,115,115,105,110,103,32,104,97,100,32,98,101,101,110,32,100,105,115,97,98,108,101,100,32,102,111,114,32,116,104,105,115,32,100,101,118,105,99,101,46,34,32,61,32,34,70,
+120,83,111,117,110,100,32,208,189,208,181,32,208,191,209,150,208,180,209,130,209,128,208,184,208,188,209,131,209,148,32,208,188,208,190,208,189,208,190,45,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,151,44,32,209,130,208,190,208,188,209,
+131,32,208,190,208,177,209,128,208,190,208,177,208,186,208,176,32,70,120,83,111,117,110,100,32,208,180,208,187,209,143,32,209,134,209,140,208,190,208,179,208,190,32,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,142,32,208,178,209,150,208,
+180,208,186,208,187,209,142,209,135,208,181,208,189,208,176,46,34,13,10,34,77,105,110,105,109,105,122,101,32,66,117,116,116,111,110,34,32,61,32,34,208,154,208,189,208,190,208,191,208,186,208,176,32,208,183,208,179,208,190,209,128,208,189,209,131,209,
+130,208,184,34,13,10,34,79,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,32,34,208,159,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,34,13,10,34,83,101,108,
+101,99,116,32,112,114,101,102,101,114,114,101,100,32,111,117,116,112,117,116,34,32,61,32,34,208,146,208,184,208,177,208,181,209,128,209,150,209,130,209,140,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,
+208,181,208,180,208,181,208,189,208,189,209,143,34,13,10,34,80,114,101,102,101,114,114,101,100,32,111,117,116,112,117,116,58,34,32,61,32,34,208,159,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,184,208,178,208,181,208,180,208,
+181,208,189,208,189,209,143,58,34,13,10,34,78,111,110,101,34,32,61,32,34,208,157,209,150,209,135,208,190,208,179,208,190,34,13,10,34,78,101,119,108,121,32,99,111,110,110,101,99,116,101,100,32,111,117,116,112,117,116,32,100,101,118,105,99,101,34,32,61,
+32,34,208,157,208,181,209,137,208,190,208,180,208,176,208,178,208,189,208,190,32,208,191,209,150,208,180,208,186,208,187,209,142,209,135,208,181,208,189,208,184,208,185,32,208,191,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,208,
+184,208,178,208,181,208,180,208,181,208,189,208,189,209,143,32,208,183,208,178,209,131,208,186,209,131,34,13,10,34,72,105,100,101,32,110,111,116,105,102,105,99,97,116,105,111,110,115,34,32,61,32,34,208,159,209,128,208,184,209,133,208,190,208,178,208,
+176,209,130,208,184,32,209,129,208,191,208,190,208,178,209,150,209,137,208,181,208,189,208,189,209,143,34,13,10,34,65,117,100,105,111,34,32,61,32,34,208,144,209,131,208,180,209,150,208,190,34,13,10,34,78,111,114,109,97,108,105,122,101,32,86,111,108,117,
+109,101,34,32,61,32,34,208,157,208,190,209,128,208,188,208,176,208,187,209,150,208,183,209,131,208,178,208,176,209,130,208,184,32,208,179,209,131,209,135,208,189,209,150,209,129,209,130,209,140,34,13,10,34,67,104,97,110,103,101,115,32,116,111,32,121,
+111,117,114,32,112,114,101,115,101,116,32,97,114,101,32,110,111,116,32,115,97,118,101,100,46,92,114,92,110,68,111,32,121,111,117,32,119,97,110,116,32,116,111,32,115,97,118,101,63,34,32,61,32,34,208,151,208,188,209,150,208,189,208,184,32,208,178,32,209,
+134,209,140,208,190,208,188,209,131,32,209,136,208,176,208,177,208,187,208,190,208,189,209,150,32,208,189,208,181,32,208,183,208,177,208,181,209,128,208,181,208,182,208,181,208,189,208,190,46,92,114,92,110,208,145,208,176,208,182,208,176,209,148,209,
+130,208,181,32,208,183,208,177,208,181,209,128,208,181,208,179,209,130,208,184,32,209,151,209,133,63,34,13,10,34,83,97,118,101,32,80,114,101,115,101,116,34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,209,130,208,184,32,209,136,208,176,
+208,177,208,187,208,190,208,189,34,13,10,34,83,97,118,101,34,32,61,32,34,208,151,208,177,208,181,209,128,208,181,208,179,209,130,208,184,34,13,10,34,67,97,110,99,101,108,34,32,61,32,34,208,161,208,186,208,176,209,129,209,131,208,178,208,176,209,130,208,
+184,34,13,10,34,69,113,117,97,108,105,122,101,114,58,34,32,61,32,34,208,149,208,186,208,178,208,176,208,187,208,176,208,185,208,183,208,181,209,128,58,34,13,10,34,77,97,115,116,101,114,32,71,97,105,110,34,32,61,32,34,208,158,209,129,208,189,208,190,208,
+178,208,189,208,176,32,208,179,209,131,209,135,208,189,209,150,209,129,209,130,209,140,34,13,10,34,78,111,114,109,97,108,105,122,97,116,105,111,110,34,32,61,32,34,208,157,208,190,209,128,208,188,208,176,208,187,209,150,208,183,208,176,209,134,209,150,
+209,143,34,13,10,34,70,105,108,116,101,114,32,81,34,32,61,32,34,81,32,209,132,209,150,208,187,209,140,209,130,209,128,208,176,34,13,10,34,66,97,108,97,110,99,101,34,32,61,32,34,208,145,208,176,208,187,208,176,208,189,209,129,34,13,10,34,76,101,102,116,
+34,32,61,32,34,208,155,209,150,208,178,208,190,34,13,10,34,82,105,103,104,116,34,32,61,32,34,208,159,209,128,208,176,208,178,208,190,34,13,10,34,32,66,97,110,100,115,34,32,61,32,34,32,209,129,208,188,209,131,208,179,34,13,10,34,82,101,115,116,111,114,
+101,32,68,101,102,97,117,108,116,115,34,32,61,32,34,208,146,209,150,208,180,208,189,208,190,208,178,208,184,209,130,208,184,32,209,130,208,184,208,191,208,190,208,178,209,150,32,208,189,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,
+208,189,208,189,209,143,34,13,10,34,65,117,116,111,109,97,116,105,99,32,117,112,100,97,116,101,115,34,32,61,32,34,208,144,208,178,209,130,208,190,208,188,208,176,209,130,208,184,209,135,208,189,209,150,32,208,190,208,189,208,190,208,178,208,187,208,181,
+208,189,208,189,209,143,34,13,10,34,65,108,119,97,121,115,32,79,110,32,84,111,112,34,32,61,32,34,208,151,208,176,208,178,208,182,208,180,208,184,32,208,183,208,178,208,181,209,128,209,133,209,131,34,13,10,34,84,104,101,109,101,34,32,61,32,34,208,162,
+208,181,208,188,208,176,34,13,10,34,68,97,114,107,34,32,61,32,34,208,162,208,181,208,188,208,189,208,176,34,13,10,34,76,105,103,104,116,34,32,61,32,34,208,161,208,178,209,150,209,130,208,187,208,176,34,13,10,34,79,117,116,112,117,116,32,68,101,118,105,
+99,101,32,80,114,101,102,101,114,101,110,99,101,34,32,61,32,34,208,157,208,176,208,187,208,176,209,136,209,130,209,131,208,178,208,176,208,189,208,189,209,143,32,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,142,32,208,178,208,184,208,178,
+208,190,208,180,209,131,34,13,10,34,83,101,108,101,99,116,32,112,114,101,115,101,116,34,32,61,32,34,208,146,208,184,208,177,209,128,208,176,209,130,208,184,32,208,191,209,128,208,181,209,129,208,181,209,130,34,13,10,34,69,113,117,97,108,105,122,101,114,
+34,32,61,32,34,208,149,208,186,208,178,208,176,208,187,208,176,208,185,208,183,208,181,209,128,34,13,10,34,80,114,105,111,114,105,116,105,122,101,32,110,101,119,32,111,117,116,112,117,116,32,100,101,118,105,99,101,115,34,32,61,32,34,208,157,208,176,208,
+180,208,176,208,178,208,176,209,130,208,184,32,208,191,209,128,209,150,208,190,209,128,208,184,209,130,208,181,209,130,32,208,189,208,190,208,178,208,184,208,188,32,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,143,208,188,32,208,178,208,
+184,208,178,208,190,208,180,209,131,34,13,10,34,85,115,101,32,83,104,105,102,116,43,85,112,32,111,114,32,83,104,105,102,116,43,68,111,119,110,32,116,111,32,99,104,97,110,103,101,32,116,104,101,32,100,101,118,105,99,101,32,112,114,105,111,114,105,116,
+121,34,32,61,32,34,208,146,208,184,208,186,208,190,209,128,208,184,209,129,209,130,208,190,208,178,209,131,208,185,209,130,208,181,32,83,104,105,102,116,43,85,112,32,208,176,208,177,208,190,32,83,104,105,102,116,43,68,111,119,110,44,32,209,137,208,190,
+208,177,32,208,183,208,188,209,150,208,189,208,184,209,130,208,184,32,208,191,209,128,209,150,208,190,209,128,208,184,209,130,208,181,209,130,32,208,191,209,128,208,184,209,129,209,130,209,128,208,190,209,142,34,13,10,34,65,117,100,105,111,32,112,114,
+111,99,101,115,115,105,110,103,32,105,115,32,110,111,116,32,97,118,97,105,108,97,98,108,101,32,111,118,101,114,32,82,101,109,111,116,101,32,68,101,115,107,116,111,112,34,32,61,32,34,208,158,208,177,209,128,208,190,208,177,208,186,208,176,32,208,176,209,
+131,208,180,209,150,208,190,32,208,189,208,181,208,180,208,190,209,129,209,130,209,131,208,191,208,189,208,176,32,209,135,208,181,209,128,208,181,208,183,32,208,178,209,150,208,180,208,180,208,176,208,187,208,181,208,189,208,184,208,185,32,209,128,208,
+190,208,177,208,190,209,135,208,184,208,185,32,209,129,209,130,209,150,208,187,34,13,10,34,86,111,108,117,109,101,32,76,101,118,101,108,105,110,103,34,32,61,32,34,208,146,208,184,209,128,209,150,208,178,208,189,209,142,208,178,208,176,208,189,208,189,
+209,143,32,208,179,209,131,209,135,208,189,208,190,209,129,209,130,209,150,34,13,10,34,78,111,116,32,99,111,110,102,105,103,117,114,101,100,34,32,61,32,34,208,157,208,181,32,208,189,208,176,208,187,208,176,209,136,209,130,208,190,208,178,208,176,208,
+189,208,190,34,13,10,34,85,115,101,32,104,97,114,100,119,97,114,101,45,97,99,99,101,108,101,114,97,116,101,100,32,103,114,97,112,104,105,99,115,34,32,61,32,34,208,146,208,184,208,186,208,190,209,128,208,184,209,129,209,130,208,190,208,178,209,131,208,
+178,208,176,209,130,208,184,32,208,176,208,191,208,176,209,128,208,176,209,130,208,189,208,181,32,208,191,209,128,208,184,209,129,208,186,208,190,209,128,208,181,208,189,208,189,209,143,32,208,179,209,128,208,176,209,132,209,150,208,186,208,184,34,13,
+10,34,70,120,83,111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,208,169,208,
+190,208,177,32,208,183,208,176,209,129,209,130,208,190,209,129,209,131,208,178,208,176,209,130,208,184,32,209,134,209,142,32,208,183,208,188,209,150,208,189,209,131,44,32,208,191,208,190,209,130,209,128,209,150,208,177,208,189,208,190,32,208,191,208,
+181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,208,184,32,70,120,83,111,117,110,100,46,32,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,208,184,32,208,183,208,176,
+209,128,208,176,208,183,63,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,183,208,176,208,191,209,131,209,129,209,130,208,184,209,130,208,184,32,208,183,208,176,209,128,208,176,208,183,34,13,10,
+34,76,97,116,101,114,34,32,61,32,34,208,159,209,150,208,183,208,189,209,150,209,136,208,181,34,13,10,34,67,108,111,115,101,34,32,61,32,34,208,151,208,176,208,186,209,128,208,184,209,130,208,184,34,13,10,34,77,101,110,117,34,32,61,32,34,208,156,208,181,
+208,189,209,142,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,208,151,208,179,208,190,209,128,208,189,209,131,209,130,208,184,34,13,10,34,80,111,119,101,114,34,32,61,32,34,208,150,208,184,208,178,208,187,208,181,208,189,208,189,209,143,34,
+13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,208,186,208,189,209,131,209,130,208,184,32,208,189,208,176,32,208,186,208,190,208,188,208,191,208,176,208,
+186,209,130,208,189,208,184,208,185,32,208,178,208,184,208,179,208,187,209,143,208,180,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,208,186,208,189,209,131,209,
+130,208,184,32,208,189,208,176,32,208,191,208,190,208,178,208,189,208,184,208,185,32,208,178,208,184,208,179,208,187,209,143,208,180,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,208,159,209,128,208,181,209,129,208,181,209,130,34,13,10,34,80,108,
+97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,208,159,209,128,208,184,209,129,209,130,209,128,209,150,208,185,32,208,178,209,150,208,180,209,130,208,178,208,190,209,128,208,181,208,189,208,189,209,143,34,13,10,34,70,111,108,100,101,114,
+115,34,32,61,32,34,208,159,208,176,208,191,208,186,208,184,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,208,159,208,190,209,130,208,190,209,135,208,189,208,176,32,208,191,208,176,208,191,208,186,208,176,34,13,10,34,
+70,111,108,100,101,114,34,32,61,32,34,208,159,208,176,208,191,208,186,208,176,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,208,159,208,181,209,128,208,181,208,185,209,130,208,184,32,208,180,208,190,
+32,208,177,208,176,209,130,209,140,208,186,209,150,208,178,209,129,209,140,208,186,208,190,209,151,32,208,191,208,176,208,191,208,186,208,184,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,209,150,209,129,
+209,130,208,184,209,130,208,184,32,208,178,208,179,208,190,209,128,209,131,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,208,159,208,181,209,128,208,181,208,188,209,150,209,129,209,130,208,184,209,130,208,184,32,208,178,208,189,208,184,
+208,183,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,208,146,208,184,208,180,208,176,208,187,208,184,209,130,208,184,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,208,159,209,128,208,181,209,129,
+208,181,209,130,32,208,180,208,187,209,143,32,60,100,101,118,105,99,101,62,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,208,159,209,150,208,180,209,129,208,184,208,187,208,181,208,189,208,189,209,143,32,209,129,208,188,209,
+131,208,179,208,184,32,60,110,62,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,208,167,208,176,209,129,209,130,208,190,209,130,208,176,32,209,129,208,188,209,131,208,179,208,184,32,60,110,62,34,13,10,34,67,
+101,110,116,101,114,34,32,61,32,34,208,166,208,181,208,189,209,130,209,128,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,208,159,208,190,208,186,208,176,208,183,208,176,209,130,208,184,32,208,181,208,186,208,178,208,
+176,208,187,208,176,208,185,208,183,208,181,209,128,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,208,159,208,190,208,186,208,176,208,183,208,176,209,130,208,184,32,208,181,209,132,208,181,208,186,209,130,208,184,34,13,10,34,
+83,101,108,101,99,116,101,100,34,32,61,32,34,208,146,208,184,208,177,209,128,208,176,208,189,208,190,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,208,157,208,181,32,208,178,208,184,208,177,209,128,208,176,208,189,208,190,34,
+13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,208,191,208,190,208,183,208,184,209,134,209,150,209,143,32,60,110,62,32,208,183,32,60,99,111,117,110,116,62,34,13,10,34,65,32,112,114,101,115,
+101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,208,159,209,128,208,181,209,129,208,181,209,130,32,209,150,208,183,32,209,130,208,176,208,186,208,190,209,142,32,208,
+189,208,176,208,183,208,178,208,190,209,142,32,208,178,208,182,208,181,32,209,150,209,129,208,189,209,131,209,148,34,13,10,0,0 };
 
-const char* FxSound_ua_txt = (const char*) temp_binary_data_99;
+const char* FxSound_ua_txt = (const char*) temp_binary_data_101;
 
 //================== FxSound.vi.txt ==================
-static const unsigned char temp_binary_data_100[] =
+static const unsigned char temp_binary_data_102[] =
 "language: Vietnamese\r\n"
 "countries: vn\r\n"
 "\r\n"
@@ -9854,12 +10793,37 @@ static const unsigned char temp_binary_data_100[] =
 "\"FxSound needs to restart to apply this change. Restart now?\" = \"C\xe1\xba\xa7n kh\xe1\xbb\x9fi \xc4\x91\xe1\xbb\x99ng l\xe1\xba\xa1i FxSound \xc4\x91\xe1\xbb\x83 \xc3\xa1p d\xe1\xbb\xa5ng thay \xc4\x91\xe1\xbb\x95i n\xc3\xa0y. Kh\xe1\xbb\x9fi \xc4"
 "\x91\xe1\xbb\x99ng l\xe1\xba\xa1i ngay?\"\r\n"
 "\"Restart now\" = \"Kh\xe1\xbb\x9fi \xc4\x91\xe1\xbb\x99ng l\xe1\xba\xa1i ngay\"\r\n"
-"\"Later\" = \"\xc4\x90\xe1\xbb\x83 sau\"";
+"\"Later\" = \"\xc4\x90\xe1\xbb\x83 sau\"\r\n"
+"\"Close\" = \"\xc4\x90\xc3\xb3ng\"\r\n"
+"\"Menu\" = \"Menu\"\r\n"
+"\"Minimize\" = \"Thu nh\xe1\xbb\x8f\"\r\n"
+"\"Power\" = \"Ngu\xe1\xbb\x93n\"\r\n"
+"\"Switch to compact view\" = \"Chuy\xe1\xbb\x83n sang ch\xe1\xba\xbf \xc4\x91\xe1\xbb\x99 xem thu g\xe1\xbb\x8dn\"\r\n"
+"\"Switch to full view\" = \"Chuy\xe1\xbb\x83n sang ch\xe1\xba\xbf \xc4\x91\xe1\xbb\x99 xem \xc4\x91\xe1\xba\xa7y \xc4\x91\xe1\xbb\xa7\"\r\n"
+"\"Preset\" = \"Preset\"\r\n"
+"\"Playback device\" = \"Thi\xe1\xba\xbft b\xe1\xbb\x8b ph\xc3\xa1t\"\r\n"
+"\"Folders\" = \"Danh s\xc3\xa1""ch th\xc6\xb0 m\xe1\xbb\xa5""c\"\r\n"
+"\"Current folder\" = \"Th\xc6\xb0 m\xe1\xbb\xa5""c hi\xe1\xbb\x87n t\xe1\xba\xa1i\"\r\n"
+"\"Folder\" = \"Th\xc6\xb0 m\xe1\xbb\xa5""c\"\r\n"
+"\"Go to parent folder\" = \"\xc4\x90\xe1\xba\xbfn th\xc6\xb0 m\xe1\xbb\xa5""c cha\"\r\n"
+"\"Move up\" = \"Di chuy\xe1\xbb\x83n l\xc3\xaan\"\r\n"
+"\"Move down\" = \"Di chuy\xe1\xbb\x83n xu\xe1\xbb\x91ng\"\r\n"
+"\"Remove\" = \"X\xc3\xb3""a\"\r\n"
+"\"Preset for <device>\" = \"Preset cho <device>\"\r\n"
+"\"Band <n> gain\" = \"\xc4\x90\xe1\xbb\x99 l\xe1\xbb\xa3i d\xe1\xba\xa3i <n>\"\r\n"
+"\"Band <n> frequency\" = \"T\xe1\xba\xa7n s\xe1\xbb\x91 d\xe1\xba\xa3i <n>\"\r\n"
+"\"Center\" = \"Gi\xe1\xbb\xaf""a\"\r\n"
+"\"Show equalizer\" = \"Hi\xe1\xbb\x87n b\xe1\xbb\x99 ch\xe1\xbb\x89nh \xc3\xa2m\"\r\n"
+"\"Show effects\" = \"Hi\xe1\xbb\x87n hi\xe1\xbb\x87u \xe1\xbb\xa9ng\"\r\n"
+"\"Selected\" = \"\xc4\x90\xc3\xa3 ch\xe1\xbb\x8dn\"\r\n"
+"\"Not selected\" = \"Ch\xc6\xb0""a ch\xe1\xbb\x8dn\"\r\n"
+"\"position <n> of <count>\" = \"v\xe1\xbb\x8b tr\xc3\xad <n> tr\xc3\xaan <count>\"\r\n"
+"\"A preset with this name already exists\" = \"\xc4\x90\xc3\xa3 c\xc3\xb3 preset v\xe1\xbb\x9bi t\xc3\xaan n\xc3\xa0y\"\r\n";
 
-const char* FxSound_vi_txt = (const char*) temp_binary_data_100;
+const char* FxSound_vi_txt = (const char*) temp_binary_data_102;
 
 //================== FxSound.zh-CN.txt ==================
-static const unsigned char temp_binary_data_101[] =
+static const unsigned char temp_binary_data_103[] =
 { 108,97,110,103,117,97,103,101,58,32,67,104,105,110,101,115,101,32,40,83,105,109,112,108,105,102,105,101,100,41,13,10,99,111,117,110,116,114,105,101,115,58,32,99,110,32,115,103,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,32,105,
 115,115,117,101,32,119,105,116,104,32,121,111,117,114,32,112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,116,101,
 100,44,32,112,108,101,97,115,101,32,103,111,32,116,104,114,111,117,103,104,32,116,104,101,32,34,32,61,32,34,229,147,142,229,145,128,239,188,129,230,130,168,231,154,132,230,146,173,230,148,190,232,174,190,229,164,135,232,174,190,231,189,174,230,156,137,
@@ -10021,17 +10985,30 @@ static const unsigned char temp_binary_data_101[] =
 10,34,85,115,101,32,104,97,114,100,119,97,114,101,45,97,99,99,101,108,101,114,97,116,101,100,32,103,114,97,112,104,105,99,115,34,32,61,32,34,228,189,191,231,148,168,231,161,172,228,187,182,229,138,160,233,128,159,229,155,190,229,189,162,34,13,10,34,70,
 120,83,111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,233,156,128,232,166,129,
 233,135,141,230,150,176,229,144,175,229,138,168,32,70,120,83,111,117,110,100,32,230,137,141,232,131,189,229,186,148,231,148,168,230,173,164,230,155,180,230,148,185,227,128,130,231,171,139,229,141,179,233,135,141,230,150,176,229,144,175,229,138,168,239,
-188,159,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,231,171,139,229,141,179,233,135,141,230,150,176,229,144,175,229,138,168,34,13,10,34,76,97,116,101,114,34,32,61,32,34,231,168,141,229,144,142,34,0,0 };
+188,159,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,231,171,139,229,141,179,233,135,141,230,150,176,229,144,175,229,138,168,34,13,10,34,76,97,116,101,114,34,32,61,32,34,231,168,141,229,144,142,34,13,10,34,67,108,111,115,101,34,
+32,61,32,34,229,133,179,233,151,173,34,13,10,34,77,101,110,117,34,32,61,32,34,232,143,156,229,141,149,34,13,10,34,77,105,110,105,109,105,122,101,34,32,61,32,34,230,156,128,229,176,143,229,140,150,34,13,10,34,80,111,119,101,114,34,32,61,32,34,231,148,
+181,230,186,144,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,229,136,135,230,141,162,229,136,176,231,178,190,231,174,128,232,167,134,229,155,190,34,13,10,34,83,119,105,116,99,104,32,116,111,
+32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,229,136,135,230,141,162,229,136,176,229,174,140,230,149,180,232,167,134,229,155,190,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,233,162,132,232,174,190,34,13,10,34,80,108,97,121,98,97,99,107,
+32,100,101,118,105,99,101,34,32,61,32,34,230,146,173,230,148,190,232,174,190,229,164,135,34,13,10,34,70,111,108,100,101,114,115,34,32,61,32,34,230,150,135,228,187,182,229,164,185,229,136,151,232,161,168,34,13,10,34,67,117,114,114,101,110,116,32,102,111,
+108,100,101,114,34,32,61,32,34,229,189,147,229,137,141,230,150,135,228,187,182,229,164,185,34,13,10,34,70,111,108,100,101,114,34,32,61,32,34,230,150,135,228,187,182,229,164,185,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,
+101,114,34,32,61,32,34,232,189,172,229,136,176,228,184,138,231,186,167,230,150,135,228,187,182,229,164,185,34,13,10,34,77,111,118,101,32,117,112,34,32,61,32,34,228,184,138,231,167,187,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,228,184,
+139,231,167,187,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,231,167,187,233,153,164,34,13,10,34,80,114,101,115,101,116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,60,100,101,118,105,99,101,62,32,231,154,132,233,162,132,232,174,
+190,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,233,162,145,230,174,181,32,60,110,62,32,229,162,158,231,155,138,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,233,162,145,230,174,
+181,32,60,110,62,32,233,162,145,231,142,135,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,229,177,133,228,184,173,34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,230,152,190,231,164,186,229,157,135,232,161,161,229,
+153,168,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,230,152,190,231,164,186,230,149,136,230,158,156,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,229,183,178,233,128,137,230,139,169,34,13,10,34,78,111,116,32,115,
+101,108,101,99,116,101,100,34,32,61,32,34,230,156,170,233,128,137,230,139,169,34,13,10,34,112,111,115,105,116,105,111,110,32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,231,172,172,32,60,110,62,32,228,184,170,239,188,140,229,133,177,
+32,60,99,111,117,110,116,62,32,228,184,170,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,229,183,178,229,173,152,229,156,168,229,
+144,140,229,144,141,233,162,132,232,174,190,34,13,10,0,0 };
 
-const char* FxSound_zhCN_txt = (const char*) temp_binary_data_101;
+const char* FxSound_zhCN_txt = (const char*) temp_binary_data_103;
 
 //================== FxSound.zh-TW.txt ==================
-static const unsigned char temp_binary_data_102[] =
+static const unsigned char temp_binary_data_104[] =
 { 108,97,110,103,117,97,103,101,58,32,67,104,105,110,101,115,101,32,40,84,114,97,100,105,116,105,111,110,97,108,41,13,10,99,111,117,110,116,114,105,101,115,58,32,84,97,105,119,97,110,13,10,34,79,111,112,115,33,32,84,104,101,114,101,92,39,115,32,97,110,
 32,105,115,115,117,101,32,119,105,116,104,32,121,111,117,114,32,112,108,97,121,98,97,99,107,32,100,101,118,105,99,101,32,115,101,116,116,105,110,103,115,46,92,114,92,110,66,101,102,111,114,101,32,119,101,32,99,97,110,32,103,101,116,32,115,116,97,114,
 116,101,100,44,32,112,108,101,97,115,101,32,103,111,32,116,104,114,111,117,103,104,32,116,104,101,32,34,32,61,32,34,229,147,142,229,145,128,239,188,129,230,130,168,231,154,132,230,146,173,230,148,190,232,163,157,231,189,174,232,168,173,229,174,154,230,
 156,137,229,149,143,233,161,140,227,128,130,92,114,92,110,229,156,168,233,150,139,229,167,139,228,185,139,229,137,141,239,188,140,232,171,139,229,133,136,231,128,143,232,166,189,34,13,10,34,116,114,111,117,98,108,101,115,104,111,111,116,105,110,103,32,
-115,116,101,112,115,32,104,101,114,101,46,34,32,61,32,34,230,149,133,233,154,156,230,142,146,233,153,164,230,173,165,233,169,159,227,128,130,34,13,10,34,105,102,32,121,111,117,92,39,114,101,32,115,116,105,108,108,32,104,97,118,105,110,103,32,112,114,
+115,116,101,112,115,32,104,101,114,101,46,34,32,61,32,34,230,149,133,233,154,156,230,142,146,233,153,164,230,173,165,233,169,159,227,128,130,34,13,10,34,32,105,102,32,121,111,117,92,39,114,101,32,115,116,105,108,108,32,104,97,118,105,110,103,32,112,114,
 111,98,108,101,109,115,46,34,32,61,32,34,229,166,130,230,158,156,230,130,168,228,187,141,231,132,182,233,129,135,229,136,176,229,149,143,233,161,140,227,128,130,34,13,10,34,67,111,110,116,97,99,116,32,117,115,34,32,61,32,34,232,136,135,230,136,145,229,
 128,145,232,129,175,231,181,161,34,13,10,34,69,114,114,111,114,32,105,110,32,115,121,115,116,101,109,32,97,117,100,105,111,32,99,111,110,102,105,103,117,114,97,116,105,111,110,46,32,85,110,97,98,108,101,32,116,111,32,114,117,110,32,70,120,83,111,117,
 110,100,34,32,61,32,34,231,179,187,231,181,177,233,159,179,232,168,138,232,168,173,229,174,154,233,140,175,232,170,164,227,128,130,231,132,161,230,179,149,229,159,183,232,161,140,32,70,120,83,111,117,110,100,34,13,10,34,79,75,34,32,61,32,34,231,162,186,
@@ -10155,7 +11132,7 @@ static const unsigned char temp_binary_data_102[] =
 168,173,34,13,10,34,70,120,83,111,117,110,100,32,105,115,32,117,110,97,98,108,101,32,116,111,32,112,108,97,121,32,112,114,111,99,101,115,115,101,100,32,97,117,100,105,111,32,116,104,114,111,117,103,104,32,116,104,101,32,115,101,108,101,99,116,101,100,
 32,111,117,116,112,117,116,32,100,101,118,105,99,101,46,92,114,92,110,65,110,111,116,104,101,114,32,97,112,112,108,105,99,97,116,105,111,110,32,99,111,117,108,100,32,98,101,32,117,115,105,110,103,32,105,116,32,105,110,32,101,120,99,108,117,115,105,118,
 101,32,109,111,100,101,32,111,114,32,116,104,101,32,100,101,118,105,99,101,32,99,111,117,108,100,32,98,101,92,114,92,110,100,105,115,99,111,110,110,101,99,116,101,100,46,32,84,111,32,100,105,115,97,98,108,101,32,101,120,99,108,117,115,105,118,101,32,
-109,111,100,101,32,102,111,108,108,111,119,32,116,104,101,115,101,34,32,61,32,34,70,120,83,111,117,110,100,32,231,132,161,230,179,149,233,128,143,233,129,142,233,129,184,229,143,150,231,154,132,232,188,184,229,135,186,232,163,157,231,189,174,230,146,
+109,111,100,101,32,102,111,108,108,111,119,32,116,104,101,115,101,32,34,32,61,32,34,70,120,83,111,117,110,100,32,231,132,161,230,179,149,233,128,143,233,129,142,233,129,184,229,143,150,231,154,132,232,188,184,229,135,186,232,163,157,231,189,174,230,146,
 173,230,148,190,229,183,178,232,153,149,231,144,134,233,129,142,231,154,132,233,159,179,232,168,138,227,128,130,92,114,92,110,229,143,166,228,184,128,229,128,139,230,135,137,231,148,168,231,168,139,229,188,143,229,143,175,232,131,189,229,156,168,231,
 141,168,228,189,148,230,168,161,229,188,143,228,184,139,228,189,191,231,148,168,229,174,131,239,188,140,230,136,150,232,128,133,232,169,178,232,163,157,231,189,174,229,143,175,232,131,189,92,114,92,110,229,183,178,228,184,173,230,150,183,233,128,163,
 231,183,154,227,128,130,232,139,165,232,166,129,229,129,156,231,148,168,231,141,168,228,189,148,230,168,161,229,188,143,239,188,140,232,171,139,228,190,157,231,133,167,228,184,139,229,136,151,230,173,165,233,169,159,230,147,141,228,189,156,34,13,10,34,
@@ -10191,9 +11168,21 @@ static const unsigned char temp_binary_data_102[] =
 115,34,32,61,32,34,228,189,191,231,148,168,231,161,172,233,171,148,229,138,160,233,128,159,229,156,150,229,189,162,34,13,10,34,70,120,83,111,117,110,100,32,110,101,101,100,115,32,116,111,32,114,101,115,116,97,114,116,32,116,111,32,97,112,112,108,121,
 32,116,104,105,115,32,99,104,97,110,103,101,46,32,82,101,115,116,97,114,116,32,110,111,119,63,34,32,61,32,34,233,156,128,232,166,129,233,135,141,230,150,176,229,149,159,229,139,149,32,70,120,83,111,117,110,100,32,230,137,141,232,131,189,229,165,151,231,
 148,168,230,173,164,232,174,138,230,155,180,227,128,130,231,171,139,229,141,179,233,135,141,230,150,176,229,149,159,229,139,149,239,188,159,34,13,10,34,82,101,115,116,97,114,116,32,110,111,119,34,32,61,32,34,231,171,139,229,141,179,233,135,141,230,150,
-176,229,149,159,229,139,149,34,13,10,34,76,97,116,101,114,34,32,61,32,34,231,168,141,229,190,140,34,0,0 };
+176,229,149,159,229,139,149,34,13,10,34,76,97,116,101,114,34,32,61,32,34,231,168,141,229,190,140,34,13,10,34,67,108,111,115,101,34,32,61,32,34,233,151,156,233,150,137,34,13,10,34,77,101,110,117,34,32,61,32,34,233,129,184,229,150,174,34,13,10,34,77,105,
+110,105,109,105,122,101,34,32,61,32,34,230,156,128,229,176,143,229,140,150,34,13,10,34,80,111,119,101,114,34,32,61,32,34,233,155,187,230,186,144,34,13,10,34,83,119,105,116,99,104,32,116,111,32,99,111,109,112,97,99,116,32,118,105,101,119,34,32,61,32,34,
+229,136,135,230,143,155,232,135,179,231,178,190,231,176,161,230,170,162,232,166,150,34,13,10,34,83,119,105,116,99,104,32,116,111,32,102,117,108,108,32,118,105,101,119,34,32,61,32,34,229,136,135,230,143,155,232,135,179,229,174,140,230,149,180,230,170,
+162,232,166,150,34,13,10,34,80,114,101,115,101,116,34,32,61,32,34,233,160,144,232,168,173,34,13,10,34,80,108,97,121,98,97,99,107,32,100,101,118,105,99,101,34,32,61,32,34,230,146,173,230,148,190,232,163,157,231,189,174,34,13,10,34,70,111,108,100,101,114,
+115,34,32,61,32,34,232,179,135,230,150,153,229,164,190,230,184,133,229,150,174,34,13,10,34,67,117,114,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,231,155,174,229,137,141,232,179,135,230,150,153,229,164,190,34,13,10,34,70,111,108,100,101,
+114,34,32,61,32,34,232,179,135,230,150,153,229,164,190,34,13,10,34,71,111,32,116,111,32,112,97,114,101,110,116,32,102,111,108,100,101,114,34,32,61,32,34,231,167,187,232,135,179,228,184,138,229,177,164,232,179,135,230,150,153,229,164,190,34,13,10,34,77,
+111,118,101,32,117,112,34,32,61,32,34,228,184,138,231,167,187,34,13,10,34,77,111,118,101,32,100,111,119,110,34,32,61,32,34,228,184,139,231,167,187,34,13,10,34,82,101,109,111,118,101,34,32,61,32,34,231,167,187,233,153,164,34,13,10,34,80,114,101,115,101,
+116,32,102,111,114,32,60,100,101,118,105,99,101,62,34,32,61,32,34,60,100,101,118,105,99,101,62,32,231,154,132,233,160,144,232,168,173,34,13,10,34,66,97,110,100,32,60,110,62,32,103,97,105,110,34,32,61,32,34,233,160,187,230,174,181,32,60,110,62,32,229,
+162,158,231,155,138,34,13,10,34,66,97,110,100,32,60,110,62,32,102,114,101,113,117,101,110,99,121,34,32,61,32,34,233,160,187,230,174,181,32,60,110,62,32,233,160,187,231,142,135,34,13,10,34,67,101,110,116,101,114,34,32,61,32,34,231,189,174,228,184,173,
+34,13,10,34,83,104,111,119,32,101,113,117,97,108,105,122,101,114,34,32,61,32,34,233,161,175,231,164,186,231,173,137,229,140,150,229,153,168,34,13,10,34,83,104,111,119,32,101,102,102,101,99,116,115,34,32,61,32,34,233,161,175,231,164,186,230,149,136,230,
+158,156,34,13,10,34,83,101,108,101,99,116,101,100,34,32,61,32,34,229,183,178,233,129,184,229,143,150,34,13,10,34,78,111,116,32,115,101,108,101,99,116,101,100,34,32,61,32,34,230,156,170,233,129,184,229,143,150,34,13,10,34,112,111,115,105,116,105,111,110,
+32,60,110,62,32,111,102,32,60,99,111,117,110,116,62,34,32,61,32,34,231,172,172,32,60,110,62,32,229,128,139,239,188,140,229,133,177,32,60,99,111,117,110,116,62,32,229,128,139,34,13,10,34,65,32,112,114,101,115,101,116,32,119,105,116,104,32,116,104,105,
+115,32,110,97,109,101,32,97,108,114,101,97,100,121,32,101,120,105,115,116,115,34,32,61,32,34,229,183,178,230,156,137,229,144,140,229,144,141,231,154,132,233,160,144,232,168,173,34,13,10,0,0 };
 
-const char* FxSound_zhTW_txt = (const char*) temp_binary_data_102;
+const char* FxSound_zhTW_txt = (const char*) temp_binary_data_104;
 
 
 const char* getNamedResource (const char* resourceNameUTF8, int& numBytes);
@@ -10213,6 +11202,7 @@ const char* getNamedResource (const char* resourceNameUTF8, int& numBytes)
         case 0x11e57540:  numBytes = 685; return dropdown_arrow_black_svg;
         case 0x5fdd8c6a:  numBytes = 685; return dropdown_arrow_white_svg;
         case 0x41800429:  numBytes = 269; return remove_svg;
+        case 0xc97dd6e6:  numBytes = 289; return remove_hover_svg;
         case 0x702e1508:  numBytes = 593; return restore_defaults_svg;
         case 0x2a0031c8:  numBytes = 605; return restore_defaults_black_svg;
         case 0x86ab90db:  numBytes = 603; return restore_defaults_blue_svg;
@@ -10279,37 +11269,38 @@ const char* getNamedResource (const char* resourceNameUTF8, int& numBytes)
         case 0x1fdee048:  numBytes = 1396; return settings_svg;
         case 0x9eeab69d:  numBytes = 4894; return Slider_Thumb_svg;
         case 0x36e2b8a1:  numBytes = 4109; return Slider_Thumb_bw_svg;
-        case 0xda29b4a4:  numBytes = 15656; return FxSound_ar_txt;
-        case 0xdaeefdb2:  numBytes = 11970; return FxSound_ba_txt;
-        case 0xdb438ab8:  numBytes = 17125; return FxSound_bg_txt;
-        case 0xdda17d63:  numBytes = 12417; return FxSound_cs_txt;
-        case 0xde910cf4:  numBytes = 13183; return FxSound_de_txt;
-        case 0xe10b2ea1:  numBytes = 12671; return FxSound_es_txt;
-        case 0xe1c2602e:  numBytes = 16370; return FxSound_fa_txt;
-        case 0xe2331c36:  numBytes = 12463; return FxSound_fi_txt;
-        case 0xe2b1efbf:  numBytes = 13094; return FxSound_fr_txt;
-        case 0xe61ba0fd:  numBytes = 11824; return FxSound_hr_txt;
-        case 0x1833c740:  numBytes = 13405; return fxsound_hu_txt;
-        case 0xe70b308e:  numBytes = 12286; return FxSound_id_txt;
-        case 0xe7eca89e:  numBytes = 12562; return FxSound_it_txt;
-        case 0xe895c2aa:  numBytes = 14105; return FxSound_ja_txt;
-        case 0xeb0fe457:  numBytes = 12984; return FxSound_ko_txt;
-        case 0xf00427b1:  numBytes = 12225; return FxSound_nl_txt;
-        case 0xf02e6e34:  numBytes = 12293; return FxSound_no_txt;
-        case 0xf36dd8ef:  numBytes = 13003; return FxSound_pl_txt;
-        case 0x7b843fc7:  numBytes = 12724; return FxSound_ptbr_txt;
-        case 0xf3de94f7:  numBytes = 12619; return FxSound_pt_txt;
-        case 0xf701d0b0:  numBytes = 12751; return FxSound_ro_txt;
-        case 0xf7565db6:  numBytes = 17041; return FxSound_ru_txt;
-        case 0xf88c62cc:  numBytes = 12052; return FxSound_sl_txt;
-        case 0xf9194dd6:  numBytes = 12342; return FxSound_sv_txt;
-        case 0xfa08dd67:  numBytes = 20513; return FxSound_th_txt;
-        case 0xfa95c871:  numBytes = 12516; return FxSound_tr_txt;
-        case 0x4464a26e:  numBytes = 11528; return FxSound_txt;
-        case 0xfb5b117f:  numBytes = 16631; return FxSound_ua_txt;
-        case 0xfd80a626:  numBytes = 13674; return FxSound_vi_txt;
-        case 0xd8a3b00c:  numBytes = 10928; return FxSound_zhCN_txt;
-        case 0xf624e624:  numBytes = 11089; return FxSound_zhTW_txt;
+        case 0xda29b4a4:  numBytes = 16796; return FxSound_ar_txt;
+        case 0xdaeefdb2:  numBytes = 12947; return FxSound_ba_txt;
+        case 0xdb438ab8:  numBytes = 18369; return FxSound_bg_txt;
+        case 0xdda17d63:  numBytes = 13380; return FxSound_cs_txt;
+        case 0xde910cf4:  numBytes = 14156; return FxSound_de_txt;
+        case 0xe0a88a1a:  numBytes = 18893; return FxSound_el_txt;
+        case 0xe10b2ea1:  numBytes = 13598; return FxSound_es_txt;
+        case 0xe1c2602e:  numBytes = 17482; return FxSound_fa_txt;
+        case 0xe2331c36:  numBytes = 13376; return FxSound_fi_txt;
+        case 0xe2b1efbf:  numBytes = 14040; return FxSound_fr_txt;
+        case 0xe61ba0fd:  numBytes = 12805; return FxSound_hr_txt;
+        case 0x1833c740:  numBytes = 14407; return fxsound_hu_txt;
+        case 0xe70b308e:  numBytes = 13190; return FxSound_id_txt;
+        case 0xe7eca89e:  numBytes = 13511; return FxSound_it_txt;
+        case 0xe895c2aa:  numBytes = 15117; return FxSound_ja_txt;
+        case 0xeb0fe457:  numBytes = 13906; return FxSound_ko_txt;
+        case 0xf00427b1:  numBytes = 13173; return FxSound_nl_txt;
+        case 0xf02e6e34:  numBytes = 13223; return FxSound_no_txt;
+        case 0xf36dd8ef:  numBytes = 13943; return FxSound_pl_txt;
+        case 0x7b843fc7:  numBytes = 13697; return FxSound_ptbr_txt;
+        case 0xf3de94f7:  numBytes = 13573; return FxSound_pt_txt;
+        case 0xf701d0b0:  numBytes = 13706; return FxSound_ro_txt;
+        case 0xf7565db6:  numBytes = 18273; return FxSound_ru_txt;
+        case 0xf88c62cc:  numBytes = 13082; return FxSound_sl_txt;
+        case 0xf9194dd6:  numBytes = 13266; return FxSound_sv_txt;
+        case 0xfa08dd67:  numBytes = 21947; return FxSound_th_txt;
+        case 0xfa95c871:  numBytes = 13408; return FxSound_tr_txt;
+        case 0x4464a26e:  numBytes = 12383; return FxSound_txt;
+        case 0xfb5b117f:  numBytes = 17880; return FxSound_ua_txt;
+        case 0xfd80a626:  numBytes = 14650; return FxSound_vi_txt;
+        case 0xd8a3b00c:  numBytes = 11788; return FxSound_zhCN_txt;
+        case 0xf624e624:  numBytes = 11951; return FxSound_zhTW_txt;
         default: break;
     }
 
@@ -10325,6 +11316,7 @@ const char* namedResourceList[] =
     "dropdown_arrow_black_svg",
     "dropdown_arrow_white_svg",
     "remove_svg",
+    "remove_hover_svg",
     "restore_defaults_svg",
     "restore_defaults_black_svg",
     "restore_defaults_blue_svg",
@@ -10396,6 +11388,7 @@ const char* namedResourceList[] =
     "FxSound_bg_txt",
     "FxSound_cs_txt",
     "FxSound_de_txt",
+    "FxSound_el_txt",
     "FxSound_es_txt",
     "FxSound_fa_txt",
     "FxSound_fi_txt",
@@ -10432,6 +11425,7 @@ const char* originalFilenames[] =
     "dropdown_arrow_black.svg",
     "dropdown_arrow_white.svg",
     "remove.svg",
+    "remove_hover.svg",
     "restore_defaults.svg",
     "restore_defaults_black.svg",
     "restore_defaults_blue.svg",
@@ -10503,6 +11497,7 @@ const char* originalFilenames[] =
     "FxSound.bg.txt",
     "FxSound.cs.txt",
     "FxSound.de.txt",
+    "FxSound.el.txt",
     "FxSound.es.txt",
     "FxSound.fa.txt",
     "FxSound.fi.txt",

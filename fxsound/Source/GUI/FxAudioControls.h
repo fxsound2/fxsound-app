@@ -152,6 +152,7 @@ private:
 
 	void resized() override;
 	void paint(Graphics& g) override;
+	void updateFlipButtonTitle();
 
 	FxEffects effects_;
 	FxEqualizerControl equalizer_control_;

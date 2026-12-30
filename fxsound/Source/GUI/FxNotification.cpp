@@ -18,6 +18,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "FxNotification.h"
 #include "FxController.h"
+#include "FxAccessibility.h"
 
 FxNotification::FxNotification()
 {
@@ -68,7 +69,8 @@ void FxNotification::setMessage(const String& message, const std::pair<String, S
 
 	if (isTimerRunning())
 	{
-		if (getTimerInterval() == 7000)
+		// A message with a link stays until it times out; a plain one is replaced
+		if (message_link_.getButtonText().isEmpty() && message_link_.getURL().isEmpty())
 		{
 			stopTimer();
 		}
@@ -80,6 +82,10 @@ void FxNotification::setMessage(const String& message, const std::pair<String, S
 
 	message_link_.setButtonText(link.first);
 	message_link_.setURL(URL(link.second));
+
+	// What screen readers read when the message is shown
+	announcement_ = (message.replace("\r\n", " ").replace("\n", " ").trim() + " " + link.first).trim();
+	setTitle(announcement_);
 
 #if JUCE_MAJOR_VERSION >= 8
     auto font = theme.getSmallFont().withHeight(15.0f);
@@ -215,6 +221,15 @@ void FxNotification::showMessage(bool autohide)
         Desktop::getInstance().getAnimator().fadeIn(this, 200);
         setVisible(true);
     }
+
+    // The message does not take the focus: have screen readers read it, once. Not a preset chosen in a
+    // preset list box: the list box already reads it.
+    auto* focused = Component::getCurrentlyFocusedComponent();
+    auto read_by_focus = focused != nullptr
+        && (dynamic_cast<ComboBox*>(focused) != nullptr || focused->findParentComponentOfClass<ComboBox>() != nullptr);
+    if (!read_by_focus)
+        FxAccessibility::announce(announcement_, false, this);
+    announcement_.clear();
 }
 
 void FxNotification::paint(Graphics& g)
@@ -232,6 +247,14 @@ void FxNotification::paint(Graphics& g)
 
 void FxNotification::timerCallback()
 {
+	// Give people time to read the message or use its link (WCAG 2.2.1): wait while the mouse is over it
+	// or its link has the keyboard focus
+	if (isMouseOver(true) || message_link_.hasKeyboardFocus(false))
+	{
+		startTimer(1000);
+		return;
+	}
+
 	stopTimer();
 	setVisible(false);
 	removeFromDesktop();

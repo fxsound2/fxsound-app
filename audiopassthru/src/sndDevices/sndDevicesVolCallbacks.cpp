@@ -246,11 +246,15 @@ HRESULT STDMETHODCALLTYPE CsndDevicesAudioEndpointVolumeCallbackPlayback::OnNoti
 			// on the playback device itself. Update the one held for this device so that this, and not the
 			// FxSound mute setting this app applies to the device, is what gets put back on it when FxSound
 			// stops driving it.
-			if (cast_handle->playbackSettingsAreSaved &&
-				 (cast_handle->playbackDeviceNum >= 0) && (cast_handle->playbackDeviceNum < SND_DEVICES_MAX_NUM_DEVICES) &&
-				 (wcscmp(cast_handle->savedPlaybackDeviceID, cast_handle->pwszID[cast_handle->playbackDeviceNum]) == 0))
 			{
-				cast_handle->savedPlaybackMute = playbackMute;
+				std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+				int playbackDeviceNum = cast_handle->playbackDeviceNum;
+				if (cast_handle->playbackSettingsAreSaved &&
+					 (playbackDeviceNum >= 0) && (playbackDeviceNum < SND_DEVICES_MAX_NUM_DEVICES) &&
+					 (wcscmp(cast_handle->savedPlaybackDeviceID, cast_handle->pwszID[playbackDeviceNum]) == 0))
+				{
+					cast_handle->savedPlaybackMute = playbackMute;
+				}
 			}
 
 			// Set mute on capture device to match playback device

@@ -25,6 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <Audioclient.h>
 #include <Functiondiscoverykeys_devpkey.h>
 #include <endpointvolume.h>
+#include <atomic>
+#include <mutex>
 #include "slout.h"
 
 #define PT_MAX_GENERIC_STRLEN          512
@@ -216,6 +218,18 @@ if((cast_handle->i_trace_on) && (cast_handle->slout_hdl)) \
  } \
 return(OKAY);}
 
+// Diagnostics: remember the last Windows audio (WASAPI/COM) call that failed and its HRESULT,
+// so AudioPassthru can log why processing could not start or why it stopped.
+// The call name must be a string literal. Recording is two plain stores, with no allocation,
+// locking or I/O, so it is safe to use on the real-time processing thread.
+#define SND_DEVICES_RECORD_FAILURE(call, hrValue) { \
+cast_handle->lastFailedCall = (call); \
+cast_handle->lastFailedCallHr = (hrValue); }
+
+#define SND_DEVICES_CLEAR_FAILURE() { \
+cast_handle->lastFailedCall = NULL; \
+cast_handle->lastFailedCallHr = S_OK; }
+
 // Device callback class declarations.
 class CsndDevicesMMNotificationClient : public IMMNotificationClient
 {
@@ -340,6 +354,16 @@ struct sndDevicesHdlType {
 
 	GUID guidThisApplication; // For identifying in callbacks device volume control changes made by this app
 
+	// The device list below is only changed on the thread that calls AudioPassthru. The Windows device and
+	// volume callbacks only read pwszID, totalNumDevices and the device numbers, and set defaultDeviceNum,
+	// defaultDeviceChangeCount and savedPlaybackMute. This lock guards those fields and the saved playback
+	// settings: hold it to change them, to read them in a callback, and to read the ones a callback sets.
+	// Hold it only for copies and comparisons, never across a Windows audio call or
+	// deviceChangeCallback: unregistering a volume callback waits for a running device callback, so a
+	// callback waiting for this lock would then deadlock. Never used on the audio processing thread.
+	// Exception: playbackDeviceNum is atomic, as it is also set without the lock while the output is being chosen.
+	std::mutex deviceListLock;
+
 	IMMDevice *pAllDevices[SND_DEVICES_MAX_NUM_DEVICES]; // Object pointers for each device.
 	IMMDevice *pCaptureDevice;
 	IMMDevice *pPlaybackDevice;
@@ -406,7 +430,8 @@ struct sndDevicesHdlType {
 	int dfxDeviceNum;	// The combo 44.1k and 48k hz. DFX device
 	//int dfx48DeviceNum;	// The 48k hz. DFX device
 	int defaultDeviceNum;
-	int playbackDeviceNum;
+	unsigned int defaultDeviceChangeCount = 0;	// Counts notifications, so sndDevices_GetAll() can tell that one came while it ran.
+	std::atomic<int> playbackDeviceNum;
 	int captureDeviceNum;
 	int priorDefaultDeviceNum;
 	int totalNumDevices;
@@ -444,6 +469,13 @@ struct sndDevicesHdlType {
 	// Module common status flag, set by functions that can't complete their requestion operation
 	int function_status;
 
+	// Diagnostics, see SND_DEVICES_RECORD_FAILURE. Cleared at the start of each sndDevicesReInit().
+	// Written by the thread that made the failing call (the timer thread during re-init, the processing
+	// thread while running) and read by AudioPassthru on the timer thread only once that processing
+	// thread has exited, so no locking is needed.
+	const wchar_t *lastFailedCall;	// Name of the call that failed, NULL when none has failed.
+	HRESULT lastFailedCallHr;		// The HRESULT it returned.
+
 	void (*deviceChangeCallback)();
 };
 
@@ -454,6 +486,7 @@ _COM_SMARTPTR_TYPEDEF(IPropertyStore, __uuidof(IPropertyStore));
 
 int PT_DECLSPEC sndDevicesInit(PT_HANDLE *, CSlout *, int, int, int *);
 int PT_DECLSPEC sndDevicesFree(PT_HANDLE *);
+int PT_DECLSPEC sndDevicesUnregisterDeviceCallbacks(PT_HANDLE *);
 
 /* sndDevicesReInit.cpp */
 int PT_DECLSPEC sndDevicesReInit(PT_HANDLE *, int, int *, int *, int *);

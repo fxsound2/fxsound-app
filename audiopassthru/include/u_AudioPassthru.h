@@ -57,6 +57,12 @@ private:
 	int sndDeviceHandleToSoundDevices(bool active_devices = true);
 	static void onDeviceChange();
 
+	// Diagnostics log, see AudioPassthruCallback::onLogMessage().
+	void logMessage(const std::wstring& message);
+	void logReInitResult(int reinit_return, int num_real_devices, int dfx_device_enabled, int status);
+	void logProcessingStopped(DWORD thread_exit_code);
+	std::wstring describeDevicesAndFailure(bool processing_started);
+
 	PT_HANDLE *hp_sndDevices_;
 	static sndDevicesHdlType s_sndDevices_;
 
@@ -71,5 +77,17 @@ private:
 	bool mute_;
 	DfxDsp *p_dfx_dsp_;
 	static AudioPassthruCallback *s_callback_;
+
+	// Diagnostics log state, used on the processTimer() thread only.
+	// Recent messages, so one that repeats (a failure on every retry) is logged at most once a minute.
+	struct LogRecord
+	{
+		DWORD last_logged_tick;	// GetTickCount() when it was last logged.
+		int repeats;			// Times it came again since then and was not logged.
+	};
+	std::map<std::wstring, LogRecord> recent_log_messages_;
+	// Result flag the processing thread exited with. Written by that thread just before it exits and read
+	// by processTimer() only after it has exited.
+	int thread_exit_result_;
 };
 

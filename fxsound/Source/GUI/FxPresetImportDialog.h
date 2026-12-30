@@ -39,15 +39,20 @@ public:
     void closeButtonPressed() override;
 
 private:
-    class PresetImportComponent : public Component, public Button::Listener
+    class PresetImportComponent : public Component, public Button::Listener, public FileBrowserListener,
+                                  private FocusChangeListener
     {
     public:
         PresetImportComponent();
-        ~PresetImportComponent() = default;
+        ~PresetImportComponent() override;
 
         void resized() override;
+        void focusFileList();
 
     private:
+        // Tabbing into the folder list puts the screen reader's focus on a folder, without selecting it
+        void globalFocusChanged(Component* focused) override;
+
         static constexpr int WIDTH = 400;
         static constexpr int HEIGHT = 400;
         static constexpr int BUTTON_WIDTH = 80;
@@ -56,6 +61,15 @@ private:
         static constexpr int DIR_SELECTION_HEIGHT = 310;
 
         void buttonClicked(Button* button) override;
+
+        // FileBrowserListener
+        void selectionChanged() override;
+        void fileClicked(const File&, const MouseEvent&) override {}
+        void fileDoubleClicked(const File&) override {}
+        void browserRootChanged(const File&) override { updateFolderBoxAccessibleName(); }
+
+        TextEditor* findFolderBox() const;
+        void updateFolderBoxAccessibleName();
 
         Label select_dir_label_;
         FileBrowserComponent import_dir_select_;

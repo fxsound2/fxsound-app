@@ -426,6 +426,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Source\GUI\FxAccessibility.cpp">
+      <Filter>FxSound\Source\GUI\Components</Filter>
+    </ClCompile>
     <ClCompile Include="..\Source\GUI\FxDrawable.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
@@ -487,6 +490,18 @@
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClCompile>
     <ClCompile Include="..\Source\GUI\FxSettingsDialog.cpp">
+      <Filter>FxSound\Source\GUI\Dialogs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\GUI\FxSettingsPane.cpp">
+      <Filter>FxSound\Source\GUI\Dialogs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\GUI\FxAudioSettingsPane.cpp">
+      <Filter>FxSound\Source\GUI\Dialogs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\GUI\FxGeneralSettingsPane.cpp">
+      <Filter>FxSound\Source\GUI\Dialogs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Source\GUI\FxHelpSettingsPane.cpp">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClCompile>
     <ClCompile Include="..\Source\GUI\FxTheme.cpp">
@@ -619,6 +634,9 @@
       <Filter>JUCE Modules\juce_core\maths</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_core\memory\juce_AllocationHooks.cpp">
+      <Filter>JUCE Modules\juce_core\memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_core\memory\juce_HeapBlock_test.cpp">
       <Filter>JUCE Modules\juce_core\memory</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_core\memory\juce_MemoryBlock.cpp">
@@ -1036,6 +1054,9 @@
       <Filter>JUCE Modules\juce_graphics\detail</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_LunaSvgFontReplacement.cpp">
+      <Filter>JUCE Modules\juce_graphics\detail</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_LunaSvgLimits.cpp">
       <Filter>JUCE Modules\juce_graphics\detail</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_Ranges.cpp">
@@ -2897,6 +2918,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\Source\GUI\FxAccessibility.h">
+      <Filter>FxSound\Source\GUI\Components</Filter>
+    </ClInclude>
     <ClInclude Include="..\Source\GUI\FxDrawable.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
@@ -2958,6 +2982,18 @@
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClInclude>
     <ClInclude Include="..\Source\GUI\FxSettingsDialog.h">
+      <Filter>FxSound\Source\GUI\Dialogs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\GUI\FxSettingsPane.h">
+      <Filter>FxSound\Source\GUI\Dialogs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\GUI\FxAudioSettingsPane.h">
+      <Filter>FxSound\Source\GUI\Dialogs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\GUI\FxGeneralSettingsPane.h">
+      <Filter>FxSound\Source\GUI\Dialogs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Source\GUI\FxHelpSettingsPane.h">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClInclude>
     <ClInclude Include="..\Source\GUI\FxTheme.h">
@@ -3666,6 +3702,9 @@
       <Filter>JUCE Modules\juce_graphics\contexts</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_JustifiedText.h">
+      <Filter>JUCE Modules\juce_graphics\detail</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_LunaSvgLimits.h">
       <Filter>JUCE Modules\juce_graphics\detail</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE\modules\juce_graphics\detail\juce_Ranges.h">
@@ -6200,6 +6239,9 @@
       <Filter>FxSound\Strings</Filter>
     </None>
     <None Include="..\..\Resources\Strings\FxSound.de.txt">
+      <Filter>FxSound\Strings</Filter>
+    </None>
+    <None Include="..\..\Resources\Strings\FxSound.el.txt">
       <Filter>FxSound\Strings</Filter>
     </None>
     <None Include="..\..\Resources\Strings\FxSound.es.txt">

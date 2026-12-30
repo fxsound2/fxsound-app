@@ -101,8 +101,11 @@ int PT_DECLSPEC sndDevicesSetDeviceType(PT_HANDLE *hp_sndDevices, int i_deviceTy
 
 	// We may not want to allow these DFX calls, they probably won't ever be required.
 	case SND_DEVICES_VIRTUAL_PLAYBACK_DFX :
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		cast_handle->dfxDeviceNum = device_index_num;
 		break;
+	}
 
 	case SND_DEVICES_DEFAULT :
 		hr = CoCreateInstance(__uuidof(CPolicyConfigVistaClient), NULL, CLSCTX_ALL,
@@ -112,14 +115,23 @@ int PT_DECLSPEC sndDevicesSetDeviceType(PT_HANDLE *hp_sndDevices, int i_deviceTy
 			hr = pPolicyConfig->SetDefaultEndpoint(cast_handle->pwszID[device_index_num], reserved);
 			pPolicyConfig->Release();
 
+			// A failure here has never stopped processing, so the behavior is left as it was; it is only
+			// recorded for the diagnostics log, which helps when Windows keeps a different default device.
+			if (FAILED(hr))
+				SND_DEVICES_RECORD_FAILURE(L"IPolicyConfig::SetDefaultEndpoint", hr);
+
 			// Store the current default device number and set the new one.
-			cast_handle->priorDefaultDeviceNum = cast_handle->defaultDeviceNum;
-			cast_handle->defaultDeviceNum = device_index_num;
+			{
+				std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+				cast_handle->priorDefaultDeviceNum = cast_handle->defaultDeviceNum;
+				cast_handle->defaultDeviceNum = device_index_num;
+			}
 
 			return OKAY;
 		}
 		else
 		{
+			SND_DEVICES_RECORD_FAILURE(L"CoCreateInstance(CPolicyConfigVistaClient) to set the default device", hr);
 			*ip_resultFlag = SND_DEVICES_DEVICE_NOT_PRESENT;
 			SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_INSTANCE_CREATE_FAILED);
 		}
@@ -475,6 +487,7 @@ int PT_DECLSPEC sndDevicesSetDfxDeviceSampleRateAndChannels(PT_HANDLE *hp_sndDev
 		NULL, CLSCTX_ALL, __uuidof(IPolicyConfigVista), (LPVOID *)&pPolicyConfigVista);
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"CoCreateInstance(CPolicyConfigVistaClient) to set the FxSound device format", hr);
 		*ip_resultFlag = SND_DEVICES_INSTANCE_CREATE_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_INSTANCE_CREATE_FAILED);
 	}
@@ -483,6 +496,7 @@ int PT_DECLSPEC sndDevicesSetDfxDeviceSampleRateAndChannels(PT_HANDLE *hp_sndDev
 	hr = pPolicyConfigVista->GetDeviceFormat(cast_handle->pwszID[cast_handle->dfxDeviceNum], FALSE, &pwfx );
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IPolicyConfig::GetDeviceFormat on FxSound device", hr);
 		*ip_resultFlag = SND_DEVICES_DEVICE_GET_FORMAT_FAILED;
 		SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_DEVICE_GET_FORMAT_FAILED);
 	}
@@ -509,6 +523,7 @@ int PT_DECLSPEC sndDevicesSetDfxDeviceSampleRateAndChannels(PT_HANDLE *hp_sndDev
 	hr = pPolicyConfigVista->SetDeviceFormat(cast_handle->pwszID[cast_handle->dfxDeviceNum], pwfx, NULL);
 	if (FAILED(hr))
 	{
+		SND_DEVICES_RECORD_FAILURE(L"IPolicyConfig::SetDeviceFormat on FxSound device", hr);
 		*ip_resultFlag = SND_DEVICES_DEVICE_SET_FORMAT_FAILED;
 		CoTaskMemFree(pwfx);
 		pPolicyConfigVista->Release();

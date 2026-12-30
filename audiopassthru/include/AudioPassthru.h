@@ -27,6 +27,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #endif //WIN32
 #include <Mmdeviceapi.h>
 #include <vector> 
+#include <string>
 #include "DfxDsp.h"
 
 struct SoundDevice {
@@ -55,10 +56,19 @@ struct SoundDevice {
 class AudioPassthruCallback
 {
 public:
+	// processing is true when called from AudioPassthru::processTimer(), on the thread that calls it.
+	// It is false for a Windows device notification, on a Windows thread: do not call AudioPassthru from
+	// there or wait for another thread, only pass the notification on to the thread that uses AudioPassthru.
 	virtual void onSoundDeviceChange(bool processing) = 0;
+
+	// Diagnostics about starting and stopping audio processing (which device setup call failed, its
+	// HRESULT, the devices and stream formats in use), meant for the application log file.
+	// Called on the thread that calls AudioPassthru::processTimer(). Optional: does nothing by default.
+	virtual void onLogMessage(const std::wstring& message) { (void)message; }
 };
 
 class AudioPassthruPrivate;
+// Not thread safe: call all methods from the same thread.
 class AudioPassthru
 {
 public:

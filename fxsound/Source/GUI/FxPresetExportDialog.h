@@ -51,17 +51,20 @@ private:
         float colour_gradient_start_;
     };
 
-    class PresetExportComponent : public Component, public ListBoxModel, public Button::Listener
+    class PresetExportComponent : public Component, public ListBoxModel, public Button::Listener, public KeyListener,
+                                  private FocusChangeListener
     {
     public:
         PresetExportComponent();
-        ~PresetExportComponent() = default;
+        ~PresetExportComponent() override;
 
         void resized() override;
 
         int getNumRows() override;
         void paintListBoxItem(int rowNumber, Graphics &g, int width, int height, bool rowIsSelected) override;
-        void selectedRowsChanged(int) override;
+        void selectedRowsChanged(int last_row_selected) override;
+        String getNameForRow(int row_number) override;
+        void listBoxItemClicked(int row, const MouseEvent&) override;
 
     private:
         static constexpr int WIDTH = 400;
@@ -72,6 +75,16 @@ private:
         static constexpr int LIST_HEIGHT = 310;
 
         void buttonClicked(Button* button) override;
+        bool keyPressed(const KeyPress& key, Component* originating_component) override;
+        void setCursorRow(int row);
+
+        // Keyboard cursor in the preset list. The list works as a checklist: the arrow keys move the
+        // cursor and Space ticks (selects) the preset under it, as clicking does with the mouse.
+        int cursor_row_ = -1;
+
+        // Tabbing into the list puts the cursor on a preset, as in a Windows list
+        void globalFocusChanged(Component* focused) override;
+        bool keyboard_selection_ = false;
 
         Label select_presets_label_;
         ToggleButton select_all_presets_;

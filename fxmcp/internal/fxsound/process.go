@@ -92,6 +92,12 @@ func Run(ctx context.Context, timeout time.Duration, exePath string, args ...str
 	spawnMu.Lock()
 	defer spawnMu.Unlock()
 
+	return runLocked(ctx, timeout, exePath, args...)
+}
+
+// runLocked is Run for callers that already hold spawnMu, because they need
+// the running-instance check and the spawn that relies on it to be atomic.
+func runLocked(ctx context.Context, timeout time.Duration, exePath string, args ...string) (stdout string, err error) {
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
@@ -106,23 +112,87 @@ func Run(ctx context.Context, timeout time.Duration, exePath string, args ...str
 	return out.String(), nil
 }
 
-// launch starts exePath (FxSound.exe with no arguments) without waiting
-// for it to exit.
+// startProcess starts a process without waiting for it to exit; a package
+// variable for the same reason as runProcess.
 //
 // Deliberately takes no context: a cold launch becomes the persistent,
 // long-running FxSound instance, and must not be killed just because the
 // caller's request context is later canceled (e.g. once an MCP tool call
-// that triggered the launch returns). No arguments means no quoting
-// concerns -- see buildRawCmdLine's doc comment for why that matters for
-// Run.
-func launch(exePath string) error {
+// that triggered the launch returns).
+var startProcess = func(exePath string, args []string) error {
+	cmd := exec.Command(exePath)
+	cmd.SysProcAttr = &syscall.SysProcAttr{CmdLine: buildRawCmdLine(exePath, args)}
+	return cmd.Start()
+}
+
+// forwardToRunning sends args to the running FxSound instance, or reports
+// sent=false without spawning anything if there isn't one.
+//
+// The check matters because FxSound.exe has no "only if running" mode: with
+// no instance to forward to, the spawned process becomes FxSound itself. A
+// status read would start the app the user just closed, and Run's timeout
+// would then kill it. Checking under spawnMu keeps a concurrent Exit from
+// closing FxSound between the check and the spawn.
+func forwardToRunning(ctx context.Context, timeout time.Duration, exePath string, args ...string) (sent bool, err error) {
 	if exePath == "" {
-		return newError(ErrKindAppNotFound, nil, "executable path not resolved (see fxsound.Locate)")
+		return false, newError(ErrKindAppNotFound, nil, "executable path not resolved (see fxsound.Locate)")
 	}
 
 	spawnMu.Lock()
 	defer spawnMu.Unlock()
 
-	cmd := exec.Command(exePath)
-	return cmd.Start()
+	running, err := fxSoundRunning()
+	if err != nil || !running {
+		return false, err
+	}
+	_, err = runLocked(ctx, timeout, exePath, args...)
+	return err == nil, err
+}
+
+// forwardOrLaunch sends args to the running FxSound instance or, if there
+// isn't one, starts FxSound with them as the persistent instance. Both are
+// decided by a single check under spawnMu, so args always go somewhere.
+func forwardOrLaunch(ctx context.Context, timeout time.Duration, exePath string, args ...string) (started bool, err error) {
+	if exePath == "" {
+		return false, newError(ErrKindAppNotFound, nil, "executable path not resolved (see fxsound.Locate)")
+	}
+
+	spawnMu.Lock()
+	defer spawnMu.Unlock()
+
+	running, err := fxSoundRunning()
+	if err != nil {
+		return false, err
+	}
+	if running {
+		_, err := runLocked(ctx, timeout, exePath, args...)
+		return false, err
+	}
+	return launchLocked(exePath, args...)
+}
+
+// launchIfNotRunning starts FxSound with no arguments, unless it is already
+// running, in which case it reports started=false.
+func launchIfNotRunning(exePath string) (started bool, err error) {
+	if exePath == "" {
+		return false, newError(ErrKindAppNotFound, nil, "executable path not resolved (see fxsound.Locate)")
+	}
+
+	spawnMu.Lock()
+	defer spawnMu.Unlock()
+
+	running, err := fxSoundRunning()
+	if err != nil || running {
+		return false, err
+	}
+	return launchLocked(exePath)
+}
+
+// launchLocked starts FxSound as the persistent instance. The caller must
+// hold spawnMu and have checked that FxSound isn't running.
+func launchLocked(exePath string, args ...string) (started bool, err error) {
+	if err := startProcess(exePath, args); err != nil {
+		return false, newError(ErrKindRequiresRunningInstance, err, "launch FxSound.exe")
+	}
+	return true, nil
 }

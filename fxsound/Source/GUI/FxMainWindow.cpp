@@ -23,6 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxPresetExportDialog.h"
 #include "FxPresetImportDialog.h"
 #include "FxPresetNameEditor.h"
+#include "FxAccessibility.h"
 
 class FxPresetMenuItem : public PopupMenu::CustomComponent, private TextEditor::Listener
 {
@@ -40,6 +41,8 @@ public:
 		hint_text_.setFont(theme.getNormalFont());
 		hint_text_.setColour(Label::ColourIds::textColourId, Colour(FXCOLOR(HintText)).withAlpha(1.0f));
 		hint_text_.setJustificationType(Justification::centredLeft);
+		// The hint is the editor's accessible name: don't read it twice
+		hint_text_.setAccessible(false);
 		addAndMakeVisible(hint_text_);
 
 		if (action == Action::Save)
@@ -52,6 +55,7 @@ public:
 			hint_text_.setText(TRANS("Enter new preset name"), NotificationType::dontSendNotification);
 			preset_editor_.setDescription(TRANS("Enter new preset name"));
 		}
+		preset_editor_.setTitle(hint_text_.getText());
 		preset_editor_.setName(L"presetName");
 		preset_editor_.setFont(theme.getNormalFont());
 		preset_editor_.setColour(TextEditor::ColourIds::backgroundColourId, Colour(FXCOLOR(DefaultFill)).withAlpha(0.0f));
@@ -125,6 +129,35 @@ private:
 
 		g.setColour(outline_colour);
 		g.drawRect(bounds.toFloat().reduced(0.5f, 0.5f), 2.0f);
+
+		// The menu repaints the item when it is highlighted. Keyboard users reach it with the arrow keys,
+		// which only highlight it, so give the editor the focus for them to type the name. Not when the
+		// mouse highlights it: hovering would take the arrow keys away from the menu.
+		if (isItemHighlighted() && !isMouseOver(true) && !preset_editor_.hasKeyboardFocus(false))
+		{
+			focusEditorAsync();
+		}
+	}
+
+	void focusEditorAsync()
+	{
+		if (focus_pending_)
+		{
+			return;
+		}
+
+		focus_pending_ = true;
+		Component::SafePointer<FxPresetMenuItem> safe_this(this);
+		MessageManager::callAsync([safe_this]() {
+			if (safe_this != nullptr)
+			{
+				safe_this->focus_pending_ = false;
+				if (safe_this->isItemHighlighted() && !safe_this->isMouseOver(true) && safe_this->isShowing())
+				{
+					safe_this->preset_editor_.grabKeyboardFocus();
+				}
+			}
+		});
 	}
 
 	void textEditorTextChanged(TextEditor& textEditor) override
@@ -156,6 +189,12 @@ private:
 		if (prevStatus != preset_status_)
 		{
 			sendLookAndFeelChange();
+
+			// The red outline alone does not tell screen reader users why Enter does nothing
+			if (preset_status_ == Status::Invalid)
+			{
+				FxAccessibility::announce(TRANS("A preset with this name already exists"));
+			}
 		}
 	}
 
@@ -169,6 +208,7 @@ private:
 	Label hint_text_;
 	Status preset_status_;
 	String preset_name_;
+	bool focus_pending_ = false;
 
 	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FxPresetMenuItem)
 };
@@ -177,6 +217,7 @@ private:
 FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"menuButton", DrawableButton::ButtonStyle::ImageFitted), resize_button_(L"resizeButton", DrawableButton::ButtonStyle::ImageFitted), donate_button_(L"donateButton", DrawableButton::ButtonStyle::ImageFitted), minimize_button_(L"minimizeButton", DrawableButton::ButtonStyle::ImageFitted)
 {
 	setName("FxSound");
+	setTitle("FxSound");
 	setOpaque(false);
     enableShadow(false);
 
@@ -189,24 +230,20 @@ FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"men
 	power_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	power_button_.setSize(BUTTON_WIDTH, BUTTON_WIDTH);
 	power_button_.setImageWidth(BUTTON_WIDTH);
-	power_button_.setHelpText(TRANS("Power Button"));
 	power_button_.setWantsKeyboardFocus(true);
 	power_button_.addListener(this);
 
 	menu_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	menu_button_.setSize(BUTTON_WIDTH, BUTTON_WIDTH);
-	menu_button_.setHelpText(TRANS("Menu Button"));;
 	menu_button_.setWantsKeyboardFocus(true);
 	menu_button_.addListener(this);
 
 	resize_button_.setMouseCursor(MouseCursor::PointingHandCursor);	
-	resize_button_.setHelpText(TRANS("Resize Button"));
 	resize_button_.setWantsKeyboardFocus(true);
 	resize_button_.addListener(this);	
 
 	donate_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	donate_button_.setSize(BUTTON_WIDTH + 2, BUTTON_WIDTH + 6);
-	donate_button_.setHelpText(TRANS("Donate"));
 	donate_button_.setTooltip(TRANS("Donate"));
 	donate_button_.setWantsKeyboardFocus(true);
 	donate_button_.onClick = [this]() {
@@ -216,7 +253,6 @@ FxMainWindow::FxMainWindow() : power_button_(L"powerButton"), menu_button_(L"men
 
 	minimize_button_.setMouseCursor(MouseCursor::PointingHandCursor);
 	minimize_button_.setSize(BUTTON_WIDTH + 2, BUTTON_WIDTH + 6);
-	minimize_button_.setHelpText(TRANS("Minimize Button"));
 	minimize_button_.setWantsKeyboardFocus(true);
 	minimize_button_.addListener(this);
 
@@ -342,6 +378,13 @@ void FxMainWindow::setLookAndFeel()
 
 	pro_view_.setLookAndFeel();
 
+	// Accessible names read by screen readers. Buttons expose their title (or button text) as the
+	// UIA Name, and their tooltip as help text, so setHelpText() is not read for buttons.
+	power_button_.setTitle(TRANS("Power"));
+	menu_button_.setTitle(TRANS("Menu"));
+	donate_button_.setTitle(TRANS("Donate"));
+	minimize_button_.setTitle(TRANS("Minimize"));
+
 	setResizeImage();
 }
 
@@ -352,12 +395,14 @@ void FxMainWindow::setResizeImage()
 		resize_image_ = Drawable::createFromImageData(FXIMAGE(MinimizeButton), FXIMAGESIZE(MinimizeButton));
 		resize_hover_image_ = Drawable::createFromImageData(FXIMAGE(MinimizeButtonHover), FXIMAGESIZE(MinimizeButtonHover));
 		resize_button_.setSize(BUTTON_WIDTH+2, BUTTON_WIDTH+2);
+		resize_button_.setTitle(TRANS("Switch to compact view"));
 	}
 	else
 	{
 		resize_image_ = Drawable::createFromImageData(FXIMAGE(MaximizeButton), FXIMAGESIZE(MaximizeButton));
 		resize_hover_image_ = Drawable::createFromImageData(FXIMAGE(MaximizeButtonHover), FXIMAGESIZE(MaximizeButtonHover));
 		resize_button_.setSize(BUTTON_WIDTH, BUTTON_WIDTH); 	
+		resize_button_.setTitle(TRANS("Switch to full view"));
 	}
 
 	resize_button_.setImages(resize_image_.get(), resize_hover_image_.get());
@@ -425,6 +470,18 @@ bool FxMainWindow::keyPressed(const KeyPress& key)
 		FxController::getInstance().setMenuClicked(true);
 		showMenu();
 		return true;
+	}
+
+	// When the window opens, the window itself has the focus, and JUCE's Tab only moves between the controls
+	// inside it: start at the Menu button, the first control
+	if (key.isKeyCode(KeyPress::tabKey) && !key.getModifiers().isCtrlDown() && !key.getModifiers().isAltDown())
+	{
+		auto* focused = Component::getCurrentlyFocusedComponent();
+		if ((focused == nullptr || focused == this) && menu_button_.isShowing())
+		{
+			menu_button_.grabKeyboardFocus();
+			return true;
+		}
 	}
 
 	return Component::keyPressed(key);
