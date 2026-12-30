@@ -103,6 +103,8 @@ HRESULT STDMETHODCALLTYPE CsndDevicesMMNotificationClient::OnDefaultDeviceChange
   if (cast_handle == NULL)
     return(S_OK);
 
+  std::unique_lock<std::mutex> list_lock(cast_handle->deviceListLock);
+
   if (cast_handle->dfxDeviceNum == SND_DEVICES_DEVICE_NOT_PRESENT)
 	return(S_OK);
 
@@ -148,6 +150,9 @@ HRESULT STDMETHODCALLTYPE CsndDevicesMMNotificationClient::OnDefaultDeviceChange
 		  break;
 	  }
   }
+
+  // deviceChangeCallback must not be called with the lock held, see deviceListLock.
+  list_lock.unlock();
 
   if (cast_handle->deviceChangeCallback != NULL)
 	  cast_handle->deviceChangeCallback();

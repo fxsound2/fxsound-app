@@ -25,6 +25,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <Audioclient.h>
 #include <Functiondiscoverykeys_devpkey.h>
 #include <endpointvolume.h>
+#include <mutex>
 #include "slout.h"
 
 #define PT_MAX_GENERIC_STRLEN          512
@@ -351,6 +352,16 @@ struct sndDevicesHdlType {
 	IID IID_IAudioEndpointVolume;
 
 	GUID guidThisApplication; // For identifying in callbacks device volume control changes made by this app
+
+	// The device list below is only changed on the thread that calls AudioPassthru. The Windows device and
+	// volume callbacks only read pwszID, totalNumDevices and the device numbers, and set defaultDeviceNum.
+	// This lock guards those fields: hold it to change them, to read them in a callback, and to read
+	// defaultDeviceNum. Hold it only for copies and comparisons, never across a Windows audio call or
+	// deviceChangeCallback: unregistering a volume callback waits for a running device callback, so a
+	// callback waiting for this lock would then deadlock. Never used on the audio processing thread.
+	// Exception: playbackDeviceNum is also set without the lock while the output is being chosen. It always holds
+	// a usable value, so the volume callback only needs to read it once.
+	std::mutex deviceListLock;
 
 	IMMDevice *pAllDevices[SND_DEVICES_MAX_NUM_DEVICES]; // Object pointers for each device.
 	IMMDevice *pCaptureDevice;

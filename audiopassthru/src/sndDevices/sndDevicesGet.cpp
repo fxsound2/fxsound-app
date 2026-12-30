@@ -109,11 +109,14 @@ int PT_DECLSPEC sndDevicesGetID(PT_HANDLE *hp_sndDevices, int i_deviceType, wcha
 		break;*/
 
 	case SND_DEVICES_DEFAULT :
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		if( cast_handle->defaultDeviceNum != SND_DEVICES_DEVICE_NOT_PRESENT )
 			wcscpy(wcp_ID, cast_handle->pwszID[ cast_handle->defaultDeviceNum ] );
 		else
 			*ip_resultFlag = SND_DEVICES_DEVICE_NOT_PRESENT;
 		break;
+	}
 
 	case SND_DEVICES_PRIOR_DEFAULT : // The device that was just default prior to setting DFX as the default.
 		if( cast_handle->priorDefaultDeviceNum != SND_DEVICES_DEVICE_NOT_PRESENT )
@@ -195,11 +198,14 @@ int PT_DECLSPEC sndDevicesGetFriendlyName(PT_HANDLE *hp_sndDevices, int i_device
 		break;*/
 
 	case SND_DEVICES_DEFAULT :
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		if( cast_handle->defaultDeviceNum != SND_DEVICES_DEVICE_NOT_PRESENT )
 			wcscpy(wcp_Name, cast_handle->deviceFriendlyName[ cast_handle->defaultDeviceNum ] );
 		else
 			*ip_resultFlag = SND_DEVICES_DEVICE_NOT_PRESENT;
 		break;
+	}
 
 	default:
 		*ip_resultFlag = SND_DEVICES_DEVICE_NOT_PRESENT; // Reaching this point means a programming error so NOT_OKAY is returned.
@@ -254,11 +260,14 @@ int PT_DECLSPEC sndDevicesGetDeviceName(PT_HANDLE *hp_sndDevices, int i_deviceTy
 		break;
 
 	case SND_DEVICES_DEFAULT :
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		if( cast_handle->defaultDeviceNum != SND_DEVICES_DEVICE_NOT_PRESENT )
 			wcscpy(wcp_Description, cast_handle->deviceDescription[ cast_handle->defaultDeviceNum ] );
 		else
 			*ip_resultFlag = SND_DEVICES_DEVICE_NOT_PRESENT;
 		break;
+	}
 
 	default:
 		*ip_resultFlag = SND_DEVICES_DEVICE_NOT_PRESENT; // Reaching this point means a programming error so NOT_OKAY is returned.

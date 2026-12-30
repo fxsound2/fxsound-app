@@ -75,12 +75,15 @@ int PT_DECLSPEC sndDevicesReInit(PT_HANDLE *hp_sndDevices, int i_initType, int *
 	//cast_handle->ignoreDeviceCallbacks = TRUE;
 	//cast_handle->ignoreVolumeCallbacks = TRUE;
 
-	cast_handle->totalNumDevices = SND_DEVICES_DEVICE_NOT_PRESENT;
-	cast_handle->dfxDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
-	cast_handle->captureDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
-	cast_handle->playbackDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
-	cast_handle->defaultDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
-	cast_handle->priorDefaultDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+		cast_handle->totalNumDevices = SND_DEVICES_DEVICE_NOT_PRESENT;
+		cast_handle->dfxDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+		cast_handle->captureDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+		cast_handle->playbackDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+		cast_handle->defaultDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+		cast_handle->priorDefaultDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+	}
 
 	cast_handle->upsampleRatio = 1;
 	cast_handle->numPlaybackFramesAvailableToFill = 0;

@@ -110,12 +110,16 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 		hr = pCollectionAllDevices->GetCount(&deviceCount);
 	if (FAILED(hr)) SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GETCOUNT_FAILED)
 
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		cast_handle->totalNumDevices = deviceCount;
-	*ip_num_devices = deviceCount;
+		*ip_num_devices = deviceCount;	// Callers pass &totalNumDevices here.
+	}
 
 	// There are no active sound devices and thus also no default device.
 	if (cast_handle->totalNumDevices <= 0)
 	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		cast_handle->numRealDevices = 0;
 		cast_handle->dfxDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
 		cast_handle->defaultDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
@@ -136,7 +140,10 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 	// Pass 1: Retrieve all device handles, IDs, names, and identify the DFX
 	//         device index before classifying any device as "real".
 	// -------------------------------------------------------------------------
-	cast_handle->dfxDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+		cast_handle->dfxDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+	}
 
 	for (i = 0; i < deviceCount; i++)
 	{
@@ -149,10 +156,16 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 
 		// Get and store the endpoint ID string for this device.
 		LPWSTR pID = NULL;
-		cast_handle->pwszID[i][0] = L'\0';
+		{
+			std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+			cast_handle->pwszID[i][0] = L'\0';
+		}
 		hr = cast_handle->pAllDevices[i]->GetId(&pID);
 		if (FAILED(hr)) SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GETID_FAILED);
-		wcscpy_s(cast_handle->pwszID[i], PT_MAX_GENERIC_STRLEN, pID);
+		{
+			std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+			wcscpy_s(cast_handle->pwszID[i], PT_MAX_GENERIC_STRLEN, pID);
+		}
 		CoTaskMemFree(pID);
 
 		// Access the registry properties for this device.
@@ -230,7 +243,10 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 
 			// Check ID strings to see if this is the default device.
 			if (pwszIDdefault != NULL && wcscmp(cast_handle->pwszID[i], pwszIDdefault) == 0)
+			{
+				std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 				cast_handle->defaultDeviceNum = i;
+			}
 
 			// Check friendly name to see if this is the DFX device.
 			// NOTE: We check if the DFX name is a substring rather than an exact match because
@@ -244,7 +260,10 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 				SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_INSTANCE_CREATE_FAILED);
 			}
 			if (i_found_dfx_string)
+			{
+				std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 				cast_handle->dfxDeviceNum = i;
+			}
 
 			hr = cast_handle->pAllDevices[i]->GetState(&cast_handle->deviceState[i]);
 			if (FAILED(hr))
