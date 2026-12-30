@@ -193,6 +193,7 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 				for (i = 0; i < deviceCount; i++)
 				{
 					wcscpy_s(cast_handle->pwszID[i], PT_MAX_GENERIC_STRLEN, deviceIDs[i].c_str());
+					cast_handle->isActiveDisplayOutput[i] = false;	// Not known until pass 3.
 					if (deviceIDs[i].empty())
 						continue;
 					if (pwszIDdefault != NULL && deviceIDs[i] == pwszIDdefault)
@@ -341,6 +342,10 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 	{
 		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		cast_handle->dfxDeviceNum = dfxDeviceNum;
+
+		for (i = 0; i < deviceCount; i++)
+			cast_handle->isActiveDisplayOutput[i] = (cast_handle->deviceState[i] == DEVICE_STATE_ACTIVE) &&
+				(wcscmp(cast_handle->deviceFormFactor[i], L"HDMI") == 0);
 	}
 
 	for (i = 0; i < deviceCount; i++)

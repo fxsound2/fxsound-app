@@ -122,6 +122,7 @@ int PT_DECLSPEC sndDevicesInit(PT_HANDLE *hp_sndDevices, CSlout *hp_slout, int i
 		cast_handle->deviceFriendlyNameRealDevices[i] = NULL;
 		cast_handle->deviceDescriptionRealDevices[i] = NULL;
 		cast_handle->deviceState[i] = 0;
+		cast_handle->isActiveDisplayOutput[i] = false;
 		wcscpy(cast_handle->deviceFormFactor[i], L"");
 	}
 
