@@ -1018,7 +1018,7 @@ void FxController::autoSaveModifiedPreset()
 }
 
 // Stops the timer and the handling of device changes. Must be called before AudioPassthru is destroyed.
-// Does not take lock_: a device change that is already being handled is waited for by ~AudioPassthru().
+// A device notification that arrives after this is ignored.
 void FxController::shutdown()
 {
 	shutting_down_ = true;
@@ -2228,7 +2228,7 @@ LRESULT CALLBACK FxController::eventCallback(HWND hwnd, const UINT message, cons
 
 void FxController::timerCallback()
 {
-	// A device change that was being handled at shutdown can start the timer again.
+	// Nothing may use AudioPassthru after shutdown(), even if the timer was started again.
 	if (shutting_down_)
 		return;
 
@@ -2333,6 +2333,26 @@ void FxController::onLogMessage(const std::wstring& message)
 }
 
 void FxController::onSoundDeviceChange(bool processing)
+{
+	if (processing)
+	{
+		handleSoundDeviceChange(true);
+	}
+	else
+	{
+		// This is a Windows thread. AudioPassthru must only be used on the message thread, and waiting here
+		// could deadlock with it (see AudioPassthruCallback), so let the message thread handle the change.
+		triggerAsyncUpdate();
+	}
+}
+
+// Handles a Windows device notification passed on by onSoundDeviceChange()
+void FxController::handleAsyncUpdate()
+{
+	handleSoundDeviceChange(false);
+}
+
+void FxController::handleSoundDeviceChange(bool processing)
 {
 	if (shutting_down_)
 		return;

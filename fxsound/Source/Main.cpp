@@ -102,6 +102,9 @@ public:
 
             audio_passthru_.reset();
 
+            // No more device notifications can arrive now, so drop one that is still waiting to be handled.
+            FxController::getInstance().cancelPendingUpdate();
+
             // UIA holds COM references to AccessibilityNativeHandle objects for
             // desktop-resident components. Release those references before the
             // components are destroyed, so their COM refcounts reach zero in the

@@ -40,7 +40,7 @@ class FxSystemTrayView;
 
 enum ViewType { Lite = 1, Pro = 2 };
 
-class FxController : public Timer, public DeletedAtShutdown, private AudioPassthruCallback
+class FxController : public Timer, public AsyncUpdater, public DeletedAtShutdown, private AudioPassthruCallback
 {
 public:
     static constexpr int NUM_SPECTRUM_BANDS = 10;
@@ -244,6 +244,8 @@ private:
 	static LRESULT CALLBACK eventCallback(HWND hwnd, const UINT message, const WPARAM w_param, const LPARAM l_param);
 	void timerCallback() override;
 	void onSoundDeviceChange(bool processing) override;
+	void handleAsyncUpdate() override;
+	void handleSoundDeviceChange(bool processing);
 	void onLogMessage(const std::wstring& message) override;
 	void onSystemSuspend();
 	void onSystemResume();
@@ -329,6 +331,6 @@ private:
 	CriticalSection lock_;
 	CriticalSection save_lock_;
 
-	// Set once at shutdown, read by the device callback thread.
+	// Set once at shutdown, before AudioPassthru is destroyed.
 	std::atomic<bool> shutting_down_{ false };
 };

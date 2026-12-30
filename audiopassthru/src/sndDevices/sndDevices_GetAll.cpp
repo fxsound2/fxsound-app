@@ -22,6 +22,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <windows.h>
 #include <stdio.h>
 #include <math.h>
+#include <string>
+#include <vector>
 
 #include <mmreg.h>
 #include <initguid.h>
@@ -56,6 +58,8 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 	int i_found_start_location;
 	int i_found_dfx_string;
 	int resultFlag;
+	int dfxDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+	unsigned int defaultChangeCount;
 
 	EDataFlow flow = eRender;
 	ERole role = eMultimedia;
@@ -110,12 +114,19 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 		hr = pCollectionAllDevices->GetCount(&deviceCount);
 	if (FAILED(hr)) SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GETCOUNT_FAILED)
 
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+		// A notification can still see the new count with the old IDs. It also changes defaultDeviceChangeCount,
+		// so the default device is read again before the new IDs are stored below.
 		cast_handle->totalNumDevices = deviceCount;
-	*ip_num_devices = deviceCount;
+		*ip_num_devices = deviceCount;	// Callers pass &totalNumDevices here.
+		defaultChangeCount = cast_handle->defaultDeviceChangeCount;
+	}
 
 	// There are no active sound devices and thus also no default device.
 	if (cast_handle->totalNumDevices <= 0)
 	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		cast_handle->numRealDevices = 0;
 		cast_handle->dfxDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
 		cast_handle->defaultDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
@@ -133,28 +144,89 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 	}
 
 	// -------------------------------------------------------------------------
-	// Pass 1: Retrieve all device handles, IDs, names, and identify the DFX
-	//         device index before classifying any device as "real".
+	// Pass 1: Retrieve all device handles and IDs, then store the IDs and the default
+	//         device index in one step, so that a device notification arriving during
+	//         the rebuild sees either the old list or the new one.
 	// -------------------------------------------------------------------------
-	cast_handle->dfxDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+	std::vector<std::wstring> deviceIDs(deviceCount);
+	int idStatus = SND_DEVICES_DEVICE_OPERATION_COMPLETED;
 
 	for (i = 0; i < deviceCount; i++)
 	{
 		hr = pCollectionAllDevices->Item(i, &(cast_handle->pAllDevices[i]));
 		if (FAILED(hr))
 		{
-			CoTaskMemFree(pwszIDdefault);
-			SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GET_INDEXED_DEVICE_FAILED);
+			idStatus = SND_DEVICES_GET_INDEXED_DEVICE_FAILED;
+			break;
 		}
 
-		// Get and store the endpoint ID string for this device.
 		LPWSTR pID = NULL;
-		cast_handle->pwszID[i][0] = L'\0';
 		hr = cast_handle->pAllDevices[i]->GetId(&pID);
-		if (FAILED(hr)) SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_GETID_FAILED);
-		wcscpy_s(cast_handle->pwszID[i], PT_MAX_GENERIC_STRLEN, pID);
+		if (FAILED(hr))
+		{
+			idStatus = SND_DEVICES_GETID_FAILED;
+			break;
+		}
+		deviceIDs[i] = pID;
 		CoTaskMemFree(pID);
+	}
 
+	for (int attempt = 0; ; attempt++)
+	{
+		{
+			std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+
+			// If the default device changed since it was read above, read it again. Otherwise the older one
+			// would replace the one set by the notification. Limited in case notifications keep coming.
+			if ((cast_handle->defaultDeviceChangeCount == defaultChangeCount) || (attempt >= 5))
+			{
+				// OnDefaultDeviceChanged() ignores notifications while there is no DFX device, so keep it
+				// known by its ID until its name has been checked below.
+				std::wstring dfxDeviceID;
+				if (cast_handle->dfxDeviceNum != SND_DEVICES_DEVICE_NOT_PRESENT)
+					dfxDeviceID = cast_handle->pwszID[cast_handle->dfxDeviceNum];
+
+				cast_handle->dfxDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+				cast_handle->defaultDeviceNum = SND_DEVICES_DEVICE_NOT_PRESENT;
+
+				// After a failure above, the IDs that were not read are empty.
+				for (i = 0; i < deviceCount; i++)
+				{
+					wcscpy_s(cast_handle->pwszID[i], PT_MAX_GENERIC_STRLEN, deviceIDs[i].c_str());
+					if (deviceIDs[i].empty())
+						continue;
+					if (pwszIDdefault != NULL && deviceIDs[i] == pwszIDdefault)
+						cast_handle->defaultDeviceNum = i;
+					if (deviceIDs[i] == dfxDeviceID)
+						cast_handle->dfxDeviceNum = i;
+				}
+				break;
+			}
+			defaultChangeCount = cast_handle->defaultDeviceChangeCount;
+		}
+
+		IMMDevicePtr pNewDefaultDevice = NULL;
+		LPWSTR pNewID = NULL;
+		if (SUCCEEDED(pEnumerator->GetDefaultAudioEndpoint(eRender, eMultimedia, &pNewDefaultDevice)) &&
+			SUCCEEDED(pNewDefaultDevice->GetId(&pNewID)))
+		{
+			CoTaskMemFree(pwszIDdefault);
+			pwszIDdefault = pNewID;
+		}
+	}
+
+	if (idStatus != SND_DEVICES_DEVICE_OPERATION_COMPLETED)
+	{
+		CoTaskMemFree(pwszIDdefault);
+		SND_DEVICES_SET_STATUS_AND_RETURN_OK(idStatus);
+	}
+
+	// -------------------------------------------------------------------------
+	// Pass 2: Retrieve all names and formats, and identify the DFX device index
+	//         before classifying any device as "real".
+	// -------------------------------------------------------------------------
+	for (i = 0; i < deviceCount; i++)
+	{
 		// Access the registry properties for this device.
 		hr = cast_handle->pAllDevices[i]->OpenPropertyStore(STGM_READ, &pProps);
 		if (FAILED(hr))
@@ -228,10 +300,6 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 			else
 				cast_handle->deviceNumChannel[i] = 0;
 
-			// Check ID strings to see if this is the default device.
-			if (pwszIDdefault != NULL && wcscmp(cast_handle->pwszID[i], pwszIDdefault) == 0)
-				cast_handle->defaultDeviceNum = i;
-
 			// Check friendly name to see if this is the DFX device.
 			// NOTE: We check if the DFX name is a substring rather than an exact match because
 			//       Windows can prepend the device name with e.g. "2-", yielding "2- DFX Audio Enhancer 11.1".
@@ -244,7 +312,7 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 				SND_DEVICES_SET_STATUS_AND_RETURN_OK(SND_DEVICES_INSTANCE_CREATE_FAILED);
 			}
 			if (i_found_dfx_string)
-				cast_handle->dfxDeviceNum = i;
+				dfxDeviceNum = i;
 
 			hr = cast_handle->pAllDevices[i]->GetState(&cast_handle->deviceState[i]);
 			if (FAILED(hr))
@@ -267,9 +335,14 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 	}
 
 	// -------------------------------------------------------------------------
-	// Pass 2: Now that dfxDeviceNum is fully resolved, classify all non-DFX
+	// Pass 3: Now that dfxDeviceNum is fully resolved, classify all non-DFX
 	//         devices as real playback devices.
 	// -------------------------------------------------------------------------
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+		cast_handle->dfxDeviceNum = dfxDeviceNum;
+	}
+
 	for (i = 0; i < deviceCount; i++)
 	{
 		if ((int)i != cast_handle->dfxDeviceNum)
