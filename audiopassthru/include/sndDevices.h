@@ -473,6 +473,7 @@ _COM_SMARTPTR_TYPEDEF(IPropertyStore, __uuidof(IPropertyStore));
 
 int PT_DECLSPEC sndDevicesInit(PT_HANDLE *, CSlout *, int, int, int *);
 int PT_DECLSPEC sndDevicesFree(PT_HANDLE *);
+int PT_DECLSPEC sndDevicesUnregisterDeviceCallbacks(PT_HANDLE *);
 
 /* sndDevicesReInit.cpp */
 int PT_DECLSPEC sndDevicesReInit(PT_HANDLE *, int, int *, int *, int *);

@@ -211,8 +211,38 @@ int PT_DECLSPEC sndDevices_FreeReuseableObjects(PT_HANDLE *hp_sndDevices)
 }
 
 /*
+ * FUNCTION: sndDevicesUnregisterDeviceCallbacks()
+ * DESCRIPTION:
+ *  Stops the device callbacks registered in sndDevicesInit(). Must be called before sndDevicesFree(),
+ *  as the callbacks use the objects released there.
+ *  Unregistering waits for a callback that is already running, so none is running after this returns.
+ *  The caller must not hold a lock that the callbacks take, or this will deadlock.
+ */
+int PT_DECLSPEC sndDevicesUnregisterDeviceCallbacks(PT_HANDLE *hp_sndDevices)
+{
+	struct sndDevicesHdlType *cast_handle;
+	IMMDeviceEnumeratorPtr pEnumerator = NULL;
+	HRESULT hr;
+
+	cast_handle = (struct sndDevicesHdlType *)(hp_sndDevices);
+
+	if (cast_handle == NULL)
+		return(OKAY);
+
+	hr = CoCreateInstance(cast_handle->CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, cast_handle->IID_IMMDeviceEnumerator, (void**)&pEnumerator);
+	if (SUCCEEDED(hr) && (pEnumerator != NULL))
+		pEnumerator->UnregisterEndpointNotificationCallback(&(cast_handle->DeviceEvents));
+
+	// If unregistering was not possible, this makes any later callback return without doing anything.
+	cast_handle->DeviceEvents.SetPtHandle(NULL);
+
+	return(OKAY);
+}
+
+/*
  * FUNCTION: sndDevicesFree()
  * DESCRIPTION:
+ *  sndDevicesUnregisterDeviceCallbacks() must be called first.
  *  NOTE - this is not a standard PT handle, instead of allocating the handle in the init call,
  *  an instance of the handle is declared outside and a pointer to this handle is passed in to
  *  the init function. This was done so that C++ objects in the handle that use callbacks will
@@ -223,8 +253,6 @@ int PT_DECLSPEC sndDevices_FreeReuseableObjects(PT_HANDLE *hp_sndDevices)
 int PT_DECLSPEC sndDevicesFree(PT_HANDLE *hp_sndDevices)
 {
 	struct sndDevicesHdlType *cast_handle;
-	IMMDeviceEnumeratorPtr pEnumerator = NULL;
-	HRESULT hr;
 
 	cast_handle = (struct sndDevicesHdlType *)(hp_sndDevices);
 
@@ -260,10 +288,6 @@ int PT_DECLSPEC sndDevicesFree(PT_HANDLE *hp_sndDevices)
 		if( cast_handle->fFilePlaybackBuf != NULL )
 			free( cast_handle->fFilePlaybackBuf );
 	}
-	
-	hr = CoCreateInstance(cast_handle->CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, cast_handle->IID_IMMDeviceEnumerator, (void**)&pEnumerator);
-
-	hr = pEnumerator->UnregisterEndpointNotificationCallback(&(cast_handle->DeviceEvents));
 
 	return(OKAY);
 }

@@ -98,7 +98,7 @@ public:
         if (main_window_.get() != nullptr)
         {
             FxController::getInstance().autoSaveModifiedPreset();
-            FxController::getInstance().stopTimer();
+            FxController::getInstance().shutdown();
 
             audio_passthru_.reset();
 

@@ -85,6 +85,7 @@ public:
 	FxWindow* getMainWindow();
 	Point<int> getSystemTrayWindowPosition(int width, int height);
 	bool exit();
+	void shutdown();
 
 	void setPowerState(bool power_state);
     bool setPreset(const String& preset_name, bool notify = true);
@@ -327,4 +328,7 @@ private:
 
 	CriticalSection lock_;
 	CriticalSection save_lock_;
+
+	// Set once at shutdown, read by the device callback thread.
+	std::atomic<bool> shutting_down_{ false };
 };
