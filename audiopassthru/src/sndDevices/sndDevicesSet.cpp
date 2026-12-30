@@ -101,8 +101,11 @@ int PT_DECLSPEC sndDevicesSetDeviceType(PT_HANDLE *hp_sndDevices, int i_deviceTy
 
 	// We may not want to allow these DFX calls, they probably won't ever be required.
 	case SND_DEVICES_VIRTUAL_PLAYBACK_DFX :
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		cast_handle->dfxDeviceNum = device_index_num;
 		break;
+	}
 
 	case SND_DEVICES_DEFAULT :
 		hr = CoCreateInstance(__uuidof(CPolicyConfigVistaClient), NULL, CLSCTX_ALL,
@@ -118,8 +121,11 @@ int PT_DECLSPEC sndDevicesSetDeviceType(PT_HANDLE *hp_sndDevices, int i_deviceTy
 				SND_DEVICES_RECORD_FAILURE(L"IPolicyConfig::SetDefaultEndpoint", hr);
 
 			// Store the current default device number and set the new one.
-			cast_handle->priorDefaultDeviceNum = cast_handle->defaultDeviceNum;
-			cast_handle->defaultDeviceNum = device_index_num;
+			{
+				std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+				cast_handle->priorDefaultDeviceNum = cast_handle->defaultDeviceNum;
+				cast_handle->defaultDeviceNum = device_index_num;
+			}
 
 			return OKAY;
 		}

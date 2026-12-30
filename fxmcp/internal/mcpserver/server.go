@@ -28,6 +28,7 @@ func (a *App) Register(s *mcp.Server) {
 	a.registerWriteTools(s)
 	a.registerEqTools(s)
 	a.registerCompositeTool(s)
+	a.registerExitTool(s)
 	a.registerPrompts(s)
 }
 

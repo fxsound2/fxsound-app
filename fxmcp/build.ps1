@@ -1,6 +1,10 @@
 <#
 .SYNOPSIS
-    Builds fxmcp.exe for x64, x86, and arm64, copying each into
+    Checks, builds and optionally packages the FxSound MCP server.
+
+.DESCRIPTION
+    Syncs the embedded command-line docs, runs go vet and the unit tests,
+    then builds fxmcp.exe for x64, x86, and arm64 into
     fxsound-app\bin\<arch>\ alongside FxSound.exe/fxdiag.exe's own build
     output (matching fxdiag.vcxproj's post-build "copy $(TargetPath)
     ..\bin\$(PlatformTarget)\" convention).
@@ -12,17 +16,34 @@
 .PARAMETER Platforms
     Which architectures to build. Defaults to all three: x64, x86, arm64.
 
+.PARAMETER Mcpb
+    Also package the Claude Desktop extension as <OutputRoot>\fxmcp.mcpb.
+    Needs the mcpb CLI (see build-mcpb.ps1).
+
+.PARAMETER SkipTests
+    Skip go vet and the unit tests.
+
+.PARAMETER OutputRoot
+    Where to put <arch>\fxmcp.exe. Defaults to fxsound-app\bin. Use another
+    folder to try a build without replacing the signed binaries there.
+
 .EXAMPLE
     .\build.ps1
-    .\build.ps1 -Configuration Debug
-    .\build.ps1 -Platforms x64,arm64
+    .\build.ps1 -Mcpb
+    .\build.ps1 -Platforms x64,arm64 -Configuration Debug
+    .\build.ps1 -OutputRoot C:\temp\fxmcp
 #>
 param(
     [ValidateSet("Release", "Debug")]
     [string]$Configuration = "Release",
 
-    [ValidateSet("x64", "x86", "arm64")]
-    [string[]]$Platforms = @("x64", "x86", "arm64")
+    [string[]]$Platforms = @("x64", "x86", "arm64"),
+
+    [switch]$Mcpb,
+
+    [switch]$SkipTests,
+
+    [string]$OutputRoot
 )
 
 $ErrorActionPreference = "Stop"
@@ -34,6 +55,14 @@ $goarchByPlatform = @{
     "x64"   = "amd64"
     "x86"   = "386"
     "arm64" = "arm64"
+}
+
+# "powershell -File" (which build.cmd uses) passes "x64,arm64" as one string.
+$Platforms = @($Platforms -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+foreach ($platform in $Platforms) {
+    if (-not $goarchByPlatform.ContainsKey($platform)) {
+        throw "unknown platform '$platform' (valid: x64, x86, arm64)"
+    }
 }
 
 function Resolve-GoExe {
@@ -53,7 +82,12 @@ function Resolve-GoExe {
 
 $goExe = Resolve-GoExe
 $fxmcpRoot = $PSScriptRoot
-$binRoot = Join-Path (Split-Path $fxmcpRoot -Parent) "bin"
+$binRoot = if ($OutputRoot) {
+    $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputRoot)
+}
+else {
+    Join-Path (Split-Path $fxmcpRoot -Parent) "bin"
+}
 
 Write-Host "Using go: $goExe"
 Write-Host "Output root: $binRoot"
@@ -69,6 +103,15 @@ Push-Location $fxmcpRoot
 try {
     & $goExe generate ./internal/mcpserver/docsdata
     if ($LASTEXITCODE -ne 0) { throw "go generate failed with exit code $LASTEXITCODE" }
+
+    if (-not $SkipTests) {
+        Write-Host "Running go vet and unit tests..."
+        & $goExe vet ./...
+        if ($LASTEXITCODE -ne 0) { throw "go vet failed with exit code $LASTEXITCODE" }
+        # Only the unit tests: cmd/fxmcp's tests drive the real FxSound.
+        & $goExe test ./internal/...
+        if ($LASTEXITCODE -ne 0) { throw "unit tests failed with exit code $LASTEXITCODE" }
+    }
 }
 finally {
     Pop-Location
@@ -118,6 +161,11 @@ foreach ($platform in $Platforms) {
         Output   = $outFile
         SizeKB   = [math]::Round($size / 1KB, 0)
     }
+}
+
+if ($Mcpb) {
+    Write-Host ""
+    & (Join-Path $fxmcpRoot "build-mcpb.ps1") -OutFile (Join-Path $binRoot "fxmcp.mcpb") -SkipBinCopy
 }
 
 Write-Host ""

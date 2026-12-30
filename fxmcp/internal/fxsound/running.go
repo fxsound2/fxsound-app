@@ -47,5 +47,11 @@ func IsProcessRunning(exeName string) (bool, error) {
 // cold-start invocation is parsed by the narrower initConfig instead, which
 // silently ignores those flags.
 func IsFxSoundRunning() (bool, error) {
+	return fxSoundRunning()
+}
+
+// fxSoundRunning is a package variable so tests can simulate FxSound being
+// open or closed.
+var fxSoundRunning = func() (bool, error) {
 	return IsProcessRunning("FxSound.exe")
 }

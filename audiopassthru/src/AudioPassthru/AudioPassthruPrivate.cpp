@@ -107,6 +107,10 @@ AudioPassthruPrivate::~AudioPassthruPrivate()
 	if (hp_sndDevices_ == NULL)
 		return;
 
+	/* Stop the device callbacks before anything they use is changed or released. This is done first so
+	   that it also covers the early returns below, and the callbacks caused by restoring the default device. */
+	sndDevicesUnregisterDeviceCallbacks(hp_sndDevices_);
+
 	/* If the processing thread is running, kill it */
 	if (killProcessingThread(&i_timed_out) != OKAY)
 		return;

@@ -100,7 +100,10 @@ int PT_DECLSPEC sndDevicesImplementDeviceRules(PT_HANDLE *hp_sndDevices, int *ip
 		return(OKAY);
 	}
 
-	current_defaultNum = cast_handle->defaultDeviceNum; // The device the system is currently using as the Default device.
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+		current_defaultNum = cast_handle->defaultDeviceNum; // The device the system is currently using as the Default device.
+	}
 	dfxNum = cast_handle->dfxDeviceNum;
 
 	// Get the default device selection mode (in currently implementation always on).
