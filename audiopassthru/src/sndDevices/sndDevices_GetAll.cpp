@@ -116,6 +116,8 @@ int PT_DECLSPEC sndDevices_GetAll(PT_HANDLE* hp_sndDevices, int* ip_num_devices)
 
 	{
 		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+		// A notification can still see the new count with the old IDs. It also changes defaultDeviceChangeCount,
+		// so the default device is read again before the new IDs are stored below.
 		cast_handle->totalNumDevices = deviceCount;
 		*ip_num_devices = deviceCount;	// Callers pass &totalNumDevices here.
 		defaultChangeCount = cast_handle->defaultDeviceChangeCount;

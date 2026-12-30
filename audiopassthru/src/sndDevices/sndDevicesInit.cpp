@@ -107,6 +107,7 @@ int PT_DECLSPEC sndDevicesInit(PT_HANDLE *hp_sndDevices, CSlout *hp_slout, int i
 
 	// No playback device has been used yet, so there is no mute setting of one to hold onto.
 	// Note these must survive a re-init, they are only reset here in the one time init call.
+	// No lock is needed: no device or volume callback has been registered yet.
 	wcscpy(cast_handle->savedPlaybackDeviceID, L"");
 	cast_handle->savedPlaybackMute = FALSE;
 	cast_handle->playbackSettingsAreSaved = FALSE;
