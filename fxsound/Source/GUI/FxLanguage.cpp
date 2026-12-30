@@ -87,6 +87,7 @@ namespace
         { "hr", L"hrvatski", BinaryData::FxSound_hr_txt, BinaryData::FxSound_hr_txtSize, nullptr, nullptr, nullptr },
         { "cs", L"\u010cesky", BinaryData::FxSound_cs_txt, BinaryData::FxSound_cs_txtSize, nullptr, nullptr, nullptr },
         { "de", L"Deutsch", BinaryData::FxSound_de_txt, BinaryData::FxSound_de_txtSize, nullptr, nullptr, nullptr },
+        { "el", L"\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac", BinaryData::FxSound_el_txt, BinaryData::FxSound_el_txtSize, nullptr, nullptr, nullptr },
         { "es", L"Espa\u00f1ol", BinaryData::FxSound_es_txt, BinaryData::FxSound_es_txtSize, nullptr, nullptr, nullptr },
         { "fi", L"Suomi", BinaryData::FxSound_fi_txt, BinaryData::FxSound_fi_txtSize, nullptr, nullptr, nullptr },
         { "fr", L"fran\u00e7ais", BinaryData::FxSound_fr_txt, BinaryData::FxSound_fr_txtSize, nullptr, nullptr, nullptr },
