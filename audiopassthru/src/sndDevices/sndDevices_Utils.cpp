@@ -86,11 +86,14 @@ int PT_DECLSPEC sndDevices_UtilsGetIndexFromType(PT_HANDLE *hp_sndDevices, int i
 		break;*/
 
 	case SND_DEVICES_DEFAULT :
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
 		if( cast_handle->defaultDeviceNum != SND_DEVICES_DEVICE_NOT_PRESENT )
 			*ip_index = cast_handle->defaultDeviceNum;
 		else
 			*ip_index = SND_DEVICES_DEVICE_NOT_PRESENT;
 		break;
+	}
 
 	default: // Its a programming error to ask for a device type that doesn't exist.
 		*ip_index = SND_DEVICES_DEVICE_NOT_PRESENT;

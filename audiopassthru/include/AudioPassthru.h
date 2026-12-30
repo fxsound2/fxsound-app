@@ -56,6 +56,9 @@ struct SoundDevice {
 class AudioPassthruCallback
 {
 public:
+	// processing is true when called from AudioPassthru::processTimer(), on the thread that calls it.
+	// It is false for a Windows device notification, on a Windows thread: do not call AudioPassthru from
+	// there or wait for another thread, only pass the notification on to the thread that uses AudioPassthru.
 	virtual void onSoundDeviceChange(bool processing) = 0;
 
 	// Diagnostics about starting and stopping audio processing (which device setup call failed, its
@@ -65,6 +68,7 @@ public:
 };
 
 class AudioPassthruPrivate;
+// Not thread safe: call all methods from the same thread.
 class AudioPassthru
 {
 public:

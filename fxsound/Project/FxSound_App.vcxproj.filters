@@ -6241,6 +6241,9 @@
     <None Include="..\..\Resources\Strings\FxSound.de.txt">
       <Filter>FxSound\Strings</Filter>
     </None>
+    <None Include="..\..\Resources\Strings\FxSound.el.txt">
+      <Filter>FxSound\Strings</Filter>
+    </None>
     <None Include="..\..\Resources\Strings\FxSound.es.txt">
       <Filter>FxSound\Strings</Filter>
     </None>
