@@ -137,7 +137,17 @@ public:
     {
         // This is called when the app is being asked to quit: you can ignore this
         // request and let the app carry on running, or call quit() to allow the app to close.
-        
+
+        // Dialogs opened with enterModalState() are owned by the ModalComponentManager, not by our
+        // windows. Cancelling them queues their deletion ahead of the quit message, so they are gone
+        // before shutdown() tears down the windows.
+        if (auto* modal_manager = ModalComponentManager::getInstanceWithoutCreating())
+        {
+            modal_manager->cancelAllModalComponents();
+        }
+
+        // Not deferred with callAsync(): when Windows is signing out, JUCE checks that the quit message
+        // has been sent as soon as this returns, and otherwise reports that FxSound refuses to close.
         quit();
     }
 

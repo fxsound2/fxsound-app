@@ -2765,17 +2765,8 @@ void FxController::restartApplication()
 
 	if (launchNewInstance())
 	{
-		// Close open modal dialogs (e.g. Settings) first; their deletion is queued before the
-		// quit below, so they are gone before shutdown() tears down the windows.
-		if (auto* modal_manager = ModalComponentManager::getInstanceWithoutCreating())
-		{
-			modal_manager->cancelAllModalComponents();
-		}
-
-		MessageManager::callAsync([]()
-		{
-			JUCEApplication::getInstance()->systemRequestedQuit();
-		});
+		// Also closes any open dialogs (e.g. Settings)
+		JUCEApplication::getInstance()->systemRequestedQuit();
 	}
 }
 
