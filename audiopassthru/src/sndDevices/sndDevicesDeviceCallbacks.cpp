@@ -90,6 +90,66 @@ HRESULT STDMETHODCALLTYPE CsndDevicesMMNotificationClient::QueryInterface(
   return S_OK;
 }
 
+// Returns true only when the endpoint is known to be an input. If the lookup fails, returns false so the
+// event is handled as an output change.
+static bool isCaptureEndpoint(struct sndDevicesHdlType *cast_handle, LPCWSTR pwstrDeviceId)
+{
+	bool isCapture = false;
+	HRESULT hrInit = CoInitializeEx(NULL, COINIT_MULTITHREADED);	// These callbacks arrive on a Windows thread.
+
+	{
+		IMMDeviceEnumeratorPtr pEnumerator;
+		IMMDevicePtr pDevice;
+		IMMEndpoint *pEndpoint = NULL;
+		EDataFlow flow;
+
+		if (SUCCEEDED(CoCreateInstance(cast_handle->CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, cast_handle->IID_IMMDeviceEnumerator, (void**)&pEnumerator)) &&
+			SUCCEEDED(pEnumerator->GetDevice(pwstrDeviceId, &pDevice)) &&
+			SUCCEEDED(pDevice->QueryInterface(__uuidof(IMMEndpoint), (void**)&pEndpoint)))
+		{
+			isCapture = SUCCEEDED(pEndpoint->GetDataFlow(&flow)) && (flow == eCapture);
+			pEndpoint->Release();
+		}
+	}
+
+	if (SUCCEEDED(hrInit))
+		CoUninitialize();
+
+	return isCapture;
+}
+
+// Decides whether an endpoint being added, removed or changing state needs the audio stream to be restarted.
+static bool endpointChangeNeedsRestart(struct sndDevicesHdlType *cast_handle, LPCWSTR pwstrDeviceId, DWORD dwNewState)
+{
+	{
+		std::lock_guard<std::mutex> list_lock(cast_handle->deviceListLock);
+		int playbackDeviceNum = cast_handle->playbackDeviceNum;
+
+		// No output selected (eg a re-init is in progress), so there is no working stream to protect.
+		if (pwstrDeviceId == NULL || playbackDeviceNum == SND_DEVICES_DEVICE_NOT_PRESENT)
+			return true;
+
+		for (int i = 0; i < cast_handle->totalNumDevices; i++)
+		{
+			if (wcscmp(cast_handle->pwszID[i], pwstrDeviceId) != 0)
+				continue;
+
+			// The DFX device is also the capture device.
+			if (i == playbackDeviceNum || i == cast_handle->dfxDeviceNum)
+				return true;
+
+			// A monitor's audio output goes away and comes back each time the display sleeps and wakes. While it
+			// is not the selected output, neither event matters. Other outputs still restart, as the automatic
+			// switch to a reconnected headset depends on it.
+			return !cast_handle->isActiveDisplayOutput[i];
+		}
+	}
+
+	// Not one of the known outputs: only a new output becoming active matters.
+	// The lock must not be held here, as this calls Windows audio functions, see deviceListLock.
+	return dwNewState == DEVICE_STATE_ACTIVE && !isCaptureEndpoint(cast_handle, pwstrDeviceId);
+}
+
 // Callback methods for device-event notifications.
 
 HRESULT STDMETHODCALLTYPE CsndDevicesMMNotificationClient::OnDefaultDeviceChanged(
@@ -102,6 +162,10 @@ HRESULT STDMETHODCALLTYPE CsndDevicesMMNotificationClient::OnDefaultDeviceChange
 
   if (cast_handle == NULL)
     return(S_OK);
+
+  // Only outputs are tracked here. A new default input must not clear defaultDeviceNum below.
+  if (flow != eRender)
+	  return(S_OK);
 
   std::unique_lock<std::mutex> list_lock(cast_handle->deviceListLock);
 
@@ -174,7 +238,7 @@ HRESULT STDMETHODCALLTYPE CsndDevicesMMNotificationClient::OnDeviceAdded(LPCWSTR
   SLOUT_FIRST_LINE(L"CsndDevicesMMNotificationClient::OnDeviceAdded() enters");
 
   // These callbacks only appear to get hit when a device is added that didn't already have a driver installed.
-  if( cast_handle->ignoreDeviceCallbacks == FALSE )
+  if( cast_handle->ignoreDeviceCallbacks == FALSE && endpointChangeNeedsRestart(cast_handle, pwstrDeviceId, DEVICE_STATE_ACTIVE) )
   {
 	  SLOUT_FIRST_LINE(L"CsndDevicesMMNotificationClient::OnDeviceAdded() setting processing thread kill flag");
 
@@ -199,7 +263,7 @@ HRESULT STDMETHODCALLTYPE CsndDevicesMMNotificationClient::OnDeviceRemoved(LPCWS
   SLOUT_FIRST_LINE(L"CsndDevicesMMNotificationClient::OnDeviceRemoved() enters");
 
   // These callbacks only appear to get hit when a device is added that didn't already have a driver installed.
-  if( cast_handle->ignoreDeviceCallbacks == FALSE )
+  if( cast_handle->ignoreDeviceCallbacks == FALSE && endpointChangeNeedsRestart(cast_handle, pwstrDeviceId, DEVICE_STATE_NOTPRESENT) )
   {
 	  SLOUT_FIRST_LINE(L"CsndDevicesMMNotificationClient::OnDeviceRemoved() setting processing thread kill flag");
 
@@ -258,7 +322,7 @@ HRESULT STDMETHODCALLTYPE CsndDevicesMMNotificationClient::OnDeviceStateChanged(
 
   cast_handle->lastDeviceAddCallbackGuidtype = dwNewState;
 
-  if( cast_handle->ignoreDeviceCallbacks == FALSE )
+  if( cast_handle->ignoreDeviceCallbacks == FALSE && endpointChangeNeedsRestart(cast_handle, pwstrDeviceId, dwNewState) )
   {
 	  SLOUT_FIRST_LINE(L"CsndDevicesMMNotificationClient::OnDeviceStateChanged() setting processing thread kill flag");
 

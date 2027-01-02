@@ -26,8 +26,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FxModel.h"
 #include "FxTheme.h"
 #include "FxAudioControls.h"
-#include "../Source/Utils/Settings/Settings.h"
-#include "../Source/Utils/Settings/DeviceConfig.h"
+#include "../Utils/Settings/Settings.h"
+#include "../Utils/Settings/DeviceConfig.h"
 #include "AudioPassthru.h"
 #include "DfxDsp.h"
 #include <wtsapi32.h>
@@ -251,6 +251,7 @@ private:
 	void onSystemResume();
 	
     void initOutputs(std::vector<SoundDevice>& sound_devices);
+	bool isNewOutputConnected(const std::vector<SoundDevice>& sound_devices) const;
 	void updateOutputs(std::vector<SoundDevice>& sound_devices);
 	void clearOutputRestore();
     void selectProcessingOutput(std::vector<SoundDevice>& sound_devices);

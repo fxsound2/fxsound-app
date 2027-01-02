@@ -2,14 +2,14 @@
 
 [Update]
 Name = FxSound
-ProductVersion = 1.2.18.0
-URL = https://github.com/fxsound2/fxsound-app/raw/latest/release/fxsound_setup.arm64.exe
+ProductVersion = 1.2.19.0
+URL = https://github.com/fxsound2/fxsound-app/raw/latest/release/arm64/fxsound_setup.arm64.exe
 URL1 = https://download.fxsound.com/fxsoundlatest
-Size = 70796616
-SHA256 = 815421EE5EDC3CBE0DEC5A500D9D06EDBF3D5A74B57CD9A16AF95240FA6052D4
-MD5 = b1a0cc834aaca15adc1b669e978f5840
+Size = 70675888
+SHA256 = EE95D8684F5F395931390E0F5E9DE20BD281E3C723DA112A25BAFE8B0EEFC95B
+MD5 = 8e057434275e0ba01767e8f51107fc8c
 ServerFileName = fxsound_setup.arm64.exe
 Flags = SilentInstall|Sys64|OsArm64
 RegistryKey = HKUD\Software\FxSound LLC\FxSound\Version
-Version = 1.2.18.0
+Version = 1.2.19.0
 AutoCloseApplication = [APPDIR]FxSound.exe

@@ -1,263 +1,263 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<JUCERPROJECT id="F3FTdD" name="FxSound" projectType="guiapp" version="1.2.18.0"
+<JUCERPROJECT id="F3FTdD" name="FxSound" projectType="guiapp" version="1.2.19.0"
               displaySplashScreen="1" jucerFormatVersion="1" companyName="FxSound LLC"
               companyWebsite="https://www.fxsound.com" companyCopyright="Copyright (C) 2026 FxSound LLC"
               defines="UNICODE" postExportShellCommandWin="type %%1%%\ProjectWin7\status_icons.rc &gt;&gt; %%1%%\ProjectWin7\resources.rc"
               cppLanguageStandard="17">
   <MAINGROUP id="fy4sG5" name="FxSound">
     <GROUP id="{9737D476-EEC4-7E5E-0B04-48E2783CC448}" name="Fonts">
-      <FILE id="Z6Zv1m" name="Gilroy-Bold.ttf" compile="0" resource="1" file="Fonts/Gilroy-Bold.ttf"/>
+      <FILE id="Z6Zv1m" name="Gilroy-Bold.ttf" compile="0" resource="1" file="../fxsound/Fonts/Gilroy-Bold.ttf"/>
       <FILE id="pxR00h" name="Gilroy-Regular.ttf" compile="0" resource="1"
-            file="Fonts/Gilroy-Regular.ttf"/>
+            file="../fxsound/Fonts/Gilroy-Regular.ttf"/>
       <FILE id="AX57ui" name="Gilroy-Semibold.ttf" compile="0" resource="1"
-            file="Fonts/Gilroy-Semibold.ttf"/>
+            file="../fxsound/Fonts/Gilroy-Semibold.ttf"/>
     </GROUP>
     <GROUP id="{1003D6EA-45C1-E8E4-DFD9-451D205D2F09}" name="Images">
       <FILE id="GGWZ7Q" name="remove_hover.svg" compile="0" resource="1"
-            file="Images/remove_hover.svg"/>
+            file="../fxsound/Images/remove_hover.svg"/>
       <FILE id="oXbb2f" name="dropdown_arrow_black.svg" compile="0" resource="1"
-            file="Images/dropdown_arrow_black.svg"/>
+            file="../fxsound/Images/dropdown_arrow_black.svg"/>
       <FILE id="qNawI2" name="dropdown_arrow_white.svg" compile="0" resource="1"
-            file="Images/dropdown_arrow_white.svg"/>
-      <FILE id="TsoVWk" name="remove.svg" compile="0" resource="1" file="Images/remove.svg"/>
+            file="../fxsound/Images/dropdown_arrow_white.svg"/>
+      <FILE id="TsoVWk" name="remove.svg" compile="0" resource="1" file="../fxsound/Images/remove.svg"/>
       <FILE id="CqCQSL" name="restore_defaults.svg" compile="0" resource="1"
-            file="Images/restore_defaults.svg"/>
+            file="../fxsound/Images/restore_defaults.svg"/>
       <FILE id="RZGo6W" name="restore_defaults_black.svg" compile="0" resource="1"
-            file="Images/restore_defaults_black.svg"/>
+            file="../fxsound/Images/restore_defaults_black.svg"/>
       <FILE id="egeONx" name="restore_defaults_blue.svg" compile="0" resource="1"
-            file="Images/restore_defaults_blue.svg"/>
+            file="../fxsound/Images/restore_defaults_blue.svg"/>
       <FILE id="mYtgC5" name="restore_defaults_white.svg" compile="0" resource="1"
-            file="Images/restore_defaults_white.svg"/>
-      <FILE id="XOkM3Z" name="flip.svg" compile="0" resource="1" file="Images/flip.svg"/>
-      <FILE id="WlcYUQ" name="flip_black.svg" compile="0" resource="1" file="Images/flip_black.svg"/>
-      <FILE id="Ops4qi" name="flip_blue.svg" compile="0" resource="1" file="Images/flip_blue.svg"/>
-      <FILE id="ZtPMQ7" name="flip_white.svg" compile="0" resource="1" file="Images/flip_white.svg"/>
+            file="../fxsound/Images/restore_defaults_white.svg"/>
+      <FILE id="XOkM3Z" name="flip.svg" compile="0" resource="1" file="../fxsound/Images/flip.svg"/>
+      <FILE id="WlcYUQ" name="flip_black.svg" compile="0" resource="1" file="../fxsound/Images/flip_black.svg"/>
+      <FILE id="Ops4qi" name="flip_blue.svg" compile="0" resource="1" file="../fxsound/Images/flip_blue.svg"/>
+      <FILE id="ZtPMQ7" name="flip_white.svg" compile="0" resource="1" file="../fxsound/Images/flip_white.svg"/>
       <FILE id="XxHrgK" name="arrow_down_black.svg" compile="0" resource="1"
-            file="Images/arrow_down_black.svg"/>
+            file="../fxsound/Images/arrow_down_black.svg"/>
       <FILE id="VbCJWH" name="arrow_down_white.svg" compile="0" resource="1"
-            file="Images/arrow_down_white.svg"/>
+            file="../fxsound/Images/arrow_down_white.svg"/>
       <FILE id="daEMRa" name="arrow_up_black.svg" compile="0" resource="1"
-            file="Images/arrow_up_black.svg"/>
+            file="../fxsound/Images/arrow_up_black.svg"/>
       <FILE id="czufIV" name="arrow_up_white.svg" compile="0" resource="1"
-            file="Images/arrow_up_white.svg"/>
-      <FILE id="fdpmHe" name="arrow_down.svg" compile="0" resource="1" file="Images/arrow_down.svg"/>
+            file="../fxsound/Images/arrow_up_white.svg"/>
+      <FILE id="fdpmHe" name="arrow_down.svg" compile="0" resource="1" file="../fxsound/Images/arrow_down.svg"/>
       <FILE id="yIIm3S" name="arrow_down_blue.svg" compile="0" resource="1"
-            file="Images/arrow_down_blue.svg"/>
-      <FILE id="CyIupP" name="arrow_up.svg" compile="0" resource="1" file="Images/arrow_up.svg"/>
+            file="../fxsound/Images/arrow_down_blue.svg"/>
+      <FILE id="CyIupP" name="arrow_up.svg" compile="0" resource="1" file="../fxsound/Images/arrow_up.svg"/>
       <FILE id="q97Xzq" name="arrow_up_blue.svg" compile="0" resource="1"
-            file="Images/arrow_up_blue.svg"/>
-      <FILE id="elWkZ9" name="logo-red.svg" compile="0" resource="1" file="Images/logo-red.svg"/>
-      <FILE id="tdpWdf" name="logo-white.svg" compile="0" resource="1" file="Images/logo-white.svg"/>
+            file="../fxsound/Images/arrow_up_blue.svg"/>
+      <FILE id="elWkZ9" name="logo-red.svg" compile="0" resource="1" file="../fxsound/Images/logo-red.svg"/>
+      <FILE id="tdpWdf" name="logo-white.svg" compile="0" resource="1" file="../fxsound/Images/logo-white.svg"/>
       <FILE id="OtMUHf" name="maximize_black.svg" compile="0" resource="1"
-            file="Images/maximize_black.svg"/>
+            file="../fxsound/Images/maximize_black.svg"/>
       <FILE id="aVxHzb" name="maximize_hover_blue.svg" compile="0" resource="1"
-            file="Images/maximize_hover_blue.svg"/>
-      <FILE id="YBuEqD" name="menu_black.svg" compile="0" resource="1" file="Images/menu_black.svg"/>
+            file="../fxsound/Images/maximize_hover_blue.svg"/>
+      <FILE id="YBuEqD" name="menu_black.svg" compile="0" resource="1" file="../fxsound/Images/menu_black.svg"/>
       <FILE id="boQ07d" name="menu_hover_blue.svg" compile="0" resource="1"
-            file="Images/menu_hover_blue.svg"/>
+            file="../fxsound/Images/menu_hover_blue.svg"/>
       <FILE id="xZzl0H" name="min_window_black.svg" compile="0" resource="1"
-            file="Images/min_window_black.svg"/>
+            file="../fxsound/Images/min_window_black.svg"/>
       <FILE id="q9qSeQ" name="min_window_hover_blue.svg" compile="0" resource="1"
-            file="Images/min_window_hover_blue.svg"/>
-      <FILE id="et8FM6" name="logo-blue.svg" compile="0" resource="1" file="Images/logo-blue.svg"/>
-      <FILE id="uo2HxO" name="donate_blue.svg" compile="0" resource="1" file="Images/donate_blue.svg"/>
+            file="../fxsound/Images/min_window_hover_blue.svg"/>
+      <FILE id="et8FM6" name="logo-blue.svg" compile="0" resource="1" file="../fxsound/Images/logo-blue.svg"/>
+      <FILE id="uo2HxO" name="donate_blue.svg" compile="0" resource="1" file="../fxsound/Images/donate_blue.svg"/>
       <FILE id="ZquXUG" name="donate_hover_blue.svg" compile="0" resource="1"
-            file="Images/donate_hover_blue.svg"/>
+            file="../fxsound/Images/donate_hover_blue.svg"/>
       <FILE id="i9JLzk" name="dropdown_arrow_hover_blue.svg" compile="0"
-            resource="1" file="Images/dropdown_arrow_hover_blue.svg"/>
+            resource="1" file="../fxsound/Images/dropdown_arrow_hover_blue.svg"/>
       <FILE id="greHxw" name="arrow_next_blue.svg" compile="0" resource="1"
-            file="Images/arrow_next_blue.svg"/>
+            file="../fxsound/Images/arrow_next_blue.svg"/>
       <FILE id="dL6mgY" name="arrow_prev_blue.svg" compile="0" resource="1"
-            file="Images/arrow_prev_blue.svg"/>
+            file="../fxsound/Images/arrow_prev_blue.svg"/>
       <FILE id="EEuBay" name="FxSound Black Bars.svg" compile="0" resource="1"
-            file="Images/FxSound Black Bars.svg"/>
+            file="../fxsound/Images/FxSound Black Bars.svg"/>
       <FILE id="C4a4vj" name="minimize_black.svg" compile="0" resource="1"
-            file="Images/minimize_black.svg"/>
+            file="../fxsound/Images/minimize_black.svg"/>
       <FILE id="nlbXz0" name="minimize_hover_blue.svg" compile="0" resource="1"
-            file="Images/minimize_hover_blue.svg"/>
+            file="../fxsound/Images/minimize_hover_blue.svg"/>
       <FILE id="jREvXS" name="power_off_black.svg" compile="0" resource="1"
-            file="Images/power_off_black.svg"/>
+            file="../fxsound/Images/power_off_black.svg"/>
       <FILE id="UWf4rx" name="power_on_blue.svg" compile="0" resource="1"
-            file="Images/power_on_blue.svg"/>
+            file="../fxsound/Images/power_on_blue.svg"/>
       <FILE id="b3Im5h" name="Slider_Thumb_blue.svg" compile="0" resource="1"
-            file="Images/Slider_Thumb_blue.svg"/>
-      <FILE id="vRx1Bp" name="logo-black.svg" compile="0" resource="1" file="Images/logo-black.svg"/>
-      <FILE id="Pi4f5D" name="donate.svg" compile="0" resource="1" file="Images/donate.svg"/>
+            file="../fxsound/Images/Slider_Thumb_blue.svg"/>
+      <FILE id="vRx1Bp" name="logo-black.svg" compile="0" resource="1" file="../fxsound/Images/logo-black.svg"/>
+      <FILE id="Pi4f5D" name="donate.svg" compile="0" resource="1" file="../fxsound/Images/donate.svg"/>
       <FILE id="YOkKP8" name="donate_hover.svg" compile="0" resource="1"
-            file="Images/donate_hover.svg"/>
-      <FILE id="fIP0kb" name="speaker.svg" compile="0" resource="1" file="Images/speaker.svg"/>
-      <FILE id="WpX8ql" name="min_window.svg" compile="0" resource="1" file="Images/min_window.svg"/>
+            file="../fxsound/Images/donate_hover.svg"/>
+      <FILE id="fIP0kb" name="speaker.svg" compile="0" resource="1" file="../fxsound/Images/speaker.svg"/>
+      <FILE id="WpX8ql" name="min_window.svg" compile="0" resource="1" file="../fxsound/Images/min_window.svg"/>
       <FILE id="jcmz9o" name="min_window_hover.svg" compile="0" resource="1"
-            file="Images/min_window_hover.svg"/>
+            file="../fxsound/Images/min_window_hover.svg"/>
       <FILE id="jKom9G" name="arrow_next_bw.svg" compile="0" resource="1"
-            file="Images/arrow_next_bw.svg"/>
-      <FILE id="JzXfVb" name="arrow_prev.svg" compile="0" resource="1" file="Images/arrow_prev.svg"/>
-      <FILE id="KniXTC" name="arrow_next.svg" compile="0" resource="1" file="Images/arrow_next.svg"/>
+            file="../fxsound/Images/arrow_next_bw.svg"/>
+      <FILE id="JzXfVb" name="arrow_prev.svg" compile="0" resource="1" file="../fxsound/Images/arrow_prev.svg"/>
+      <FILE id="KniXTC" name="arrow_next.svg" compile="0" resource="1" file="../fxsound/Images/arrow_next.svg"/>
       <FILE id="tuJiX7" name="arrow_prev_bw.svg" compile="0" resource="1"
-            file="Images/arrow_prev_bw.svg"/>
-      <FILE id="njSlcA" name="Button_OFF.svg" compile="0" resource="1" file="Images/Button_OFF.svg"/>
-      <FILE id="Rw7cG4" name="Button_ON.svg" compile="0" resource="1" file="Images/Button_ON.svg"/>
+            file="../fxsound/Images/arrow_prev_bw.svg"/>
+      <FILE id="njSlcA" name="Button_OFF.svg" compile="0" resource="1" file="../fxsound/Images/Button_OFF.svg"/>
+      <FILE id="Rw7cG4" name="Button_ON.svg" compile="0" resource="1" file="../fxsound/Images/Button_ON.svg"/>
       <FILE id="nM5WiO" name="dropdown_arrow_bw.svg" compile="0" resource="1"
-            file="Images/dropdown_arrow_bw.svg"/>
+            file="../fxsound/Images/dropdown_arrow_bw.svg"/>
       <FILE id="iIvSNh" name="dropdown_arrow_hover.svg" compile="0" resource="1"
-            file="Images/dropdown_arrow_hover.svg"/>
+            file="../fxsound/Images/dropdown_arrow_hover.svg"/>
       <FILE id="U9DNmz" name="FxSound Logo.svg" compile="0" resource="1"
-            file="Images/FxSound Logo.svg"/>
+            file="../fxsound/Images/FxSound Logo.svg"/>
       <FILE id="KEHCfx" name="FxSound White Bars.svg" compile="0" resource="1"
-            file="Images/FxSound White Bars.svg"/>
-      <FILE id="KpuESS" name="fxsound.png" compile="0" resource="1" file="Images/fxsound.png"/>
+            file="../fxsound/Images/FxSound White Bars.svg"/>
+      <FILE id="KpuESS" name="fxsound.png" compile="0" resource="1" file="../fxsound/Images/fxsound.png"/>
       <FILE id="EFMcqw" name="fxsound_large.png" compile="0" resource="1"
-            file="Images/fxsound_large.png"/>
-      <FILE id="ZgOLJX" name="maximize.svg" compile="0" resource="1" file="Images/maximize.svg"/>
+            file="../fxsound/Images/fxsound_large.png"/>
+      <FILE id="ZgOLJX" name="maximize.svg" compile="0" resource="1" file="../fxsound/Images/maximize.svg"/>
       <FILE id="O5DD0s" name="maximize_hover.svg" compile="0" resource="1"
-            file="Images/maximize_hover.svg"/>
-      <FILE id="qABIK3" name="menu.svg" compile="0" resource="1" file="Images/menu.svg"/>
-      <FILE id="KkDGmO" name="menu_hover.svg" compile="0" resource="1" file="Images/menu_hover.svg"/>
-      <FILE id="Cukyd0" name="minimize.svg" compile="0" resource="1" file="Images/minimize.svg"/>
+            file="../fxsound/Images/maximize_hover.svg"/>
+      <FILE id="qABIK3" name="menu.svg" compile="0" resource="1" file="../fxsound/Images/menu.svg"/>
+      <FILE id="KkDGmO" name="menu_hover.svg" compile="0" resource="1" file="../fxsound/Images/menu_hover.svg"/>
+      <FILE id="Cukyd0" name="minimize.svg" compile="0" resource="1" file="../fxsound/Images/minimize.svg"/>
       <FILE id="Juc5J3" name="minimize_hover.svg" compile="0" resource="1"
-            file="Images/minimize_hover.svg"/>
-      <FILE id="XHXCI7" name="power_off.svg" compile="0" resource="1" file="Images/power_off.svg"/>
-      <FILE id="cOSNtH" name="power_on.svg" compile="0" resource="1" file="Images/power_on.svg"/>
-      <FILE id="v6YSgI" name="question.svg" compile="0" resource="1" file="Images/question.svg"/>
-      <FILE id="KOKcdP" name="settings.svg" compile="0" resource="1" file="Images/settings.svg"/>
+            file="../fxsound/Images/minimize_hover.svg"/>
+      <FILE id="XHXCI7" name="power_off.svg" compile="0" resource="1" file="../fxsound/Images/power_off.svg"/>
+      <FILE id="cOSNtH" name="power_on.svg" compile="0" resource="1" file="../fxsound/Images/power_on.svg"/>
+      <FILE id="v6YSgI" name="question.svg" compile="0" resource="1" file="../fxsound/Images/question.svg"/>
+      <FILE id="KOKcdP" name="settings.svg" compile="0" resource="1" file="../fxsound/Images/settings.svg"/>
       <FILE id="RVTNkc" name="Slider_Thumb.svg" compile="0" resource="1"
-            file="Images/Slider_Thumb.svg"/>
+            file="../fxsound/Images/Slider_Thumb.svg"/>
       <FILE id="kCcjcE" name="Slider_Thumb_bw.svg" compile="0" resource="1"
-            file="Images/Slider_Thumb_bw.svg"/>
+            file="../fxsound/Images/Slider_Thumb_bw.svg"/>
     </GROUP>
     <GROUP id="{D719274A-0BE1-FA67-529B-B012A702512B}" name="Source">
       <GROUP id="{7D838BF2-5642-7BE7-DF78-745226F70630}" name="GUI">
         <GROUP id="{59F271E4-F186-3EBD-DA7B-97C454130F71}" name="Components">
           <FILE id="WRPSJ9" name="FxAccessibility.cpp" compile="1" resource="0"
-                file="Source/GUI/FxAccessibility.cpp"/>
+                file="../fxsound/Source/GUI/FxAccessibility.cpp"/>
           <FILE id="DrpmOZ" name="FxAccessibility.h" compile="0" resource="0"
-                file="Source/GUI/FxAccessibility.h"/>
-          <FILE id="pJne9q" name="FxDrawable.cpp" compile="1" resource="0" file="Source/GUI/FxDrawable.cpp"/>
-          <FILE id="jwxS77" name="FxDrawable.h" compile="0" resource="0" file="Source/GUI/FxDrawable.h"/>
+                file="../fxsound/Source/GUI/FxAccessibility.h"/>
+          <FILE id="pJne9q" name="FxDrawable.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxDrawable.cpp"/>
+          <FILE id="jwxS77" name="FxDrawable.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxDrawable.h"/>
           <FILE id="N6P93n" name="FxAudioControls.cpp" compile="1" resource="0"
-                file="Source/GUI/FxAudioControls.cpp"/>
+                file="../fxsound/Source/GUI/FxAudioControls.cpp"/>
           <FILE id="vJI7Vh" name="FxAudioControls.h" compile="0" resource="0"
-                file="Source/GUI/FxAudioControls.h"/>
+                file="../fxsound/Source/GUI/FxAudioControls.h"/>
           <FILE id="tY9ry3" name="FxOutputPreference.cpp" compile="1" resource="0"
-                file="Source/GUI/FxOutputPreference.cpp"/>
+                file="../fxsound/Source/GUI/FxOutputPreference.cpp"/>
           <FILE id="FllKLy" name="FxOutputPreference.h" compile="0" resource="0"
-                file="Source/GUI/FxOutputPreference.h"/>
+                file="../fxsound/Source/GUI/FxOutputPreference.h"/>
           <FILE id="m61HtG" name="FxAudioSlider.cpp" compile="1" resource="0"
-                file="Source/GUI/FxAudioSlider.cpp"/>
-          <FILE id="QluxCZ" name="FxAudioSlider.h" compile="0" resource="0" file="Source/GUI/FxAudioSlider.h"/>
+                file="../fxsound/Source/GUI/FxAudioSlider.cpp"/>
+          <FILE id="QluxCZ" name="FxAudioSlider.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxAudioSlider.h"/>
           <FILE id="DJqpJR" name="FxBalanceSlider.cpp" compile="1" resource="0"
-                file="Source/GUI/FxBalanceSlider.cpp"/>
+                file="../fxsound/Source/GUI/FxBalanceSlider.cpp"/>
           <FILE id="GM1Bld" name="FxBalanceSlider.h" compile="0" resource="0"
-                file="Source/GUI/FxBalanceSlider.h"/>
+                file="../fxsound/Source/GUI/FxBalanceSlider.h"/>
           <FILE id="qb7R1e" name="FxPresetNameEditor.cpp" compile="1" resource="0"
-                file="Source/GUI/FxPresetNameEditor.cpp"/>
+                file="../fxsound/Source/GUI/FxPresetNameEditor.cpp"/>
           <FILE id="kYhKSD" name="FxPresetNameEditor.h" compile="0" resource="0"
-                file="Source/GUI/FxPresetNameEditor.h"/>
+                file="../fxsound/Source/GUI/FxPresetNameEditor.h"/>
           <FILE id="s2OsmF" name="FxHotkeyLabel.cpp" compile="1" resource="0"
-                file="Source/GUI/FxHotkeyLabel.cpp"/>
-          <FILE id="hu90ED" name="FxHotkeyLabel.h" compile="0" resource="0" file="Source/GUI/FxHotkeyLabel.h"/>
-          <FILE id="Tdb1eI" name="FxLanguage.cpp" compile="1" resource="0" file="Source/GUI/FxLanguage.cpp"/>
-          <FILE id="YH14mJ" name="FxLanguage.h" compile="0" resource="0" file="Source/GUI/FxLanguage.h"/>
+                file="../fxsound/Source/GUI/FxHotkeyLabel.cpp"/>
+          <FILE id="hu90ED" name="FxHotkeyLabel.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxHotkeyLabel.h"/>
+          <FILE id="Tdb1eI" name="FxLanguage.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxLanguage.cpp"/>
+          <FILE id="YH14mJ" name="FxLanguage.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxLanguage.h"/>
           <FILE id="Qbcp2S" name="FxVisualizer.cpp" compile="1" resource="0"
-                file="Source/GUI/FxVisualizer.cpp"/>
-          <FILE id="ZTvcaq" name="FxVisualizer.h" compile="0" resource="0" file="Source/GUI/FxVisualizer.h"/>
-          <FILE id="PFkZyE" name="FxEqualizer.cpp" compile="1" resource="0" file="Source/GUI/FxEqualizer.cpp"/>
-          <FILE id="tp9RTX" name="FxEqualizer.h" compile="0" resource="0" file="Source/GUI/FxEqualizer.h"/>
+                file="../fxsound/Source/GUI/FxVisualizer.cpp"/>
+          <FILE id="ZTvcaq" name="FxVisualizer.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxVisualizer.h"/>
+          <FILE id="PFkZyE" name="FxEqualizer.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxEqualizer.cpp"/>
+          <FILE id="tp9RTX" name="FxEqualizer.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxEqualizer.h"/>
           <FILE id="WojPjZ" name="FxNotification.cpp" compile="1" resource="0"
-                file="Source/GUI/FxNotification.cpp"/>
+                file="../fxsound/Source/GUI/FxNotification.cpp"/>
           <FILE id="MLmEyk" name="FxNotification.h" compile="0" resource="0"
-                file="Source/GUI/FxNotification.h"/>
-          <FILE id="bEG4VO" name="FxHyperlink.cpp" compile="1" resource="0" file="Source/GUI/FxHyperlink.cpp"/>
-          <FILE id="b7rUVk" name="FxHyperlink.h" compile="0" resource="0" file="Source/GUI/FxHyperlink.h"/>
-          <FILE id="DkAjMK" name="FxComboBox.cpp" compile="1" resource="0" file="Source/GUI/FxComboBox.cpp"
+                file="../fxsound/Source/GUI/FxNotification.h"/>
+          <FILE id="bEG4VO" name="FxHyperlink.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxHyperlink.cpp"/>
+          <FILE id="b7rUVk" name="FxHyperlink.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxHyperlink.h"/>
+          <FILE id="DkAjMK" name="FxComboBox.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxComboBox.cpp"
                 xcodeResource="1"/>
-          <FILE id="WuT1Cs" name="FxComboBox.h" compile="0" resource="0" file="Source/GUI/FxComboBox.h"/>
+          <FILE id="WuT1Cs" name="FxComboBox.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxComboBox.h"/>
           <FILE id="pY8N2i" name="FxPowerButton.cpp" compile="1" resource="0"
-                file="Source/GUI/FxPowerButton.cpp"/>
-          <FILE id="VTb6MM" name="FxPowerButton.h" compile="0" resource="0" file="Source/GUI/FxPowerButton.h"/>
+                file="../fxsound/Source/GUI/FxPowerButton.cpp"/>
+          <FILE id="VTb6MM" name="FxPowerButton.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxPowerButton.h"/>
         </GROUP>
         <GROUP id="{F847142A-EC2B-3BDE-DD50-1DA2CB4E9C78}" name="Views">
           <FILE id="heuftZ" name="FxSystemTrayView.cpp" compile="1" resource="0"
-                file="Source/GUI/FxSystemTrayView.cpp"/>
+                file="../fxsound/Source/GUI/FxSystemTrayView.cpp"/>
           <FILE id="gZOMvw" name="FxSystemTrayView.h" compile="0" resource="0"
-                file="Source/GUI/FxSystemTrayView.h"/>
-          <FILE id="uC1bA1" name="FxView.cpp" compile="1" resource="0" file="Source/GUI/FxView.cpp"/>
-          <FILE id="e0V6RH" name="FxLiteView.cpp" compile="1" resource="0" file="Source/GUI/FxLiteView.cpp"/>
-          <FILE id="gNJQUb" name="FxLiteView.h" compile="0" resource="0" file="Source/GUI/FxLiteView.h"/>
-          <FILE id="mGa2kJ" name="FxProView.cpp" compile="1" resource="0" file="Source/GUI/FxProView.cpp"/>
-          <FILE id="IElYx2" name="FxProView.h" compile="0" resource="0" file="Source/GUI/FxProView.h"/>
-          <FILE id="zOgvhq" name="FxView.h" compile="0" resource="0" file="Source/GUI/FxView.h"/>
+                file="../fxsound/Source/GUI/FxSystemTrayView.h"/>
+          <FILE id="uC1bA1" name="FxView.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxView.cpp"/>
+          <FILE id="e0V6RH" name="FxLiteView.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxLiteView.cpp"/>
+          <FILE id="gNJQUb" name="FxLiteView.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxLiteView.h"/>
+          <FILE id="mGa2kJ" name="FxProView.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxProView.cpp"/>
+          <FILE id="IElYx2" name="FxProView.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxProView.h"/>
+          <FILE id="zOgvhq" name="FxView.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxView.h"/>
         </GROUP>
         <GROUP id="{1A4CB6D4-AC3C-F275-3031-1CBADB1439D6}" name="Dialogs">
           <FILE id="GLoltX" name="FxPresetImportDialog.cpp" compile="1" resource="0"
-                file="Source/GUI/FxPresetImportDialog.cpp"/>
+                file="../fxsound/Source/GUI/FxPresetImportDialog.cpp"/>
           <FILE id="gZpHY4" name="FxPresetImportDialog.h" compile="0" resource="0"
-                file="Source/GUI/FxPresetImportDialog.h"/>
+                file="../fxsound/Source/GUI/FxPresetImportDialog.h"/>
           <FILE id="tRv7tW" name="FxPresetExportDialog.cpp" compile="1" resource="0"
-                file="Source/GUI/FxPresetExportDialog.cpp"/>
+                file="../fxsound/Source/GUI/FxPresetExportDialog.cpp"/>
           <FILE id="CNLuUQ" name="FxPresetExportDialog.h" compile="0" resource="0"
-                file="Source/GUI/FxPresetExportDialog.h"/>
+                file="../fxsound/Source/GUI/FxPresetExportDialog.h"/>
           <FILE id="ThbgoU" name="FxSettingsDialog.cpp" compile="1" resource="0"
-                file="Source/GUI/FxSettingsDialog.cpp"/>
+                file="../fxsound/Source/GUI/FxSettingsDialog.cpp"/>
           <FILE id="vERb0s" name="FxSettingsDialog.h" compile="0" resource="0"
-                file="Source/GUI/FxSettingsDialog.h"/>
+                file="../fxsound/Source/GUI/FxSettingsDialog.h"/>
           <FILE id="SPn1Cp" name="FxSettingsPane.cpp" compile="1" resource="0"
-                file="Source/GUI/FxSettingsPane.cpp"/>
+                file="../fxsound/Source/GUI/FxSettingsPane.cpp"/>
           <FILE id="SPn1Hd" name="FxSettingsPane.h" compile="0" resource="0"
-                file="Source/GUI/FxSettingsPane.h"/>
+                file="../fxsound/Source/GUI/FxSettingsPane.h"/>
           <FILE id="ASPn1C" name="FxAudioSettingsPane.cpp" compile="1" resource="0"
-                file="Source/GUI/FxAudioSettingsPane.cpp"/>
+                file="../fxsound/Source/GUI/FxAudioSettingsPane.cpp"/>
           <FILE id="ASPn1H" name="FxAudioSettingsPane.h" compile="0" resource="0"
-                file="Source/GUI/FxAudioSettingsPane.h"/>
+                file="../fxsound/Source/GUI/FxAudioSettingsPane.h"/>
           <FILE id="GSPn1C" name="FxGeneralSettingsPane.cpp" compile="1" resource="0"
-                file="Source/GUI/FxGeneralSettingsPane.cpp"/>
+                file="../fxsound/Source/GUI/FxGeneralSettingsPane.cpp"/>
           <FILE id="GSPn1H" name="FxGeneralSettingsPane.h" compile="0" resource="0"
-                file="Source/GUI/FxGeneralSettingsPane.h"/>
+                file="../fxsound/Source/GUI/FxGeneralSettingsPane.h"/>
           <FILE id="HSPn1C" name="FxHelpSettingsPane.cpp" compile="1" resource="0"
-                file="Source/GUI/FxHelpSettingsPane.cpp"/>
+                file="../fxsound/Source/GUI/FxHelpSettingsPane.cpp"/>
           <FILE id="HSPn1H" name="FxHelpSettingsPane.h" compile="0" resource="0"
-                file="Source/GUI/FxHelpSettingsPane.h"/>
+                file="../fxsound/Source/GUI/FxHelpSettingsPane.h"/>
         </GROUP>
         <GROUP id="{16207F4A-0AB0-2942-D69D-4F03B1DF7E0E}" name="Theme">
-          <FILE id="aHBzEn" name="FxTheme.cpp" compile="1" resource="0" file="Source/GUI/FxTheme.cpp"/>
-          <FILE id="infVRZ" name="FxTheme.h" compile="0" resource="0" file="Source/GUI/FxTheme.h"/>
+          <FILE id="aHBzEn" name="FxTheme.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxTheme.cpp"/>
+          <FILE id="infVRZ" name="FxTheme.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxTheme.h"/>
         </GROUP>
         <GROUP id="{6176A208-68CA-125B-0CAB-EC7A954CEDD0}" name="Windows">
-          <FILE id="vTeFCF" name="FxMessage.cpp" compile="1" resource="0" file="Source/GUI/FxMessage.cpp"/>
-          <FILE id="wEEYkv" name="FxMessage.h" compile="0" resource="0" file="Source/GUI/FxMessage.h"
+          <FILE id="vTeFCF" name="FxMessage.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxMessage.cpp"/>
+          <FILE id="wEEYkv" name="FxMessage.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxMessage.h"
                 xcodeResource="0"/>
           <FILE id="v1pKfo" name="FxMainWindow.cpp" compile="1" resource="0"
-                file="Source/GUI/FxMainWindow.cpp"/>
-          <FILE id="GvUaRT" name="FxMainWindow.h" compile="0" resource="0" file="Source/GUI/FxMainWindow.h"/>
-          <FILE id="ogc2Zl" name="FxWindow.cpp" compile="1" resource="0" file="Source/GUI/FxWindow.cpp"
+                file="../fxsound/Source/GUI/FxMainWindow.cpp"/>
+          <FILE id="GvUaRT" name="FxMainWindow.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxMainWindow.h"/>
+          <FILE id="ogc2Zl" name="FxWindow.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxWindow.cpp"
                 xcodeResource="1"/>
-          <FILE id="GBwoGe" name="FxWindow.h" compile="0" resource="0" file="Source/GUI/FxWindow.h"/>
+          <FILE id="GBwoGe" name="FxWindow.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxWindow.h"/>
         </GROUP>
         <GROUP id="{FBD61171-43D0-1152-4B75-F146482E62D3}" name="Controller">
           <FILE id="GhxcDp" name="FxController.cpp" compile="1" resource="0"
-                file="Source/GUI/FxController.cpp"/>
-          <FILE id="DY0Igh" name="FxController.h" compile="0" resource="0" file="Source/GUI/FxController.h"/>
+                file="../fxsound/Source/GUI/FxController.cpp"/>
+          <FILE id="DY0Igh" name="FxController.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxController.h"/>
         </GROUP>
         <GROUP id="{145D6EE7-51A3-672A-B9B3-8D8F8412EC51}" name="Model">
-          <FILE id="aS1K8b" name="FxModel.cpp" compile="1" resource="0" file="Source/GUI/FxModel.cpp"/>
-          <FILE id="lyDydn" name="FxModel.h" compile="0" resource="0" file="Source/GUI/FxModel.h"/>
+          <FILE id="aS1K8b" name="FxModel.cpp" compile="1" resource="0" file="../fxsound/Source/GUI/FxModel.cpp"/>
+          <FILE id="lyDydn" name="FxModel.h" compile="0" resource="0" file="../fxsound/Source/GUI/FxModel.h"/>
         </GROUP>
       </GROUP>
       <GROUP id="{615B55CB-A753-F6FD-0F8B-7C616B5635F1}" name="Utils">
         <GROUP id="{8EA48EC8-4BE2-4FD4-7D9B-DCAF21ABB54A}" name="SysInfo">
-          <FILE id="Odu3b6" name="SysInfo.cpp" compile="1" resource="0" file="Source/Utils/SysInfo/SysInfo.cpp"/>
-          <FILE id="mmvC93" name="SysInfo.h" compile="0" resource="0" file="Source/Utils/SysInfo/SysInfo.h"/>
+          <FILE id="Odu3b6" name="SysInfo.cpp" compile="1" resource="0" file="../fxsound/Source/Utils/SysInfo/SysInfo.cpp"/>
+          <FILE id="mmvC93" name="SysInfo.h" compile="0" resource="0" file="../fxsound/Source/Utils/SysInfo/SysInfo.h"/>
         </GROUP>
         <GROUP id="{4B583B65-EB6A-26FA-E8D9-48551CBAB902}" name="Settings">
           <FILE id="ScA5lz" name="DeviceConfig.cpp" compile="1" resource="0"
-                file="Source/Utils/Settings/DeviceConfig.cpp"/>
-          <FILE id="VvEcsR" name="DeviceConfig.h" compile="0" resource="0" file="Source/Utils/Settings/DeviceConfig.h"/>
-          <FILE id="Wqw8lj" name="Settings.cpp" compile="1" resource="0" file="Source/Utils/Settings/Settings.cpp"/>
-          <FILE id="je5afJ" name="Settings.h" compile="0" resource="0" file="Source/Utils/Settings/Settings.h"/>
+                file="../fxsound/Source/Utils/Settings/DeviceConfig.cpp"/>
+          <FILE id="VvEcsR" name="DeviceConfig.h" compile="0" resource="0" file="../fxsound/Source/Utils/Settings/DeviceConfig.h"/>
+          <FILE id="Wqw8lj" name="Settings.cpp" compile="1" resource="0" file="../fxsound/Source/Utils/Settings/Settings.cpp"/>
+          <FILE id="je5afJ" name="Settings.h" compile="0" resource="0" file="../fxsound/Source/Utils/Settings/Settings.h"/>
         </GROUP>
       </GROUP>
-      <FILE id="giU5B1" name="Main.cpp" compile="1" resource="0" file="Source/Main.cpp"/>
+      <FILE id="giU5B1" name="Main.cpp" compile="1" resource="0" file="../fxsound/Source/Main.cpp"/>
     </GROUP>
     <GROUP id="{AAFAFD7C-41A7-0774-9216-95AEBD0117C0}" name="Strings">
       <FILE id="XbT61V" name="FxSound.ar.txt" compile="0" resource="1" file="../Resources/Strings/FxSound.ar.txt"/>
@@ -302,9 +302,9 @@
             externalLibraries="crypt32.lib;Wtsapi32.lib" bigIcon="EFMcqw"
             windowsTargetPlatformVersion="Latest" smallIcon="KpuESS">
       <CONFIGURATIONS>
-        <CONFIGURATION isDebug="1" name="Debug" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\Source\GUI"
+        <CONFIGURATION isDebug="1" name="Debug" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\..\fxsound\Source\GUI"
                        useRuntimeLibDLL="0" winArchitecture="x64" targetName="FxSound"/>
-        <CONFIGURATION isDebug="0" name="Release" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\Source\GUI"
+        <CONFIGURATION isDebug="0" name="Release" headerPath="$(SolutionDir)..\..\audiopassthru\include;$(SolutionDir)..\..\dsp\include;$(SolutionDir)..\..\fxsound\Source\GUI"
                        useRuntimeLibDLL="0" alwaysGenerateDebugSymbols="1" postbuildCommand="copy $(TargetPath) ..\..\bin\$(PlatformTarget)\Win7\ /y&#10;copy $(TargetDir)$(TargetName).pdb ..\..\bin\$(PlatformTarget)\Win7\ /y"
                        optimisation="4" debugInformationFormat="ProgramDatabase" winArchitecture="x64"
                        targetName="FxSound"/>

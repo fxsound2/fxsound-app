@@ -49,6 +49,10 @@ namespace FxAccessibility
         FocusRing();
         ~FocusRing() override;
 
+        // Whether to watch mouse clicks, to tell a click focus from a keyboard one. A global mouse listener
+        // makes JUCE poll the mouse position on a timer, so turn it off while the window is hidden.
+        void setMouseTracking(bool on);
+
         // For a control that shows its keyboard focus itself (its own outline, or its hover image)
         static void setDrawsOwnFocus(Component& component)
         {
@@ -83,6 +87,7 @@ namespace FxAccessibility
         Component* target_ = nullptr;
         std::unique_ptr<Component> ring_;
         uint32 last_mouse_down_ = 0;
+        bool mouse_tracking_ = false;
 
         static constexpr const char* drawsOwnFocusProperty = "FxDrawsOwnFocus";
 
