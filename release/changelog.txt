@@ -1,3 +1,16 @@
+version 1.2.19.0
+----------------
+1. FxSound can be used with screen readers (Narrator, NVDA, JAWS) and the keyboard. Controls in the main window, settings, and preset import and export can be reached with Tab and are read by name, with a visible focus ring (#17)
+2. Fixed crash on startup on processors without AVX support (#700)
+3. Reduced CPU usage while FxSound is hidden in the system tray, and on Windows 11 also while the main window is open (#110, #671)
+4. Audio is no longer interrupted when a microphone is connected or disconnected, or when an unused monitor goes to sleep or wakes up (#468, #645)
+5. Fixed crashes when an audio device changes while FxSound is being switched on or is exiting (#748)
+6. Exit added to the main window menu. Open dialogs are closed when FxSound exits. The --exit command line option closes FxSound from a script (#766)
+7. When audio processing cannot start, the cause is written to the FxSound log to help find the problem (#631)
+8. The installer uses the FxSound audio driver already installed by another application instead of adding a second one, and uninstalling FxSound keeps it (#701)
+9. MCP server can close FxSound when asked, and no longer starts FxSound just to read its status (#740)
+10. Greek language support added, and missing or incomplete translations fixed in other languages
+
 version 1.2.18.0
 ----------------
 1. Fixed audio switching away from HDMI when resuming from sleep (#595, #646). When resuming from sleep, FxSound will wait 3 seconds for HDMI connection to restore.
