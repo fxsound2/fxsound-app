@@ -120,15 +120,24 @@ Run `Import-Installers.ps1` (`-X64 <path> -Arm64 <path>` if they aren't in
 ### 7. Commit
 
 ```powershell
-git add release/changelog.txt release/fxsound_setup.exe release/updates.txt release/arm64/fxsound_setup.arm64.exe release/arm64/updates.txt
-git add bin/x64/FxSound.pdb bin/x64/Win7/FxSound.pdb bin/arm64/FxSound.pdb bin/x86/Win7/FxSound.pdb
-git add Installer/fxsound.aip Installer/fxsound.arm64.aip Installer/fxsound_update.aip Installer/fxsound_update.arm64.aip
+git add -u -- release/changelog.txt release/fxsound_setup.exe release/updates.txt release/arm64/fxsound_setup.arm64.exe release/arm64/updates.txt
+git add -u -- bin/x64/FxSound.pdb bin/x64/Win7/FxSound.pdb bin/arm64/FxSound.pdb bin/x86/Win7/FxSound.pdb
+git add -u -- Installer/fxsound.aip Installer/fxsound.arm64.aip Installer/fxsound_update.aip Installer/fxsound_update.arm64.aip
 ```
+
+Keep the `-u`: `bin` and `release` are in `.gitignore`, so a plain `git add` exits
+with an error there, even for tracked files. With `-u`, a path that isn't tracked
+is an error too. If a release adds a new file in those folders, confirm with the
+user that it belongs in the commit, then add only that file with `git add -f <path>`.
 
 Also add `Installer/Apps/Version14/DfxInstall.dll` and
 `Installer/Apps/arm64/DfxInstall.dll` if they were rebuilt, and
 `fxmcp/internal/mcpserver/docsdata/command_line_options.md` if the MCP build
 refreshed it. Explain anything else that is modified instead of adding it.
+
+Before committing, run `git diff --cached --name-status`. It must list all 13 files
+above, plus any of the optional ones that changed. A file that is missing from the
+list hasn't changed since the last release: stop and find out why.
 
 Commit as `chore: v<version> release build`. Show `git show --stat HEAD`, then
 ask before pushing `release/windows`.
