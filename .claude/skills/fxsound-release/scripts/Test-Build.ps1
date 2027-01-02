@@ -44,7 +44,7 @@ $stamp = Join-Path $RepoRoot 'bin\logs\built-commit.txt'
 if (Test-Path $stamp) {
     $commit = (Get-Content $stamp -Raw).Trim()
     # The MCP build refreshes docsdata from docs/COMMAND_LINE_OPTIONS.md, which is checked instead.
-    $sources = 'fxsound', 'audiopassthru', 'dsp', 'fxmcp', 'docs/COMMAND_LINE_OPTIONS.md', 'Resources',
+    $sources = 'fxsound', 'fxsound-win7', 'audiopassthru', 'dsp', 'fxmcp', 'docs/COMMAND_LINE_OPTIONS.md', 'Resources',
         ':(exclude)fxmcp/internal/mcpserver/docsdata'
     Test-That (Test-Git diff --quiet $commit '--' @sources) "unchanged since the build at $($commit.Substring(0, 9))" `
         "sources changed since the build at $($commit.Substring(0, 9)):`n          $((Invoke-Git diff --name-only $commit '--' @sources) -join "`n          ")"

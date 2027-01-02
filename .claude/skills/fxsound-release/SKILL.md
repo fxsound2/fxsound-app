@@ -50,8 +50,9 @@ On a merge conflict, stop and show it.
 Run `Test-Ready.ps1`, then `Test-Version.ps1 <version> -Scope Project`.
 
 - **Wrong version:** list the files and ask before changing them. Edit the
-  values in place. Don't re-export from Projucer just for the version:
-  exporting `FxSoundWin7.jucer` overwrites the shared `JuceLibraryCode`.
+  values in place. Don't re-export from Projucer just for the version: an export
+  drops the `audiopassthru` and `DfxDsp` project references. Each project has its
+  own `JuceLibraryCode\JuceHeader.h` with the version the app reports.
   Commit as `chore: set version to <version>`.
 - **`DfxInstall.dll` older than its source:** the installer would ship without
   those source changes. Tell the user, and with their agreement add
@@ -68,7 +69,7 @@ Run `Build-Release.ps1` in the background; it takes about 10 minutes. It builds:
 | Output | Built from |
 |---|---|
 | `bin\x64`, `bin\arm64` | `fxsound\Project\FxSound.sln` |
-| `bin\x64\Win7`, `bin\x86\Win7` | `fxsound\ProjectWin7\FxSound.sln` (x64, Win32) |
+| `bin\x64\Win7`, `bin\x86\Win7` | `fxsound-win7\ProjectWin7\FxSound.sln` (x64, Win32) |
 | `bin\x64\fxmcp.exe`, `bin\arm64\fxmcp.exe`, `bin\fxmcp.mcpb` | `fxmcp\build.ps1` |
 
 The Win32 release is the Windows 7 project: the main solution doesn't build the

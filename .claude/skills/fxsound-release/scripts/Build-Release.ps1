@@ -37,9 +37,9 @@ Remove-Item $stamp -ErrorAction SilentlyContinue
 
 $solutions = @{
     'x64'        = @('fxsound\Project\FxSound.sln', 'x64')
-    'win7-x64'   = @('fxsound\ProjectWin7\FxSound.sln', 'x64')
+    'win7-x64'   = @('fxsound-win7\ProjectWin7\FxSound.sln', 'x64')
     'arm64'      = @('fxsound\Project\FxSound.sln', 'ARM64')
-    'win7-x86'   = @('fxsound\ProjectWin7\FxSound.sln', 'Win32')
+    'win7-x86'   = @('fxsound-win7\ProjectWin7\FxSound.sln', 'Win32')
     'dfx-x86'    = @('Installer\DfxInstall\DfxInstall\DfxInstall.vcxproj', 'Win32')
     'dfx-arm64'  = @('Installer\DfxInstall\DfxInstall\DfxInstall.vcxproj', 'ARM64')
 }
