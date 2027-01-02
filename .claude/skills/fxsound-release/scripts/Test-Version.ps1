@@ -26,18 +26,17 @@ function Test-Field([string]$File, [string]$Label, [string]$Pattern, [string]$Ex
 
 if ($Scope -ne 'Installer') {
     foreach ($p in @(
-            @{ Name = 'Windows 10/11'; Jucer = 'fxsound\FxSound.jucer';     Dir = 'fxsound\Project' }
-            @{ Name = 'Windows 7';     Jucer = 'fxsound\FxSoundWin7.jucer'; Dir = 'fxsound\ProjectWin7' })) {
+            @{ Name = 'Windows 10/11'; Jucer = 'fxsound\FxSound.jucer';          Dir = 'fxsound\Project';          Juce = 'fxsound\JuceLibraryCode' }
+            @{ Name = 'Windows 7';     Jucer = 'fxsound-win7\FxSoundWin7.jucer'; Dir = 'fxsound-win7\ProjectWin7'; Juce = 'fxsound-win7\JuceLibraryCode' })) {
         Write-Host "$($p.Name) project"
         Test-Field $p.Jucer 'version' '<JUCERPROJECT[^>]*?\sversion="([^"]*)"' $Version
         Test-Field "$($p.Dir)\FxSound_App.vcxproj" 'JUCE_APP_VERSION' 'JUCE_APP_VERSION=([^;<]*)' $Version
         Test-Field "$($p.Dir)\FxSound_App.vcxproj" 'JUCE_APP_VERSION_HEX' 'JUCE_APP_VERSION_HEX=([^;<]*)' $hex
         Test-Field "$($p.Dir)\resources.rc" 'FILEVERSION' '(?m)^\s*(?:FILE|PRODUCT)VERSION\s+([\d,]+)' $commas
         Test-Field "$($p.Dir)\resources.rc" 'version strings' 'VALUE "(?:File|Product)Version",\s*"([^"\\]*)' $Version
+        Test-Field "$($p.Juce)\JuceHeader.h" 'versionString' 'versionString\s*=\s*"([^"]*)"' $Version
+        Test-Field "$($p.Juce)\JuceHeader.h" 'versionNumber' 'versionNumber\s*=\s*(0x[0-9a-fA-F]+)' $hex
     }
-    Write-Host 'Shared by both projects'
-    Test-Field 'fxsound\JuceLibraryCode\JuceHeader.h' 'versionString' 'versionString\s*=\s*"([^"]*)"' $Version
-    Test-Field 'fxsound\JuceLibraryCode\JuceHeader.h' 'versionNumber' 'versionNumber\s*=\s*(0x[0-9a-fA-F]+)' $hex
 }
 
 if ($Scope -ne 'Project') {
