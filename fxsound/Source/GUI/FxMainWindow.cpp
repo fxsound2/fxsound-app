@@ -648,6 +648,10 @@ void FxMainWindow::showMenu()
 		controller.setAlwaysOnTop(!controller.isAlwaysOnTop());
 		};
 
+	auto exitClicked = []() {
+		FxController::getInstance().exit();
+	};
+
 	PopupMenu popup_menu;
 	PopupMenu save_menu;
 	PopupMenu rename_menu;
@@ -694,6 +698,8 @@ void FxMainWindow::showMenu()
 	popup_menu.addItem(TRANS("Always On Top"), true, isAlwaysOnTop(), alwaysOnTopClicked);
 	popup_menu.addSeparator();
 	popup_menu.addItem(TRANS("Donate"), donateClicked);
+	popup_menu.addSeparator();
+	popup_menu.addItem(TRANS("Exit"), exitClicked);
 
 	popup_menu.showMenuAsync (PopupMenu::Options().withTargetComponent (&menu_button_));
 }
