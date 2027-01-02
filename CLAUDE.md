@@ -75,6 +75,21 @@ Other parts of the repository:
   workflow changes, so it can hold fixes that aren't released yet.
 - C++ in the GUI follows the Google C++ Style Guide; elsewhere match the module.
 
+## Releases
+
+- Releases are built from `release/windows`: `develop/windows` is merged into it,
+  and the release commit there holds the changelog, signed installers,
+  `updates.txt` feeds, PDBs and `Installer/*.aip` version changes. Afterwards
+  `release/windows` is merged back into `develop/windows` by PR, and
+  `develop/windows` into `main`.
+- Each release commit gets a `v1.2.x.0` tag. `beta` moves to the newest release;
+  `latest` moves only when a version is promoted to stable, because installed
+  copies of FxSound read their updates from it.
+- Use the `fxsound-release` skill (`.claude/skills/fxsound-release/`) for these
+  steps. Don't move tags or edit GitHub releases by hand: a published release is
+  attached to `beta` or `latest` by name and must be re-attached to its version
+  tag first.
+
 ## PR review priorities
 
 When reviewing pull requests:
