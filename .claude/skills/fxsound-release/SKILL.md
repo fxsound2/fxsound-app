@@ -120,10 +120,13 @@ Run `Import-Installers.ps1` (`-X64 <path> -Arm64 <path>` if they aren't in
 ### 7. Commit
 
 ```powershell
-git add release/changelog.txt release/fxsound_setup.exe release/updates.txt release/arm64/fxsound_setup.arm64.exe release/arm64/updates.txt
-git add bin/x64/FxSound.pdb bin/x64/Win7/FxSound.pdb bin/arm64/FxSound.pdb bin/x86/Win7/FxSound.pdb
-git add Installer/fxsound.aip Installer/fxsound.arm64.aip Installer/fxsound_update.aip Installer/fxsound_update.arm64.aip
+git add -u -- release/changelog.txt release/fxsound_setup.exe release/updates.txt release/arm64/fxsound_setup.arm64.exe release/arm64/updates.txt
+git add -u -- bin/x64/FxSound.pdb bin/x64/Win7/FxSound.pdb bin/arm64/FxSound.pdb bin/x86/Win7/FxSound.pdb
+git add -u -- Installer/fxsound.aip Installer/fxsound.arm64.aip Installer/fxsound_update.aip Installer/fxsound_update.arm64.aip
 ```
+
+Keep the `-u`: `bin` and `release` are in `.gitignore`, so a plain `git add` fails
+even though these files are tracked. Don't use `-f`.
 
 Also add `Installer/Apps/Version14/DfxInstall.dll` and
 `Installer/Apps/arm64/DfxInstall.dll` if they were rebuilt, and
