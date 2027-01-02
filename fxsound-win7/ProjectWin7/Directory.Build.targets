@@ -1,0 +1,17 @@
+<Project>
+  <!--
+    MSVC 14.52 with /GL (LTCG) can emit an unguarded VEX instruction (vpxor) in functions
+    that use the Windows SDK's inline AVX2 wmemchr (ucrt\wchar.h). On CPUs without AVX the
+    app crashes with 0xC000001D (illegal instruction), see #700. In this project it was
+    found in FxController::initOutputs, in the main project in FxSoundApplication::initialise.
+    The affected function can change, so keep all the application sources out of LTCG.
+
+    This lives here, not in FxSoundWin7.jucer, so Projucer re-saves and .jucer merges
+    cannot drop it. MSBuild imports this file automatically for projects in this folder.
+  -->
+  <ItemGroup>
+    <ClCompile Update="..\..\fxsound\Source\**\*.cpp">
+      <AdditionalOptions>/GL- %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemGroup>
+</Project>

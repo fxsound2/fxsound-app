@@ -297,112 +297,112 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\Source\GUI\FxAccessibility.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxAccessibility.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxDrawable.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxDrawable.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxAudioControls.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxAudioControls.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxOutputPreference.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxOutputPreference.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxAudioSlider.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxAudioSlider.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxBalanceSlider.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxBalanceSlider.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxPresetNameEditor.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxPresetNameEditor.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxHotkeyLabel.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxHotkeyLabel.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxLanguage.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxLanguage.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxVisualizer.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxVisualizer.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxEqualizer.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxEqualizer.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxNotification.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxNotification.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxHyperlink.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxHyperlink.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxComboBox.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxComboBox.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxPowerButton.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxPowerButton.cpp">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxSystemTrayView.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxSystemTrayView.cpp">
       <Filter>FxSound\Source\GUI\Views</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxView.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxView.cpp">
       <Filter>FxSound\Source\GUI\Views</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxLiteView.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxLiteView.cpp">
       <Filter>FxSound\Source\GUI\Views</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxProView.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxProView.cpp">
       <Filter>FxSound\Source\GUI\Views</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxPresetImportDialog.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxPresetImportDialog.cpp">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxPresetExportDialog.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxPresetExportDialog.cpp">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxSettingsDialog.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxSettingsDialog.cpp">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxSettingsPane.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxSettingsPane.cpp">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxAudioSettingsPane.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxAudioSettingsPane.cpp">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxGeneralSettingsPane.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxGeneralSettingsPane.cpp">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxHelpSettingsPane.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxHelpSettingsPane.cpp">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxTheme.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxTheme.cpp">
       <Filter>FxSound\Source\GUI\Theme</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxMessage.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxMessage.cpp">
       <Filter>FxSound\Source\GUI\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxMainWindow.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxMainWindow.cpp">
       <Filter>FxSound\Source\GUI\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxWindow.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxWindow.cpp">
       <Filter>FxSound\Source\GUI\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxController.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxController.cpp">
       <Filter>FxSound\Source\GUI\Controller</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\GUI\FxModel.cpp">
+    <ClCompile Include="..\..\fxsound\Source\GUI\FxModel.cpp">
       <Filter>FxSound\Source\GUI\Model</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\Utils\SysInfo\SysInfo.cpp">
+    <ClCompile Include="..\..\fxsound\Source\Utils\SysInfo\SysInfo.cpp">
       <Filter>FxSound\Source\Utils\SysInfo</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\Utils\Settings\DeviceConfig.cpp">
+    <ClCompile Include="..\..\fxsound\Source\Utils\Settings\DeviceConfig.cpp">
       <Filter>FxSound\Source\Utils\Settings</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\Utils\Settings\Settings.cpp">
+    <ClCompile Include="..\..\fxsound\Source\Utils\Settings\Settings.cpp">
       <Filter>FxSound\Source\Utils\Settings</Filter>
     </ClCompile>
-    <ClCompile Include="..\Source\Main.cpp">
+    <ClCompile Include="..\..\fxsound\Source\Main.cpp">
       <Filter>FxSound\Source</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\..\..\..\..\..\..\JUCE6\modules\juce_core\containers\juce_AbstractFifo.cpp">
@@ -1706,109 +1706,109 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\Source\GUI\FxAccessibility.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxAccessibility.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxDrawable.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxDrawable.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxAudioControls.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxAudioControls.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxOutputPreference.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxOutputPreference.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxAudioSlider.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxAudioSlider.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxBalanceSlider.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxBalanceSlider.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxPresetNameEditor.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxPresetNameEditor.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxHotkeyLabel.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxHotkeyLabel.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxLanguage.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxLanguage.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxVisualizer.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxVisualizer.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxEqualizer.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxEqualizer.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxNotification.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxNotification.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxHyperlink.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxHyperlink.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxComboBox.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxComboBox.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxPowerButton.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxPowerButton.h">
       <Filter>FxSound\Source\GUI\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxSystemTrayView.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxSystemTrayView.h">
       <Filter>FxSound\Source\GUI\Views</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxLiteView.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxLiteView.h">
       <Filter>FxSound\Source\GUI\Views</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxProView.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxProView.h">
       <Filter>FxSound\Source\GUI\Views</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxView.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxView.h">
       <Filter>FxSound\Source\GUI\Views</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxPresetImportDialog.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxPresetImportDialog.h">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxPresetExportDialog.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxPresetExportDialog.h">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxSettingsDialog.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxSettingsDialog.h">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxSettingsPane.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxSettingsPane.h">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxAudioSettingsPane.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxAudioSettingsPane.h">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxGeneralSettingsPane.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxGeneralSettingsPane.h">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxHelpSettingsPane.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxHelpSettingsPane.h">
       <Filter>FxSound\Source\GUI\Dialogs</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxTheme.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxTheme.h">
       <Filter>FxSound\Source\GUI\Theme</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxMessage.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxMessage.h">
       <Filter>FxSound\Source\GUI\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxMainWindow.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxMainWindow.h">
       <Filter>FxSound\Source\GUI\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxWindow.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxWindow.h">
       <Filter>FxSound\Source\GUI\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxController.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxController.h">
       <Filter>FxSound\Source\GUI\Controller</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\GUI\FxModel.h">
+    <ClInclude Include="..\..\fxsound\Source\GUI\FxModel.h">
       <Filter>FxSound\Source\GUI\Model</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\Utils\SysInfo\SysInfo.h">
+    <ClInclude Include="..\..\fxsound\Source\Utils\SysInfo\SysInfo.h">
       <Filter>FxSound\Source\Utils\SysInfo</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\Utils\Settings\DeviceConfig.h">
+    <ClInclude Include="..\..\fxsound\Source\Utils\Settings\DeviceConfig.h">
       <Filter>FxSound\Source\Utils\Settings</Filter>
     </ClInclude>
-    <ClInclude Include="..\Source\Utils\Settings\Settings.h">
+    <ClInclude Include="..\..\fxsound\Source\Utils\Settings\Settings.h">
       <Filter>FxSound\Source\Utils\Settings</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\..\..\..\..\..\JUCE6\modules\juce_core\containers\juce_AbstractFifo.h">
@@ -3247,223 +3247,223 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\Fonts\Gilroy-Bold.ttf">
+    <None Include="..\..\fxsound\Fonts\Gilroy-Bold.ttf">
       <Filter>FxSound\Fonts</Filter>
     </None>
-    <None Include="..\Fonts\Gilroy-Regular.ttf">
+    <None Include="..\..\fxsound\Fonts\Gilroy-Regular.ttf">
       <Filter>FxSound\Fonts</Filter>
     </None>
-    <None Include="..\Fonts\Gilroy-Semibold.ttf">
+    <None Include="..\..\fxsound\Fonts\Gilroy-Semibold.ttf">
       <Filter>FxSound\Fonts</Filter>
     </None>
-    <None Include="..\Images\remove_hover.svg">
+    <None Include="..\..\fxsound\Images\remove_hover.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\dropdown_arrow_black.svg">
+    <None Include="..\..\fxsound\Images\dropdown_arrow_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\dropdown_arrow_white.svg">
+    <None Include="..\..\fxsound\Images\dropdown_arrow_white.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\remove.svg">
+    <None Include="..\..\fxsound\Images\remove.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\restore_defaults.svg">
+    <None Include="..\..\fxsound\Images\restore_defaults.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\restore_defaults_black.svg">
+    <None Include="..\..\fxsound\Images\restore_defaults_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\restore_defaults_blue.svg">
+    <None Include="..\..\fxsound\Images\restore_defaults_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\restore_defaults_white.svg">
+    <None Include="..\..\fxsound\Images\restore_defaults_white.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\flip.svg">
+    <None Include="..\..\fxsound\Images\flip.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\flip_black.svg">
+    <None Include="..\..\fxsound\Images\flip_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\flip_blue.svg">
+    <None Include="..\..\fxsound\Images\flip_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\flip_white.svg">
+    <None Include="..\..\fxsound\Images\flip_white.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_down_black.svg">
+    <None Include="..\..\fxsound\Images\arrow_down_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_down_white.svg">
+    <None Include="..\..\fxsound\Images\arrow_down_white.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_up_black.svg">
+    <None Include="..\..\fxsound\Images\arrow_up_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_up_white.svg">
+    <None Include="..\..\fxsound\Images\arrow_up_white.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_down.svg">
+    <None Include="..\..\fxsound\Images\arrow_down.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_down_blue.svg">
+    <None Include="..\..\fxsound\Images\arrow_down_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_up.svg">
+    <None Include="..\..\fxsound\Images\arrow_up.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_up_blue.svg">
+    <None Include="..\..\fxsound\Images\arrow_up_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\logo-red.svg">
+    <None Include="..\..\fxsound\Images\logo-red.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\logo-white.svg">
+    <None Include="..\..\fxsound\Images\logo-white.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\maximize_black.svg">
+    <None Include="..\..\fxsound\Images\maximize_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\maximize_hover_blue.svg">
+    <None Include="..\..\fxsound\Images\maximize_hover_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\menu_black.svg">
+    <None Include="..\..\fxsound\Images\menu_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\menu_hover_blue.svg">
+    <None Include="..\..\fxsound\Images\menu_hover_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\min_window_black.svg">
+    <None Include="..\..\fxsound\Images\min_window_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\min_window_hover_blue.svg">
+    <None Include="..\..\fxsound\Images\min_window_hover_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\logo-blue.svg">
+    <None Include="..\..\fxsound\Images\logo-blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\donate_blue.svg">
+    <None Include="..\..\fxsound\Images\donate_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\donate_hover_blue.svg">
+    <None Include="..\..\fxsound\Images\donate_hover_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\dropdown_arrow_hover_blue.svg">
+    <None Include="..\..\fxsound\Images\dropdown_arrow_hover_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_next_blue.svg">
+    <None Include="..\..\fxsound\Images\arrow_next_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_prev_blue.svg">
+    <None Include="..\..\fxsound\Images\arrow_prev_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\FxSound Black Bars.svg">
+    <None Include="..\..\fxsound\Images\FxSound Black Bars.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\minimize_black.svg">
+    <None Include="..\..\fxsound\Images\minimize_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\minimize_hover_blue.svg">
+    <None Include="..\..\fxsound\Images\minimize_hover_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\power_off_black.svg">
+    <None Include="..\..\fxsound\Images\power_off_black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\power_on_blue.svg">
+    <None Include="..\..\fxsound\Images\power_on_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\Slider_Thumb_blue.svg">
+    <None Include="..\..\fxsound\Images\Slider_Thumb_blue.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\logo-black.svg">
+    <None Include="..\..\fxsound\Images\logo-black.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\donate.svg">
+    <None Include="..\..\fxsound\Images\donate.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\donate_hover.svg">
+    <None Include="..\..\fxsound\Images\donate_hover.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\speaker.svg">
+    <None Include="..\..\fxsound\Images\speaker.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\min_window.svg">
+    <None Include="..\..\fxsound\Images\min_window.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\min_window_hover.svg">
+    <None Include="..\..\fxsound\Images\min_window_hover.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_next_bw.svg">
+    <None Include="..\..\fxsound\Images\arrow_next_bw.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_prev.svg">
+    <None Include="..\..\fxsound\Images\arrow_prev.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_next.svg">
+    <None Include="..\..\fxsound\Images\arrow_next.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\arrow_prev_bw.svg">
+    <None Include="..\..\fxsound\Images\arrow_prev_bw.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\Button_OFF.svg">
+    <None Include="..\..\fxsound\Images\Button_OFF.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\Button_ON.svg">
+    <None Include="..\..\fxsound\Images\Button_ON.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\dropdown_arrow_bw.svg">
+    <None Include="..\..\fxsound\Images\dropdown_arrow_bw.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\dropdown_arrow_hover.svg">
+    <None Include="..\..\fxsound\Images\dropdown_arrow_hover.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\FxSound Logo.svg">
+    <None Include="..\..\fxsound\Images\FxSound Logo.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\FxSound White Bars.svg">
+    <None Include="..\..\fxsound\Images\FxSound White Bars.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\fxsound.png">
+    <None Include="..\..\fxsound\Images\fxsound.png">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\fxsound_large.png">
+    <None Include="..\..\fxsound\Images\fxsound_large.png">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\maximize.svg">
+    <None Include="..\..\fxsound\Images\maximize.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\maximize_hover.svg">
+    <None Include="..\..\fxsound\Images\maximize_hover.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\menu.svg">
+    <None Include="..\..\fxsound\Images\menu.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\menu_hover.svg">
+    <None Include="..\..\fxsound\Images\menu_hover.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\minimize.svg">
+    <None Include="..\..\fxsound\Images\minimize.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\minimize_hover.svg">
+    <None Include="..\..\fxsound\Images\minimize_hover.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\power_off.svg">
+    <None Include="..\..\fxsound\Images\power_off.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\power_on.svg">
+    <None Include="..\..\fxsound\Images\power_on.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\question.svg">
+    <None Include="..\..\fxsound\Images\question.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\settings.svg">
+    <None Include="..\..\fxsound\Images\settings.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\Slider_Thumb.svg">
+    <None Include="..\..\fxsound\Images\Slider_Thumb.svg">
       <Filter>FxSound\Images</Filter>
     </None>
-    <None Include="..\Images\Slider_Thumb_bw.svg">
+    <None Include="..\..\fxsound\Images\Slider_Thumb_bw.svg">
       <Filter>FxSound\Images</Filter>
     </None>
     <None Include="..\..\Resources\Strings\FxSound.ar.txt">

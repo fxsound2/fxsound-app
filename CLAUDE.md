@@ -46,13 +46,14 @@ Other parts of the repository:
 - Visual Studio 2026 (toolset v145), Windows SDK.
 - Main build: latest JUCE, `fxsound/FxSound.jucer` → `fxsound/Project/FxSound.sln`,
   platforms x64, Win32 (x86) and ARM64.
-- Windows 7 build: JUCE 6.1.6 and Projucer 6.1.6, `fxsound/FxSoundWin7.jucer` →
-  `fxsound/ProjectWin7/FxSound.sln`. Code shared with the main build must still
+- Windows 7 build: JUCE 6.1.6 and Projucer 6.1.6, `fxsound-win7/FxSoundWin7.jucer` →
+  `fxsound-win7/ProjectWin7/FxSound.sln`. It uses the Source, Images and Fonts
+  files from `fxsound/`. Code shared with the main build must still
   compile against JUCE 6.1.6, so new JUCE APIs need a fallback or a guard.
-- Exporting `FxSoundWin7.jucer` overwrites the shared `fxsound/JuceLibraryCode`
-  (`AppConfig.h`, `BinaryData.*`, `JuceHeader.h`). Never commit the JUCE 6
-  versions of those files; re-export `FxSound.jucer` before building the main
-  solution again.
+- Each project has its own `JuceLibraryCode`: `fxsound/JuceLibraryCode` (latest
+  JUCE) and `fxsound-win7/JuceLibraryCode` (JUCE 6.1.6). Don't mix them. Include
+  the header as `<JuceHeader.h>`, never by relative path, so that each build gets
+  its own copy.
 - `fxsound/Project/Directory.Build.targets` turns off whole-program
   optimization (`/GL-`) for `Main.cpp`, which prevents a startup crash on CPUs
   without AVX (#700). It is there so that a Projucer export can't remove it. Keep it.
