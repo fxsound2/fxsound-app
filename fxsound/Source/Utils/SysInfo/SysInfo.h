@@ -19,7 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <mmdeviceapi.h>
 #include <Functiondiscoverykeys_devpkey.h>
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 
 class SysInfo
 {
