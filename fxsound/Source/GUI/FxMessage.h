@@ -131,7 +131,8 @@ public:
         // encoded directly into the exitModalState() value instead (see buttonClicked() below).
         confirmation_message->enterModalState(true, ModalCallbackFunction::create([callback](int result)
         {
-            if (callback)
+            // A question that is closed because the app is quitting has not been answered
+            if (callback && !MessageManager::getInstance()->hasStopMessageBeenSent())
             {
                 callback(result != 0);
             }
