@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "../JuceLibraryCode/JuceHeader.h"
+#include <JuceHeader.h>
 #include "GUI/AnnouncementComponent.h"
 #include "GUI/AnimationDemoComponent.h"
 #include "GUI/UITheme.h"
