@@ -31,6 +31,9 @@ if (-not $msbuild) { throw 'MSBuild from Visual Studio 2026 not found' }
 
 $logDir = Join-Path $RepoRoot 'bin\logs'
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+# Written again only after a complete build, so a failed or partial one leaves no record.
+$stamp = Join-Path $logDir 'built-commit.txt'
+Remove-Item $stamp -ErrorAction SilentlyContinue
 
 $solutions = @{
     'x64'        = @('fxsound\Project\FxSound.sln', 'x64')
@@ -100,6 +103,6 @@ if ($Targets -contains 'mcp') {
 
 # Lets Test-Build.ps1 tell whether the sources changed after the build.
 if ($script:Problems -eq 0 -and $Targets.Count -eq 5) {
-    Write-Text (Join-Path $logDir 'built-commit.txt') "$(Invoke-Git rev-parse HEAD)"
+    Write-Text $stamp "$(Invoke-Git rev-parse HEAD)"
 }
 Exit-WithResult "Build $Version"

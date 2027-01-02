@@ -43,12 +43,16 @@ function Invoke-Step([string]$Text, [scriptblock]$Action) {
     else { Write-Host "  plan  $Text" }
 }
 
-# Annotated tags list a second "^{}" line with the commit; it comes last and wins.
+# Tag name -> commit. Annotated tags list a second "^{}" line with the commit;
+# it comes last and wins. $tagRefs keeps what the ref itself holds, for the lease.
+$tagRefs = @{}
 function Get-RemoteTags {
     $tags = @{}
     foreach ($line in (Invoke-Git ls-remote --tags origin)) {
         $sha, $ref = $line -split '\s+', 2
-        $tags[$ref.Replace('refs/tags/', '').Replace('^{}', '')] = $sha
+        $name = $ref.Replace('refs/tags/', '')
+        if (-not $name.EndsWith('^{}')) { $tagRefs[$name] = $sha }
+        $tags[$name.Replace('^{}', '')] = $sha
     }
     $tags
 }
@@ -59,7 +63,7 @@ function Move-Tag([string]$Tag, [string]$Commit) {
     $from = if ($old) { $old.Substring(0, 9) } else { 'nowhere' }
     Invoke-Step "move tag $Tag from $from to $($Commit.Substring(0, 9))" {
         # The lease makes the push fail if someone else moved the tag meanwhile.
-        $null = Invoke-Git push --quiet "--force-with-lease=refs/tags/${Tag}:$old" origin "${Commit}:refs/tags/$Tag"
+        $null = Invoke-Git push --quiet "--force-with-lease=refs/tags/${Tag}:$($tagRefs[$Tag])" origin "${Commit}:refs/tags/$Tag"
         $null = Invoke-Git tag -f $Tag $Commit
     }
 }
@@ -77,6 +81,14 @@ function Move-ReleaseOffTag([string]$Tag, [string]$NewVersion) {
         $release.tag_name = "v$old"
     }
     if (-not $Execute) { $release.tag_name = "v$old" }   # so later steps plan from the right state
+}
+
+# The published release of a version: on its own tag, or on a moving tag with the version in its title.
+function Find-Release([string]$OfVersion) {
+    $releases | Where-Object {
+        -not $_.draft -and ($_.tag_name -eq "v$OfVersion" -or
+            ($_.tag_name -in 'beta', 'latest' -and $_.name -match "\b$([regex]::Escape($OfVersion))\b"))
+    } | Select-Object -First 1
 }
 
 # Checks the feeds and installers stored in a commit.
@@ -126,8 +138,8 @@ $canPush = Invoke-Gh api "repos/$repo" --jq '.permissions.push'
 Test-That ($canPush -eq 'true') 'gh can create releases' 'the gh login has no push access to the repository'
 $releases = (Invoke-Gh api "$api`?per_page=100") -join "`n" | ConvertFrom-Json
 $title = "Version $Version (Beta)"
-if ($Latest -and -not ($releases | Where-Object { $_.name -match "\b$([regex]::Escape($Latest))\b" })) {
-    Write-Bad "there is no GitHub release for $Latest"
+if ($Latest -and -not (Find-Release $Latest)) {
+    Write-Bad "there is no published GitHub release for $Latest"
 }
 if ($script:Problems -gt 0) { Write-Host "`nNothing was changed."; Exit-WithResult "Publish $Version" }
 
@@ -142,7 +154,7 @@ Move-Tag 'beta' $head
 if ($Latest) {
     Move-ReleaseOffTag 'latest' $Latest
     Move-Tag 'latest' $latestCommit
-    $release = $releases | Where-Object { $_.name -match "\b$([regex]::Escape($Latest))\b" } | Select-Object -First 1
+    $release = Find-Release $Latest
     if ($release.tag_name -eq 'latest' -and -not $release.prerelease) { Write-Ok "release $Latest is already on latest" }
     else {
         Invoke-Step "attach release '$($release.name)' to latest, title 'Version $Latest', marked Latest" {
