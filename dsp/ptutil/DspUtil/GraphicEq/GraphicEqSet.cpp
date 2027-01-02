@@ -36,6 +36,27 @@ namespace
 
 	constexpr realtype k5BandDefaultFreqs[] = { 62.5f, 250.0f, 1000.0f, 4000.0f, 16000.0f };
 	constexpr realtype k10BandDefaultFreqs[] = { 62.5f, 115.734f, 214.311f, 396.85f, 734.867f, 1360.79f, 2519.84f, 4666.12f, 8640.48f, 16000.0f };
+
+	// GraphicEqSetBandFreq rebuilds the section immediately, so Q must already
+	// reflect the selected layout's frequency range and the current multiplier.
+	void setBandRangeAndQ(GraphicEqHdlType* eq, realtype min_freq, realtype max_freq)
+	{
+		eq->min_band_freq = min_freq;
+		eq->max_band_freq = max_freq;
+
+		if (eq->num_bands == 1)
+		{
+			eq->Q = 1.0f;
+			return;
+		}
+
+		const double ratio = (double)max_freq / min_freq;
+		const double r = pow(ratio, 1.0 / (eq->num_bands - 1));
+		eq->Q = (realtype)(sqrt(r) / (r - 1.0));
+		eq->Q *= eq->Q_multiplier;
+		if (eq->Q < 1.0f)
+			eq->Q = 1.0f;
+	}
 }
 
 void PT_DECLSPEC GraphicEqSetBalance(PT_HANDLE* hp_GraphicEq, float balance_db)
@@ -382,13 +403,10 @@ int PT_DECLSPEC GraphicEqReSetAllBandFreqs(PT_HANDLE *hp_GraphicEq, realtype r_m
 	if ( r_min_band_freq >= r_max_band_freq )
 		return(NOT_OKAY);
 	
-	cast_handle->min_band_freq = r_min_band_freq;
-	cast_handle->max_band_freq = r_max_band_freq;
-
 	/* Set center frequencies of sections */
 	if( cast_handle->num_bands == 1 )
 	{
-		cast_handle->Q = (realtype)1.0;
+		setBandRangeAndQ(cast_handle, r_min_band_freq, r_max_band_freq);
 		center_freq = r_min_band_freq;
 
 		if( GraphicEqSetBandFreq(hp_GraphicEq, 1, center_freq) != OKAY )
@@ -432,8 +450,7 @@ int PT_DECLSPEC GraphicEqReSetAllBandFreqs(PT_HANDLE *hp_GraphicEq, realtype r_m
 
 		if (cast_handle->num_bands == 5)
 		{
-			cast_handle->max_band_freq = 16000;
-			cast_handle->min_band_freq = 62.5;
+			setBandRangeAndQ(cast_handle, 62.5, 16000);
 			for (int i = 0; i < cast_handle->num_bands; i++)
 			{
 				if (GraphicEqSetBandFreq(hp_GraphicEq, (i + 1), k5BandDefaultFreqs[i]) != OKAY)
@@ -446,8 +463,7 @@ int PT_DECLSPEC GraphicEqReSetAllBandFreqs(PT_HANDLE *hp_GraphicEq, realtype r_m
 			// Matches the frequency grid the factory/community presets were authored against
 			// (geometric spacing, 62.5Hz to 16000Hz), not the ISO 266 preferred numbers, so that
 			// existing presets' band frequencies line up with the rotary slider's band positions.
-			cast_handle->max_band_freq = 16000;
-			cast_handle->min_band_freq = 62.5;
+			setBandRangeAndQ(cast_handle, 62.5, 16000);
 			for (int i = 0; i < cast_handle->num_bands; i++)
 			{
 				if (GraphicEqSetBandFreq(hp_GraphicEq, (i + 1), k10BandDefaultFreqs[i]) != OKAY)
@@ -456,8 +472,7 @@ int PT_DECLSPEC GraphicEqReSetAllBandFreqs(PT_HANDLE *hp_GraphicEq, realtype r_m
 		}
 		else if (cast_handle->num_bands == 15)
 		{
-			cast_handle->max_band_freq = 16000;
-			cast_handle->min_band_freq = 25;
+			setBandRangeAndQ(cast_handle, 25, 16000);
 			realtype fCenter[] = {   25.0f,   40.0f,   63.0f,   100.0f,   160.0f, 250.0f, 400.0f, 630.0f, 1000.0f, 1600.0f, 
 				                   2500.0f, 4000.0f, 6300.0f, 10000.0f, 16000.0f };
 			for (int i = 0; i < cast_handle->num_bands; i++)
@@ -468,8 +483,7 @@ int PT_DECLSPEC GraphicEqReSetAllBandFreqs(PT_HANDLE *hp_GraphicEq, realtype r_m
 		}
 		else if (cast_handle->num_bands == 20)
 		{
-			cast_handle->max_band_freq = 16000;
-			cast_handle->min_band_freq = 20;
+			setBandRangeAndQ(cast_handle, 20, 16000);
 			realtype fCenter[] = {  20.0f,   31.5f,   40.0f,   63.0f,   80.0f,  125.0f,  160.0f,  250.0f,  315.0f,  500.0f, 
 								   630.0f, 1000.0f, 1250.0f, 2000.0f, 2500.0f, 4000.0f, 5000.0f, 8000.0f, 10000.0f, 16000.0f };
 			for (int i = 0; i < cast_handle->num_bands; i++)
@@ -480,8 +494,7 @@ int PT_DECLSPEC GraphicEqReSetAllBandFreqs(PT_HANDLE *hp_GraphicEq, realtype r_m
 		}
 		else if (cast_handle->num_bands == 31)
 		{
-			cast_handle->max_band_freq = 20000;
-			cast_handle->min_band_freq = 20;
+			setBandRangeAndQ(cast_handle, 20, 20000);
 			realtype fCenter[] = {   20.0f,   25.0f,   31.5f,   40.0f,   50.0f,   63.0f,   80.0f,   100.0f,   125.0f,   160.0f, 
 				                    200.0f,  250.0f,  315.0f,  400.0f,  500.0f,  630.0f,  800.0f,  1000.0f,  1250.0f,  1600.0f,
 				                   2000.0f, 2500.0f, 3150.0f, 4000.0f, 5000.0f, 6300.0f, 8000.0f, 10000.0f, 12500.0f, 16000.0f, 20000.0f };
@@ -493,6 +506,7 @@ int PT_DECLSPEC GraphicEqReSetAllBandFreqs(PT_HANDLE *hp_GraphicEq, realtype r_m
 		}
 		else
 		{
+			setBandRangeAndQ(cast_handle, r_min_band_freq, r_max_band_freq);
 			d_min_freq = (double)cast_handle->min_band_freq;
 			d_ratio = (double)cast_handle->max_band_freq / d_min_freq;
 
@@ -508,22 +522,6 @@ int PT_DECLSPEC GraphicEqReSetAllBandFreqs(PT_HANDLE *hp_GraphicEq, realtype r_m
 					return(NOT_OKAY);
 			}
 		}
-
-
-		// --------------------------------------------------------------------------
-		//  Corrected the Q computing -  (before version 2.0 it was wrong)
-		// --------------------------------------------------------------------------
-		d_min_freq = (double)cast_handle->min_band_freq;
-		d_ratio = (double)cast_handle->max_band_freq / d_min_freq;
-		double r = pow(d_ratio, 1.0 / (cast_handle->num_bands - 1));
-		cast_handle->Q = (realtype)(sqrt(r) / (r - 1.0));
-
-		// ------------------------------------------------- Q_MULTIPLIER
-		cast_handle->Q *= cast_handle->Q_multiplier;
-
-		/* Limit Q to a minimum of 1.0 */
-		if (cast_handle->Q < (realtype)1.0) cast_handle->Q = (realtype)1.0;
-
 	}
 	return(OKAY);
 }
