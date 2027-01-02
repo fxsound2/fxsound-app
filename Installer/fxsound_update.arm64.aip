@@ -7,7 +7,7 @@
   <COMPONENT cid="caphyon.advinst.msicomp.UpdaterEditorComponent">
     <ROW Section="Update" Key="Name" Value="FxSound"/>
     <ROW Section="Update" Key="ProductVersion" Value="1.2.18.0" ValueLocId="-"/>
-    <ROW Section="Update" Key="URL" Value="https://github.com/fxsound2/fxsound-app/raw/latest/release/fxsound_setup.arm64.exe" ValueLocId="-"/>
+    <ROW Section="Update" Key="URL" Value="https://github.com/fxsound2/fxsound-app/raw/latest/release/arm64/fxsound_setup.arm64.exe" ValueLocId="-"/>
     <ROW Section="Update" Key="URL1" Value="https://download.fxsound.com/fxsoundlatest" ValueLocId="-"/>
     <ROW Section="Update" Key="Size" Value="Output\fxsound_setup.arm64.exe" ValueLocId="-"/>
     <ROW Section="Update" Key="SHA256" Value="Output\fxsound_setup.arm64.exe" ValueLocId="-"/>
