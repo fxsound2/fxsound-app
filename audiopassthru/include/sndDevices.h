@@ -355,9 +355,9 @@ struct sndDevicesHdlType {
 	GUID guidThisApplication; // For identifying in callbacks device volume control changes made by this app
 
 	// The device list below is only changed on the thread that calls AudioPassthru. The Windows device and
-	// volume callbacks only read pwszID, totalNumDevices and the device numbers, and set defaultDeviceNum,
-	// defaultDeviceChangeCount and savedPlaybackMute. This lock guards those fields and the saved playback
-	// settings: hold it to change them, to read them in a callback, and to read the ones a callback sets.
+	// volume callbacks only read pwszID, isActiveDisplayOutput, totalNumDevices and the device numbers, and
+	// set defaultDeviceNum, defaultDeviceChangeCount and savedPlaybackMute. This lock guards those fields and
+	// the saved playback settings: hold it to change them, to read them in a callback, and to read the ones a callback sets.
 	// Hold it only for copies and comparisons, never across a Windows audio call or
 	// deviceChangeCallback: unregistering a volume callback waits for a running device callback, so a
 	// callback waiting for this lock would then deadlock. Never used on the audio processing thread.
@@ -372,6 +372,7 @@ struct sndDevicesHdlType {
 	LPWSTR pwszIDRealDevices[SND_DEVICES_MAX_NUM_DEVICES]; // For the GUID ID strings for each real playback device.
 	WCHAR pwszIDPreviousRealDevices[SND_DEVICES_MAX_NUM_DEVICES][PT_MAX_GENERIC_STRLEN]; // To detect when a new devices is added.
     DWORD deviceState[SND_DEVICES_MAX_NUM_DEVICES]; // State of each device.
+	bool isActiveDisplayOutput[SND_DEVICES_MAX_NUM_DEVICES]; // True for a monitor output (HDMI or DisplayPort) that was active when the list was built.
 
 	wchar_t deviceFriendlyName[SND_DEVICES_MAX_NUM_DEVICES][PT_MAX_GENERIC_STRLEN];  // Friendly name, ie "DFX Audio Enhancer 10.5", all devices.
 	wchar_t deviceDescription[SND_DEVICES_MAX_NUM_DEVICES][PT_MAX_GENERIC_STRLEN];  // Descriptive name, ie "Speakers", all devices.

@@ -251,6 +251,7 @@ private:
 	void onSystemResume();
 	
     void initOutputs(std::vector<SoundDevice>& sound_devices);
+	bool isNewOutputConnected(const std::vector<SoundDevice>& sound_devices) const;
 	void updateOutputs(std::vector<SoundDevice>& sound_devices);
 	void clearOutputRestore();
     void selectProcessingOutput(std::vector<SoundDevice>& sound_devices);

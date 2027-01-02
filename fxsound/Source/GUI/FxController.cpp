@@ -1602,6 +1602,19 @@ void FxController::initOutputs(std::vector<SoundDevice>& sound_devices)
 	setOutput(default_output.pwszID.c_str());
 }
 
+// Returns true if an active output is not in the current list. The number of devices alone can't tell, as it
+// stays the same when a device is connected while an unused monitor is asleep: audio is not restarted for the
+// monitor, so the list still includes it.
+bool FxController::isNewOutputConnected(const std::vector<SoundDevice>& sound_devices) const
+{
+	return std::any_of(sound_devices.begin(), sound_devices.end(),
+		[&](const SoundDevice& sound_device) {
+			return sound_device.isActive && sound_device.isRealDevice && sound_device.deviceNumChannel >= 2 &&
+				std::none_of(active_output_devices_.begin(), active_output_devices_.end(),
+					[&](const SoundDevice& existing) { return existing.pwszID == sound_device.pwszID; });
+		});
+}
+
 void FxController::updateOutputs(std::vector<SoundDevice>& sound_devices)
 {
 	auto prev_active_devices = active_output_devices_;
@@ -1621,29 +1634,26 @@ void FxController::updateOutputs(std::vector<SoundDevice>& sound_devices)
 	SoundDevice preferred_device;
 
 	// New device is connected, find the preferred device if the new device has higher priority than the current output device
-	if (sound_devices.size() > device_count_)
+	auto device_configs = DeviceConfig::loadDeviceConfigs(settings_, "device_configs");
+
+	for (auto& sound_device : sound_devices)
 	{
-		auto device_configs = DeviceConfig::loadDeviceConfigs(settings_, "device_configs");
+		if (!sound_device.isRealDevice || sound_device.deviceNumChannel < 2)
+			continue;
 
-		for (auto& sound_device : sound_devices)
+		// Check if the device is a newly connected device
+		auto it = std::find_if(prev_active_devices.begin(), prev_active_devices.end(),
+			[&](const SoundDevice& existing) {
+				return existing.pwszID == sound_device.pwszID;
+			});
+
+		if (it == prev_active_devices.end())
 		{
-			if (!sound_device.isRealDevice || sound_device.deviceNumChannel < 2)
-				continue;
-
-			// Check if the device is a newly connected device
-			auto it = std::find_if(prev_active_devices.begin(), prev_active_devices.end(),
-				[&](const SoundDevice& existing) {
-					return existing.pwszID == sound_device.pwszID;
-				});
-
-			if (it == prev_active_devices.end())
+			// If the new device has higher priority, select it as output
+			if (compareOutputDevicePriority(sound_device.deviceFriendlyName.c_str(), getOutputName(), device_configs) < 0)
 			{
-				// If the new device has higher priority, select it as output
-				if (compareOutputDevicePriority(sound_device.deviceFriendlyName.c_str(), getOutputName(), device_configs) < 0)
-				{
-					preferred_device = sound_device;
-					break;
-				}
+				preferred_device = sound_device;
+				break;
 			}
 		}
 	}
@@ -1753,7 +1763,7 @@ void FxController::updateOutputs(std::vector<SoundDevice>& sound_devices)
 void FxController::selectProcessingOutput(std::vector<SoundDevice>& sound_devices)
 {
 	// New device is added or removed, so update the output device list and select a preferred output device based on the updated device list.
-	if (sound_devices.size() != device_count_)
+	if (sound_devices.size() != device_count_ || isNewOutputConnected(sound_devices))
 	{
 		updateOutputs(sound_devices);
 		device_count_ = (uint32_t)sound_devices.size();
@@ -1822,6 +1832,8 @@ void FxController::syncPlaybackAvailability()
 // Handled when FxSound processing is off
 void FxController::syncOutputWithSystemDefault(std::vector<SoundDevice>& sound_devices)
 {
+	auto new_output_connected = isNewOutputConnected(sound_devices);
+
 	active_output_devices_.clear();
 
 	for (auto sound_device : sound_devices)
@@ -1835,7 +1847,7 @@ void FxController::syncOutputWithSystemDefault(std::vector<SoundDevice>& sound_d
 	sortByDeviceConfigPriority(active_output_devices_);
 
 	// Update the configuration as per the change in active devices and update the output device list in UI
-	if (sound_devices.size() != device_count_)
+	if (sound_devices.size() != device_count_ || new_output_connected)
 	{
 		FxModel::getModel().initOutputs(active_output_devices_);
 
